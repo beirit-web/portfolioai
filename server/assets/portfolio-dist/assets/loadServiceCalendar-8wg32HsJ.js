@@ -1,0 +1,1 @@
+import{p as r}from"./homeConfig-w1pNo6NL.js";function a(){if(customElements.get("service-calendar")||document.querySelector("script[data-service-calendar]"))return;const e=document.createElement("script");e.src=r("/static/js/service-calendar.js"),e.dataset.serviceCalendar="true",e.addEventListener("error",()=>e.remove(),{once:!0}),document.head.appendChild(e)}export{a as l};
