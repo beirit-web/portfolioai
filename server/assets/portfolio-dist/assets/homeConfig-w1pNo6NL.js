@@ -1,0 +1,1 @@
+const t=globalThis.BEIRIT_HOME_CONFIG||{};function a(){const o=globalThis.location;return!o||!/^517\d$/.test(o.port||"")?"":`${o.protocol}//${o.hostname}:8000`}const n=t.publicPageBaseUrl||a(),s=o=>`${n}${o}`;export{n as a,t as h,s as p};
