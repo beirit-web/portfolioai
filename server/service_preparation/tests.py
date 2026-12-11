@@ -119,7 +119,7 @@ class PreparationSiteTests(unittest.TestCase):
                     self.assertEqual(meta['robots'], 'noindex, nofollow')
                     self.assertIn('https://languages.example.com/', meta['og:image'])
                     if language == 'ru':
-                        self.assertIn('Евгений Бейрит', text)
+                        self.assertIn('Евгений Байрит', text)
                         self.assertNotIn('>Eugen<', text)
                         self.assertNotIn('Eugen Beirit', text)
                         if filename == 'index.html':

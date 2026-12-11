@@ -18,11 +18,11 @@ if (language === "ru") {
   });
   document.querySelectorAll(".brand strong, .footer strong, .legal dd").forEach(element => {
     const name = element.textContent.trim();
-    if (name === "Eugen Beirit") element.textContent = "Евгений Бейрит";
+    if (name === "Eugen Beirit") element.textContent = "Евгений Байрит";
     else if (name === "Eugen") element.textContent = "Евгений";
   });
-  document.querySelectorAll('img[alt="Eugen Beirit"]').forEach(element => { element.alt = "Евгений Бейрит"; });
-  document.querySelectorAll(".brand").forEach(element => element.setAttribute("aria-label", "Евгений Бейрит — главная страница"));
+  document.querySelectorAll('img[alt="Eugen Beirit"]').forEach(element => { element.alt = "Евгений Байрит"; });
+  document.querySelectorAll(".brand").forEach(element => element.setAttribute("aria-label", "Евгений Байрит — главная страница"));
 
 }
 const page = location.pathname.split("/").pop() || "index.html";
