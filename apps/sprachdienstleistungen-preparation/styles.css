@@ -630,6 +630,46 @@ h3 {
   white-space:nowrap;
 }
 
+.publisher-note {
+  margin-top:80px;
+  padding-bottom:60px;
+  background:#f4f0e7;
+  color:#262d29;
+}
+
+.publisher-note-layout {
+  border-top:1px solid #c8c8bb;
+  padding-top:40px;
+  display:grid;
+  grid-template-columns:minmax(0,0.9fr) minmax(0,1.3fr);
+  gap:60px;
+}
+
+.publisher-note h2 {
+  font-size:clamp(30px,3vw,40px);
+  line-height:1.25;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+  margin:0;
+}
+
+.publisher-copy {
+  max-width:65ch;
+  min-width:0;
+  font:400 17px/1.8 var(--serif);
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+
+.publisher-copy p {
+  margin:0 0 1.2em;
+}
+
+.publisher-copy .publisher-signature {
+  font:italic 28px/1.4 var(--serif);
+  margin:28px 0 0;
+}
+
 .footer {
   display:flex;
   align-items:flex-end;
@@ -943,6 +983,15 @@ h3 {
     flex-direction:column;
     padding-block:34px;
     gap:28px;
+  }
+  .publisher-note {
+    margin-top:54px;
+    padding-bottom:40px;
+  }
+  .publisher-note-layout {
+    grid-template-columns:minmax(0,1fr);
+    gap:26px;
+    padding-top:30px;
   }
   .footer nav {
     flex-wrap:wrap;

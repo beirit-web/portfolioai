@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
+from html.parser import HTMLParser
 from unittest.mock import Mock, patch
 
 from .site import FILES, PreparationSite
@@ -22,7 +23,10 @@ class PreparationSiteTests(unittest.TestCase):
                 status, headers, body = self.site.response("/" + filename)
                 self.assertEqual(status, 200)
                 self.assertEqual(headers["Content-Type"], content_type)
-                self.assertEqual(body, (self.root / filename).read_bytes())
+                if filename.endswith(".html"):
+                    self.assertIn(b'<link rel="canonical"', body)
+                else:
+                    self.assertEqual(body, (self.root / filename).read_bytes())
                 self.assertEqual(headers["X-Robots-Tag"], "noindex, nofollow")
                 self.assertIn("form-action 'none'", headers["Content-Security-Policy"])
                 self.assertNotIn("Set-Cookie", headers)
@@ -75,13 +79,70 @@ class PreparationSiteTests(unittest.TestCase):
         fallback = Mock(return_value=object())
         with patch("service_preparation.middleware.PreparationSite", return_value=self.site):
             middleware = PreparationMiddleware(fallback)
-        request = SimpleNamespace(path_info="/example-admin/", method="GET", META={})
+        request = SimpleNamespace(path_info="/example-admin/", method="GET", META={}, build_absolute_uri=lambda _: "https://languages.example.com/")
         self.assertIs(middleware(request), fallback.return_value)
         fallback.assert_called_once_with(request)
         fallback.reset_mock()
         request.path_info = "/"
         self.assertEqual(middleware(request).status_code, 200)
         fallback.assert_not_called()
+
+
+    def test_metadata_and_translations_are_present_without_javascript(self):
+        class Page(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.elements = []
+            def handle_starttag(self, tag, attrs):
+                self.elements.append((tag, dict(attrs)))
+        for filename in ("index.html", "impressum.html", "datenschutz.html"):
+            for language in ("de", "ru"):
+                with self.subTest(page=filename, language=language):
+                    status, headers, body = self.site.response("/" + filename, query="lang=" + language + "&tracking=ignored")
+                    text = body.decode()
+                    page = Page()
+                    page.feed(text)
+                    self.assertEqual(status, 200)
+                    self.assertEqual(headers['Content-Language'], language)
+                    self.assertIn('<html lang="' + language + '">', text)
+                    self.assertNotIn('<!-- SERVICE_METADATA -->', text)
+                    canonical = [attrs['href'] for tag, attrs in page.elements if tag == 'link' and attrs.get('rel') == 'canonical']
+                    path = '/' if filename == 'index.html' else '/' + filename
+                    expected = 'https://languages.example.com' + path + ('?lang=ru' if language == 'ru' else '')
+                    self.assertEqual(canonical, [expected])
+                    self.assertEqual(len([1 for tag, attrs in page.elements if tag == 'link' and attrs.get('rel') == 'alternate']), 3)
+                    meta = {attrs.get('name', attrs.get('property')):attrs.get('content') for tag, attrs in page.elements if tag == 'meta'}
+                    self.assertEqual(meta['og:url'], expected)
+                    self.assertEqual(meta['description'], self.site.translations['seo'][filename][language]['description'])
+                    self.assertEqual(meta['og:description'], meta['description'])
+                    self.assertEqual(meta['robots'], 'noindex, nofollow')
+                    self.assertIn('https://languages.example.com/', meta['og:image'])
+                    if language == 'ru':
+                        self.assertIn('Евгений', text)
+                        self.assertNotIn('>Eugen<', text)
+                        if filename == 'index.html':
+                            self.assertIn(self.site.translations['ru']['publisherIntro'], text)
+                            self.assertIn(self.site.translations['ru']['origin1'], text)
+                            self.assertNotIn('Ich komme ursprünglich', text)
+
+    def test_origins_cannot_be_urls_with_credentials_or_page_paths(self):
+        for origin in ['javascript:alert(1)', 'https://user:password@example.com', 'https://example.com/subpage', 'https://example.com/?tracking=yes']:
+            with self.subTest(origin=origin), self.assertRaises(ValueError):
+                self.site.response('/', origin=origin)
+
+    def test_invalid_or_excessive_language_queries_fall_back_to_german(self):
+        for query in ['lang=unknown', 'lang=%22%3E%3Cscript%3E', '&'.join('x=1' for _ in range(60))]:
+            self.assertEqual(self.site.response('/', query=query)[1]['Content-Language'], 'de')
+
+    def test_sitemap_does_not_promote_unreleased_pages(self):
+        status, headers, body = self.site.response('/sitemap.xml')
+        self.assertEqual(status, 200)
+        self.assertEqual(headers['X-Robots-Tag'], 'noindex, nofollow')
+        self.assertNotIn(b'<loc>', body)
+        robots = self.site.response('/robots.txt')[2]
+        self.assertIn(b'Allow: /$', robots)
+        self.assertIn(b'Allow: /favicon.svg', robots)
+        self.assertIn(b'Disallow: /', robots)
 
 
 if __name__ == "__main__":

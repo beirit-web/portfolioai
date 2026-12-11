@@ -9,7 +9,7 @@ Vornamen Eugen und einem vorhandenen Porträt. Start im Repository-Stamm:
 Der lokale Server lauscht ausschließlich auf `127.0.0.1:8766`.
 
 Die Auslieferungslogik in `server/service_preparation/` wird von Vorschau und
-Deployment gemeinsam verwendet. Nur sieben ausdrücklich freigegebene Dateien
+Deployment gemeinsam verwendet. Nur ausdrücklich freigegebene Dateien
 werden ausgeliefert; Quellcode, Verzeichnislisten und Umgebungsdateien sind nicht
 öffentlich. Öffentliche Seiten akzeptieren nur GET und HEAD und setzen eine
 strikte Content Security Policy sowie `noindex`. Alte Links zu Impressum,
@@ -23,6 +23,22 @@ Seite und Sprungmarke bleiben beim Sprachwechsel erhalten, ohne Cookies oder
 Browserspeicher. Der redaktionelle Bereich enthält die freigegebenen deutschen
 und russischen biografischen Texte vollständig. Preise und Kontaktangaben in
 `release-content.js` bleiben leer und deaktiviert.
+
+Favicon (SVG, ICO und PNG) und Apple-Touch-Icon verwenden das vorhandene
+Initialenzeichen. Titel, Beschreibungen, Canonical- und Sprachalternativen sowie
+Open-Graph-/Twitter-Metadaten werden bereits im HTML ausgeliefert. Die deutsche
+und russische Fassung teilen sich die Datenquelle `translations-data.js` mit der
+Sprachumschaltung im Browser; `?lang=ru` liefert russischen Text auch ohne JavaScript.
+`SERVICE_PREPARATION_ORIGIN` setzt den kanonischen HTTPS-Ursprung ausschließlich
+in der Hosting-Konfiguration, beispielsweise `https://languages.example.com`.
+Ohne diese Angabe wird der bereits von Django geprüfte Request-Ursprung verwendet;
+der lokale Vorschau-Server verwendet seinen Loopback-Ursprung.
+
+Die Vorbereitungsseiten bleiben mit `noindex, nofollow` gekennzeichnet. Die
+Robots-Regeln lassen die öffentlichen Seiten und Icons zum Lesen dieser Angaben
+zu, sperren aber die übrigen Backend-Pfade. Die frühere Sitemap wird durch eine
+leere Sitemap ersetzt, solange keine Seiten zur Indexierung freigegeben sind.
+Es werden keine Geschäftsadresse, Bewertungen oder Qualifikationen erfunden.
 
 Impressum und Datenschutzhinweise sind weiterhin unvollständige Entwürfe.
 Ein Aufbauhinweis und `noindex` ersetzen keine erforderlichen Anbieterangaben
@@ -44,7 +60,7 @@ Nur nach ausdrücklichem Auftrag für die jeweilige zulässige App:
    Das Dockerfile liegt im erzeugten Kontext bereits als `Dockerfile` vor.
 4. Das Overlay ergänzt eine Middleware vor der bisherigen Login-Pflicht.
    Die vorhandenen Sicherheits-Middlewares, Administration, Kalender und übrigen
-   Backend-Routen bleiben erhalten. Die acht Laufzeittests laufen auch im Build.
+   Backend-Routen bleiben erhalten. Die Laufzeittests laufen auch im Build.
 5. Nach dem Deployment Homepage, beide Sprachen, Assets, alte Links, Healthcheck
    und den unveränderten Volume-Verweis prüfen. Bei einem Fehler das festgehaltene
    vorherige Image auf derselben App wiederherstellen.

@@ -3,12 +3,19 @@
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode
 
+from .seo import load_translations, render_page
+
 
 FILES = {
     "index.html": "text/html; charset=utf-8",
     "impressum.html": "text/html; charset=utf-8",
     "datenschutz.html": "text/html; charset=utf-8",
     "styles.css": "text/css; charset=utf-8",
+    "translations-data.js": "text/javascript; charset=utf-8",
+    "favicon.svg": "image/svg+xml",
+    "favicon.ico": "image/x-icon",
+    "favicon-96.png": "image/png",
+    "apple-touch-icon.png": "image/png",
     "translations.js": "text/javascript; charset=utf-8",
     "release-content.js": "text/javascript; charset=utf-8",
     "portrait.webp": "image/webp",
@@ -43,26 +50,41 @@ class PreparationSite:
             if not (self.root / filename).is_file():
                 raise FileNotFoundError(f"Missing preparation asset: {filename}")
 
-    def response(self, path, method="GET", query=""):
+        self.translations = load_translations(self.root)
+
+    def response(self, path, method="GET", query="", origin="https://languages.example.com"):
         filename = "index.html" if path == "/" else path.removeprefix("/")
-        if filename not in FILES and path not in REDIRECTS and path != "/robots.txt":
+        if filename not in FILES and path not in REDIRECTS and path not in {"/robots.txt", "/sitemap.xml"}:
             return None
         headers = dict(SECURITY_HEADERS)
         if method not in {"GET", "HEAD"}:
             headers.update({"Allow": "GET, HEAD", "Content-Type": "text/plain; charset=utf-8"})
             return 405, headers, b"Method not allowed"
+        try:
+            language = parse_qs(query, max_num_fields=50).get("lang", [""])[0]
+        except ValueError:
+            language = ""
         if path in REDIRECTS:
             target, separator, fragment = REDIRECTS[path].partition("#")
-            language = parse_qs(query).get("lang", [""])[0]
             if language in {"de", "ru"}:
                 target += "?" + urlencode({"lang": language})
             headers["Location"] = target + (separator + fragment if separator else "")
             return 302, headers, b""
         if path == "/robots.txt":
-            body = b"User-agent: *\nDisallow: /\n"
+            # Let crawlers read noindex on the public pages; keep old backend paths out.
+            rules = ["User-agent: *", "Allow: /$", "Allow: /?", *[f"Allow: /{name}" for name in FILES], "Disallow: /"]
+            body = ("\n".join(rules) + "\n").encode()
             headers["Content-Type"] = "text/plain; charset=utf-8"
+        elif path == "/sitemap.xml":
+            # No pages are submitted for indexing while preparation noindex is active.
+            body = b'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>'
+            headers["Content-Type"] = "application/xml; charset=utf-8"
         else:
             body = (self.root / filename).read_bytes()
+            if filename.endswith(".html"):
+                language = language if language in {"de", "ru"} else "de"
+                body = render_page(body.decode(), filename, language, origin, self.translations).encode()
+                headers["Content-Language"] = language
             headers["Content-Type"] = FILES[filename]
         headers["Content-Length"] = str(len(body))
         return 200, headers, b"" if method == "HEAD" else body

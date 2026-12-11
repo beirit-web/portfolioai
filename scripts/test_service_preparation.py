@@ -43,9 +43,10 @@ class ServicePreparationDeploymentTests(unittest.TestCase):
             self.assertEqual(files, {
                 '.dockerignore', 'Dockerfile', 'apply_service_preparation.py',
                 'public/index.html', 'public/impressum.html', 'public/datenschutz.html',
-                'public/styles.css', 'public/translations.js', 'public/release-content.js', 'public/portrait.webp',
+                'public/styles.css', 'public/translations.js', 'public/translations-data.js',
+                'public/favicon.svg', 'public/favicon.ico', 'public/favicon-96.png', 'public/apple-touch-icon.png', 'public/release-content.js', 'public/portrait.webp',
                 'service_preparation/__init__.py', 'service_preparation/site.py',
-                'service_preparation/middleware.py', 'service_preparation/tests.py',
+                'service_preparation/middleware.py', 'service_preparation/seo.py', 'service_preparation/tests.py',
             })
             with self.assertRaises(FileExistsError):
                 prepare_context(root)
