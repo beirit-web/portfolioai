@@ -43,8 +43,9 @@ def render_page(source, filename, language, origin, data):
             return re.sub(r'aria-label="[^"]*"', lambda _: 'aria-label="' + escape(translations[key], quote=True) + '"', tag)
         source = re.sub(r'<[^>]+data-i18n-aria="[^"]+"[^>]*>', translate_aria, source)
         source = source.replace('<html lang="de">', '<html lang="ru">')
-        source = source.replace('>Eugen<', '>Евгений<').replace('alt="Eugen"', 'alt="Евгений"')
-        source = source.replace('aria-label="Eugen – Startseite"', 'aria-label="Евгений — главная страница"')
+        source = source.replace('>Eugen Beirit<', '>Евгений Байрит<').replace('>Eugen<', '>Евгений<')
+        source = source.replace('alt="Eugen Beirit"', 'alt="Евгений Байрит"')
+        source = source.replace('aria-label="Eugen Beirit – Startseite"', 'aria-label="Евгений Байрит — главная страница"')
         source = re.sub(r'href="([a-z-]+\.html)"', r'href="\1?lang=ru"', source)
         def active_language(match):
             tag = re.sub(r' aria-current="page"', '', match[0])

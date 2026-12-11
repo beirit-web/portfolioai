@@ -21,7 +21,7 @@ class PublicEnvSampleTests(unittest.TestCase):
         self.path.with_name(".env.example").write_text(text)
 
     def test_matching_fake_samples_are_allowed(self):
-        text = "SECRET_KEY=fake-local-secret\nPAYPAL_CLIENT_SECRET=\nCONTACT_EMAIL=demo@example.invalid\n"
+        text = "SECRET_KEY=fake-local-secret\nMAIL_CLIENT_SECRET=\nCONTACT_EMAIL=demo@example.invalid\n"
         self.write_samples(text)
         self.assertEqual(sample_env_findings(self.path, text), [])
 
@@ -41,7 +41,7 @@ class PublicEnvSampleTests(unittest.TestCase):
         self.assertTrue(sample_env_findings(self.path, text))
 
     def test_credential_is_rejected_when_both_files_match(self):
-        text = "PAYPAL_CLIENT_SECRET=unmarked-private-value\n"
+        text = "MAIL_CLIENT_SECRET=unmarked-private-value\n"
         self.write_samples(text)
         for path in (self.path, self.path.with_name(".env.example")):
             with self.subTest(path=path.name):

@@ -25,8 +25,6 @@ urlpatterns = [
     path("writing/exercises/", views.writing_exercises),
     path("settings/", views.update_settings),
     path("feedback/", views.submit_feedback),
-    path("billing/status/", views.billing_status),
-    path("billing/checkout/", views.billing_checkout_placeholder),
     path("premium/feature-preview/", views.premium_feature_preview),
     path("realtime/status/", views.realtime_status),
     path("ai/adaptive-scene/", views.adaptive_scene_preview),

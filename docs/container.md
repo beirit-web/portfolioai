@@ -3,8 +3,8 @@
 ## Sprachdienstleistungs-Auftritt in Vorbereitung
 
 Unter `apps/sprachdienstleistungen-preparation/` liegt die eigenständige,
-zweisprachige Website mit dem Status „Angebot in Vorbereitung“, dem freigegebenen
-Vornamen Eugen und einem vorhandenen Porträt. Start im Repository-Stamm:
+zweisprachige Website als Portfolio-Vorschau ohne verbindliches Angebot, dem freigegebenen
+Namen Eugen Beirit und einem vorhandenen Porträt. Start im Repository-Stamm:
 `python3 scripts/preview_service_preparation.py`.
 Der lokale Server lauscht ausschließlich auf `127.0.0.1:8766`.
 
@@ -20,9 +20,14 @@ auf diese alten Einstiege bleiben gesperrt.
 Die erste Sprachwahl folgt der bevorzugten Browsersprache: Russisch für `ru`,
 sonst Deutsch. Eine explizite Auswahl über `?lang=de` oder `?lang=ru` hat Vorrang.
 Seite und Sprungmarke bleiben beim Sprachwechsel erhalten, ohne Cookies oder
-Browserspeicher. Der redaktionelle Bereich enthält die freigegebenen deutschen
-und russischen biografischen Texte vollständig. Preise und Kontaktangaben in
-`release-content.js` bleiben leer und deaktiviert.
+Browserspeicher. Die Startseite ist auf das Angebot ausgerichtet: Leistungen mit
+Einsatzgebiet, typische Einsatzbereiche, Ablauf, Grundsätze (Vertraulichkeit,
+Neutralität, Grenzen, transparente Vereinbarungen) und häufige Fragen. Der Abschnitt
+„Über mich“ enthält nur die für die Sprachbegleitung relevanten Auszüge der
+freigegebenen biografischen Texte. Es werden keine Preise und keine Wohn- oder
+Geschäftsadresse veröffentlicht, auch nicht in Impressum und Datenschutz; ein Test
+prüft das für alle drei Seiten in beiden Sprachen. Solange die Seite ein Portfolio ist, erwähnt sie
+weder Preise noch Kosten; ein Test prüft das für beide Sprachen. Die Kontaktangabe in `release-content.js` bleibt leer und deaktiviert.
 
 Favicon (SVG, ICO und PNG) und Apple-Touch-Icon verwenden das vorhandene
 Initialenzeichen. Titel, Beschreibungen, Canonical- und Sprachalternativen sowie

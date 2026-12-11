@@ -175,7 +175,7 @@
         },
         "payment": {
           "title": "Zahlung & Beleg",
-          "text_primary": "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+          "text_primary": "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
           "text_secondary": "Bei Barzahlung erhalten Sie eine Quittung. Auf Wunsch stelle ich auch bei elektronischer Zahlung einen Beleg bzw. eine Rechnung aus."
         }
       },
@@ -564,7 +564,7 @@
         "title": "Rechnung und Zahlung",
         "items": [
           "Die dargestellten Rechnungen sind fiktive Beispiele.",
-          "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+          "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
           "Es werden keine Zahlungsdienste geöffnet oder Bestellungen ausgeführt.",
           "Angezeigte Beträge und Zahlungsstatus sind ausschließlich Musterdaten.",
           "Die Anbieter- und Steuerangaben sind fiktive Musterangaben.",

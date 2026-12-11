@@ -965,20 +965,20 @@ const TRANSLATIONS = {
       title: "Projekt unterstützen",
       kicker: "Unterstützen",
       heading: "Projekt unterstützen (Spende)",
-      lead: "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
-      note: "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+      lead: "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
+      note: "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
       methods_title: "So läuft die Spendenabsprache",
-      methods_contact_lead: "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+      methods_contact_lead: "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
       methods_contact_suffix:
-        "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+        "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
       methods_manual:
-        "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+        "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
       methods_receipt:
-        "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+        "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
       info_no_account:
-        "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+        "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
       info_receipt:
-        "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.",
+        "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
       donor_stats_label: "Bereits unterstützt:",
       donor_stats_suffix: "Personen.",
       cta_contact: "Kontakt aufnehmen",
@@ -2679,20 +2679,20 @@ const TRANSLATIONS = {
       title: "Поддержать проект",
       kicker: "Поддержка",
       heading: "Поддержать проект пожертвованием",
-      lead: "PayPal и реальные платежи в этом портфолио отключены.",
-      note: "PayPal и реальные платежи в этом портфолио отключены.",
+      lead: "Реальные платежи в этом портфолио отключены.",
+      note: "Реальные платежи в этом портфолио отключены.",
       methods_title: "Как проходит согласование пожертвования",
-      methods_contact_lead: "PayPal и реальные платежи в этом портфолио отключены.",
+      methods_contact_lead: "Реальные платежи в этом портфолио отключены.",
       methods_contact_suffix:
-        "PayPal и реальные платежи в этом портфолио отключены.",
+        "Реальные платежи в этом портфолио отключены.",
       methods_manual:
-        "PayPal и реальные платежи в этом портфолио отключены.",
+        "Реальные платежи в этом портфолио отключены.",
       methods_receipt:
-        "PayPal и реальные платежи в этом портфолио отключены.",
+        "Реальные платежи в этом портфолио отключены.",
       info_no_account:
-        "PayPal и реальные платежи в этом портфолио отключены.",
+        "Реальные платежи в этом портфолио отключены.",
       info_receipt:
-        "PayPal и реальные платежи в этом портфолио отключены.",
+        "Реальные платежи в этом портфолио отключены.",
       donor_stats_label: "Уже поддержали:",
       donor_stats_suffix: "человек(а).",
       cta_contact: "Связаться",

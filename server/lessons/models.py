@@ -74,8 +74,6 @@ class Plan(models.Model):
     interval = models.CharField(max_length=12, choices=INTERVAL_CHOICES, default="month")
     is_premium = models.BooleanField(default=False)
     is_active = models.BooleanField(default=True)
-    stripe_price_id = models.CharField(max_length=120, blank=True)
-    paypal_plan_id = models.CharField(max_length=120, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
 
@@ -94,17 +92,9 @@ class Subscription(models.Model):
         ("canceled", "Canceled"),
         ("expired", "Expired"),
     ]
-    PROVIDER_CHOICES = [
-        ("manual", "Manual"),
-        ("stripe", "Stripe"),
-        ("paypal", "PayPal"),
-    ]
-
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="subscriptions")
     plan = models.ForeignKey(Plan, on_delete=models.PROTECT, related_name="subscriptions")
     status = models.CharField(max_length=24, choices=STATUS_CHOICES, default="active")
-    provider = models.CharField(max_length=24, choices=PROVIDER_CHOICES, default="manual")
-    provider_subscription_id = models.CharField(max_length=160, blank=True)
     current_period_start = models.DateTimeField(null=True, blank=True)
     current_period_end = models.DateTimeField(null=True, blank=True)
     cancel_at_period_end = models.BooleanField(default=False)
@@ -115,7 +105,6 @@ class Subscription(models.Model):
         ordering = ["-created_at"]
         indexes = [
             models.Index(fields=["user", "status"]),
-            models.Index(fields=["provider", "provider_subscription_id"]),
         ]
 
     @property
@@ -126,34 +115,6 @@ class Subscription(models.Model):
 
     def __str__(self):
         return f"{self.user.username}: {self.plan.code} ({self.status})"
-
-
-class WebhookEvent(models.Model):
-    PROVIDER_CHOICES = [
-        ("stripe", "Stripe"),
-        ("paypal", "PayPal"),
-    ]
-    STATUS_CHOICES = [
-        ("received", "Received"),
-        ("processed", "Processed"),
-        ("failed", "Failed"),
-    ]
-
-    provider = models.CharField(max_length=24, choices=PROVIDER_CHOICES)
-    event_id = models.CharField(max_length=180, blank=True)
-    event_type = models.CharField(max_length=160)
-    payload = models.JSONField(default=dict, blank=True)
-    status = models.CharField(max_length=24, choices=STATUS_CHOICES, default="received")
-    received_at = models.DateTimeField(auto_now_add=True)
-    processed_at = models.DateTimeField(null=True, blank=True)
-
-    class Meta:
-        ordering = ["-received_at"]
-        unique_together = ["provider", "event_id"]
-        indexes = [models.Index(fields=["provider", "status"])]
-
-    def __str__(self):
-        return f"{self.provider}: {self.event_type}"
 
 
 class Category(models.Model):

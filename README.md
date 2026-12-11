@@ -7,7 +7,8 @@ Webprojekten auf Basis von Django und React/Preact.
 
 **Stand:** In Entwicklung; derzeit kein produktiver Betrieb.
 
-Öffentlich bleiben nur mein Vorname, mein Foto und die Marke Beirit Web.
+Öffentlich bleiben nur mein Vorname, mein Foto und die Marke Beirit Web; nur die
+Sprachdienstleistungs-Website nennt meinen vollständigen Namen.
 Persönliche Adresse, Geburtsdaten, Telefonnummern und E-Mail-Adressen werden
 nicht veröffentlicht. Kontakt erfolgt über das Formular; rechtliche Beispiele
 und Demo-Daten verwenden ausschließlich fiktive Angaben.

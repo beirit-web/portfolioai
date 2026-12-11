@@ -149,18 +149,15 @@ class PortfolioSettingsTests(SimpleTestCase):
             with self.subTest(key=key):
                 self.assertEqual(configured[key], value)
 
-    def test_payment_environment_values_cannot_enable_demo_transactions(self):
+    def test_payment_environment_values_create_no_payment_settings(self):
+        # Payment providers are removed: old environment values must not bring any back.
         with TemporaryDirectory() as temporary:
             configured = self.load_settings(Path(temporary), {
                 "PORTFOLIO_DEMO_MODE": "False",
                 "PAYMENT_BANK_TRANSFER_ENABLED": "True",
-                "PAYPAL_INVOICE_CHECKOUT_ENABLED": "True",
-                "PAYPAL_MODE": "live",
-                "PAYPAL_CLIENT_ID": "fake-paypal-client",
-                "PAYPAL_CLIENT_SECRET": "fake-paypal-secret",
-                "STRIPE_SECRET_KEY": "fake-stripe-secret",
+                "PAYPAL_CLIENT_ID": "fake-legacy-client",
+                "STRIPE_SECRET_KEY": "fake-legacy-secret",
             })
             self.assertTrue(configured["PORTFOLIO_DEMO_MODE"])
-            self.assertFalse(configured["PAYMENT_BANK_TRANSFER_ENABLED"])
-            self.assertFalse(configured["PAYPAL_INVOICE_CHECKOUT_ENABLED"])
-            self.assertEqual(configured["PAYPAL_MODE"], "sandbox")
+            payment_settings = [name for name in configured if name.startswith(("PAYMENT_", "PAYPAL_", "STRIPE_", "BILLING_"))]
+            self.assertEqual(payment_settings, [])

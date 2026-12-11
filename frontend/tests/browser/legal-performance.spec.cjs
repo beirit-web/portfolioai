@@ -51,7 +51,7 @@ for (const javaScriptEnabled of [true, false]) {
       const main = page.getByRole("main", { name: "Projektbedingungen", exact: true });
       await expect(main).toBeVisible();
       await expect(main.locator(".legal-section")).toHaveCount(10);
-      await expect(main.locator("#zahlung")).toContainText("PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.");
+      await expect(main.locator("#zahlung")).toContainText("Echte Zahlungen sind in diesem Portfolio deaktiviert.");
       const nav = page.getByRole("navigation", { name: "Hauptnavigation", exact: true });
       const contact = nav.getByRole("link", { name: "Kontakt", exact: true });
       if (javaScriptEnabled && isMobile) {

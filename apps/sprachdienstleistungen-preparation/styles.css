@@ -277,14 +277,26 @@ button,a {
   box-shadow:0 8px 26px #163d3b0a;
 }
 
+/* An SVG arrow has fixed geometry, so it stays centred regardless of the font. */
 .note-mark {
-  display:grid;
-  place-items:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
   background:var(--accent);
   width:46px;
   height:46px;
   border-radius:50%;
-  font-size:27px;
+}
+
+.note-mark svg {
+  display:block;
+  width:24px;
+  height:24px;
+  stroke:var(--ink);
+  stroke-width:2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
 .portrait-note strong {
@@ -1011,6 +1023,198 @@ h3 {
   }
   .legal-notice {
     padding:16px 18px;
+  }
+}
+
+/* Service area directly below the offer, so location and reach are read together. */
+.coverage {
+  margin-top:48px;
+  padding:28px 32px;
+  border:1px solid var(--line);
+  border-radius:8px;
+  background:#f3f5ee;
+  display:grid;
+  grid-template-columns:minmax(0,0.8fr) minmax(0,2fr);
+  gap:8px 40px;
+}
+
+.coverage h3 {
+  font-size:23px;
+  margin:0;
+  grid-row:span 2;
+}
+
+.coverage ul {
+  list-style:none;
+  padding:0;
+  margin:0;
+}
+
+.coverage li + li {
+  margin-top:12px;
+}
+
+.coverage li,.coverage p {
+  font-size:14px;
+  line-height:1.8;
+  color:var(--body);
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+
+.coverage p {
+  margin:12px 0 0;
+  font-size:13px;
+}
+
+.situations-section {
+  background:#eef2e8;
+  border-block:1px solid var(--line);
+}
+
+.situations,.commitments {
+  list-style:none;
+  padding:0;
+  margin:42px 0 0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:34px 30px;
+}
+
+.situations li,.commitments li {
+  border-top:1px solid #adbdb0;
+  padding-top:20px;
+}
+
+.situations h3,.commitments h3 {
+  font-size:22px;
+}
+
+.situations p,.commitments p,.faq p {
+  font-size:14px;
+  line-height:1.85;
+  color:var(--body);
+  margin:0;
+  overflow-wrap:anywhere;
+  hyphens:auto;
+}
+
+.commitments-section {
+  border-top:1px solid var(--line);
+}
+
+.commitments {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+}
+
+.about-facts {
+  margin:0;
+}
+
+.about-facts dt {
+  font-size:10px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#59715e;
+}
+
+.about-facts dd {
+  font:400 19px/1.45 var(--serif);
+  margin:6px 0 0;
+  overflow-wrap:anywhere;
+}
+
+.about-facts dd + dt {
+  border-top:1px solid #d5d0c4;
+  margin-top:18px;
+  padding-top:18px;
+}
+
+.faq {
+  margin-top:36px;
+  max-width:820px;
+  border-bottom:1px solid var(--line);
+}
+
+.faq details {
+  border-top:1px solid var(--line);
+}
+
+.faq summary {
+  cursor:pointer;
+  list-style:none;
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  gap:24px;
+  padding:22px 0;
+  font:400 21px/1.4 var(--serif);
+  overflow-wrap:anywhere;
+}
+
+.faq summary::-webkit-details-marker {
+  display:none;
+}
+
+.faq summary::after {
+  content:"+";
+  flex:none;
+  font:300 26px/1 Arial,Helvetica,sans-serif;
+  color:#59715e;
+}
+
+.faq details[open] summary::after {
+  content:"−";
+}
+
+.faq summary:focus-visible {
+  outline:3px solid #177d79;
+  outline-offset:4px;
+  border-radius:3px;
+}
+
+.faq details p {
+  max-width:680px;
+  padding-bottom:24px;
+}
+
+.faq-section {
+  padding-bottom:60px;
+}
+
+@media(max-width:1000px) {
+  .situations {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .commitments {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .coverage {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .coverage h3 {
+    grid-row:auto;
+    margin-bottom:8px;
+  }
+}
+
+@media(max-width:700px) {
+  .navigation {
+    flex-wrap:wrap;
+    gap:10px 18px;
+  }
+  .situations,.commitments {
+    grid-template-columns:minmax(0,1fr);
+    gap:24px;
+    margin-top:30px;
+  }
+  .coverage {
+    margin-top:36px;
+    padding:22px 20px;
+  }
+  .faq summary {
+    font-size:19px;
+    padding:18px 0;
   }
 }
 
