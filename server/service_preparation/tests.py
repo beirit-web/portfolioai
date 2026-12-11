@@ -147,6 +147,32 @@ class PreparationSiteTests(unittest.TestCase):
                     body = self.site.response("/" + filename, query="lang=" + language)[2].decode()
                     self.assertIsNone(pattern.search(body))
 
+    def test_payment_providers_are_removed_from_backend_headers(self):
+        from django.conf import settings
+        if not settings.configured:
+            settings.configure(DEFAULT_CHARSET="utf-8")
+        from django.http import HttpResponse
+        from .middleware import PaymentsDisabledMiddleware
+        backend = HttpResponse(b"ok", headers={
+            "Permissions-Policy": 'camera=(), payment=(self "https://www.paypal.com"), usb=()',
+            "Content-Security-Policy-Report-Only": (
+                "default-src 'self'; form-action 'self' https://www.paypal.com; "
+                "img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com; "
+                "script-src 'self' https://www.paypal.com; frame-src https://www.paypal.com https://*.paypal.com"
+            ),
+            "Content-Security-Policy": "default-src 'none'; img-src 'self'",
+        })
+        response = PaymentsDisabledMiddleware(lambda request: backend)(object())
+        self.assertEqual(response["Permissions-Policy"], "camera=(), payment=(), usb=()")
+        self.assertEqual(response["Content-Security-Policy-Report-Only"],
+            "default-src 'self'; form-action 'self'; img-src 'self' data:; script-src 'self'; frame-src 'none'")
+        self.assertEqual(response["Content-Security-Policy"], "default-src 'none'; img-src 'self'")
+        self.assertNotIn("paypal", str(response.headers).lower())
+        bare = PaymentsDisabledMiddleware(lambda request: HttpResponse(b"ok"))(object())
+        self.assertEqual(bare["Permissions-Policy"], "payment=()")
+        other = PaymentsDisabledMiddleware(lambda request: HttpResponse(b"ok", headers={"Permissions-Policy": "camera=()"}))(object())
+        self.assertEqual(other["Permissions-Policy"], "camera=(), payment=()")
+
     def test_origins_cannot_be_urls_with_credentials_or_page_paths(self):
         for origin in ['javascript:alert(1)', 'https://user:password@example.com', 'https://example.com/subpage', 'https://example.com/?tracking=yes']:
             with self.subTest(origin=origin), self.assertRaises(ValueError):

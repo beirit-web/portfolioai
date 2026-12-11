@@ -2,7 +2,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from apply_service_preparation import apply_preparation, MARKER
+from apply_service_preparation import apply_preparation, MARKER, PAYMENTS_MARKER
 from prepare_service_preparation_context import prepare_context
 
 
@@ -20,10 +20,33 @@ class ServicePreparationDeploymentTests(unittest.TestCase):
             self.assertEqual(settings.read_text(), first)
             self.assertTrue(first.startswith(original))
             self.assertEqual(first.count(MARKER), 1)
+            self.assertEqual(first.count(PAYMENTS_MARKER), 1)
             namespace = {}
             exec(first, namespace)
-            self.assertEqual(namespace['MIDDLEWARE'], ['service_preparation.middleware.PreparationMiddleware', 'config.middleware.LoginRequiredMiddleware'])
+            self.assertEqual(namespace['MIDDLEWARE'], [
+                'service_preparation.middleware.PaymentsDisabledMiddleware',
+                'service_preparation.middleware.PreparationMiddleware',
+                'config.middleware.LoginRequiredMiddleware',
+            ])
             self.assertEqual(namespace['DATABASES'], {'example': 'untouched'})
+
+    def test_image_with_pages_already_installed_also_disables_payments(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            settings = root / "config/settings.py"
+            settings.write_text('MIDDLEWARE = ["config.middleware.LoginRequiredMiddleware"]\n')
+            apply_preparation(root)
+            earlier_overlay = settings.read_text().split(PAYMENTS_MARKER)[0].rstrip() + "\n"
+            settings.write_text(earlier_overlay)
+            apply_preparation(root)
+            content = settings.read_text()
+            self.assertTrue(content.startswith(earlier_overlay))
+            self.assertEqual(content.count(MARKER), 1)
+            self.assertEqual(content.count(PAYMENTS_MARKER), 1)
+            namespace = {}
+            exec(content, namespace)
+            self.assertEqual(namespace['MIDDLEWARE'][0], 'service_preparation.middleware.PaymentsDisabledMiddleware')
 
     def test_unknown_backend_configuration_is_not_modified(self):
         with TemporaryDirectory() as directory:
