@@ -66,9 +66,6 @@ class BeiritWebDomainIsolationTests(TestCase):
 
 
 class BeiritWebDeployConfigTests(TestCase):
-    def test_example_environment_contains_only_demo_payment_settings(self):
+    def test_example_environment_contains_no_payment_settings(self):
         env = _read_env_file(Path(settings.BASE_DIR) / ".env.example")
-        self.assertEqual(env["PAYPAL_MODE"], "sandbox")
-        self.assertFalse(env.get("PAYPAL_CLIENT_ID", ""))
-        self.assertFalse(env.get("PAYPAL_CLIENT_SECRET", ""))
-        self.assertFalse(env.get("PAYPAL_BUSINESS_EMAIL", ""))
+        self.assertEqual([name for name in env if name.startswith(("PAYMENT_", "PAYPAL_", "STRIPE_", "BILLING_"))], [])

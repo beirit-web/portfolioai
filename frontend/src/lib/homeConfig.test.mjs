@@ -18,16 +18,16 @@ test("missing page configuration and location keep public links relative", () =>
   assert.equal(config.publicPageUrl("/datenschutz/"), "/datenschutz/");
 });
 
-test("Django page configuration is preserved, including contact and payment URLs", () => {
+test("Django page configuration is preserved, including contact and page URLs", () => {
   const pageConfig = {
     contactApiUrl: "/custom/contact/",
     publicPageBaseUrl: "https://beirit.example",
-    paypalDonateUrl: "https://payments.example/donate",
+    privacyUrl: "/datenschutz/",
   };
   const config = loadHomeConfig({ BEIRIT_HOME_CONFIG: pageConfig });
   assert.equal(config.homeConfig, pageConfig);
   assert.equal(config.homeConfig.contactApiUrl, "/custom/contact/");
-  assert.equal(config.homeConfig.paypalDonateUrl, "https://payments.example/donate");
+  assert.equal(config.homeConfig.privacyUrl, "/datenschutz/");
   assert.equal(config.publicPageUrl("/spenden/"), "https://beirit.example/spenden/");
 });
 

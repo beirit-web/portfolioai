@@ -1143,7 +1143,7 @@
       "kicker": "Preise",
       "title": "Richtpreise zur ersten Orientierung",
       "intro": "Änderungen werden direkt im Code umgesetzt. Der endgültige Preis richtet sich nach Umfang, Technik und Abstimmungsbedarf.",
-      "note": "Alle Preise sind Richtpreise für Websites ohne klassisches CMS. Kleinunternehmer im Sinne des § 19 UStG. Es wird keine Umsatzsteuer ausgewiesen. Nach Prüfung des Umfangs erhalten Sie ein klares Vorgehen und eine digitale PDF-Rechnung. Rechnungen werden per Überweisung bezahlt. PayPal dient ausschließlich der freiwilligen Unterstützung des Projekts.",
+      "note": "Alle Preise sind Richtpreise für Websites ohne klassisches CMS. Kleinunternehmer im Sinne des § 19 UStG. Es wird keine Umsatzsteuer ausgewiesen. Nach Prüfung des Umfangs erhalten Sie ein klares Vorgehen und eine digitale PDF-Rechnung. Rechnungen werden per Überweisung bezahlt.",
       "defaultCategory": "Allgemein",
       "cardCta": "Unverbindlich Kontakt aufnehmen",
       "popular": "Beliebt",
@@ -1241,7 +1241,7 @@
         },
         {
           "question": "Erhalte ich eine Rechnung und wie wird bezahlt?",
-          "answer": "Ja. Sie erhalten eine digitale PDF-Rechnung und bezahlen diese per Überweisung. PayPal wird ausschließlich für freiwillige Unterstützung verwendet."
+          "answer": "Ja. Sie erhalten eine digitale PDF-Rechnung und bezahlen diese per Überweisung."
         },
         {
           "question": "Sind Kundenbereiche und individuelle Funktionen möglich?",

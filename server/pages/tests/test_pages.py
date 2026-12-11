@@ -191,7 +191,7 @@ class ImprintPageTests(TestCase):
                 self.assertEqual(document.metadata["og:image:alt"], document.metadata["twitter:image:alt"])
 
                 self.assertContains(response, "Условия проектов" if rendered_language == "ru" else "Projektbedingungen")
-                self.assertContains(response, "PayPal и реальные платежи в этом портфолио отключены." if rendered_language == "ru" else "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.")
+                self.assertContains(response, "Реальные платежи в этом портфолио отключены." if rendered_language == "ru" else "Echte Zahlungen sind in diesem Portfolio deaktiviert.")
 
     @override_settings(LOGIN_REQUIRED=False)
     def test_privacy_is_server_rendered_without_app_styles_and_translation_bundles(self):

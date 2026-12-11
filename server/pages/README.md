@@ -10,14 +10,18 @@ on subsequent login requests.
 
 The following models are retained solely for compatibility with existing local
 databases and historical migrations: `AnonymousClient`, `InterpreterApplication`,
-`ServicePrice`, `PaymentRequest`, `PayPalPayment`, `ChatReply`, `AccountDocument`,
+`ServicePrice`, `ChatReply`, `AccountDocument`,
 `AccountNotice`, `CallbackRequest`, `Appointment`, and `UnavailableDay`. They have
 no active portfolio routes or admin registrations. Some regression tests keep
 fictional historical rows to verify that retired features stay unavailable.
 
 Do not remove their tables or migration history as routine cleanup. Removing them
 requires an explicit data migration/export decision for existing local databases.
-Payments and billing webhooks remain disabled independently of those old tables.
+Payment providers are removed entirely: the payment models `PaymentRequest` and
+`PayPalPayment`, the DeutschLive billing endpoints and webhook log, and all PayPal
+and Stripe settings were deleted by explicit decision (migrations `pages.0058` and
+`lessons.0016`). Regression tests keep checking that no payment route, setting or
+provider link returns.
 
 Housing tokens and DeutschLive's supplementary authentication cookie contain a
 password-bound authentication hash. A password change invalidates earlier tokens.

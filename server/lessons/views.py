@@ -32,7 +32,7 @@ from .learning_content import (
     scene_cards_from_db,
     scene_exercises,
 )
-from .models import BotExchange, Category, ChatHistory, Feedback, Plan, QuizAttempt, QuizResult, Scene, Subscription, UserProfile, UserProgress, UserVocabulary, WritingExercise
+from .models import BotExchange, Category, ChatHistory, Feedback, QuizAttempt, QuizResult, Scene, Subscription, UserProfile, UserProgress, UserVocabulary, WritingExercise
 from .realtime import realtime_feature_status, send_user_notification
 from .security import log_security_event, rate_limit, staff_required
 from .input import Field, invalid_input, json_input, text
@@ -439,7 +439,7 @@ def export_user_data(request):
             "user_agent", "ip_address", "created_at", "updated_at",
         )),
         "subscriptions": [
-            {**_serialize_subscription(item), "providerSubscriptionId": item.provider_subscription_id,
+            {**_serialize_subscription(item),
              "currentPeriodStart": item.current_period_start, "createdAt": item.created_at, "updatedAt": item.updated_at}
             for item in Subscription.objects.filter(user=request.user).select_related("plan")
         ],
@@ -756,56 +756,6 @@ def submit_feedback(request):
     return JsonResponse({"feedback": _serialize_feedback(feedback)}, status=201)
 
 
-@api_login_required
-@require_GET
-def billing_status(request):
-    profile = _get_profile(request.user)
-    subscriptions = Subscription.objects.filter(user=request.user).select_related("plan")[:5]
-    return JsonResponse({
-        "billing": {
-            "hasPremiumAccess": profile.has_premium_access,
-            "premiumStatus": profile.premium_status,
-            "plans": [_serialize_plan(plan) for plan in Plan.objects.filter(is_active=True)],
-            "subscriptions": [_serialize_subscription(item) for item in subscriptions],
-            "providers": _billing_provider_status(),
-        }
-    })
-
-
-@api_login_required
-@require_POST
-@json_input(provider=text(64), planCode=text(64))
-def billing_checkout_placeholder(request):
-    data = _json_body(request)
-    provider = data.get("provider", "stripe")
-    if getattr(settings, "PORTFOLIO_DEMO_MODE", True):
-        return JsonResponse({
-            "error": "Portfolio demo: payments are disabled.",
-            "provider": provider, "code": "portfolio_demo", "demo": True,
-        }, status=501)
-    plan_code = data.get("planCode", "premium")
-    if provider not in ["stripe", "paypal"]:
-        return JsonResponse({"error": "Unsupported billing provider."}, status=400)
-    plan = Plan.objects.filter(code=plan_code, is_active=True).first()
-    if plan is None:
-        return JsonResponse({"error": "Unknown billing plan."}, status=404)
-    providers = _billing_provider_status()
-    if not providers[provider]["configured"]:
-        return JsonResponse({
-            "error": "Billing provider is not configured yet.",
-            "provider": provider,
-            "plan": _serialize_plan(plan),
-        }, status=501)
-    return JsonResponse({
-        "checkout": {
-            "provider": provider,
-            "plan": _serialize_plan(plan),
-            "successUrl": settings.BILLING_SUCCESS_URL,
-            "cancelUrl": settings.BILLING_CANCEL_URL,
-        }
-    })
-
-
 @premium_required
 @require_GET
 def premium_feature_preview(request):
@@ -877,46 +827,15 @@ def update_settings(request):
     return JsonResponse({"settings": _serialize_profile(profile)})
 
 
-def _serialize_plan(plan):
-    return {
-        "code": plan.code,
-        "name": plan.name,
-        "description": plan.description,
-        "priceCents": plan.price_cents,
-        "currency": plan.currency,
-        "interval": plan.interval,
-        "isPremium": plan.is_premium,
-    }
-
-
 def _serialize_subscription(subscription):
     return {
         "id": subscription.id,
         "planCode": subscription.plan.code,
         "planName": subscription.plan.name,
         "status": subscription.status,
-        "provider": subscription.provider,
         "currentPeriodEnd": subscription.current_period_end.isoformat() if subscription.current_period_end else None,
         "cancelAtPeriodEnd": subscription.cancel_at_period_end,
         "grantsPremiumAccess": subscription.grants_premium_access,
-    }
-
-
-def _billing_provider_status():
-    if getattr(settings, "PORTFOLIO_DEMO_MODE", True):
-        return {
-            provider: {"configured": False, "webhookConfigured": False, "demo": True}
-            for provider in ("stripe", "paypal")
-        }
-    return {
-        "stripe": {
-            "configured": bool(settings.STRIPE_SECRET_KEY and settings.STRIPE_PRICE_PREMIUM_MONTHLY),
-            "webhookConfigured": bool(settings.STRIPE_WEBHOOK_SECRET),
-        },
-        "paypal": {
-            "configured": bool(settings.PAYPAL_CLIENT_ID and settings.PAYPAL_CLIENT_SECRET and settings.PAYPAL_PLAN_PREMIUM_MONTHLY),
-            "webhookConfigured": bool(settings.PAYPAL_WEBHOOK_ID),
-        },
     }
 
 

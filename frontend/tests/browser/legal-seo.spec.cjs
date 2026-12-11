@@ -53,7 +53,7 @@ for (const locale of ["de-DE", "ru-RU", "uk-UA"]) {
       await page.goto("/rechtliches/");
       const russian = locale === "ru-RU";
       await expect(page.locator("main h1")).toHaveText(russian ? "Условия проектов" : "Projektbedingungen");
-      await expect(page.locator("#zahlung")).toContainText(russian ? "PayPal и реальные платежи в этом портфолио отключены." : "PayPal und echte Zahlungen sind in diesem Portfolio deaktiviert.");
+      await expect(page.locator("#zahlung")).toContainText(russian ? "Реальные платежи в этом портфолио отключены." : "Echte Zahlungen sind in diesem Portfolio deaktiviert.");
       await expect(page.locator("html")).toHaveAttribute("lang", russian ? "ru" : "de");
     });
   });

@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Achievement, BotExchange, Feedback, Category, Plan, ChatHistory, QuizAnswer, QuizAttempt, QuizQuestion, Scene, Subscription, SceneLine, UserProfile, UserProgress, UserVocabulary, Vocabulary, WebhookEvent, WritingExercise
+from .models import Achievement, BotExchange, Feedback, Category, Plan, ChatHistory, QuizAnswer, QuizAttempt, QuizQuestion, Scene, Subscription, SceneLine, UserProfile, UserProgress, UserVocabulary, Vocabulary, WritingExercise
 
 
 @admin.register(UserProfile)
@@ -40,24 +40,16 @@ class BotExchangeAdmin(admin.ModelAdmin):
 class PlanAdmin(admin.ModelAdmin):
     list_display = ("code", "name", "price_cents", "currency", "interval", "is_premium", "is_active")
     list_filter = ("is_premium", "is_active", "interval", "currency")
-    search_fields = ("code", "name", "description", "stripe_price_id", "paypal_plan_id")
+    search_fields = ("code", "name", "description")
     readonly_fields = ("created_at", "updated_at")
 
 
 @admin.register(Subscription)
 class SubscriptionAdmin(admin.ModelAdmin):
-    list_display = ("user", "plan", "status", "provider", "current_period_end", "cancel_at_period_end")
-    list_filter = ("status", "provider", "plan", "cancel_at_period_end")
-    search_fields = ("user__username", "user__email", "provider_subscription_id")
+    list_display = ("user", "plan", "status", "current_period_end", "cancel_at_period_end")
+    list_filter = ("status", "plan", "cancel_at_period_end")
+    search_fields = ("user__username", "user__email")
     readonly_fields = ("created_at", "updated_at")
-
-
-@admin.register(WebhookEvent)
-class WebhookEventAdmin(admin.ModelAdmin):
-    list_display = ("provider", "event_type", "event_id", "status", "received_at")
-    list_filter = ("provider", "status", "event_type", "received_at")
-    search_fields = ("event_id", "event_type")
-    readonly_fields = ("received_at", "processed_at")
 
 
 @admin.register(Category)

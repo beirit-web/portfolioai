@@ -47,7 +47,6 @@ class StrictInputValidationTests(TestCase):
             ("post", "/bot/reply/", {"question": []}),
             ("post", "/writing/exercises/", {"text": {}, "prompt": "Beispieltext"}),
             ("post", "/feedback/", {"message": []}),
-            ("post", "/billing/checkout/", {"provider": []}),
             ("post", "/ai/adaptive-scene/", {"level": {}}),
             ("patch", "/settings/", {"mainGoal": []}),
         )

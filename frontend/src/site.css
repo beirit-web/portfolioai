@@ -2513,7 +2513,7 @@
 }
 
 
-.home-main .portfolio-contact-button:not(.paypal-checkout-button):not(.paypal-donate-button) {
+.home-main .portfolio-contact-button {
   display: inline-flex;
   width: fit-content;
   max-width: 100%;
@@ -2536,12 +2536,12 @@
   box-shadow: 0 0.65rem 1.35rem rgba(13, 148, 136, 0.18);
 }
 
-.home-main .portfolio-contact-button:not(.paypal-checkout-button):not(.paypal-donate-button):visited {
+.home-main .portfolio-contact-button:visited {
   color: #fff;
 }
 
-.home-main .portfolio-contact-button:not(.paypal-checkout-button):not(.paypal-donate-button):hover,
-.home-main .portfolio-contact-button:not(.paypal-checkout-button):not(.paypal-donate-button):focus-visible {
+.home-main .portfolio-contact-button:hover,
+.home-main .portfolio-contact-button:focus-visible {
   color: #fff;
   transform: translateY(-1px);
   box-shadow: 0 0.85rem 1.7rem rgba(13, 148, 136, 0.24);
@@ -5408,8 +5408,6 @@ body:has(.about-hero-grid),
     --home-card-gap: 1rem;
   }
 }
-
-/* Payment page: keep the PayPal redirect button readable in both themes. */
 
 .site-shell--home .home-main#top .problems-grid > .problem-card span,
 .site-shell .home-main#top .problems-grid > .problem-card span {

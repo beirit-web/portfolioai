@@ -78,8 +78,8 @@
       "_arrow-right-B8apU552.js"
     ]
   },
-  "_index-BMRTrEjf.js": {
-    "file": "assets/index-BMRTrEjf.js",
+  "_index-D6i6XcaZ.js": {
+    "file": "assets/index-D6i6XcaZ.js",
     "name": "index",
     "imports": [
       "_preload-helper-DAqlcvze.js",
@@ -125,15 +125,15 @@
     "file": "assets/three-vendor-BJgQQUs9.js",
     "name": "three-vendor"
   },
-  "_useI18n-D5JYeohA.js": {
-    "file": "assets/useI18n-D5JYeohA.js",
+  "_useI18n-hPeXgzzN.js": {
+    "file": "assets/useI18n-hPeXgzzN.js",
     "name": "useI18n",
     "imports": [
       "_preact-vendor-C31AVxSB.js",
       "_TechnologyTags-Y1am8e1Y.js",
       "_cardActivation-AlHwu3Xu.js",
       "_database-Bu8ISFy1.js",
-      "_index-BMRTrEjf.js",
+      "_index-D6i6XcaZ.js",
       "_mountSiteApp-CAiunund.js"
     ]
   },
@@ -224,7 +224,7 @@
     ]
   },
   "src/components/home/HomePage.css": {
-    "file": "assets/homepage-ByoUmhaW.css",
+    "file": "assets/homepage-Dkx8zvuT.css",
     "src": "src/components/home/HomePage.css",
     "isEntry": true,
     "name": "homepage",
@@ -261,7 +261,7 @@
     ]
   },
   "src/components/projects/PortfolioProjectPage.jsx": {
-    "file": "assets/PortfolioProjectPage-ByfQM6q1.js",
+    "file": "assets/PortfolioProjectPage-CgUoLRUZ.js",
     "name": "PortfolioProjectPage",
     "src": "src/components/projects/PortfolioProjectPage.jsx",
     "isDynamicEntry": true,
@@ -271,11 +271,11 @@
       "_cardActivation-AlHwu3Xu.js",
       "_languageServicesCaseStudy-DZRjuyyD.js",
       "_TechnologyTags-Y1am8e1Y.js",
-      "_useI18n-D5JYeohA.js",
+      "_useI18n-hPeXgzzN.js",
       "_circle-check-qqJEGX9G.js",
       "_loadServiceCalendar-8wg32HsJ.js",
       "_database-Bu8ISFy1.js",
-      "_index-BMRTrEjf.js",
+      "_index-D6i6XcaZ.js",
       "_preload-helper-DAqlcvze.js",
       "_mountSiteApp-CAiunund.js"
     ]
@@ -324,14 +324,14 @@
     ]
   },
   "src/home-portfolio.jsx": {
-    "file": "assets/home-portfolio-Bd_W2rFB.js",
+    "file": "assets/home-portfolio-CliM9dBW.js",
     "name": "home-portfolio",
     "src": "src/home-portfolio.jsx",
     "isDynamicEntry": true,
     "imports": [
       "_preact-vendor-C31AVxSB.js",
       "_homeOverviewCopy-BKFb5A6K.js",
-      "_index-BMRTrEjf.js",
+      "_index-D6i6XcaZ.js",
       "_TechnologyTags-Y1am8e1Y.js",
       "_homeConfig-w1pNo6NL.js",
       "_cardActivation-AlHwu3Xu.js",
@@ -342,7 +342,7 @@
     ]
   },
   "src/home-rendering.css": {
-    "file": "assets/home-rendering-2448ea95748f.css",
+    "file": "assets/home-rendering-78e451216f45.css",
     "src": "src/home-rendering.css",
     "isEntry": true,
     "name": "home-rendering",
@@ -351,7 +351,7 @@
     ]
   },
   "src/home.js": {
-    "file": "assets/home-DvbKk69Q.js",
+    "file": "assets/home-CiuN-5oD.js",
     "name": "home",
     "src": "src/home.js",
     "isEntry": true,
@@ -374,26 +374,26 @@
     ]
   },
   "src/i18n/locales/ru.json": {
-    "file": "assets/ru-DCDpERpr.js",
+    "file": "assets/ru-D2V0b-1l.js",
     "name": "ru",
     "src": "src/i18n/locales/ru.json",
     "isDynamicEntry": true
   },
   "src/i18n/locales/uk.json": {
-    "file": "assets/uk-xCCR960b.js",
+    "file": "assets/uk-DdkXMRVR.js",
     "name": "uk",
     "src": "src/i18n/locales/uk.json",
     "isDynamicEntry": true
   },
   "src/main.jsx": {
-    "file": "assets/main-CfmrLIQ5.js",
+    "file": "assets/main-DYjIuCEJ.js",
     "name": "main",
     "src": "src/main.jsx",
     "isEntry": true,
     "imports": [
       "_preload-helper-DAqlcvze.js",
       "_preact-vendor-C31AVxSB.js",
-      "_useI18n-D5JYeohA.js",
+      "_useI18n-hPeXgzzN.js",
       "_homeConfig-w1pNo6NL.js",
       "_mountSiteApp-CAiunund.js",
       "_TechnologyTags-Y1am8e1Y.js",
@@ -404,7 +404,7 @@
       "_homeOverviewCopy-BKFb5A6K.js",
       "_file-text-CndUbMwO.js",
       "_database-Bu8ISFy1.js",
-      "_index-BMRTrEjf.js",
+      "_index-D6i6XcaZ.js",
       "_arrow-left-F3AzGOup.js"
     ],
     "dynamicImports": [
@@ -419,7 +419,7 @@
     ]
   },
   "src/mobile-pages.css": {
-    "file": "assets/mobile-pages-BzPQG7Jv.css",
+    "file": "assets/mobile-pages-j3w_8MgN.css",
     "src": "src/mobile-pages.css",
     "isEntry": true,
     "name": "mobile-pages",
@@ -428,7 +428,7 @@
     ]
   },
   "src/project-detail-page.css": {
-    "file": "assets/project-detail-page-BtkwSc8f.css",
+    "file": "assets/project-detail-page-BZJNO6jG.css",
     "src": "src/project-detail-page.css",
     "isEntry": true,
     "name": "project-detail-page",
@@ -446,7 +446,7 @@
     ]
   },
   "src/project-detail.js": {
-    "file": "assets/project-detail-C59vstXW.js",
+    "file": "assets/project-detail-BwlRNU66.js",
     "name": "project-detail",
     "src": "src/project-detail.js",
     "isEntry": true,
@@ -461,20 +461,20 @@
     ]
   },
   "src/project-detail.jsx": {
-    "file": "assets/project-detail-app-PDsoUGSu.js",
+    "file": "assets/project-detail-app-GnEdbU-N.js",
     "name": "project-detail-app",
     "src": "src/project-detail.jsx",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_preact-vendor-C31AVxSB.js",
-      "_useI18n-D5JYeohA.js",
+      "_useI18n-hPeXgzzN.js",
       "_mountSiteApp-CAiunund.js",
       "_TechnologyTags-Y1am8e1Y.js",
       "_cardActivation-AlHwu3Xu.js",
       "src/components/projects/PortfolioProjectPage.jsx",
       "_database-Bu8ISFy1.js",
-      "_index-BMRTrEjf.js",
+      "_index-D6i6XcaZ.js",
       "_preload-helper-DAqlcvze.js",
       "_homeConfig-w1pNo6NL.js",
       "_languageServicesCaseStudy-DZRjuyyD.js",
@@ -529,7 +529,7 @@
     ]
   },
   "src/site.css": {
-    "file": "assets/site-1AniJpy2.css",
+    "file": "assets/site-B0A_x1Bf.css",
     "src": "src/site.css",
     "isEntry": true,
     "name": "site",
