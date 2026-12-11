@@ -1,5 +1,69 @@
 # Portfolio-Container
 
+## Sprachdienstleistungs-Auftritt in Vorbereitung
+
+Unter `apps/sprachdienstleistungen-preparation/` liegt die eigenständige,
+zweisprachige Website mit dem Status „Angebot in Vorbereitung“, dem freigegebenen
+Vornamen Eugen und einem vorhandenen Porträt. Start im Repository-Stamm:
+`python3 scripts/preview_service_preparation.py`.
+Der lokale Server lauscht ausschließlich auf `127.0.0.1:8766`.
+
+Die Auslieferungslogik in `server/service_preparation/` wird von Vorschau und
+Deployment gemeinsam verwendet. Nur sieben ausdrücklich freigegebene Dateien
+werden ausgeliefert; Quellcode, Verzeichnislisten und Umgebungsdateien sind nicht
+öffentlich. Öffentliche Seiten akzeptieren nur GET und HEAD und setzen eine
+strikte Content Security Policy sowie `noindex`. Alte Links zu Impressum,
+Datenschutz, Leistungen und dem persönlichen Abschnitt werden weitergeleitet.
+Links zu Kontakt, Buchung und Spenden führen zum Vorbereitungshinweis; Schreibzugriffe
+auf diese alten Einstiege bleiben gesperrt.
+
+Die erste Sprachwahl folgt der bevorzugten Browsersprache: Russisch für `ru`,
+sonst Deutsch. Eine explizite Auswahl über `?lang=de` oder `?lang=ru` hat Vorrang.
+Seite und Sprungmarke bleiben beim Sprachwechsel erhalten, ohne Cookies oder
+Browserspeicher. Der redaktionelle Bereich enthält die freigegebenen deutschen
+und russischen biografischen Texte vollständig. Preise und Kontaktangaben in
+`release-content.js` bleiben leer und deaktiviert.
+
+Impressum und Datenschutzhinweise sind weiterhin unvollständige Entwürfe.
+Ein Aufbauhinweis und `noindex` ersetzen keine erforderlichen Anbieterangaben
+oder vollständigen Datenschutzhinweise. Tatsächliche Anbieterangaben und
+Datenverarbeitungen müssen vor dem geschäftlichen Start geklärt werden.
+
+### Gezieltes Deployment auf eine vorhandene Service-App
+
+Nur nach ausdrücklichem Auftrag für die jeweilige zulässige App:
+
+1. Das aktuelle Image und die bestehende Konfiguration prüfen und das Image als
+   Rückfallversion festhalten. Datenbank, Volume und Secrets bleiben bestehen.
+2. Mit `python3 scripts/prepare_service_preparation_context.py /tmp/service-preparation-build`
+   einen neuen, isolierten Build-Kontext erstellen. Er enthält ausschließlich
+   freigegebene öffentliche Dateien, Laufzeitcode, Tests und den Installer.
+3. Das Overlay mit `scripts/service-preparation.Dockerfile` aus diesem Kontext
+   bauen. `SERVICE_BASE_IMAGE` muss das zuvor geprüfte Service-Image mit Digest
+   sein, zum Beispiel `registry.example.com/service@sha256:<verified-digest>`.
+   Das Dockerfile liegt im erzeugten Kontext bereits als `Dockerfile` vor.
+4. Das Overlay ergänzt eine Middleware vor der bisherigen Login-Pflicht.
+   Die vorhandenen Sicherheits-Middlewares, Administration, Kalender und übrigen
+   Backend-Routen bleiben erhalten. Die acht Laufzeittests laufen auch im Build.
+5. Nach dem Deployment Homepage, beide Sprachen, Assets, alte Links, Healthcheck
+   und den unveränderten Volume-Verweis prüfen. Bei einem Fehler das festgehaltene
+   vorherige Image auf derselben App wiederherstellen.
+
+Keine Zugangsdaten, produktiven Kontaktdaten oder tatsächlichen Hosting-Domains
+in Beispielkonfigurationen übernehmen. Der Haupt-Portfolio-Container wird durch
+dieses separate Overlay nicht verändert. Zahlungen bleiben deaktiviert.
+
+Prüfungen im Repository-Stamm:
+
+```sh
+PYTHONPATH=server server/.venv/bin/python -m unittest service_preparation.tests
+python3 -m unittest discover -s scripts -p test_service_preparation.py
+python3 -m unittest discover -s scripts -p test_setup_fly_contact_mail.py
+python3 scripts/check_portfolio_data.py
+```
+
+## Container-Aufbau
+
 Die geprüften Python-Versionen sind in `server/requirements.lock` festgehalten;
 Container und CI installieren diese Versionen. `requirements.txt` beschreibt
 die zulässigen Versionsbereiche. Bei Updates Lockdatei, Sicherheitsabgleich
@@ -127,6 +191,40 @@ E-Mail-Änderungen im Profil erfordern das aktuelle Passwort. Die bisherige
 Adresse wird informiert, die neue Adresse bekommt einen 30 Minuten gültigen
 Einmallink. Erst dessen Bestätigung mit Passwort ändert Login und Wiederherstellung.
 Alle bisherigen Sitzungen und API-Anmeldetokens werden dabei ungültig.
+
+## Kontaktformular und E-Mail-Weiterleitung
+
+Das Kontaktformular speichert jede gültige Anfrage in der Datenbank und sendet
+zusätzlich eine Benachrichtigung an `CONTACT_EMAIL`, beispielsweise
+`kontakt@example.com`. Diese Empfängeradresse darf eine Weiterleitung sein.
+Die Weiterleitung ersetzt keinen SMTP-Zugang für den Versand durch die Website.
+Der oben beschriebene Schalter `ACCOUNT_EMAIL_DELIVERY_ENABLED` und die
+SMTP-Konfiguration gelten auch für Kontaktbenachrichtigungen.
+
+`DEFAULT_FROM_EMAIL` muss ein beim SMTP-Anbieter zugelassener Absender sein.
+Die Besucheradresse wird als `Reply-To` gesetzt, damit Antworten direkt an
+die anfragende Person gehen. `CONTACT_EMAIL` muss im Hosting ausdrücklich auf
+die gewünschte Empfangsadresse gesetzt werden; die Beispieladresse der lokalen
+Vorlage ist kein zustellbares Ziel. Echte Werte ausschließlich über die
+Runtime-Konfiguration des Hostings setzen, niemals in Umgebungsdateien ablegen.
+
+`check_account_mail --connect` prüft die SMTP-Anmeldung.
+`check_account_mail --send-test` sendet an den konfigurierten Absender und
+prüft deshalb nicht die Kontaktweiterleitung. Für deren Abnahme eine ausdrücklich
+freigegebene Testanfrage über das öffentliche Formular absenden und den Eingang
+im Zielpostfach einschließlich Spamordner prüfen. Die Formularbestätigung
+bestätigt die Speicherung, nicht die E-Mail-Zustellung. Bei einem Versandfehler
+bleibt die Anfrage in der Datenbank erhalten.
+
+Für die ausdrücklich beauftragte Mail-Einrichtung auf der Fly-App kann
+`python3 scripts/setup_fly_contact_mail.py --recipient kontakt@example.com`
+im eigenen Terminal ausgeführt werden. Mit `--sender website@example.com`
+lässt sich ein separates sendefähiges IONOS-Postfach verwenden. Der Helfer
+fragt dessen Passwort verdeckt ab, prüft zuerst die SMTP-Anmeldung und setzt
+die Mail-Secrets gemeinsam auf der festgelegten App. Dabei startet Fly das
+bestehende Image neu. Das Passwort wird über eine Pipe übergeben und weder
+in Dateien noch in Kommandozeilenargumente geschrieben. Anschließend prüft
+der Helfer die Verbindung von Fly aus, ohne eine Nachricht zu senden.
 
 ## Datensicherung und Abnahme
 

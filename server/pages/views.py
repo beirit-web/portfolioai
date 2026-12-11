@@ -38,7 +38,7 @@ from django.utils.translation import override
 from config.deutschlive_seo import ROUTE_DATA_PATH, ROUTES as DEUTSCHLIVE_ROUTES, app_path as deutschlive_app_path
 
 from lessons.models import UserProfile as LearningUserProfile
-from pages.modules.mail import send_notification_email
+from pages.modules.mail import send_contact_notification_email
 from pages.modules.tokens import email_verification_token_generator
 
 from .auth_session import (
@@ -587,10 +587,12 @@ def store_contact_request(request, contact_form: ContactRequestForm, lang: str) 
         profile.privacy_consent_version = getattr(settings, "PRIVACY_CONSENT_VERSION", "")
         profile.privacy_consent_source = "contact_form"
         profile.save(update_fields=["privacy_consent_at", "privacy_consent_version", "privacy_consent_source"])
-    send_notification_email(
-        f"Neue Portfolio-Nachricht: {subject}",
-        stored_text,
-        getattr(settings, "CONTACT_EMAIL", ""),
+    send_contact_notification_email(
+        name=name,
+        email=email,
+        subject=subject,
+        message=message_text,
+        text_body=stored_text,
     )
     return stored_text
 

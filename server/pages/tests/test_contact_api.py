@@ -1,10 +1,12 @@
 from unittest.mock import patch
 
 from django.core.cache import cache
+from django.core import mail
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
 from pages.models import ChatMessage
+from pages.modules.mail import send_contact_notification_email
 
 
 @override_settings(
@@ -17,7 +19,7 @@ class ContactApiTests(TestCase):
     def setUp(self):
         cache.clear()
         self.addCleanup(cache.clear)
-        notification = patch("pages.views.send_notification_email")
+        notification = patch("pages.views.send_contact_notification_email")
         self.send_notification = notification.start()
         self.addCleanup(notification.stop)
         self.url = reverse("pages:contact_request_api")
@@ -37,6 +39,37 @@ class ContactApiTests(TestCase):
         self.assertEqual(response["Allow"], "POST")
         self.assertFalse(ChatMessage.objects.exists())
         self.send_notification.assert_not_called()
+
+    @override_settings(
+        EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
+        DEFAULT_FROM_EMAIL="website@example.com",
+        CONTACT_EMAIL="kontakt@example.com",
+    )
+    def test_notification_uses_contact_recipient_and_visitor_reply_address(self):
+        self.send_notification.side_effect = send_contact_notification_email
+
+        response = self.client.post(self.url, self.payload)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(ChatMessage.objects.count(), 1)
+        self.assertEqual(len(mail.outbox), 1)
+        notification = mail.outbox[0]
+        self.assertEqual(notification.to, ["kontakt@example.com"])
+        self.assertEqual(notification.from_email, "website@example.com")
+        self.assertEqual(notification.reply_to, [self.payload["email"]])
+        self.assertIn(self.payload["subject"], notification.subject)
+        self.assertIn(self.payload["message"], notification.body)
+        self.assertIn(self.payload["message"], notification.alternatives[0].content)
+        self.assertIn('src="cid:beirit-web-logo"', notification.alternatives[0].content)
+
+    def test_mail_failure_keeps_the_saved_contact_request(self):
+        self.send_notification.return_value = False
+
+        response = self.client.post(self.url, self.payload)
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIs(response.json()["ok"], True)
+        self.assertEqual(ChatMessage.objects.count(), 1)
 
     def test_invalid_fields_return_field_errors_without_saving_or_notifying(self):
         for field, value in (

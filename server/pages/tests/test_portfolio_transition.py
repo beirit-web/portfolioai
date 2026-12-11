@@ -80,8 +80,8 @@ class PortfolioTransitionTests(TestCase):
             {"name", "email", "subject", "message", "privacy_consent", "company"},
         )
 
-    @patch("pages.views.send_notification_email")
-    def test_contact_api_stores_subject_without_business_fields(self, send_notification_email):
+    @patch("pages.views.send_contact_notification_email")
+    def test_contact_api_stores_subject_without_business_fields(self, send_contact_notification_email):
         response = self.client.post(
             reverse("pages:contact_request_api"),
             {
@@ -100,4 +100,4 @@ class PortfolioTransitionTests(TestCase):
         self.assertIn("Betreff: Frage zum Django-Projekt", message.text)
         self.assertNotIn("Budget", message.text)
         self.assertNotIn("Dringlichkeit", message.text)
-        send_notification_email.assert_called_once()
+        send_contact_notification_email.assert_called_once()
