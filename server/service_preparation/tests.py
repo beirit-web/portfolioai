@@ -3,6 +3,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
+import re
 import unittest
 from html.parser import HTMLParser
 from unittest.mock import Mock, patch
@@ -118,12 +119,33 @@ class PreparationSiteTests(unittest.TestCase):
                     self.assertEqual(meta['robots'], 'noindex, nofollow')
                     self.assertIn('https://languages.example.com/', meta['og:image'])
                     if language == 'ru':
-                        self.assertIn('Евгений', text)
+                        self.assertIn('Евгений Бейрит', text)
                         self.assertNotIn('>Eugen<', text)
+                        self.assertNotIn('Eugen Beirit', text)
                         if filename == 'index.html':
                             self.assertIn(self.site.translations['ru']['publisherIntro'], text)
                             self.assertIn(self.site.translations['ru']['origin1'], text)
                             self.assertNotIn('Ich komme ursprünglich', text)
+
+    def test_portfolio_preview_mentions_no_prices(self):
+        # While the site is only a portfolio, prices and costs must not appear at all.
+        pattern = re.compile(r"\b(?:Preis\w*|Kosten\w*|Цен\w*|цен[аыуе]\w*|стоимост\w*)\b|€|EUR\b")
+        for filename in ("index.html", "impressum.html", "datenschutz.html"):
+            for language in ("de", "ru"):
+                with self.subTest(page=filename, language=language):
+                    body = self.site.response("/" + filename, query="lang=" + language)[2].decode()
+                    self.assertIsNone(pattern.search(body))
+        script = (self.root / "release-content.js").read_text()
+        self.assertIsNone(pattern.search(script))
+
+    def test_pages_mention_no_postal_address(self):
+        # Neither the home page nor the legal pages may name or announce a postal address.
+        pattern = re.compile(r"Anschrift|Adresse|Straße|Postleitzahl|\bPLZ\b|адрес|улиц|почтов\w* индекс", re.I)
+        for filename in ("index.html", "impressum.html", "datenschutz.html"):
+            for language in ("de", "ru"):
+                with self.subTest(page=filename, language=language):
+                    body = self.site.response("/" + filename, query="lang=" + language)[2].decode()
+                    self.assertIsNone(pattern.search(body))
 
     def test_origins_cannot_be_urls_with_credentials_or_page_paths(self):
         for origin in ['javascript:alert(1)', 'https://user:password@example.com', 'https://example.com/subpage', 'https://example.com/?tracking=yes']:

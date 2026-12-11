@@ -17,10 +17,12 @@ if (language === "ru") {
     if (Object.hasOwn(ru, element.dataset.i18nAria)) element.setAttribute("aria-label", ru[element.dataset.i18nAria]);
   });
   document.querySelectorAll(".brand strong, .footer strong, .legal dd").forEach(element => {
-    if (element.textContent.trim() === "Eugen") element.textContent = "Евгений";
+    const name = element.textContent.trim();
+    if (name === "Eugen Beirit") element.textContent = "Евгений Бейрит";
+    else if (name === "Eugen") element.textContent = "Евгений";
   });
-  document.querySelectorAll('img[alt="Eugen"]').forEach(element => { element.alt = "Евгений"; });
-  document.querySelectorAll(".brand").forEach(element => element.setAttribute("aria-label", "Евгений — главная страница"));
+  document.querySelectorAll('img[alt="Eugen Beirit"]').forEach(element => { element.alt = "Евгений Бейрит"; });
+  document.querySelectorAll(".brand").forEach(element => element.setAttribute("aria-label", "Евгений Бейрит — главная страница"));
 
 }
 const page = location.pathname.split("/").pop() || "index.html";
