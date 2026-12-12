@@ -20,7 +20,8 @@ def prepare_context(destination):
         shutil.copyfile(REPOSITORY / "apps/sprachdienstleistungen-preparation" / filename, public / filename)
     for filename in ("__init__.py", "site.py", "middleware.py", "seo.py", "tests.py"):
         shutil.copyfile(REPOSITORY / "server/service_preparation" / filename, package / filename)
-    shutil.copyfile(REPOSITORY / "scripts/apply_service_preparation.py", destination / "apply_service_preparation.py")
+    for filename in ("apply_service_preparation.py", "verify_service_image.py"):
+        shutil.copyfile(REPOSITORY / "scripts" / filename, destination / filename)
     shutil.copyfile(REPOSITORY / "scripts/service-preparation.Dockerfile", destination / "Dockerfile")
     (destination / ".dockerignore").write_text("**/.env*\n**/__pycache__\n**/*.pyc\n**/.git\n")
 

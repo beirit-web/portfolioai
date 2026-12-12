@@ -1,0 +1,74 @@
+"""Exercise the finished service image once, against a throwaway database.
+
+Runs during the image build, so an incompatible update never reaches the host.
+"""
+
+import os
+from pathlib import Path
+import sys
+from tempfile import TemporaryDirectory
+
+
+def isolate(directory):
+    """Point every writable path at temporary storage and disable email."""
+    os.environ.update({
+        "DB_PATH": str(directory / "verify.sqlite3"), "MEDIA_ROOT": str(directory / "media"),
+        "DB_BACKUP_PATH": str(directory / "backups"), "EMAIL_HOST": "", "DJANGO_DEBUG": "False",
+        "SECURITY_CONTACT_EMAIL": "security@example.com",
+    })
+
+
+def verify(expected_version):
+    import django
+    from django.conf import settings
+    from django.core.management import call_command
+
+    assert django.get_version() == expected_version, django.get_version()
+    django.setup()
+    call_command("check")
+    call_command("migrate", verbosity=0)
+
+    from django.contrib import admin
+    from django.contrib.auth import get_user_model
+    from django.contrib.staticfiles.storage import staticfiles_storage
+    from django.test import Client
+    from django.test.utils import override_settings
+    from django.urls import reverse
+
+    # A silently ignored storage setting would drop the hashed file names.
+    stylesheet = staticfiles_storage.url("admin/css/base.css")
+    assert stylesheet != "/static/admin/css/base.css", "static files are not versioned"
+    with override_settings(ALLOWED_HOSTS=[*settings.ALLOWED_HOSTS, "testserver"]):
+        visitor = Client()
+
+        def status(path, client=visitor):
+            return client.get(path, secure=True).status_code
+
+        for path, expected in {
+            "/": 200, "/?lang=ru": 200, "/impressum.html": 200, "/login/": 200, "/register/": 302,
+            "/.well-known/security.txt": 200, reverse("admin:login"): 200,
+        }.items():
+            assert status(path) == expected, (path, status(path))
+        assert status(reverse("admin:index")) == 302, "the administration must require a login"
+
+        user = get_user_model().objects.create_superuser(
+            "image-check", "image-check@example.com", "Beispiel-Bildpruefung-42!")
+        staff = Client()
+        staff.force_login(user)
+        pages = [reverse("admin:index")]
+        for model in admin.site._registry:
+            name = f"{model._meta.app_label}_{model._meta.model_name}"
+            pages += [reverse(f"admin:{name}_changelist"), reverse(f"admin:{name}_add")]
+        for path in pages:
+            # Some models deliberately forbid adding records by hand.
+            allowed = {200, 302, 403} if path.endswith("/add/") else {200}
+            assert status(path, staff) in allowed, (path, status(path, staff))
+    print(f"Service image verified: Django {expected_version}, {len(pages)} administration pages")
+
+
+if __name__ == "__main__":
+    sys.path.insert(0, os.getcwd())
+    os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+    with TemporaryDirectory() as temporary:
+        isolate(Path(temporary))
+        verify(sys.argv[1])

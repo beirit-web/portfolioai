@@ -48,6 +48,24 @@ class ServicePreparationDeploymentTests(unittest.TestCase):
             exec(content, namespace)
             self.assertEqual(namespace['MIDDLEWARE'][0], 'service_preparation.middleware.PaymentsDisabledMiddleware')
 
+    def test_old_static_storage_setting_is_replaced_once(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "config").mkdir()
+            settings = root / "config/settings.py"
+            settings.write_text(
+                'MIDDLEWARE = ["config.middleware.LoginRequiredMiddleware"]\n'
+                'STATICFILES_STORAGE = "example.storage.Hashed"\nSTATIC_URL = "/static/"\n')
+            apply_preparation(root)
+            first = settings.read_text()
+            apply_preparation(root)
+            self.assertEqual(settings.read_text(), first)
+            namespace = {}
+            exec(first, namespace)
+            self.assertNotIn("STATICFILES_STORAGE", namespace)
+            self.assertEqual(namespace["STORAGES"]["staticfiles"], {"BACKEND": "example.storage.Hashed"})
+            self.assertEqual(namespace["STATIC_URL"], "/static/")
+
     def test_unknown_backend_configuration_is_not_modified(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -64,7 +82,7 @@ class ServicePreparationDeploymentTests(unittest.TestCase):
             prepare_context(root)
             files = {str(path.relative_to(root)) for path in root.rglob('*') if path.is_file()}
             self.assertEqual(files, {
-                '.dockerignore', 'Dockerfile', 'apply_service_preparation.py',
+                '.dockerignore', 'Dockerfile', 'apply_service_preparation.py', 'verify_service_image.py',
                 'public/index.html', 'public/impressum.html', 'public/datenschutz.html',
                 'public/styles.css', 'public/translations.js', 'public/translations-data.js',
                 'public/favicon.svg', 'public/favicon.ico', 'public/favicon-96.png', 'public/apple-touch-icon.png', 'public/release-content.js', 'public/portrait.webp',

@@ -67,6 +67,12 @@ Nur nach ausdrücklichem Auftrag für die jeweilige zulässige App:
 4. Das Overlay ergänzt eine Middleware vor der bisherigen Login-Pflicht.
    Die vorhandenen Sicherheits-Middlewares, Administration, Kalender und übrigen
    Backend-Routen bleiben erhalten. Die Laufzeittests laufen auch im Build.
+   Der Build installiert außerdem die Django-Version aus `DJANGO_VERSION` und
+   ersetzt die ab Django 5.1 ignorierte Einstellung `STATICFILES_STORAGE`.
+   `verify_service_image.py` prüft danach mit einer leeren Wegwerfdatenbank
+   Migrationen, öffentliche Seiten, Anmeldung und alle Verwaltungsseiten.
+   Schlägt etwas fehl, entsteht kein Image. Bei Updates `DJANGO_VERSION` und
+   `server/requirements.lock` gemeinsam anheben.
 5. Nach dem Deployment Homepage, beide Sprachen, Assets, alte Links, Healthcheck
    und den unveränderten Volume-Verweis prüfen. Bei einem Fehler das festgehaltene
    vorherige Image auf derselben App wiederherstellen.
