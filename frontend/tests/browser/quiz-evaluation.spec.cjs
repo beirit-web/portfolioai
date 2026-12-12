@@ -224,9 +224,9 @@ test("a rejected token has a validation message and reload starts with a fresh t
   await expect(page.locator(".quiz-result-card")).toHaveCount(0);
   const loadsBefore = mocked.loads();
   await page.getByRole("button", { name: "Quiz neu laden", exact: true }).click();
+  await expect.poll(() => mocked.loads()).toBeGreaterThan(loadsBefore);
   await expect(page.locator(".quiz-shell")).toHaveAttribute("data-state", "ready");
   await expect(page.getByRole("alert")).toHaveCount(0);
-  expect(mocked.loads()).toBeGreaterThan(loadsBefore);
   await reachWriting(page);
   await page.getByRole("button", { name: "Quiz abschließen", exact: true }).click();
   await expect(page.locator(".quiz-result-card h3")).toHaveText("Ergebnis: 1 / 2");

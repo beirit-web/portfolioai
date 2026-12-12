@@ -87,7 +87,8 @@ test("registration, activation, login, password recovery and password-confirmed 
   await expect(page.getByRole("alert")).toContainText("Das aktuelle Passwort ist nicht korrekt.");
   await page.getByLabel("Aktuelles Passwort", { exact: true }).fill(newPassword);
   await page.getByRole("button", { name: "Konto endgültig löschen", exact: true }).click();
-  await expect(page).toHaveURL(/\/$/);
+  // Wait for the home page itself; "/account/delete/" also ends with a slash.
+  await expect(page).toHaveURL("/");
   await page.goto("/login/?next=/profil/");
   await page.locator("#id_username").fill(email);
   await page.locator("#id_password").fill(newPassword);

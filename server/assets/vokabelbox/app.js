@@ -416,11 +416,17 @@ menu.addEventListener("focusout", event => {
 menu.querySelector("nav").addEventListener("click", event => {
   if (event.target.closest("a")) closeMenu();
 });
+// Browsers may drop focus from a navigation as soon as CSS hides it, before the
+// media query change is reported. Remember it until the user moves on.
+let lastFocused = null;
+document.addEventListener("focusin", event => { lastFocused = event.target; });
+document.addEventListener("pointerdown", () => { lastFocused = null; }, true);
 const desktopNavigation = matchMedia("(min-width: 64rem)");
 desktopNavigation.addEventListener("change", event => {
+  const focused = document.activeElement === document.body ? lastFocused : document.activeElement;
   const focusWasInHiddenNavigation = event.matches
-    ? menu.contains(document.activeElement)
-    : document.querySelector(".vocab-desktop-nav").contains(document.activeElement);
+    ? menu.contains(focused)
+    : document.querySelector(".vocab-desktop-nav").contains(focused);
   closeMenu();
   if (focusWasInHiddenNavigation) document.querySelector(".vocab-module-brand").focus({ preventScroll: true });
 });

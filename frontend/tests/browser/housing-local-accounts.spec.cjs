@@ -2,8 +2,9 @@ const { test, expect } = require("@playwright/test");
 const { randomUUID } = require("node:crypto");
 const { blockExternalRequests } = require("./helpers/network.cjs");
 
-const password = "Fictional-local-housing-42!";
-const newPassword = "Fictional-local-housing-new-83!";
+// Must not resemble the generated usernames, or Django may reject it as too similar.
+const password = "Beispiel-Passwort-42!";
+const newPassword = "Neues-Beispiel-Passwort-83!";
 
 test.beforeEach(async ({ context, baseURL }) => {
   await blockExternalRequests(context, baseURL);

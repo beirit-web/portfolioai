@@ -10,6 +10,13 @@ const dictionaries = {
 const widths = [320, 375, 480, 639, 640, 767, 768, 959, 960, 1023, 1024, 1280, 1440, 1920, 2560];
 
 async function expectContentWithinViewport(page) {
+  // Reduced motion still leaves 1 ms transitions; measure the settled layout.
+  await page.evaluate(async () => {
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    await Promise.allSettled(document.getAnimations()
+      .filter(animation => animation.effect?.getComputedTiming().endTime !== Infinity)
+      .map(animation => animation.finished));
+  });
   const overflowing = await page.evaluate(() => {
     const main = document.querySelector('main');
     return [...document.querySelectorAll('main h2, main h3, main p, main label, main input, main select, main textarea, main button, main a, main img, header a, header button, header select, header summary, footer p, footer a')].filter(element => {

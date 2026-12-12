@@ -48,8 +48,9 @@ function AboutTechCarousel({ items, language }) {
       setIsInView(true);
       return undefined;
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      setIsInView(entry.isIntersecting);
+    const observer = new IntersectionObserver((entries) => {
+      // Several changes can arrive together; only the latest is current.
+      setIsInView(entries[entries.length - 1].isIntersecting);
     });
     if (carouselRef.current) observer.observe(carouselRef.current);
     return () => observer.disconnect();

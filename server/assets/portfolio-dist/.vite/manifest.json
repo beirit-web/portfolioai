@@ -156,7 +156,7 @@
     ]
   },
   "src/about.jsx": {
-    "file": "assets/about-QyMHDXce.js",
+    "file": "assets/about-BcXep1C1.js",
     "name": "about",
     "src": "src/about.jsx",
     "isEntry": true,
@@ -178,7 +178,7 @@
     ]
   },
   "src/components/about/AboutPage.jsx": {
-    "file": "assets/AboutPage-BofzvVQZ.js",
+    "file": "assets/AboutPage-DuzlwyEz.js",
     "name": "AboutPage",
     "src": "src/components/about/AboutPage.jsx",
     "isDynamicEntry": true,
@@ -386,7 +386,7 @@
     "isDynamicEntry": true
   },
   "src/main.jsx": {
-    "file": "assets/main-DYjIuCEJ.js",
+    "file": "assets/main-DUpq5wKF.js",
     "name": "main",
     "src": "src/main.jsx",
     "isEntry": true,

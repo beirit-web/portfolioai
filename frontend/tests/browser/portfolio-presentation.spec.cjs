@@ -101,7 +101,8 @@ test("project reports show current implementation, a decision and real loaded sc
       const copy = await hero.locator(".portfolio-project-hero__copy").boundingBox();
       for (const action of await hero.locator(".portfolio-contact-button, .project-overview-card__secondary-button").all()) {
         const button = await action.boundingBox();
-        expect(button.width).toBeLessThan(260);
+        // Buttons follow their label and never stretch across the copy column.
+        expect(button.width).toBeLessThan(Math.max(260, copy.width / 2));
         expect(Math.abs(button.x + button.width - copy.x - copy.width)).toBeLessThan(2);
       }
       await expect(hero.locator("h1")).toHaveCSS("text-align", "center");

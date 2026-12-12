@@ -11,8 +11,9 @@ test("filtered home CSS preserves layout and appearance from the shared styles",
   const css = ["src/components/home/hero/Hero.css", "src/components/home/HomePage.css", "src/homepage-layout.css", "src/header-nav.css"]
     .map(entry => fs.readFileSync(path.join(assets, manifest[entry].file), "utf8")).join("\n");
   await page.goto("/");
-  // Compare settled styles, including the hamburger icon's short transition.
-  await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; }" });
+  // Compare settled styles, including the hamburger icon's short transition, and
+  // render all sections so lazily rendered ones do not change height in between.
+  await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; content-visibility: visible !important; }" });
   const snapshot = () => page.evaluate(() => {
     const properties = ["display", "position", "color", "background-color", "font-size", "font-weight", "line-height", "text-align", "width", "height", "margin", "padding", "gap", "grid-template-columns", "border-width", "border-radius", "transform"];
     return [...document.querySelectorAll(".site-shell, .site-shell *, .site-header, .site-header *, #site-mobile-navigation, #site-mobile-navigation *")]
