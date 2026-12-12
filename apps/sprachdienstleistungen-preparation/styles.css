@@ -241,6 +241,8 @@ button,a {
 }
 
 .hero-visual {
+  width:84%;
+  justify-self:center;
   min-width:0;
   position:relative;
   padding-left:28px;
@@ -777,7 +779,7 @@ h3 {
     padding-top:65px;
   }
   .portrait-frame {
-    max-height:550px;
+    max-height:460px;
   }
 }
 
@@ -881,14 +883,9 @@ h3 {
     line-height:1.8;
   }
   .hero-visual {
-    width:min(100%,410px);
-    margin-inline:auto;
+    width:min(84%,345px);
     padding-right:14px;
     padding-left:16px;
-  }
-  .portrait-frame {
-    max-height:435px;
-    aspect-ratio:1/1.08;
   }
   .portrait-frame img {
     object-position:center 40%;
