@@ -39,8 +39,12 @@ test("carousel footer keeps the action beside the index and loads the card illus
   const card = page.locator(".portfolio-carousel .portfolio-card.is-active");
   await card.scrollIntoViewIfNeeded();
   await expect(card.locator(".portfolio-card__action")).toHaveText("Projektinformationen");
-  const action = await card.locator(".portfolio-card__action").boundingBox();
-  const index = await card.locator(".portfolio-card__index").boundingBox();
+  // Measure both in one step: the page can still move between two separate calls.
+  const [action, index] = await card.evaluate(element =>
+    [".portfolio-card__action", ".portfolio-card__index"].map(selector => {
+      const { x, y, width, height } = element.querySelector(selector)!.getBoundingClientRect();
+      return { x, y, width, height };
+    }));
   expect(index.x - action.x - action.width).toBeLessThan(16);
   expect(index.x).toBeGreaterThan(action.x);
   expect(Math.abs(action.y + action.height / 2 - index.y - index.height / 2)).toBeLessThan(2);
