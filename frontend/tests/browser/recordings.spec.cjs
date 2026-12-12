@@ -63,9 +63,9 @@ test("local audio persists, plays, changes speed and downloads without any uploa
   await expect.poll(() => page.locator("audio").evaluate(audio => audio.currentTime)).toBeGreaterThan(0);
   await page.locator("audio").evaluate(audio => audio.pause());
   await page.getByLabel("Tempo", { exact: true }).selectOption("0.75");
-  expect(await page.locator("audio").evaluate(audio => audio.playbackRate)).toBe(.75);
+  await expect.poll(() => page.locator("audio").evaluate(audio => audio.playbackRate)).toBe(.75);
   await page.getByRole("button", { name: "Aufnahme wiederholen", exact: true }).click();
-  expect(await page.locator("audio").evaluate(audio => audio.loop)).toBe(true);
+  await expect.poll(() => page.locator("audio").evaluate(audio => audio.loop)).toBe(true);
   const downloadPromise = page.waitForEvent("download");
   await page.getByRole("link", { name: "Herunterladen", exact: true }).click();
   const download = await downloadPromise;

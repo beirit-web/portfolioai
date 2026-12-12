@@ -193,6 +193,10 @@ DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
         "NAME": DB_PATH,
+        # SQLite cannot turn a transaction that has only read so far into a
+        # writer once another request has written: it fails at once with
+        # "database is locked". Taking the lock first makes requests wait.
+        "OPTIONS": {"transaction_mode": "IMMEDIATE"},
     }
 }
 

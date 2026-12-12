@@ -123,6 +123,8 @@ test("route navigation exposes destinations and works with the keyboard and brow
     await expect(page.locator('a[href="/deutschlive/quiz"][aria-current="page"]')).toBeVisible();
     const learning = page.locator('.nav-tab[href="/deutschlive/learn"]');
     await expect(learning).toBeVisible();
+    // Opening the menu focuses its first link in the next frame; wait for that before moving on.
+    await expect(page.locator("#deutschlive-mobile-menu a").first()).toBeFocused();
     await learning.focus(); await page.keyboard.press("Enter");
   } else {
     const navigation = page.getByRole("combobox", { name: "Menü öffnen", exact: true });
