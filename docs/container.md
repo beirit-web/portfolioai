@@ -4,7 +4,8 @@
 
 Unter `apps/sprachdienstleistungen-preparation/` liegt die eigenständige,
 zweisprachige Website als Portfolio-Vorschau ohne verbindliches Angebot, dem freigegebenen
-Namen Eugen Beirit und einem vorhandenen Porträt. Start im Repository-Stamm:
+Namen Eugen Beirit und dem freigegebenen Profilfoto als Porträt
+(`portrait.webp`, 720 × 960, ohne Metadaten). Start im Repository-Stamm:
 `python3 scripts/preview_service_preparation.py`.
 Der lokale Server lauscht ausschließlich auf `127.0.0.1:8766`.
 

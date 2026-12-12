@@ -60,7 +60,7 @@ def render_page(source, filename, language, origin, data):
         'og:locale': 'ru_RU' if language == 'ru' else 'de_DE',
         'og:locale:alternate': 'de_DE' if language == 'ru' else 'ru_RU',
         'og:image': origin + '/portrait.webp', 'og:image:type': 'image/webp',
-        'og:image:width': '540', 'og:image:height': '720', 'og:image:alt': data['imageAlt'][language],
+        'og:image:width': '720', 'og:image:height': '960', 'og:image:alt': data['imageAlt'][language],
         'twitter:card': 'summary', 'twitter:title': metadata['title'],
         'twitter:description': metadata['description'], 'twitter:image': origin + '/portrait.webp',
         'twitter:image:alt': data['imageAlt'][language],
