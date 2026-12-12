@@ -50,9 +50,9 @@ gelöschte Browserdaten müssen bei bestehender Verbindung neu vorbereitet werde
 ## Prüfen
 
 ```bash
-npm --prefix frontend run test:browser -- grade-responsive.spec.cjs
-npm --prefix frontend run test:browser -- grades-visual.spec.cjs
-npm --prefix frontend run test:browser -- grades-settings-offline.spec.cjs
+npm --prefix frontend run test:browser -- grade-responsive.spec.ts
+npm --prefix frontend run test:browser -- grades-visual.spec.ts
+npm --prefix frontend run test:browser -- grades-settings-offline.spec.ts
 ```
 
 Die Prüfungen decken schmale und breite Bildschirme, vergrößerte Schrift,

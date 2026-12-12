@@ -4,8 +4,8 @@
   "private": true,
   "description": "Readable sources for the public Wohnungssuche Bodensee demo",
   "scripts": {
-    "build": "node ../../frontend/node_modules/vite/bin/vite.js build --config vite.config.mjs",
-    "dev": "node ../../frontend/node_modules/vite/bin/vite.js --config vite.config.mjs"
+    "build": "node ../../frontend/node_modules/vite/bin/vite.js build --config vite.config.ts",
+    "dev": "node ../../frontend/node_modules/vite/bin/vite.js --config vite.config.ts"
   },
   "dependencies": {
     "preact": "10.29.8",

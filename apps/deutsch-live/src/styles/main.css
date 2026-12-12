@@ -1,7 +1,7 @@
 /* Only generate utilities used by this app, including when built from the repository root. */
 @import "tailwindcss" source(none);
 @import "../../../../frontend/tailwind-compat.css";
-@config "../../tailwind.config.js";
+@config "../../tailwind.config.ts";
 
 @layer base {
   :root {

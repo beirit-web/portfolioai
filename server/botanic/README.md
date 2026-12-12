@@ -85,7 +85,7 @@ Prüfgruppen. Für die gezielte Backendprüfung und den optionalen Botanic-Brows
 .venv/bin/python manage.py test botanic contracts pages.tests.test_projects
 
 # frontend, bei laufendem Django-Server und Netzwerkzugriff
-node scripts/check-botanic.cjs
+npx tsx scripts/check-botanic.ts
 ```
 
 Der Browsercheck legt ein temporaeres Testkonto mit zufaelligen Zugangsdaten an
@@ -99,7 +99,7 @@ Ausgabepfade beziehen sich auf den Repository-Stamm. Nur gegen die
 lokale Entwicklungsdatenbank verwenden; ein hart beendeter Prozess kann ein
 `botanic-check-...@example.test`-Konto zuruecklassen.
 
-`build-botanic-icons.cjs` erzeugt aus `frontend/` den Lucide-Sprite bei
+`build-botanic-icons.ts` erzeugt aus `frontend/` den Lucide-Sprite bei
 Icon-Aenderungen; der fertige Sprite ist eingecheckt. Die gemeinsamen
 [Frontend-Builds](../../docs/architecture.md#vom-quellcode-zur-ausgelieferten-seite)
 sind in der Architektur beschrieben.
@@ -138,13 +138,13 @@ von der Indexierung ausgeschlossen.
 
 Backendregressionen: `botanic.test_seo`; Browserregressionen einschließlich
 Ansichten ohne JavaScript von 280 bis 1440 Pixeln:
-`frontend/tests/browser/botanic-seo.spec.cjs`.
+`frontend/tests/browser/botanic-seo.spec.ts`.
 
 ```bash
 # server
 .venv/bin/python manage.py test botanic pages.tests.test_portfolio_seo
 # Repository-Stamm
-npm --prefix frontend run test:browser -- botanic-seo.spec.cjs portfolio-seo.spec.cjs weather.spec.cjs
+npm --prefix frontend run test:browser -- botanic-seo.spec.ts portfolio-seo.spec.ts weather.spec.ts
 ```
 
 ## Integriertes Wetter

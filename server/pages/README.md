@@ -97,7 +97,7 @@ The browser suite checks text contrast numerically in light and dark mode,
 including field help, validation errors, disabled login and activation codes.
 Direct visits to contact and DeutschLive account pages load their form modules
 before the first app render, so loading placeholders do not move the footer or
-account content. `form-loading.spec.cjs` checks both routes with an intentionally
+account content. `form-loading.spec.ts` checks both routes with an intentionally
 delayed module response.
 
 ## Local browser activation

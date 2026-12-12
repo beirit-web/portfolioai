@@ -36,13 +36,13 @@ Run the capture from the repository root in another terminal, then stop the
 server with Ctrl+C:
 
 ```sh
-node scripts/capture_portfolio_previews.cjs
+frontend/node_modules/.bin/tsx scripts/capture_portfolio_previews.ts
 ```
 
 Optional project slugs limit the capture, for example:
 
 ```sh
-node scripts/capture_portfolio_previews.cjs online-shop
+frontend/node_modules/.bin/tsx scripts/capture_portfolio_previews.ts online-shop
 ```
 
 The script uses the installed frontend Playwright browser and Pillow in the

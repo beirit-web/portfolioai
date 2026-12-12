@@ -184,7 +184,6 @@ Ohne gültiges Ziel erscheint eine Nichtverfügbarkeitsseite. Die eigenständige
 Demo muss weiterhin ohne Buchungen oder aktive Zahlungsfunktionen betrieben
 werden; ihre Datenbank und Dateien gehören nicht in dieses Repository.
 
-
 ## Echte Konten vor einer Veröffentlichung
 
 SMTP wird ausschließlich über Runtime-Prozessvariablen konfiguriert:

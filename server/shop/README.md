@@ -145,7 +145,7 @@ Prüfgruppen. Für die gezielte Backendprüfung und den optionalen Shop-Browserc
 .venv/bin/python manage.py test shop botanic contracts pages.tests.test_projects
 
 # frontend, bei laufendem lokalem Django-Server
-node scripts/check-shop.cjs
+npx tsx scripts/check-shop.ts
 ```
 
 Der Browsercheck prueft Gastanfrage, Login, Historie, Mengen, Lieferadresse,
@@ -164,7 +164,7 @@ Nur gegen eine lokale Entwicklungsdatenbank verwenden. Testkonto und Testanfrage
 werden beim Abschluss entfernt; hartes Prozessabbrechen kann Reste hinterlassen.
 Vorhandene Produkte werden dabei nicht veraendert.
 
-`build-shop-icons.cjs` erzeugt aus `frontend/` den eingecheckten Lucide-Sprite
+`build-shop-icons.ts` erzeugt aus `frontend/` den eingecheckten Lucide-Sprite
 bei Icon-Aenderungen. Die gemeinsamen
 [Frontend-Builds](../../docs/architecture.md#vom-quellcode-zur-ausgelieferten-seite)
 sind in der Architektur beschrieben.

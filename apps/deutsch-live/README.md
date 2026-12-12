@@ -23,7 +23,7 @@ isolieren Layout und Stile, ohne Inhalte außerhalb des sichtbaren Bereichs zu
 Zugänglichkeitsbaum. Die Browserprüfungen decken Scrollen, Tastaturbedienung und
 200 Prozent Textgröße auf Deutsch, Russisch und Ukrainisch ab.
 
-Die [Responsivitätsprüfung](../../frontend/tests/browser/deutschlive-responsive.spec.cjs)
+Die [Responsivitätsprüfung](../../frontend/tests/browser/deutschlive-responsive.spec.ts)
 prüft alle App-Routen an 15 Bildschirmbreiten zwischen 320 und 2560 Pixeln,
 einschließlich der Übergänge an den Layout-Breakpoints. Zusätzlich prüft sie
 200 Prozent Schriftgröße bei 320, 768 und 1280 Pixeln sowie die angemeldeten
@@ -34,7 +34,7 @@ dürfen scrollen, die Seite selbst darf keine Inhalte seitlich abschneiden.
 Nach einem aktuellen Build lässt sich dieser Bereich einzeln ausführen:
 
 ```bash
-npm --prefix frontend run test:browser -- deutschlive-responsive.spec.cjs --project=desktop
+npm --prefix frontend run test:browser -- deutschlive-responsive.spec.ts --project=desktop
 ```
 
 Die unveränderte [Preact-Lizenz](public/preact-LICENSE.txt) wird mit ausgeliefert.

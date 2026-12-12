@@ -1,0 +1,7 @@
+{
+  "extends": "../frontend/tests/tsconfig.json",
+  "compilerOptions": {
+    "typeRoots": ["../frontend/node_modules/@types"]
+  },
+  "include": ["."]
+}

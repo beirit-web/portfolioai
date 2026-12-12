@@ -71,13 +71,13 @@ als statische Datei in der App und benoetigt keine externe Laufzeitbibliothek.
 Nach Aenderungen an der Icon-Auswahl aus `frontend` neu erzeugen:
 
 ```sh
-node scripts/build-contract-icons.cjs
+npx tsx scripts/build-contract-icons.ts
 ```
 
 Die Browserpruefung aus `frontend` ausfuehren, waehrend Django laeuft:
 
 ```sh
-node scripts/check-contract-editor.cjs
+npx tsx scripts/check-contract-editor.ts
 ```
 
 Screenshots liegen unter `runtime/contracts-checks/screenshots/` ab
@@ -178,9 +178,9 @@ Durchläufe erfasst und deren Median ausgegeben. Während Django läuft, vom
 Repository-Stamm aus ausführen:
 
 ```sh
-node frontend/scripts/measure-contract-performance.cjs before
+frontend/node_modules/.bin/tsx frontend/scripts/measure-contract-performance.ts before
 # Nach der zu vergleichenden Änderung:
-node frontend/scripts/measure-contract-performance.cjs after
+frontend/node_modules/.bin/tsx frontend/scripts/measure-contract-performance.ts after
 ```
 
 Optional legt `CONTRACTS_BASE_URL` einen anderen lokalen Ursprung fest. Ergebnisse
@@ -302,13 +302,13 @@ DJANGO_ENV=local STATICFILES_STORAGE=django.contrib.staticfiles.storage.StaticFi
   server/.venv/bin/python server/manage.py test contracts --noinput
 cd frontend
 npx playwright test \
-  tests/browser/contracts-workspace.spec.cjs \
-  tests/browser/contracts-performance.spec.cjs \
-  tests/browser/contracts-efficiency.spec.cjs \
-  tests/browser/contracts-clear.spec.cjs \
-  tests/browser/contracts-document.spec.cjs \
-  tests/browser/contracts-assistant-layout.spec.cjs \
-  tests/browser/contracts-rent-layout.spec.cjs
+  tests/browser/contracts-workspace.spec.ts \
+  tests/browser/contracts-performance.spec.ts \
+  tests/browser/contracts-efficiency.spec.ts \
+  tests/browser/contracts-clear.spec.ts \
+  tests/browser/contracts-document.spec.ts \
+  tests/browser/contracts-assistant-layout.spec.ts \
+  tests/browser/contracts-rent-layout.spec.ts
 ```
 
 Die Browserprüfungen deaktivieren die echte KI und verwenden für den Assistenten

@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    // A missing element already fails the test at that line.
+    "strictNullChecks": false,
+    "types": ["node"]
+  },
+  "include": [".", "../src/globals.d.ts"]
+}

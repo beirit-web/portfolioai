@@ -1,7 +1,9 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/postcss";
+import autoprefixer from "autoprefixer";
 import { fileURLToPath } from "node:url";
-import { djangoAccountProxy } from "../../frontend/vite.django-proxy.mjs";
+import { djangoAccountProxy } from "../../frontend/vite.django-proxy.ts";
 
 const appDirectory = fileURLToPath(new URL(".", import.meta.url));
 const calculatorMedia = fileURLToPath(new URL("../../server/assets/portfolio/notenrechner/", import.meta.url));
@@ -17,6 +19,7 @@ export default defineConfig(({ command }) => {
   return {
     base: staticBase,
     plugins: [react()],
+    css: { postcss: { plugins: [tailwindcss(), autoprefixer()] } },
     resolve: {
       alias: [
         { find: "react-dom/client", replacement: "preact/compat/client" },

@@ -162,7 +162,7 @@ Voraussetzungen, Builds, temporäre Testdaten und Berichte beschreibt die
 
 ```bash
 server/.venv/bin/python server/manage.py test pages.tests.test_housing_api pages.tests.test_housing_live pages.tests.test_housing_local_accounts pages.tests.test_local_password_reset
-npm --prefix frontend run test:browser -- housing-responsive.spec.cjs housing-navigation.spec.cjs housing-search.spec.cjs housing-live.spec.cjs housing-local-accounts.spec.cjs
+npm --prefix frontend run test:browser -- housing-responsive.spec.ts housing-navigation.spec.ts housing-search.spec.ts housing-live.spec.ts housing-local-accounts.spec.ts
 npm --prefix frontend run test:housing
 ```
 

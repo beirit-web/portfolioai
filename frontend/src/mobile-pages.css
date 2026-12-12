@@ -4,7 +4,7 @@
 @import "../tailwind-compat.css";
 @import "./about-shell.css";
 @import "./components/shared/serviceIllustrations.css";
-@config "../tailwind.config.mjs";
+@config "../tailwind.config.ts";
 
 :root {
   --page-x: clamp(1.15rem, 5.6vw, 1.45rem);

@@ -118,10 +118,10 @@ Diagnosen nennen nur Dateipfad und Regel, niemals gefundene Geheimniswerte.
 Die Musterprüfung ersetzt keine vollständige Prüfung von Git-Historie,
 personenbezogenen Freitexten oder Bild- und Dokumentinhalten.
 
-Die [allgemeine Playwright-Konfiguration](../frontend/playwright.config.cjs)
+Die [allgemeine Playwright-Konfiguration](../frontend/playwright.config.ts)
 prüft Desktop- und Mobilansichten unter `http://127.0.0.1:8765/` mit insgesamt
 zwei Workern. Die
-[Wohnungssuche-Konfiguration](../frontend/playwright.housing.config.cjs)
+[Wohnungssuche-Konfiguration](../frontend/playwright.housing.config.ts)
 verwendet eigene lokale Server pro Worker ab Port 8870. Diese Ports müssen für
 den Prüflauf verfügbar sein.
 
@@ -174,7 +174,7 @@ Zur Fehlersuche lässt sich der betroffene Bereich gezielt wiederholen,
 beispielsweise die Projektseiten auf dem Desktop oder die Wohnungssuche mobil:
 
 ```bash
-npm --prefix frontend run test:browser -- projects-performance.spec.cjs --project=desktop
+npm --prefix frontend run test:browser -- projects-performance.spec.ts --project=desktop
 npm --prefix frontend run test:housing -- --project=mobile
 ```
 
@@ -191,10 +191,10 @@ npm --prefix frontend run test:housing -- --project=mobile
 
 | Skript | Aufgabe |
 | --- | --- |
-| [check-i18n.cjs](../frontend/scripts/check-i18n.cjs) | Statische Übersetzungsschlüssel in gemeinsamen und app-eigenen Django-Templates prüfen; läuft über `npm test`. |
-| `build-botanic-icons.cjs`, `build-shop-icons.cjs`, `build-contract-icons.cjs` | SVG-Sprites aus der jeweiligen Icon-Auswahl erzeugen; gemeinsame Erzeugung im [Icon-Helfer](../frontend/scripts/lib/build-icon-sprite.cjs). |
-| `check-botanic.cjs`, `check-shop.cjs`, `check-contract-editor.cjs` | Optionale, ausführliche App-Prüfungen gegen einen bereits laufenden lokalen Server. |
-| [run-lighthouse.mjs](../frontend/scripts/run-lighthouse.mjs), [audit-project-performance.mjs](../frontend/scripts/audit-project-performance.mjs) | Einzelmessungen beziehungsweise Messreihen für Demos und Projektberichte. |
+| [check-i18n.ts](../frontend/scripts/check-i18n.ts) | Statische Übersetzungsschlüssel in gemeinsamen und app-eigenen Django-Templates prüfen; läuft über `npm test`. |
+| `build-botanic-icons.ts`, `build-shop-icons.ts`, `build-contract-icons.ts` | SVG-Sprites aus der jeweiligen Icon-Auswahl erzeugen; gemeinsame Erzeugung im [Icon-Helfer](../frontend/scripts/lib/build-icon-sprite.ts). |
+| `check-botanic.ts`, `check-shop.ts`, `check-contract-editor.ts` | Optionale, ausführliche App-Prüfungen gegen einen bereits laufenden lokalen Server. |
+| [run-lighthouse.ts](../frontend/scripts/run-lighthouse.ts), [audit-project-performance.ts](../frontend/scripts/audit-project-performance.ts) | Einzelmessungen beziehungsweise Messreihen für Demos und Projektberichte. |
 
 Die Befehle der optionalen App-Prüfungen und Icon-Generatoren stehen bei
 [Botanic](../server/botanic/README.md), [Shop](../server/shop/README.md) und

@@ -61,8 +61,8 @@ eigene Vite-Einstiege. Gemeinsame Komponenten bleiben in geteilten Modulen.
 
 Änderungen an diesen Oberflächen erfolgen in den Quellordnern. Die drei
 Ausgabeordner werden beim jeweiligen Build neu erzeugt. Maßgeblich sind die
-Vite-Konfigurationen für [Portfolio](../frontend/vite.config.mjs),
-[Wohnungssuche](../apps/wohnungssuche/vite.config.mjs) und
+Vite-Konfigurationen für [Portfolio](../frontend/vite.config.ts),
+[Wohnungssuche](../apps/wohnungssuche/vite.config.ts) und
 [DeutschLive](../apps/deutsch-live/vite.config.ts).
 
 Die Build- und Startbefehle stehen in der
