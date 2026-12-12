@@ -9,8 +9,27 @@ import sys
 from tempfile import TemporaryDirectory
 
 
+# The image holds no secrets. These fictional values exist only in this process.
+BUILD_ONLY_SETTINGS = {
+    "DJANGO_SECRET_KEY": "fake-build-only-key-never-used-by-the-running-service",
+    "DJANGO_ALLOWED_HOSTS": "localhost,service.example.com",
+    "CSRF_TRUSTED_ORIGINS": "https://service.example.com",
+    "SITE_URL": "https://service.example.com",
+    "DJANGO_ADMIN_URL": "build-admin/",
+    "DJANGO_AUTH_URL_PREFIX": "build-auth/",
+    "DJANGO_PASSWORD_RESET_INVALID_URL": "build-auth/reset/",
+    "DJANGO_PASSWORD_RESET_URL": "build-reset/",
+    "DJANGO_PASSWORD_RESET_DONE_URL": "build-reset/done/",
+    "DJANGO_PASSWORD_RESET_CONFIRM_PREFIX": "build-confirm/",
+    "DJANGO_PASSWORD_RESET_COMPLETE_URL": "build-confirm/done/",
+    "PASSWORD_RESET_DOMAIN": "service.example.com",
+    "PASSWORD_RESET_USE_HTTPS": "True",
+}
+
+
 def isolate(directory):
-    """Point every writable path at temporary storage and disable email."""
+    """Use fictional settings, temporary storage and no email."""
+    os.environ.update(BUILD_ONLY_SETTINGS)
     os.environ.update({
         "DB_PATH": str(directory / "verify.sqlite3"), "MEDIA_ROOT": str(directory / "media"),
         "DB_BACKUP_PATH": str(directory / "backups"), "EMAIL_HOST": "", "DJANGO_DEBUG": "False",
@@ -26,6 +45,8 @@ def verify(expected_version):
     assert django.get_version() == expected_version, django.get_version()
     django.setup()
     call_command("check")
+    # Update the served files, including those of the new administration.
+    call_command("collectstatic", interactive=False, verbosity=1)
     call_command("migrate", verbosity=0)
 
     from django.contrib import admin

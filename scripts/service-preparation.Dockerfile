@@ -12,7 +12,6 @@ RUN python /tmp/apply_service_preparation.py \
     && rm /tmp/apply_service_preparation.py \
     && chmod -R a+rX /code/service_preparation \
     && python -m unittest service_preparation.tests \
-    && python manage.py collectstatic --noinput \
     && python /tmp/verify_service_image.py "${DJANGO_VERSION}" \
     && rm /tmp/verify_service_image.py
 LABEL org.opencontainers.image.description="Bilingual language-services preparation pages; existing administration preserved"
