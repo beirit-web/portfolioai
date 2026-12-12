@@ -5,6 +5,7 @@ import autoprefixer from "autoprefixer";
 import projectsCssFilter from "./src/lib/projectsCssFilter.ts";
 import { projectsI18nPlugin } from "./src/lib/projectsI18nPlugin.ts";
 import { aboutI18nPlugin } from "./src/lib/aboutI18nPlugin.ts";
+import { pageStylesPlugin } from "./src/lib/pageStylesPlugin.ts";
 import { djangoAccountProxy } from "./vite.django-proxy.ts";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +13,7 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(({ command }) => ({
-  plugins: [react(), projectsI18nPlugin(), aboutI18nPlugin()],
+  plugins: [react(), projectsI18nPlugin(), aboutI18nPlugin(), pageStylesPlugin()],
   css: { postcss: { plugins: [tailwindcss(), autoprefixer(), projectsCssFilter()] } },
   root: path.resolve(__dirname),
   base: command === "serve" ? "/" : "/static/portfolio-dist/",

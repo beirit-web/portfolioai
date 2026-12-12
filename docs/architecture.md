@@ -68,7 +68,10 @@ Vite-Konfigurationen für [Portfolio](../frontend/vite.config.ts),
 Die Build- und Startbefehle stehen in der
 [Hauptanleitung](../README.md#lokal-starten). Der Portfolio-Entwicklungsserver
 unter Port 5173 bietet zusätzlich Vite mit automatischem Neuladen und leitet
-API-Anfragen an Django weiter.
+API-Anfragen an Django weiter. Welche Stylesheets eine Seite dort erhält, legt
+[pageStylesPlugin.ts](../frontend/src/lib/pageStylesPlugin.ts) fest. Die Auswahl
+entspricht der Django-Vorlage
+[index.html](../server/templates/pages/index.html).
 
 Der [gemeinsame Prüflauf](../scripts/check_beirit.py) definiert Builds und Tests
 für lokale Entwicklung und GitHub CI. Die Aufteilung in Prüfgruppen und die
