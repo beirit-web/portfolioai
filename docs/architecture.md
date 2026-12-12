@@ -74,6 +74,22 @@ Der [gemeinsame Prüflauf](../scripts/check_beirit.py) definiert Builds und Test
 für lokale Entwicklung und GitHub CI. Die Aufteilung in Prüfgruppen und die
 Berichtspfade stehen in der [Prüfanleitung](checks.md).
 
+### Skripte der Django-Seiten
+
+Shop, Botanic, Vertragseditor, Notenrechner, Vokabelbox, Wetter und die
+gemeinsamen Seitenskripte laden klassische Skripte ohne Modulsystem. Ihre
+TypeScript-Quellen liegen in `frontend/static-scripts/`, ein Ordner je Anwendung.
+Nach einer Änderung die ausgelieferten `.js`-Dateien neu erzeugen:
+
+```bash
+npm --prefix frontend run build:static
+```
+
+Der Schritt entfernt nur die Typen; die Zielordner stehen in
+[build-static-scripts.ts](../frontend/scripts/build-static-scripts.ts). Er gehört
+auch zu `npm run build`. Ein Test in `npm test` meldet, wenn eine erzeugte Datei
+nicht zu ihrer Quelle passt.
+
 ## Projekte und Routen
 
 | Projekt | Aktive Quellen | Einstieg im gemeinsamen Server |
@@ -160,7 +176,8 @@ Admin-Oberflächen mehr. Vorhandene Weiterleitungen und referenzierte
 Produktbilder bleiben Teil der Anwendung.
 
 Der Demo-Terminkalender verwendet die gemeinsame Web-Komponente
-`server/assets/js/service-calendar.js`. Termine werden im Admin-Bereich der
+`server/assets/js/service-calendar.js` (Quelle:
+`frontend/static-scripts/site/service-calendar.ts`). Termine werden im Admin-Bereich der
 separaten Sprachdienstleistungs-Demo über den Schnellzugriff **Termine**
 beziehungsweise **Termine und Verfügbarkeit → Öffentlicher Kalender** gepflegt.
 Die neue App `service_calendar` speichert ausschließlich Datum, Beginn und Ende

@@ -5,6 +5,8 @@
 @import "./about-shell.css";
 @import "./components/shared/serviceIllustrations.css";
 @config "../tailwind.config.ts";
+/* These scripts belong to pages with their own stylesheets. */
+@source not "../static-scripts";
 
 :root {
   --page-x: clamp(1.15rem, 5.6vw, 1.45rem);

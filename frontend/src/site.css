@@ -13,3 +13,5 @@
 @import "./styles/site/project-pages.css";
 
 @config "../tailwind.config.ts";
+/* These scripts belong to pages with their own stylesheets. */
+@source not "../static-scripts";

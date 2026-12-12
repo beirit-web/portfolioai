@@ -28,7 +28,7 @@ Neutralität, Grenzen, transparente Vereinbarungen) und häufige Fragen. Der Abs
 freigegebenen biografischen Texte. Es werden keine Preise und keine Wohn- oder
 Geschäftsadresse veröffentlicht, auch nicht in Impressum und Datenschutz; ein Test
 prüft das für alle drei Seiten in beiden Sprachen. Solange die Seite ein Portfolio ist, erwähnt sie
-weder Preise noch Kosten; ein Test prüft das für beide Sprachen. Die Kontaktangabe in `release-content.js` bleibt leer und deaktiviert.
+weder Preise noch Kosten; ein Test prüft das für beide Sprachen. Die Kontaktangabe in `frontend/static-scripts/sprachdienstleistungen/release-content.ts` bleibt leer und deaktiviert.
 
 Favicon (SVG, ICO und PNG) und Apple-Touch-Icon verwenden das vorhandene
 Initialenzeichen. Titel, Beschreibungen, Canonical- und Sprachalternativen sowie

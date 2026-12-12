@@ -81,7 +81,7 @@ the dark palette follows `prefers-color-scheme`. Other project pages retain thei
 own styles.
 
 `npm --prefix frontend run build:accounts` minifies this stylesheet and the shared
-`assets/js/main.js` runtime. The normal frontend build includes this step. Account
+`frontend/static-scripts/site/main.ts` runtime. The normal frontend build includes this step. Account
 pages do not load the large portfolio stylesheet or the full site translation
 bundle and do not fetch portfolio locale overlays.
 

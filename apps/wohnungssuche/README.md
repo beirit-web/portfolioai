@@ -153,7 +153,8 @@ Die Filter verwenden flexible Spalten. Die mobile Navigation unterstützt
 Schließen-Knopf, Hintergrundklick, Escape, Fokusbegrenzung, Browser-Zurück und
 kleine Querformatbildschirme. Der direkte Rücklink ist auch ohne geöffnetes Menü
 erreichbar. Die Erweiterungen liegen in [public/responsive.css](public/responsive.css)
-und [public/navigation.js](public/navigation.js).
+und [navigation.ts](../../frontend/static-scripts/wohnungssuche/navigation.ts), aus
+der `npm run build:static` in `frontend` die Datei `public/navigation.js` erzeugt.
 
 ## Gezielte Prüfungen
 

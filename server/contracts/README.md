@@ -10,10 +10,11 @@ Django-App im bestehenden Projekt `server`. Einstieg:
 - `templates/contracts/documents/*.txt`: Vertragstexte als Django-Templates.
 - `templates/contracts/generator.html`: HTML-Oberflaeche mit CSRF-Token und
   sicher eingebetteter Konfiguration (`json_script`).
-- `static/contracts/`: CSS und JavaScript fuer die interaktive Oberflaeche.
+- `static/contracts/`: CSS und JavaScript fuer die interaktive Oberflaeche. Die
+  `.js`-Dateien entstehen aus `frontend/static-scripts/contracts/`.
 - `static/contracts/document-design.css`: gemeinsame Dokumentgestaltung und
   eigenes Mietvertragslayout fuer Editor, KI-Vorschau und Druck.
-- `static/contracts/clear-inputs.js`: einzelne Eingaben leeren und Vorschau sowie
+- `frontend/static-scripts/contracts/clear-inputs.ts`: einzelne Eingaben leeren und Vorschau sowie
   lokale Arbeitskopie ueber die normalen Formularereignisse aktualisieren.
 - `views.py` und `urls.py`: Seite, Vorschau, TXT-Download und KI-Endpunkt.
 - `tests.py`: Tests fuer Vorlagen, Validierung, Endpoints und CSRF-Schutz.

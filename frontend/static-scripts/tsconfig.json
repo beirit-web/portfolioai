@@ -1,0 +1,11 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "lib": ["DOM", "DOM.Iterable", "ES2023"],
+    "moduleDetection": "force",
+    "strictNullChecks": false,
+    "types": []
+  },
+  "include": ["."],
+  "exclude": ["contracts", "notenrechner-worker", "sprachdienstleistungen"]
+}
