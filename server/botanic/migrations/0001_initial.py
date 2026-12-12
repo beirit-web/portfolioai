@@ -94,6 +94,6 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='plant',
-            constraint=models.CheckConstraint(check=models.Q(('watering_interval__gte', 1), ('watering_interval__lte', 365)), name='botanic_valid_interval'),
+            constraint=models.CheckConstraint(condition=models.Q(('watering_interval__gte', 1), ('watering_interval__lte', 365)), name='botanic_valid_interval'),
         ),
     ]

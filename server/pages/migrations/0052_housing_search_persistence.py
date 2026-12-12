@@ -58,22 +58,22 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='housingsearchprofile',
-            constraint=models.CheckConstraint(check=models.Q(('min_rooms__isnull', True), models.Q(('min_rooms__gte', 0), ('min_rooms__lte', 100)), _connector='OR'), name='housing_profile_min_rooms_range'),
+            constraint=models.CheckConstraint(condition=models.Q(('min_rooms__isnull', True), models.Q(('min_rooms__gte', 0), ('min_rooms__lte', 100)), _connector='OR'), name='housing_profile_min_rooms_range'),
         ),
         migrations.AddConstraint(
             model_name='housingsearchprofile',
-            constraint=models.CheckConstraint(check=models.Q(('max_rooms__isnull', True), models.Q(('max_rooms__gte', 0), ('max_rooms__lte', 100)), _connector='OR'), name='housing_profile_max_rooms_range'),
+            constraint=models.CheckConstraint(condition=models.Q(('max_rooms__isnull', True), models.Q(('max_rooms__gte', 0), ('max_rooms__lte', 100)), _connector='OR'), name='housing_profile_max_rooms_range'),
         ),
         migrations.AddConstraint(
             model_name='housingsearchprofile',
-            constraint=models.CheckConstraint(check=models.Q(('min_rooms__isnull', True), ('max_rooms__isnull', True), ('min_rooms__lte', models.F('max_rooms')), _connector='OR'), name='housing_profile_rooms_order'),
+            constraint=models.CheckConstraint(condition=models.Q(('min_rooms__isnull', True), ('max_rooms__isnull', True), ('min_rooms__lte', models.F('max_rooms')), _connector='OR'), name='housing_profile_rooms_order'),
         ),
         migrations.AddConstraint(
             model_name='housingsearchprofile',
-            constraint=models.CheckConstraint(check=models.Q(('max_warm_rent__isnull', True), models.Q(('max_warm_rent__gte', 0), ('max_warm_rent__lte', 1000000)), _connector='OR'), name='housing_profile_rent_range'),
+            constraint=models.CheckConstraint(condition=models.Q(('max_warm_rent__isnull', True), models.Q(('max_warm_rent__gte', 0), ('max_warm_rent__lte', 1000000)), _connector='OR'), name='housing_profile_rent_range'),
         ),
         migrations.AddConstraint(
             model_name='housingsearchlocation',
-            constraint=models.CheckConstraint(check=models.Q(('radius_km__gte', 0), ('radius_km__lte', 1000)), name='housing_location_radius_range'),
+            constraint=models.CheckConstraint(condition=models.Q(('radius_km__gte', 0), ('radius_km__lte', 1000)), name='housing_location_radius_range'),
         ),
     ]

@@ -15,6 +15,7 @@ class Migration(migrations.Migration):
         options={
             "ordering": ["date", "start_time", "pk"],
             "verbose_name": "Termin", "verbose_name_plural": "Termine",
-            "constraints": [models.CheckConstraint(check=models.Q(end_time__gt=models.F("start_time")), name="calendar_end_after_start")],
+            # Django 4.2 in the service image only knows "check"; "condition" needs 5.1.
+            "constraints": [models.CheckConstraint(check=models.Q(end_time__gt=models.F("start_time")), name="calendar_end_after_start")],  # pyright: ignore[reportCallIssue]
         },
     )]

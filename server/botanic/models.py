@@ -57,7 +57,7 @@ class Plant(models.Model):
         verbose_name = "Eigene Pflanze"
         verbose_name_plural = "Eigene Pflanzen"
         constraints = [models.CheckConstraint(
-            check=models.Q(watering_interval__gte=1, watering_interval__lte=365), name="botanic_valid_interval",
+            condition=models.Q(watering_interval__gte=1, watering_interval__lte=365), name="botanic_valid_interval",
         )]
         indexes = [models.Index(fields=["owner", "paused", "next_watering"])]
 
