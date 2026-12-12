@@ -28,16 +28,16 @@ Font Awesome und Inter. Vorhandene Urheberhinweise und Quellkommentare der
 
 ## Weitere Herkunfts- und Lizenzhinweise
 
-| Bestandteil                                  | Nachweis im Repository        |
-| -------------------------------------------- | ----------------------------- |
-| Wohnungssuche: Preact, Lucide und React      | [Drittlizenzen][wohnung]      |
-| DeutschLive: Preact                         | [Original-MIT][deutschlive-preact] |
-| Devicon-Technologielogos                     | [Lizenz][devicon]             |
-| Lucide-Symbole                               | [Lizenz][lucide]              |
-| iNaturalist                                  | [Lizenz][inaturalist]         |
-| Caveat: Latin-/Cyrillic-Webfonts             | [Original-OFL 1.1][caveat]    |
-| Cormorant Garamond: Latin-/Cyrillic-Webfonts | [Original-OFL 1.1][cormorant] |
-| Portfolio-Screenshots und ihre Entstehung    | [Bildnachweis][bilder]        |
+| Bestandteil                                  | Nachweis im Repository             |
+| -------------------------------------------- | ---------------------------------- |
+| Wohnungssuche: Preact, Lucide und React      | [Drittlizenzen][wohnung]           |
+| DeutschLive: Preact                          | [Original-MIT][deutschlive-preact] |
+| Devicon-Technologielogos                     | [Lizenz][devicon]                  |
+| Lucide-Symbole                               | [Lizenz][lucide]                   |
+| iNaturalist                                  | [Lizenz][inaturalist]              |
+| Caveat: Latin-/Cyrillic-Webfonts             | [Original-OFL 1.1][caveat]         |
+| Cormorant Garamond: Latin-/Cyrillic-Webfonts | [Original-OFL 1.1][cormorant]      |
+| Portfolio-Screenshots und ihre Entstehung    | [Bildnachweis][bilder]             |
 
 Die Paketlizenzen der eingesetzten Bibliotheken gelten zusätzlich. Die eigene
 MIT-Lizenz ersetzt keine Drittanbieter-Lizenz. Bei Änderungen an Bildern,

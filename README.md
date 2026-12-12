@@ -23,19 +23,19 @@ Meinen persönlichen Entwicklungsweg beschreibt die
 Die Cover stammen aus dem Portfolio-Karussell. Ein Klick auf ein Bild öffnet
 den zugehörigen Demo-Screenshot.
 
-|    Sprachlernplattform    |      Online-Shop      |    Wohnungssuche    |
-| :-----------------------: | :-------------------: | :-----------------: |
-|   [![Sprachen][c1]][s1]   |   [![Shop][c2]][s2]   | [![Wohnen][c3]][s3] |
-|      Lernen und Quiz      | Katalog und Warenkorb | Angebote und Filter |
-| React, TypeScript, Django |  Django, JavaScript   | TypeScript, Preact, Django |
-|      [Quellcode][q1]      |    [Quellcode][q2]    |   [Quellcode][q3]   |
+|    Sprachlernplattform    |      Online-Shop      |       Wohnungssuche        |
+| :-----------------------: | :-------------------: | :------------------------: |
+|   [![Sprachen][c1]][s1]   |   [![Shop][c2]][s2]   |    [![Wohnen][c3]][s3]     |
+|      Lernen und Quiz      | Katalog und Warenkorb |    Angebote und Filter     |
+| React, TypeScript, Django |   Django, JavaScript  | TypeScript, Preact, Django |
+|      [Quellcode][q1]      |    [Quellcode][q2]    |      [Quellcode][q3]       |
 
-|  Botanic mit Wetter   |    Vertragsgenerator    |     Notenrechner      |
-| :-------------------: | :---------------------: | :-------------------: |
-| [![Botanic][c4]][s4]  |  [![Vertrag][c5]][s5]   |  [![Noten][c6]][s6]   |
-| Pflanzen und Gießplan | Vertragsstudio mit optionaler KI | Noten und Auswertung  |
-|    Python, Django     |   Django, JavaScript    | HTML, CSS, JavaScript |
-|    [Quellcode][q4]    |     [Quellcode][q5]     |    [Quellcode][q6]    |
+|   Botanic mit Wetter  |        Vertragsgenerator         |      Notenrechner     |
+| :-------------------: | :------------------------------: | :-------------------: |
+|  [![Botanic][c4]][s4] |       [![Vertrag][c5]][s5]       |   [![Noten][c6]][s6]  |
+| Pflanzen und Gießplan | Vertragsstudio mit optionaler KI |  Noten und Auswertung |
+|     Python, Django    |        Django, JavaScript        | HTML, CSS, JavaScript |
+|    [Quellcode][q4]    |         [Quellcode][q5]          |    [Quellcode][q6]    |
 
 Weitere Ansichten und die Herkunft der Screenshots stehen im
 [Bildnachweis](server/assets/images/portfolio-previews/README.md).
