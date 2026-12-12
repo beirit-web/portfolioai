@@ -381,6 +381,12 @@
   transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
 }
 
+/* The pause icon is replaced on click. If the pointer were on the removed icon,
+   browsers could skip mouseleave and the carousel would stay paused. */
+.site-shell .home-main .about-tech-carousel__button svg {
+  pointer-events: none;
+}
+
 .site-shell .home-main .about-tech-carousel__button:hover {
   background: rgba(15, 118, 110, 0.08);
   transform: translateY(-1px);
