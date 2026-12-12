@@ -40,7 +40,7 @@ class AccountSubmissionLimitMiddleware:
             return None
         view_class = getattr(view_func, "view_class", None)
         view = (view_func.__module__, view_class.__name__ if view_class else view_func.__name__)
-        if view in {("pages.views", "register"), ("pages.views", "housing_register_api"), ("lessons.views", "register")}:
+        if view in {("pages.views", "register"), ("pages.housing_views", "housing_register_api"), ("lessons.views", "register")}:
             scope = "register"
         elif view in {("pages.account_views", "AccountPasswordResetView"), ("pages.verification", "AccountVerificationResendView")}:
             scope = "recovery"

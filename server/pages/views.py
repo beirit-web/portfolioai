@@ -1,46 +1,35 @@
-from .account_i18n import account_text_lazy as account_copy
 import hashlib
-import html
-import json
 import logging
-from pathlib import Path
-from datetime import date, timedelta, timezone as datetime_timezone
+from datetime import timedelta
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
-from django.contrib.auth import authenticate, login, logout
-from django.contrib.auth.models import User
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.password_validation import validate_password
-from django.db import IntegrityError, transaction
-from django.db.models import Q
 from django.conf import settings
-from django.forms import ValidationError
-from django.core.cache import cache
-from django.http import FileResponse, Http404, HttpResponse, JsonResponse
-from django.shortcuts import redirect, render
 from django.contrib import messages
+from django.contrib.auth import login, logout
+from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import User
+from django.core.cache import cache
+from django.db import transaction
+from django.forms import ValidationError
+from django.http import Http404, HttpResponse, JsonResponse
+from django.shortcuts import redirect, render
 from django.templatetags.static import static
-from django.views.decorators.http import require_GET, require_POST, require_http_methods
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
-from django.views.decorators.cache import never_cache
-from django.views.decorators.debug import sensitive_post_parameters
 from django.urls import reverse
-from django.utils.encoding import force_str
-from django.utils.http import (
-    url_has_allowed_host_and_scheme,
-    urlsafe_base64_decode,
-)
 from django.utils import timezone
 from django.utils.cache import patch_vary_headers
+from django.utils.encoding import force_str
+from django.utils.http import url_has_allowed_host_and_scheme, urlsafe_base64_decode
 from django.utils.translation import override
-
-from config.deutschlive_seo import ROUTE_DATA_PATH, ROUTES as DEUTSCHLIVE_ROUTES, app_path as deutschlive_app_path
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
+from django.views.decorators.debug import sensitive_post_parameters
+from django.views.decorators.http import require_GET, require_POST, require_http_methods
 
 from lessons.models import UserProfile as LearningUserProfile
 from pages.modules.mail import send_contact_notification_email
 from pages.modules.tokens import email_verification_token_generator
 
+from .account_i18n import account_text_lazy as account_copy
 from .auth_session import (
     SESSION_GENERATION_SESSION_KEY,
     SESSION_IDLE_TIMEOUT_REASON,
@@ -50,42 +39,34 @@ from .auth_session import (
     initialize_authenticated_session,
     touch_user_activity,
 )
-from .login_security import clear_login_attempts
-from .local_activation import (
-    LocalActivationForm, SESSION_KEY as LOCAL_ACTIVATION_SESSION_KEY,
-    activate_local_account, issue_local_activation, local_activation_enabled,
-    local_activation_login_url, local_registration_payload, pending_local_activation,
-)
-from .verification import (
-    account_email_delivery_mode, pending_account_for_credentials,
-    send_pending_account_verification,
-)
 from .forms import ContactRequestForm, DeleteAccountForm, LoginForm, RegistrationForm, UserAccountForm
-from .models import ChatMessage, Profile, Project, WeatherSearch
+from .home_presentation import rendered_home
+from .local_activation import (
+    LocalActivationForm,
+    SESSION_KEY as LOCAL_ACTIVATION_SESSION_KEY,
+    activate_local_account,
+    issue_local_activation,
+    local_activation_enabled,
+    local_activation_login_url,
+    pending_local_activation,
+)
+from .login_security import clear_login_attempts
+from .models import ChatMessage, Profile, Project
+from .project_detail import build_project_detail
+from .projects_overview import build_projects_overview, projects_presentation_catalog
 from .seo import (
     INTEGRATED_PROJECT_SLUGS,
     imprint_page_metadata,
     legal_page_metadata,
     login_page_metadata,
     portfolio_page_metadata,
-    privacy_page_metadata,
     portfolio_structured_data,
+    privacy_page_metadata,
     structured_data_json,
 )
-from .project_detail import build_project_detail
-from .projects_overview import build_projects_overview, projects_presentation_catalog
-from .home_presentation import rendered_home
-from .vokabelbox import CONTENT_PATH as VOCAB_CONTENT_PATH, LANGUAGES as VOCAB_LANGUAGES, language_path as vocab_language_path, page_context as vocab_page_context
-from .housing_api import (
-    housing_authenticated_user,
-    make_housing_auth_token,
-    housing_json_body,
-    housing_logout_api,
-    housing_search_location_detail_api,
-    housing_search_locations_api,
-    housing_search_profile_detail_api,
-    housing_search_profiles_api,
-)
+from .seo_views import build_absolute_site_url
+from .verification import pending_account_for_credentials, send_pending_account_verification
+from .vokabelbox import page_context as vocab_page_context
 
 logger = logging.getLogger(__name__)
 
@@ -107,138 +88,6 @@ PROJECT_DETAIL_IMAGE_SIZES = (
     "(max-width: 1099px) 93vw, "
     "calc((100vw - clamp(2rem, 7vw, 12rem) - clamp(1rem, 2vw, 1.5rem)) / 2.15)"
 )
-
-
-SEO_SITEMAP_ITEMS = [
-    ("pages:home", "daily", "1.0", "templates/pages/index.html"),
-    ("pages:skills_page_no_slash", "monthly", "0.8", "templates/pages/index.html"),
-    ("pages:projects_page_no_slash", "weekly", "0.7", "templates/pages/index.html"),
-    ("pages:about_page_no_slash", "monthly", "0.6", "templates/pages/index.html"),
-    ("pages:contact_no_slash", "monthly", "0.7", "templates/pages/index.html"),
-]
-
-HOUSING_SPA_INDEX = Path(settings.BASE_DIR) / "assets" / "portfolio" / "wohnungssuche" / "index.html"
-HOUSING_SEARCH_SOURCE_LINKS = [
-    {
-        "id": "saved-search-immowelt-landkreis-konstanz",
-        "title": "Immowelt-Suchseite Landkreis Konstanz",
-        "city": "Radolfzell",
-        "rooms": None,
-        "living_area": None,
-        "cold_rent": None,
-        "warm_rent": None,
-        "source_name": "Immowelt",
-        "source_type": "manual",
-        "import_method": "manual",
-        "source_permission_status": "manual_only",
-        "source_url": "https://www.immowelt.de/suche/462771/wohnungen/mieten",
-        "external_offer_id": "",
-        "imported_at": "2026-07-26T00:00:00+02:00",
-        "last_verified_at": None,
-        "is_demo": False,
-        "is_manual": True,
-        "is_verified": False,
-        "listing_kind": "search_page",
-        "published_at": "2026-07-26T00:00:00+02:00",
-        "status": "review",
-        "social_housing": False,
-        "wbs_required": False,
-        "private_landlord": False,
-        "balcony": False,
-        "fitted_kitchen": False,
-        "elevator": False,
-        "original_url": "https://www.immowelt.de/suche/462771/wohnungen/mieten",
-        "description": "Manuell gespeicherter Link auf eine Angebotsuebersicht. Nicht automatisch ausgelesen und nicht auf Aktualitaet geprueft.",
-        "scores": [],
-    },
-    {
-        "id": "saved-search-immowelt-konstanz",
-        "title": "Immowelt-Suchseite Konstanz",
-        "city": "Konstanz",
-        "rooms": None,
-        "living_area": None,
-        "cold_rent": None,
-        "warm_rent": None,
-        "source_name": "Immowelt",
-        "source_type": "manual",
-        "import_method": "manual",
-        "source_permission_status": "manual_only",
-        "source_url": "https://www.immowelt.at/suche/ausland/mieten/wohnung/baden-wurttemberg/konstanz-78462/ad08de6010",
-        "external_offer_id": "",
-        "imported_at": "2026-07-26T00:00:00+02:00",
-        "last_verified_at": None,
-        "is_demo": False,
-        "is_manual": True,
-        "is_verified": False,
-        "listing_kind": "search_page",
-        "published_at": "2026-07-26T00:00:00+02:00",
-        "status": "review",
-        "social_housing": False,
-        "wbs_required": False,
-        "private_landlord": True,
-        "balcony": False,
-        "fitted_kitchen": False,
-        "elevator": False,
-        "original_url": "https://www.immowelt.at/suche/ausland/mieten/wohnung/baden-wurttemberg/konstanz-78462/ad08de6010",
-        "description": "Manuell gespeicherter Link auf eine Angebotsuebersicht. Nicht automatisch ausgelesen und nicht auf Aktualitaet geprueft.",
-        "scores": [],
-    },
-    {
-        "id": "saved-search-kleinanzeigen-konstanz",
-        "title": "Kleinanzeigen-Suchseite Konstanz",
-        "city": "Konstanz",
-        "rooms": None,
-        "living_area": None,
-        "cold_rent": None,
-        "warm_rent": None,
-        "source_name": "Kleinanzeigen",
-        "source_type": "manual",
-        "import_method": "manual",
-        "source_permission_status": "manual_only",
-        "source_url": "https://www.kleinanzeigen.de/s-wohnung-mieten/konstanz/c203l9386",
-        "external_offer_id": "",
-        "imported_at": "2026-07-26T00:00:00+02:00",
-        "last_verified_at": None,
-        "is_demo": False,
-        "is_manual": True,
-        "is_verified": False,
-        "listing_kind": "search_page",
-        "published_at": "2026-07-26T00:00:00+02:00",
-        "status": "review",
-        "social_housing": False,
-        "wbs_required": False,
-        "private_landlord": False,
-        "balcony": False,
-        "fitted_kitchen": False,
-        "elevator": False,
-        "original_url": "https://www.kleinanzeigen.de/s-wohnung-mieten/konstanz/c203l9386",
-        "description": "Manuell gespeicherter Link auf eine Angebotsuebersicht. Nicht automatisch ausgelesen und nicht auf Aktualitaet geprueft.",
-        "scores": [],
-    },
-]
-
-
-@never_cache
-def housing_spa(_request, section=None):
-    if section is not None and section not in {
-        "dashboard", "apartments", "search-profiles", "sources",
-        "notifications", "information", "login", "register",
-    }:
-        raise Http404("Wohnungssuche page not found.")
-    if not HOUSING_SPA_INDEX.exists():
-        raise Http404("Wohnungssuche build not found.")
-    response = FileResponse(HOUSING_SPA_INDEX.open("rb"), content_type="text/html")
-    response["X-Robots-Tag"] = "noindex, nofollow, noarchive"
-    return response
-
-
-def build_absolute_site_url(path: str = "") -> str:
-    base_url = getattr(settings, "SITE_URL", "").rstrip("/")
-    if not path:
-        return f"{base_url}/"
-    if path.startswith(("http://", "https://")):
-        return path
-    return f"{base_url}{path if path.startswith('/') else '/' + path}"
 
 
 def serialize_project(project: Project) -> dict:
@@ -331,177 +180,6 @@ def projects_api(_request):
     return JsonResponse(portfolio_projects_payload(published_portfolio_projects()))
 
 
-@csrf_exempt
-@require_POST
-def housing_register_api(request):
-    data, error = housing_json_body(request)
-    if error:
-        return error
-
-    username = data.get("username", "")
-    email = data.get("email", "")
-    password = data.get("password", "")
-    password_confirm = data.get("password_confirm", "")
-    errors: dict[str, list[str]] = {}
-
-    for key, value in (("username", username), ("email", email), ("password", password), ("password_confirm", password_confirm)):
-        if not isinstance(value, str) or not value.strip():
-            errors[key] = ["Dieses Textfeld ist erforderlich."]
-    if errors:
-        return JsonResponse({"errors": errors}, status=400)
-    username = User.normalize_username(username.strip())
-    email = email.strip().lower()
-    for key, value in (("username", username), ("email", email)):
-        try:
-            User._meta.get_field(key).clean(value, None)
-        except ValidationError as exc:
-            errors[key] = list(exc.messages)
-    if User.objects.filter(Q(username__iexact=username) | Q(email__iexact=username)).exists():
-        errors["username"] = ["Dieser Nutzername ist bereits vergeben."]
-    if User.objects.filter(Q(email__iexact=email) | Q(username__iexact=email)).exists():
-        errors["email"] = ["Diese E-Mail wird bereits verwendet."]
-    if password != password_confirm:
-        errors["password_confirm"] = ["Die Passwoerter stimmen nicht ueberein."]
-    try:
-        validate_password(password, user=User(username=username, email=email))
-    except ValidationError as exc:
-        errors["password"] = list(exc.messages)
-
-    if errors:
-        return JsonResponse({"errors": errors}, status=400)
-
-    confirmation_next = "/wohnungssuche/dashboard" if local_activation_enabled(request) else "/wohnungssuche/login"
-    try:
-        with transaction.atomic():
-            user = User.objects.create_user(username=username, email=email, password=password, is_active=False)
-            if not send_pending_account_verification(user, next_url=confirmation_next, request=request):
-                raise ValidationError("Bestätigungs-E-Mail konnte gerade nicht versendet werden. Bitte später erneut versuchen.")
-    except IntegrityError:
-        return JsonResponse({"errors": {"username": ["Dieser Nutzername ist bereits vergeben."]}}, status=400)
-    except ValidationError as exc:
-        return JsonResponse({"errors": {"detail": exc.messages}}, status=503)
-    return JsonResponse(
-        {
-            "detail": (
-                "Dein Konto wurde gespeichert. In dieser lokalen Demo wird keine E-Mail versendet. Öffne /examplemail im selben Browser und gib den dort angezeigten Aktivierungscode auf der Anmeldeseite ein."
-                if local_activation_enabled(request) else
-                "Bitte bestätige deine E-Mail-Adresse über den Link in der Bestätigungs-E-Mail. Erst danach ist dein Konto aktiv."
-            ),
-            "email": user.email,
-            "emailVerificationRequired": True,
-            "emailDelivery": account_email_delivery_mode(request),
-            "login_url": "/wohnungssuche/login",
-            **local_registration_payload(request, user, next_url=confirmation_next),
-        },
-        status=201,
-    )
-
-
-@csrf_exempt
-@never_cache
-@require_POST
-def housing_token_auth_api(request):
-    data, error = housing_json_body(request)
-    if error:
-        return error
-    if not isinstance(data.get("username"), str) or not isinstance(data.get("password"), str):
-        return JsonResponse({"errors": {"detail": ["Nutzername und Passwort sind erforderlich."]}}, status=400)
-    user = authenticate(request, username=data["username"], password=data["password"])
-    if not user:
-        pending_user = pending_account_for_credentials(data["username"], data["password"])
-        if pending_user:
-            local_payload = {}
-            explanation = "Bitte bestätige zuerst deine E-Mail-Adresse über den Link in der Bestätigungs-E-Mail."
-            if local_activation_enabled(request):
-                issue_local_activation(request, pending_user, next_url="/wohnungssuche/dashboard")
-                local_payload = {
-                    "emailDelivery": "local",
-                    **local_registration_payload(request, pending_user, next_url="/wohnungssuche/dashboard"),
-                }
-                explanation = "Dein Konto ist noch nicht aktiviert. In dieser lokalen Demo wird keine E-Mail versendet. Nutze den Aktivierungscode aus /examplemail im selben Browser."
-            return JsonResponse({
-                "errors": {"detail": [explanation]},
-                "code": "email_verification_required",
-                **local_payload,
-            }, status=403)
-        return JsonResponse({"errors": {"detail": ["Nutzername oder Passwort wurden nicht akzeptiert."]}}, status=400)
-    clear_login_attempts(request)
-    token = make_housing_auth_token(user)
-    return JsonResponse({"token": token, "user_id": user.pk, "username": user.username})
-
-
-@never_cache
-@require_GET
-def housing_auth_config(request):
-    local = local_activation_enabled(request)
-    pending = pending_local_activation(request) if local else None
-    response = JsonResponse({
-        "emailDelivery": account_email_delivery_mode(request),
-        "localActivationAvailable": local,
-        "exampleMailUrl": reverse("pages:example_mail") if local else None,
-        "passwordResetUrl": f"{reverse('password_reset')}?{urlencode({'next': '/wohnungssuche/login'})}",
-        "verificationResendUrl": f"{reverse('pages:verification_resend')}?{urlencode({'next': '/wohnungssuche/dashboard'})}",
-        "activationUrl": local_activation_login_url(request, pending[0], next_url="/wohnungssuche/dashboard") if pending else None,
-    })
-    response["Cache-Control"] = "private, no-store, max-age=0"
-    response["X-Robots-Tag"] = "noindex, nofollow"
-    response["Vary"] = "Cookie"
-    return response
-
-
-@never_cache
-@require_GET
-def housing_listings_api(request):
-    user = housing_authenticated_user(request)
-    if not user:
-        return JsonResponse({"detail": "Authentication credentials were not provided."}, status=401)
-    listings = list(HOUSING_SEARCH_SOURCE_LINKS)
-    query = request.GET.get("search", "").strip().lower()
-    city = request.GET.get("city", "").strip()
-    max_cold_rent = request.GET.get("max_cold_rent", "").strip()
-    max_warm_rent = request.GET.get("max_warm_rent", "").strip()
-
-    if query:
-        listings = [
-            listing for listing in listings
-            if query in " ".join(
-                str(listing.get(field) or "")
-                for field in ("title", "city", "description", "source_name", "status")
-            ).lower()
-        ]
-    if city:
-        listings = [listing for listing in listings if listing.get("city") == city]
-    if max_cold_rent:
-        try:
-            max_cold = float(max_cold_rent)
-            listings = [
-                listing for listing in listings
-                if listing.get("cold_rent") is not None and float(listing["cold_rent"]) <= max_cold
-            ]
-        except ValueError:
-            pass
-    if max_warm_rent:
-        try:
-            max_warm = float(max_warm_rent)
-            listings = [
-                listing for listing in listings
-                if listing.get("warm_rent") is not None and float(listing["warm_rent"]) <= max_warm
-            ]
-        except ValueError:
-            pass
-
-    return JsonResponse({"count": len(listings), "next": None, "previous": None, "results": listings})
-
-
-@never_cache
-@require_GET
-def housing_sources_api(request):
-    user = housing_authenticated_user(request)
-    if not user:
-        return JsonResponse({"detail": "Authentication credentials were not provided."}, status=401)
-    return JsonResponse({"count": 0, "next": None, "previous": None, "results": []})
-
-
 def safe_static_url(path: str, fallback_path: str | None = None) -> str:
     try:
         return static(path)
@@ -509,52 +187,6 @@ def safe_static_url(path: str, fallback_path: str | None = None) -> str:
         fallback = fallback_path or path
         logger.warning("Static manifest entry missing for %s; using %s", path, fallback)
         return f"{settings.STATIC_URL.rstrip('/')}/{fallback.lstrip('/')}"
-
-
-def build_sitemap_entries() -> list[dict[str, str]]:
-    entries: list[dict[str, str]] = []
-    for url_name, changefreq, priority, source_path in SEO_SITEMAP_ITEMS:
-        source = settings.BASE_DIR / source_path
-        try:
-            lastmod = date.fromtimestamp(source.stat().st_mtime).isoformat()
-        except OSError:
-            lastmod = date.today().isoformat()
-        entries.append(
-            {
-                "loc": build_absolute_site_url(reverse(url_name)),
-                "changefreq": changefreq,
-                "priority": priority,
-                "lastmod": lastmod,
-            }
-        )
-    deutschlive_lastmod = date.fromtimestamp(ROUTE_DATA_PATH.stat().st_mtime).isoformat()
-    entries.extend({
-        "loc": build_absolute_site_url(vocab_language_path(language)),
-        "changefreq": "monthly",
-        "priority": "0.6",
-        "lastmod": date.fromtimestamp(VOCAB_CONTENT_PATH.stat().st_mtime).isoformat(),
-    } for language in VOCAB_LANGUAGES)
-    entries.extend(
-        {
-            "loc": build_absolute_site_url(deutschlive_app_path(path)),
-            "changefreq": "monthly",
-            "priority": "0.6",
-            "lastmod": deutschlive_lastmod,
-        }
-        for path, route in DEUTSCHLIVE_ROUTES.items() if route["index"]
-    )
-    for project in Project.objects.filter(published=True).exclude(
-        slug__in=INTEGRATED_PROJECT_SLUGS
-    ).order_by("sort_order", "title"):
-        entries.append({
-            "loc": build_absolute_site_url(reverse(
-                "pages:project_detail_page_no_slash", kwargs={"project_slug": project.slug}
-            )),
-            "changefreq": "monthly",
-            "priority": "0.7",
-            "lastmod": project.updated_at.date().isoformat(),
-        })
-    return entries
 
 
 def store_contact_request(request, contact_form: ContactRequestForm, lang: str) -> str:
@@ -629,60 +261,6 @@ def contact_duplicate_submission(contact_form: ContactRequestForm) -> bool:
     key = _contact_duplicate_key(contact_form)
     timeout = int(getattr(settings, "CONTACT_DUPLICATE_WINDOW_SECONDS", 120))
     return not cache.add(key, "1", timeout=timeout)
-
-
-@require_GET
-def robots_txt(_request):
-    sitemap_url = build_absolute_site_url(reverse("pages:sitemap_xml"))
-    host = getattr(settings, "SITE_HOST", "")
-    lines = [
-        "User-agent: *",
-        "Allow: /",
-        "",
-        f"Sitemap: {sitemap_url}",
-    ]
-    if host:
-        lines.append(f"Host: {host}")
-    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
-
-
-@require_GET
-def security_txt(_request):
-    """RFC 9116 contact for security reports; absent until an address is configured."""
-    contact = settings.SECURITY_CONTACT_EMAIL
-    if not contact:
-        raise Http404
-    # Build the timestamp per request so the file never expires while it is served.
-    expires = timezone.now().astimezone(datetime_timezone.utc) + timedelta(days=180)
-    lines = [
-        f"Contact: mailto:{contact}",
-        f"Expires: {expires:%Y-%m-%dT%H:%M:%SZ}",
-        "Preferred-Languages: de, ru, uk",
-        f"Canonical: {build_absolute_site_url(reverse('pages:security_txt'))}",
-    ]
-    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
-
-
-@require_GET
-def sitemap_xml(_request):
-    entries = build_sitemap_entries()
-    xml_lines = [
-        '<?xml version="1.0" encoding="UTF-8"?>',
-        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ]
-    for entry in entries:
-        xml_lines.extend(
-            [
-                "  <url>",
-                f"    <loc>{html.escape(entry['loc'])}</loc>",
-                f"    <lastmod>{entry['lastmod']}</lastmod>",
-                f"    <changefreq>{entry['changefreq']}</changefreq>",
-                f"    <priority>{entry['priority']}</priority>",
-                "  </url>",
-            ]
-        )
-    xml_lines.append("</urlset>")
-    return HttpResponse("\n".join(xml_lines), content_type="application/xml; charset=utf-8")
 
 
 @require_GET
@@ -847,74 +425,6 @@ def manual(request):
         return HttpResponse(manual_path.read_text(encoding="utf-8"), content_type="text/html; charset=utf-8")
     except FileNotFoundError as exc:
         raise Http404("Handbuchdatei nicht gefunden.") from exc
-
-
-def normalize_weather_query(value: str) -> str:
-    return " ".join(str(value or "").strip().split()).lower()
-
-
-def weather_search_payload(search: WeatherSearch) -> dict:
-    return {
-        "id": search.pk,
-        "query": search.query,
-        "city": search.city_label or search.query,
-        "updated_at": search.updated_at.isoformat() if search.updated_at else "",
-    }
-
-
-@require_http_methods(["GET", "POST"])
-@csrf_protect
-def weather_searches_api(request):
-    if not request.user.is_authenticated:
-        return JsonResponse({"error": "auth_required"}, status=403)
-
-    if request.method == "GET":
-        searches = WeatherSearch.objects.filter(user=request.user)[:12]
-        return JsonResponse(
-            {"searches": [weather_search_payload(search) for search in searches]},
-            json_dumps_params={"ensure_ascii": False},
-        )
-
-    try:
-        body = json.loads(request.body.decode("utf-8") or "{}")
-    except (json.JSONDecodeError, UnicodeDecodeError):
-        return JsonResponse({"error": "invalid_json"}, status=400)
-
-    if not isinstance(body, dict) or any(key in body and not isinstance(body[key], str) for key in ("query", "city")):
-        return JsonResponse({"error": "invalid_query"}, status=400)
-
-    query = " ".join(str(body.get("query") or "").strip().split())
-    city_label = " ".join(str(body.get("city") or "").strip().split())
-    normalized_query = normalize_weather_query(query or city_label)
-    if len(normalized_query) < 2:
-        return JsonResponse({"error": "invalid_query"}, status=400)
-
-    search, _ = WeatherSearch.objects.update_or_create(
-        user=request.user,
-        normalized_query=normalized_query[:200],
-        defaults={
-            "query": (query or city_label)[:200],
-            "city_label": city_label[:200],
-        },
-    )
-    searches = WeatherSearch.objects.filter(user=request.user)[:12]
-    return JsonResponse(
-        {
-            "saved": weather_search_payload(search),
-            "searches": [weather_search_payload(item) for item in searches],
-        },
-        json_dumps_params={"ensure_ascii": False},
-    )
-
-
-@require_POST
-@csrf_protect
-def weather_search_delete_api(request, search_id):
-    if not request.user.is_authenticated:
-        return JsonResponse({"error": "auth_required"}, status=403)
-
-    deleted, _ = WeatherSearch.objects.filter(pk=search_id, user=request.user).delete()
-    return JsonResponse({"ok": True, "deleted": bool(deleted)})
 
 
 def legal(request):

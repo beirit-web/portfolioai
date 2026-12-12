@@ -1,30 +1,39 @@
-import json
 import ipaddress
-from functools import wraps
+import json
 from datetime import timedelta
+from functools import wraps
 
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.hashers import check_password
-from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.models import Group, User
+from django.contrib.auth.password_validation import validate_password
 from django.contrib.auth.tokens import default_token_generator
 from django.core import signing
 from django.core.exceptions import ValidationError
 from django.core.validators import validate_email
-from django.db.models import Q, Sum
 from django.db import DatabaseError, IntegrityError, transaction
+from django.db.models import Q, Sum
 from django.http import JsonResponse
 from django.middleware.csrf import get_token
 from django.shortcuts import redirect
-from django.utils.html import strip_tags
 from django.utils.crypto import constant_time_compare
+from django.utils.html import strip_tags
 from django.views.decorators.csrf import ensure_csrf_cookie
-from django.views.decorators.http import require_GET, require_http_methods, require_POST
+from django.views.decorators.http import require_GET, require_POST, require_http_methods
+
+from pages.auth_session import initialize_authenticated_session
+from pages.local_activation import local_registration_payload
+from pages.login_security import clear_login_attempts
+from pages.verification import (
+    account_email_delivery_mode,
+    pending_account_for_credentials,
+    send_pending_account_verification,
+)
 
 from .ai_service import get_gpt_service
 from .data import PAGE_CONTENT, TOPICS
-from .quiz_service import QuizContractError, evaluate_quiz, public_topic
+from .input import Field, invalid_input, json_input, text
 from .learning_content import (
     category_detail_from_db,
     category_summaries_from_db,
@@ -32,16 +41,35 @@ from .learning_content import (
     scene_cards_from_db,
     scene_exercises,
 )
-from .models import BotExchange, Category, ChatHistory, Feedback, QuizAttempt, QuizResult, Scene, Subscription, UserProfile, UserProgress, UserVocabulary, WritingExercise
+from .models import (
+    BotExchange,
+    ChatHistory,
+    Feedback,
+    QuizAttempt,
+    QuizResult,
+    Scene,
+    Subscription,
+    UserProfile,
+    UserProgress,
+    UserVocabulary,
+    WritingExercise,
+)
+from .presenters import (
+    _dashboard_learning_plan,
+    _get_profile,
+    _premium_hints_for_user,
+    _recommendations_for_user,
+    _serialize_feedback,
+    _serialize_profile,
+    _serialize_subscription,
+    _serialize_user,
+    _serialize_writing_exercise,
+    _topic_label,
+)
+from .progress import resolve_progress_scene
+from .quiz_service import QuizContractError, evaluate_quiz, public_topic
 from .realtime import realtime_feature_status, send_user_notification
 from .security import log_security_event, rate_limit, staff_required
-from .input import Field, invalid_input, json_input, text
-from .progress import resolve_progress_scene
-from pages.auth_session import initialize_authenticated_session
-from pages.login_security import clear_login_attempts
-from pages.verification import account_email_delivery_mode, pending_account_for_credentials, send_pending_account_verification
-from pages.local_activation import local_registration_payload
-
 
 def api_login_required(view_func):
     @wraps(view_func)
@@ -827,28 +855,6 @@ def update_settings(request):
     return JsonResponse({"settings": _serialize_profile(profile)})
 
 
-def _serialize_subscription(subscription):
-    return {
-        "id": subscription.id,
-        "planCode": subscription.plan.code,
-        "planName": subscription.plan.name,
-        "status": subscription.status,
-        "currentPeriodEnd": subscription.current_period_end.isoformat() if subscription.current_period_end else None,
-        "cancelAtPeriodEnd": subscription.cancel_at_period_end,
-        "grantsPremiumAccess": subscription.grants_premium_access,
-    }
-
-
-def _serialize_feedback(feedback):
-    return {
-        "id": feedback.id,
-        "category": feedback.category,
-        "status": feedback.status,
-        "message": feedback.message,
-        "createdAt": feedback.created_at.isoformat(),
-    }
-
-
 def _clean_feedback_text(value):
     return " ".join(strip_tags(value).split())
 
@@ -869,7 +875,6 @@ def _client_ip(request):
 def _json_body(request):
     # Every endpoint using this helper declares its schema with @json_input.
     return request.learning_api_data
-
 
 
 def _make_email_confirmation_token(user):
@@ -960,25 +965,6 @@ def _can_use_learning_account(user):
     return user.is_active
 
 
-def _get_profile(user):
-    profile, _created = UserProfile.objects.get_or_create(user=user)
-    return profile
-
-
-def _serialize_writing_exercise(item):
-    return {
-        "id": item.id,
-        "topicId": item.topic_id,
-        "topicLabel": item.topic_label,
-        "prompt": item.prompt,
-        "userText": item.user_text,
-        "correction": item.correction,
-        "explanation": item.explanation,
-        "status": item.status,
-        "createdAt": item.created_at.isoformat(),
-    }
-
-
 def _saving_disabled():
     return JsonResponse({
         "error": "Das Speichern des Lernfortschritts ist in Ihren Einstellungen deaktiviert.",
@@ -986,107 +972,6 @@ def _saving_disabled():
     }, status=403)
 
 
-def _topic_label(topic_id):
-    if topic_id in TOPICS:
-        return TOPICS[topic_id]["label"]
-    category = Category.objects.filter(slug=topic_id).first()
-    if category:
-        return category.title_de
-    return topic_id
-
-
-def _serialize_profile(profile):
-    return {
-        "role": profile.role,
-        "premiumStatus": profile.premium_status,
-        "hasPremiumAccess": profile.has_premium_access,
-        "emailVerified": profile.email_verified,
-        "interfaceLanguage": profile.interface_language,
-        "explanationLanguage": profile.explanation_language,
-        "level": profile.level,
-        "mainGoal": profile.main_goal,
-        "preferredTopic": profile.preferred_topic,
-        "saveProgress": profile.save_progress,
-    }
-
-
-def _serialize_user(user, profile):
-    return {
-        "id": user.id,
-        "username": user.username,
-        "email": user.email,
-        "isStaff": user.is_staff,
-        "roles": list(user.groups.values_list("name", flat=True)),
-        "settings": _serialize_profile(profile),
-    }
-
-
 def _ensure_groups():
     for group_name in ["learner", "mentor", "content_manager"]:
         Group.objects.get_or_create(name=group_name)
-
-
-def _dashboard_learning_plan(user, by_topic):
-    profile = _get_profile(user)
-    completed_scenes = set(
-        UserProgress.objects.filter(user=user, status="completed", scene__isnull=False).values_list("scene_id", flat=True)
-    )
-    scene_query = Scene.objects.filter(is_published=True, category__is_published=True)
-    if not profile.has_premium_access:
-        scene_query = scene_query.filter(is_premium=False)
-    next_scene = scene_query.exclude(pk__in=completed_scenes).order_by("category__order", "topic_id", "title").first()
-    if next_scene is None:
-        next_scene = scene_query.order_by("category__order", "topic_id", "title").first()
-
-    review_topics = []
-    for item in by_topic.values():
-        percentage = round((item["score"] / item["total"]) * 100) if item["total"] else 0
-        if percentage < 75:
-            review_topics.append({
-                "topicId": item["topicId"],
-                "topicLabel": item["topicLabel"],
-                "percentage": percentage,
-                "reason": "Повторите тему: результат ниже 75%.",
-            })
-    review_topics = sorted(review_topics, key=lambda item: item["percentage"])[:3]
-
-    return {
-        "nextScene": _serialize_dashboard_scene(next_scene) if next_scene else None,
-        "reviewTopics": review_topics,
-    }
-
-
-def _serialize_dashboard_scene(scene):
-    return {
-        "id": scene.slug,
-        "topicId": scene.topic_id,
-        "title": scene.title,
-        "level": scene.level.upper(),
-        "isPremium": scene.is_premium,
-    }
-
-
-def _premium_hints_for_user(user):
-    profile = _get_profile(user)
-    if profile.has_premium_access:
-        return []
-    scenes = Scene.objects.filter(is_published=True, category__is_published=True, is_premium=True).order_by("category__order", "topic_id", "title")[:3]
-    return [
-        {
-            "id": scene.slug,
-            "title": scene.title,
-            "topicId": scene.topic_id,
-            "reason": "Premium-Szene: später mit aktivem Premium-Zugang verfügbar.",
-        }
-        for scene in scenes
-    ]
-
-
-def _recommendations_for_user(user, total_score, total_questions):
-    profile = _get_profile(user)
-    if total_questions == 0:
-        return ["Начните с короткой сцены и сохраните первый результат викторины."]
-    average = total_score / total_questions
-    if average < 0.7:
-        return [f"Повторите тему «{profile.preferred_topic or 'Пекарня'}» в режиме сцен, затем попробуйте викторину ещё раз."]
-    return ["Отлично. Теперь попробуйте письменную практику и потренируйте более длинные ответы."]

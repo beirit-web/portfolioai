@@ -131,7 +131,7 @@ class AccountSafetyTests(TestCase):
                     "username": self.user.email, "password": "wrong",
                     "ignored": "&username=another-budget&",
                 })
-                with patch("pages.views.authenticate", return_value=None) as authenticate:
+                with patch("pages.housing_views.authenticate", return_value=None) as authenticate:
                     response = self.client.post("/wohnungssuche-api/token-auth/", body, content_type=content_type)
                 self.assertEqual(response.status_code, 415)
                 authenticate.assert_not_called()
