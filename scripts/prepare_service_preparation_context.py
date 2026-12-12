@@ -18,7 +18,7 @@ def prepare_context(destination):
     package.mkdir()
     for filename in FILES:
         shutil.copyfile(REPOSITORY / "apps/sprachdienstleistungen-preparation" / filename, public / filename)
-    for filename in ("__init__.py", "site.py", "middleware.py", "seo.py", "tests.py"):
+    for filename in ("__init__.py", "site.py", "middleware.py", "seo.py", "tests.py", "admin-mobile.css"):
         shutil.copyfile(REPOSITORY / "server/service_preparation" / filename, package / filename)
     for filename in ("apply_service_preparation.py", "verify_service_image.py"):
         shutil.copyfile(REPOSITORY / "scripts" / filename, destination / filename)

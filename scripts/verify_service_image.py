@@ -72,6 +72,10 @@ def verify(expected_version):
             assert status(path) == expected, (path, status(path))
         assert status(reverse("admin:index")) == 302, "the administration must require a login"
 
+        login = visitor.get(reverse("admin:login"), secure=True).content.decode()
+        assert "css/admin-mobile" in login, "the phone styles are missing"
+        assert "admin-device-lock" not in login, "the administration is still blocked on phones"
+
         user = get_user_model().objects.create_superuser(
             "image-check", "image-check@example.com", "Beispiel-Bildpruefung-42!")
         staff = Client()
