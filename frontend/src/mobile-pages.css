@@ -39,14 +39,6 @@ body, .site-shell {
   margin-inline: auto;
   padding: var(--section-y) var(--page-x);
 }
-
-.site-shell .contact-hero-grid.contact-hero-grid--simple {
-  display: block;
-  padding-top: 6.25rem;
-  padding-bottom: 0;
-}
-.contact-hero-copy { width: min(100%, 52rem); margin-inline: auto; text-align: center; }
-.contact-hero-copy p { width: min(100%, 42rem); margin-inline: auto; color: #4b5563; font-size: 1.02rem; line-height: 1.68; }
 .site-shell .contact-section.contact-page-section {
   display: block;
   width: min(calc(100% - 1rem), 58rem);

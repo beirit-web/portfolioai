@@ -1,0 +1,116 @@
+@layer base {
+  @media (min-width: 768px) {
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("/static/fonts/cormorant-garamond-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0100-024F;
+    }
+
+    @font-face {
+      font-family: "Cormorant Garamond";
+      src: url("/static/fonts/cormorant-garamond-cyrillic.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+      unicode-range: U+0400-052F;
+    }
+
+    @font-face {
+      font-family: "Caveat";
+      src: url("/static/fonts/caveat-latin.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      unicode-range: U+0000-00FF, U+0100-024F;
+    }
+
+    @font-face {
+      font-family: "Caveat";
+      src: url("/static/fonts/caveat-cyrillic.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+      unicode-range: U+0400-052F;
+    }
+  }
+
+  :root {
+    color-scheme: light;
+    --bd-light-page: #f8fafc;
+    --bd-light-surface: #ffffff;
+    --bd-light-surface-soft: #f1f5f9;
+    --bd-light-surface-raised: #ffffff;
+    --bd-light-text: #0f172a;
+    --bd-light-heading: #0f172a;
+    --bd-light-body: #334155;
+    --bd-light-muted: #475569;
+    --bd-light-border: #cbd5e1;
+    --bd-light-border-strong: #0f766e;
+    --bd-light-accent: #0f766e;
+    --bd-light-accent-hover: #115e59;
+    --bd-light-focus: #0284c7;
+    --bd-light-danger: #b91c1c;
+    --bd-light-success: #047857;
+    --bd-font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --page: #f6f7f4;
+    --page-soft: #eef5f2;
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-solid: #ffffff;
+    --surface-muted: #f1f5f4;
+    --text: #111827;
+    --muted: #4b5563;
+    --subtle: #64748b;
+    --border: rgba(15, 23, 42, 0.12);
+    --border-strong: rgba(15, 118, 110, 0.24);
+    --accent: #0f766e;
+    --accent-strong: #115e59;
+    --accent-soft: #ccfbf1;
+    --blue: #0369a1;
+    --danger: #b91c1c;
+    --shadow-soft: 0 1px 2px rgba(15, 23, 42, 0.05), 0 18px 50px rgba(15, 23, 42, 0.08);
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 14px 36px rgba(15, 23, 42, 0.08);
+    --radius: 8px;
+    --section-y: clamp(3rem, 9vw, 5.2rem);
+    --page-x: clamp(1rem, 4vw, 2.5rem);
+    --max: 1480px;
+    --max-readable: 46rem;
+    --font-main: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: "Cormorant Garamond", Georgia, serif;
+    --font-hand: "Caveat", "Segoe Print", "Bradley Hand", cursive;
+  }
+
+  .site-shell--home {
+    --font-display: var(--font-main);
+    --font-hand: var(--font-main);
+    font-family: var(--font-main);
+  }
+
+  html {
+    width: 100%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    width: 100%;
+    min-width: 320px;
+    margin: 0;
+    overflow-x: hidden;
+    background:
+      radial-gradient(circle at 10% 0%, rgba(45, 212, 191, 0.16), transparent 18rem),
+      radial-gradient(circle at 90% 12%, rgba(14, 165, 233, 0.12), transparent 18rem),
+      linear-gradient(180deg, var(--page-soft), var(--page) 28rem);
+    color: var(--text);
+    font-family: var(--font-main);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: rgba(45, 212, 191, 0.28);
+  }
+}

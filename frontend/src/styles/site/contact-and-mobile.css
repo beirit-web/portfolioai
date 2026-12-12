@@ -1,0 +1,295 @@
+/* Final contact panel surface: keep the contact block unframed. */
+
+.contact-panel,
+.site-shell .contact-panel,
+.home-main #kontakt .contact-panel,
+.site-shell--home .home-main#top .contact-panel {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.contact-panel::before,
+.contact-panel::after,
+.site-shell .contact-panel::before,
+.site-shell .contact-panel::after,
+.home-main #kontakt .contact-panel::before,
+.home-main #kontakt .contact-panel::after,
+.site-shell--home .home-main#top .contact-panel::before,
+.site-shell--home .home-main#top .contact-panel::after {
+  content: none;
+}
+
+.contact-section,
+.site-shell .contact-section,
+.home-main .contact-section,
+.site-shell--home .home-main#top > .contact-section,
+.site-shell .contact-section.contact-page-section {
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell .contact-section.contact-page-section.contact-page-section--compact {
+  padding-top: 0;
+}
+
+.contact-section::before,
+.contact-section::after,
+.site-shell .contact-section::before,
+.site-shell .contact-section::after,
+.home-main .contact-section::before,
+.home-main .contact-section::after,
+.site-shell--home .home-main#top > .contact-section::before,
+.site-shell--home .home-main#top > .contact-section::after,
+.site-shell .contact-section.contact-page-section::before,
+.site-shell .contact-section.contact-page-section::after {
+  content: none;
+}
+
+@media (max-width: 767px) {
+  .site-shell--home
+    :where(
+      .font-display,
+      .hero-stage__headline,
+      .hero-stage__headline *,
+      .hero-stage__tagline,
+      .hero-stage__tagline *
+    ) {
+    font-family:
+      Inter,
+      ui-sans-serif,
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+    letter-spacing: 0;
+  }
+}
+
+.site-shell--home .home-main#top > section#kompetenzen,
+.site-shell .home-main#top > section#kompetenzen {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-height: 0;
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+  overflow: visible;
+}
+
+.site-shell--home .home-main#top > section#kompetenzen > .max-w-3xl,
+.site-shell .home-main#top > section#kompetenzen > .max-w-3xl {
+  display: block;
+  width: min(100%, 48rem);
+  max-width: 48rem;
+  margin: 0 auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.site-shell--home .home-main#top > section#kompetenzen > .service-card-grid,
+.site-shell .home-main#top > section#kompetenzen > .service-card-grid {
+  display: grid;
+  width: min(100%, 80rem);
+  max-width: 80rem;
+  min-height: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: clamp(0.9rem, 1.5vw, 1.25rem);
+  margin: clamp(1.4rem, 2.8vw, 2.4rem) auto 0;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.site-shell--home
+  .home-main#top
+  > section#kompetenzen
+  > .service-card-grid
+  > .service-card,
+.site-shell
+  .home-main#top
+  > section#kompetenzen
+  > .service-card-grid
+  > .service-card {
+  display: grid;
+  min-height: 0;
+  height: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* Final mobile text pass: avoid narrow headline columns and cramped card copy. */
+
+@media (max-width: 767px) {
+  :root {
+    --pro-section-x: clamp(1.15rem, 5.6vw, 1.45rem);
+    --page-x: clamp(1.15rem, 5.6vw, 1.45rem);
+  }
+
+  .site-shell,
+  .site-shell .home-main,
+  .site-shell .home-main#top,
+  .site-shell
+    .home-main#top
+    > :where(
+      section,
+      #kompetenzen,
+      .portfolio-section,
+      .contact-section) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site-shell
+    .home-main#top
+    > :where(
+      section,
+      #kompetenzen,
+      .portfolio-section,
+      .contact-section) {
+    padding-right: var(--pro-section-x);
+    padding-left: var(--pro-section-x);
+  }
+
+  .site-shell
+    .home-main
+    :where(h1, h2, h3, h4, p, li, span, strong, small, a, button, label) {
+    min-width: 0;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .site-shell .home-main :where(p, li, small, label) {
+    hyphens: auto;
+    text-wrap: pretty;
+  }
+
+  .site-shell .home-main :where(h1, h2, h3, h4, strong) {
+    hyphens: none;
+    text-wrap: balance;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      section h2,
+      .problems-panel__copy h2,
+      .portfolio-section__intro h2,
+      .contact-panel h2) {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.75rem, 8.2vw, 2.28rem);
+    line-height: 1.14;
+    text-align: left;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      section p,
+      .service-card p,
+      .portfolio-section__intro p,
+      .portfolio-card__text,
+      .contact-panel p) {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(0.98rem, 4.2vw, 1.06rem);
+    line-height: 1.62;
+  }
+
+  .site-shell .home-main .hero-stage__headline,
+  .site-shell .home-main .hero-stage .hero-stage__headline {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.95rem, 8vw, 2.25rem);
+    line-height: 1.08;
+    text-align: center;
+  }
+
+  .site-shell .home-main .hero-stage__tagline,
+  .site-shell .home-main .hero-stage .hero-stage__tagline {
+    width: min(100%, 34rem);
+    max-width: 100%;
+    min-height: 0;
+    font-size: clamp(1.16rem, 5.1vw, 1.42rem);
+    line-height: 1.45;
+    hyphens: none;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      .service-card-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+    width: 100%;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      .service-card,
+      .portfolio-card) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      .service-card__heading) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      .service-card__icon) {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      .service-card,
+      .portfolio-card,
+      .contact-panel) {
+    padding: clamp(1rem, 5vw, 1.25rem);
+  }
+}
+
+/* Keep card lists stacked through large phone and narrow tablet widths. */
+
+@media (max-width: 900px) {
+  .site-shell
+    .home-main
+    :where(
+      .service-card-grid) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+    grid-auto-rows: auto;
+    width: 100%;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      .service-card,
+      .portfolio-card) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}

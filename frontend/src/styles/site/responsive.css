@@ -1,0 +1,1109 @@
+/* Source: responsive-overrides.css */
+
+/* Late-loaded responsive polish. Keep this file conservative: it corrects sizing
+   without fighting the full design system in styles.css. */
+
+/* BUG-001: Keep the problems block in the normal mobile document flow. Nested
+   reveal items can otherwise stay transparent while still reserving their grid
+   tracks, which presents as a large empty area before the project finder. */
+
+@media (max-width: 767px) {
+  .problems-section,
+  .problems-panel,
+  .problems-grid,
+  .problems-solution {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+  }
+
+  .problems-panel,
+  .problems-grid {
+    grid-auto-rows: auto;
+    align-content: start;
+  }
+
+  .problem-card {
+    position: static;
+    min-height: 0;
+    height: auto;
+    opacity: 1;
+    transform: none;
+    transition:
+      border-color 180ms ease,
+      box-shadow 180ms ease;
+  }
+}
+
+:root {
+  --pro-max: min(100%, 87.5rem);
+  --pro-section-x: clamp(1rem, 3vw, 2.5rem);
+  --pro-section-y: clamp(3.25rem, 6vw, 5.5rem);
+  --pro-radius-card: 1.25rem;
+  --pro-radius-control: 0.875rem;
+  --pro-shadow-card:
+    0 14px 38px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --pro-shadow-hover:
+    0 22px 62px rgba(15, 23, 42, 0.13), 0 8px 22px rgba(15, 23, 42, 0.07);
+}
+
+main > section:not(.hero-stage),
+#kompetenzen,
+.portfolio-section,
+#preise,
+#profil,
+#kontakt {
+  padding-top: var(--pro-section-y);
+  padding-bottom: var(--pro-section-y);
+}
+
+.problems-section,
+#kompetenzen,
+.portfolio-section,
+#preise {
+  width: var(--pro-max);
+  max-width: var(--pro-max);
+  padding-right: var(--pro-section-x);
+  padding-left: var(--pro-section-x);
+}
+
+
+#profil > div,
+.site-footer__inner {
+  max-width: var(--pro-max);
+}
+
+section h2 {
+  max-width: 16ch;
+  font-size: clamp(2rem, 3vw, 3rem);
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+}
+
+section p,
+.service-card p,
+.portfolio-card__text {
+  max-width: 65ch;
+  font-size: clamp(0.98rem, 0.9vw, 1.06rem);
+  line-height: 1.65;
+}
+
+.service-card h3,
+.portfolio-card h3 {
+  font-size: clamp(1.16rem, 1.2vw, 1.38rem);
+  line-height: 1.24;
+}
+
+.reveal-card,
+.service-card,
+.portfolio-card,
+.problem-card,
+.problems-panel,
+.contact-panel {
+  border-radius: var(--pro-radius-card);
+  box-shadow: var(--pro-shadow-card);
+}
+
+.reveal-card,
+.service-card,
+.portfolio-card,
+.problem-card {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.clickable-card {
+  cursor: pointer;
+  color: inherit;
+  outline: none;
+  text-decoration: none;
+}
+
+.clickable-card:focus-visible {
+  border-color: color-mix(in srgb, var(--accent) 52%, var(--border));
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent),
+    var(--pro-shadow-hover);
+}
+
+.reveal-card:hover,
+.service-card:hover,
+.portfolio-card:hover,
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pro-shadow-hover);
+}
+
+
+.contact-form button[type="submit"] {
+  min-height: 2.85rem;
+  border-radius: var(--pro-radius-control);
+}
+
+.service-card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  align-items: start;
+  gap: clamp(0.9rem, 1.5vw, 1.25rem);
+}
+
+.service-card {
+  min-height: auto;
+  height: max-content;
+  padding: clamp(1.15rem, 1.8vw, 1.55rem);
+}
+
+.service-card__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.service-card__icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.95rem;
+}
+
+.service-card__icon svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  stroke-width: 2.15;
+}
+
+.portfolio-card {
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.portfolio-card__preview {
+  min-height: clamp(12.5rem, 15vw, 16rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.portfolio-card__browser-bar {
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+}
+
+.portfolio-card__browser-bar::after {
+  content: "portfolio.example.com/projekt";
+  margin-left: 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.28rem 0.65rem;
+  color: rgba(226, 232, 240, 0.72);
+  font-size: 0.72rem;
+  font-weight: 750;
+}
+
+.contact-section {
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.58fr) minmax(20rem, 0.82fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: start;
+  padding: var(--pro-section-y)
+    max(
+      var(--pro-section-x),
+      calc((100vw - 87.5rem) / 2 + var(--pro-section-x))
+    );
+}
+
+.contact-panel {
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+
+.field {
+  border-radius: var(--pro-radius-control);
+}
+
+
+/* Trust and outcome sections. */
+
+
+/* Use empty right-hand space on desktop by pairing intros with their grids. */
+
+@media (min-width: 1180px) {
+  #kompetenzen,
+  .portfolio-section,
+  #preise {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.34fr) minmax(0, 1fr);
+    gap: clamp(2rem, 3vw, 3.25rem);
+    align-items: start;
+  }
+
+  #kompetenzen > .max-w-3xl,
+  .portfolio-section__intro,
+  #preise > .max-w-3xl {
+    grid-column: 1;
+    width: 100%;
+    max-width: 24rem;
+    align-self: start;
+  }
+
+  #kompetenzen > .service-card-grid {
+    grid-column: 2;
+    width: 100%;
+    margin-top: 0;
+  }
+
+  #kompetenzen > .section-cta-strip,
+  .portfolio-section > .section-cta-strip,
+  #preise > .section-cta-strip {
+    grid-column: 2;
+    width: min(100%, 54rem);
+    margin-top: clamp(1rem, 1.8vw, 1.35rem);
+  }
+
+  #kompetenzen > .service-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1500px) {
+  #kompetenzen,
+  .portfolio-section,
+  #preise {
+    grid-template-columns: minmax(20rem, 0.3fr) minmax(0, 1fr);
+  }
+
+  #kompetenzen > .service-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+    transition-duration: 0.001ms;
+  }
+}
+
+/* Tablet and desktop composition. */
+
+@media (min-width: 768px) and (max-width: 1179px) {
+  :root {
+    --pro-section-x: clamp(1.5rem, 4vw, 2.5rem);
+    --pro-section-y: clamp(3.5rem, 6vw, 5rem);
+  }
+
+
+  .problems-panel {
+    padding: clamp(1.35rem, 3vw, 2rem);
+  }
+
+
+  .problems-grid,
+  .service-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1rem, 2.4vw, 1.4rem);
+  }
+
+
+  #profil > div,
+  .contact-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .portfolio-card__preview {
+    min-height: clamp(13rem, 20vw, 16rem);
+  }
+
+  .contact-panel {
+    max-width: 48rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  :root {
+    --pro-section-x: clamp(1.5rem, 2.4vw, 2.25rem);
+    --pro-section-y: clamp(4rem, 5.5vw, 5.75rem);
+  }
+
+  .problems-panel {
+    gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  }
+
+  .service-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  #profil > div,
+  .contact-section {
+    grid-template-columns: minmax(0, 0.48fr) minmax(0, 0.72fr);
+    gap: clamp(2rem, 3vw, 3.5rem);
+  }
+
+  .contact-panel {
+    max-width: none;
+  }
+
+  .portfolio-card__preview {
+    min-height: clamp(12.5rem, 13vw, 15.5rem);
+  }
+}
+
+@media (min-width: 1500px) {
+  :root {
+    --pro-max: min(100%, 92rem);
+    --pro-section-x: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --pro-section-y: clamp(2.75rem, 10vw, 4rem);
+    --pro-section-x: clamp(0.9rem, 4vw, 1.15rem);
+  }
+
+  section h2 {
+    max-width: 100%;
+    font-size: clamp(1.85rem, 8vw, 2.55rem);
+  }
+
+  .portfolio-card__preview {
+    min-height: 12rem;
+  }
+
+  .contact-section {
+    padding-right: var(--pro-section-x);
+    padding-left: var(--pro-section-x);
+  }
+}
+
+/* Readability rule from latest feedback: no light text on dark section surfaces. */
+
+
+.contact-section {
+  background:
+    radial-gradient(
+      circle at 10% 8%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 24rem
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface-solid) 92%, var(--page)),
+      var(--page)
+    );
+  color: var(--text);
+}
+
+
+.contact-section h2,
+.contact-section h3,
+.contact-section p,
+.contact-section .text-stone-700,
+.contact-section p:first-child {
+  color: var(--text);
+}
+
+
+.contact-section p,
+.contact-section .text-stone-700 {
+  color: var(--muted);
+}
+
+
+.contact-panel {
+  border-color: var(--border);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--surface-solid) 96%, transparent),
+    color-mix(in srgb, var(--surface-muted) 86%, transparent)
+  );
+  color: var(--text);
+}
+
+.portfolio-card__preview {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface-muted) 92%, var(--surface-solid)),
+    color-mix(in srgb, var(--accent) 12%, var(--surface-solid))
+  );
+  color: var(--text);
+}
+
+.portfolio-card__browser-bar {
+  background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+}
+
+.portfolio-card__browser-bar::after,
+.portfolio-card__mockup,
+.portfolio-card__mockup strong,
+.portfolio-card__mockup span,
+.portfolio-card__mockup em {
+  color: var(--text);
+}
+
+.portfolio-card__mockup {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface-solid) 84%, transparent);
+  box-shadow: var(--pro-shadow-card);
+}
+
+
+@media (max-width: 767px) {
+  main > section,
+  .problems-panel,
+  .problems-grid {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    flex: none;
+  }
+
+  .js-motion-ready main [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+@media (min-width: 1180px) {
+  .problems-panel {
+    grid-template-columns: minmax(20rem, 0.45fr) minmax(0, 1fr);
+  }
+
+  .problems-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.portfolio-card__situation {
+  display: grid;
+  gap: 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-muted);
+  padding: 0.95rem;
+}
+
+.portfolio-card__situation > span {
+  color: var(--accent-strong);
+  font-size: 0.76rem;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.portfolio-card__situation > p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.96rem;
+  font-weight: 680;
+  line-height: 1.55;
+}
+
+/* Final hero refinement: complete content without unnecessary viewport height. */
+
+.portfolio-section {
+  width: 100%;
+  max-width: none;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+/* Contrast guard: keep text colors aligned with the active page surface. */
+
+html {
+  color-scheme: light;
+}
+
+html body,
+html .site-shell {
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(13, 148, 136, 0.1),
+      transparent 20rem
+    ),
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(3, 105, 161, 0.08),
+      transparent 20rem
+    ),
+    linear-gradient(180deg, #f0fdfa 0, #f7f6f2 24rem, #f8fafc 100%);
+  color: #0f172a;
+}
+
+html
+  .site-shell
+  :where(
+    .section-cta-strip__button,
+    .portfolio-contact-button
+  ) {
+  color: #ffffff;
+}
+
+
+/* Final problems grid: remove visible framing in this grid area. */
+
+.site-shell--home .home-main#top .problems-grid,
+.site-shell .home-main#top .problems-grid {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell--home .home-main#top .problems-panel,
+.site-shell .home-main#top .problems-panel {
+  border: 0;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+.site-shell--home .home-main#top .problems-panel::before,
+.site-shell--home .home-main#top .problems-panel::after,
+.site-shell .home-main#top .problems-panel::before,
+.site-shell .home-main#top .problems-panel::after {
+  content: none !important;
+  background: none !important;
+}
+
+.site-shell--home .home-main#top .problems-grid > .problem-card,
+.site-shell .home-main#top .problems-grid > .problem-card {
+  border: 0;
+  border-top: 1px solid rgba(15, 118, 110, 0.2);
+  border-radius: 0;
+  background: transparent;
+  padding-inline: 0;
+  box-shadow: none;
+  transition: color 180ms ease;
+}
+
+.site-shell--home .home-main#top .problems-grid > .problem-card:hover,
+.site-shell .home-main#top .problems-grid > .problem-card:hover,
+.site-shell--home .home-main#top .problems-grid > .problem-card:focus-within,
+.site-shell .home-main#top .problems-grid > .problem-card:focus-within {
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+
+@media (max-width: 767px) {
+  .site-shell .home-main :where(.mt-3.font-display.text-3xl.leading-tight) {
+    max-width: min(100%, 18ch);
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+}
+
+/* Final header logo alignment. */
+
+.site-shell .home-main .hero-stage__tagline,
+.hero-stage__tagline {
+  margin-top: clamp(1.55rem, 2.4vw, 2.35rem);
+}
+
+@media (max-width: 767px) {
+  .site-shell .home-main .hero-stage__tagline,
+  .hero-stage__tagline {
+    margin-top: 1.15rem;
+  }
+}
+
+/* Final mobile menu layout: readable links in a compact panel. */
+
+.site-shell .home-main .site-info-panel {
+  border: 0;
+  color: #0f172a;
+  box-shadow: none;
+}
+
+.site-shell .home-main .site-info-panel :where(h2, h3, .text-stone-950) {
+  color: #0f172a;
+}
+
+.site-shell .home-main .site-info-panel :where(p, .text-stone-700) {
+  color: #334155;
+}
+
+.site-shell .home-main .site-info-panel .eyebrow {
+  color: #0f766e;
+}
+
+.site-shell .home-main .site-info-panel__card {
+  border: 0;
+  color: #0f172a;
+  box-shadow:
+    -0.55rem 0 1.15rem rgba(15, 118, 110, 0.1),
+    0.55rem 0 1.15rem rgba(15, 118, 110, 0.1),
+    inset 0.45rem 0 0.75rem rgba(255, 255, 255, 0.86),
+    inset -0.45rem 0 0.75rem rgba(15, 23, 42, 0.06);
+}
+
+.site-shell .home-main .service-overview-grid > .service-card {
+  border: 0;
+  box-shadow:
+    -0.65rem 0 1.3rem rgba(15, 118, 110, 0.1),
+    0.65rem 0 1.3rem rgba(14, 165, 233, 0.09),
+    inset 0.5rem 0 0.85rem rgba(255, 255, 255, 0.86),
+    inset -0.5rem 0 0.85rem rgba(15, 23, 42, 0.06);
+}
+
+.site-shell .home-main .portfolio-card__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell .home-main .portfolio-card__proof-title {
+  flex-basis: 100%;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: #0f766e;
+  font-size: 0.76rem;
+  font-weight: 850;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-shell .home-main .portfolio-card__proof-title::before {
+  display: none;
+}
+
+.site-shell .home-main .portfolio-card__proof > span {
+  display: inline;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 650;
+  line-height: 1.45;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.site-shell .home-main .portfolio-card__proof > span::before {
+  display: none;
+}
+
+.site-shell .home-main .portfolio-card__proof > span:not(:last-child)::after {
+  color: #94a3b8;
+  content: " /";
+}
+
+/* Final home references layout: prevent compact portfolio cards from drifting right. */
+
+.site-shell--home .home-main#top #referenzen.portfolio-section {
+  width: 100%;
+  max-width: 100%;
+  margin-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+@media (min-width: 40rem) {
+  .site-shell--home .home-main#top {
+    padding-bottom: 4rem;
+  }
+}
+
+.site-shell--home
+  .home-main#top
+  #referenzen.portfolio-section
+  > .portfolio-section__intro {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  width: 100%;
+  max-width: 76rem;
+}
+
+.site-shell--home .home-main#top #referenzen .portfolio-card__thumbnail,
+.site-shell--home .home-main#top #referenzen .portfolio-card__thumbnail img,
+.site-shell--home .home-main#top #referenzen .portfolio-card__text {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.site-shell--home .home-main#top #referenzen .portfolio-card__thumbnail {
+  overflow: hidden;
+}
+
+.site-shell--home .home-main#top #referenzen .portfolio-card__thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+.site-shell--home
+  .home-main#top
+  #referenzen
+  .portfolio-carousel__slide
+  .portfolio-card__thumbnail {
+  aspect-ratio: 16 / 11.6;
+  background: linear-gradient(180deg, #f8fafc, #e2e8f0);
+}
+
+.site-shell--home
+  .home-main#top
+  #referenzen
+  .portfolio-carousel__slide
+  .portfolio-card__thumbnail
+  img {
+  object-fit: contain;
+  object-position: center center;
+}
+
+.site-shell--home .home-main#top #referenzen .portfolio-card__text {
+  overflow-wrap: anywhere;
+}
+
+.site-shell--home .home-main#top #referenzen .portfolio-card h3 {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+
+/* Final references features: plain list text, not tag buttons. */
+
+
+.portfolio-project-page .portfolio-card__features,
+.site-shell .home-main .portfolio-project-page .portfolio-card__features {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+
+.portfolio-project-page .portfolio-card__features .portfolio-card__feature-list,
+.site-shell
+  .home-main
+  .portfolio-project-page
+  .portfolio-card__features
+  .portfolio-card__feature-list {
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  grid-template-columns: minmax(0, 1fr);
+  box-shadow: none;
+}
+
+
+.portfolio-project-page
+  .portfolio-card__features
+  .portfolio-card__feature-list
+  > li,
+.site-shell
+  .home-main
+  .portfolio-project-page
+  .portfolio-card__features
+  .portfolio-card__feature-list
+  > li {
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0.08rem 0;
+  box-shadow: none;
+}
+
+
+.portfolio-project-page
+  .portfolio-card__features
+  .portfolio-card__feature-list
+  > li
+  > span:not(.portfolio-card__feature-list-icon-wrap),
+.site-shell
+  .home-main
+  .portfolio-project-page
+  .portfolio-card__features
+  .portfolio-card__feature-list
+  > li
+  > span:not(.portfolio-card__feature-list-icon-wrap) {
+  min-height: 0;
+  justify-content: flex-start;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+
+  .portfolio-project-page
+    .portfolio-card__features
+    .portfolio-card__feature-list,
+  .site-shell
+    .home-main
+    .portfolio-project-page
+    .portfolio-card__features
+    .portfolio-card__feature-list {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: 0.36rem 0.95rem;
+  }
+}
+
+
+/* Final footer separation: use shadow instead of a hard top border. */
+
+.site-footer,
+.site-shell .site-footer {
+  position: relative;
+  border-top: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow:
+    inset 0 1.2rem 2.2rem rgba(255, 255, 255, 0.86),
+    inset 0 -1.35rem 2.4rem rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+}
+
+.site-footer::before,
+.site-shell .site-footer::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(2.8rem, 7vw, 5.5rem);
+  background:
+    radial-gradient(
+      ellipse at 50% 0%,
+      rgba(255, 255, 255, 0.72),
+      rgba(255, 255, 255, 0.22) 38%,
+      transparent 76%
+    ),
+    linear-gradient(180deg, rgba(20, 184, 166, 0.08), transparent);
+  pointer-events: none;
+}
+
+/* Final services wide layout: keep intro safely above the service cards. */
+
+@media (min-width: 64rem) {
+  .site-shell--home .home-main#top > #kompetenzen,
+  .site-shell .home-main#top > #kompetenzen {
+    display: block;
+  }
+
+  .site-shell--home .home-main#top #kompetenzen > .max-w-3xl,
+  .site-shell .home-main#top #kompetenzen > .max-w-3xl {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0;
+    text-align: left;
+  }
+
+  .site-shell--home .home-main#top #kompetenzen > .max-w-3xl h2,
+  .site-shell .home-main#top #kompetenzen > .max-w-3xl h2,
+  .site-shell--home .home-main#top #kompetenzen > .max-w-3xl p,
+  .site-shell .home-main#top #kompetenzen > .max-w-3xl p {
+    max-width: 100%;
+    margin-inline: 0;
+    text-align: left;
+  }
+
+  .site-shell--home .home-main#top #kompetenzen > .service-card-grid,
+  .site-shell .home-main#top #kompetenzen > .service-card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+    margin-top: 3rem;
+    align-items: stretch;
+  }
+
+  .site-shell--home
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card,
+  .site-shell .home-main#top #kompetenzen > .service-card-grid > .service-card {
+    width: 100%;
+    min-width: 0;
+    min-height: clamp(14rem, 18vw, 18rem);
+    align-self: stretch;
+  }
+}
+
+
+/* Final hero trust strip: remove frame and filled panel. */
+
+/* Final hero trust badges: plain inline facts, not buttons. */
+
+/* Final section headings: text only, never badge/button-like. */
+
+.site-shell--home .home-main#top h2.mt-3.font-display.text-3xl.leading-tight,
+.site-shell .home-main#top h2.mt-3.font-display.text-3xl.leading-tight {
+  display: block;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  cursor: default;
+}
+
+/* Final wide heading rhythm: allow broad desktop headings without forced overflow. */
+
+@media (min-width: 64rem) {
+  .site-shell--home .home-main#top h2.mt-3.font-display.text-3xl.leading-tight,
+  .site-shell .home-main#top h2.mt-3.font-display.text-3xl.leading-tight {
+    width: 100%;
+    max-width: min(100%, 36ch);
+    font-size: clamp(2.2rem, 2.35vw, 3rem);
+    line-height: 1.06;
+    white-space: normal;
+    text-wrap: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .site-shell--home
+    .home-main#top
+    :where(
+      .max-w-3xl,
+      .problems-panel__copy,
+      .portfolio-section__intro
+    )
+    h2.mt-3.font-display.text-3xl.leading-tight,
+  .site-shell
+    .home-main#top
+    :where(
+      .max-w-3xl,
+      .problems-panel__copy,
+      .portfolio-section__intro
+    )
+    h2.mt-3.font-display.text-3xl.leading-tight {
+    width: 100%;
+    max-width: min(100%, 36ch);
+    line-height: 1.14;
+    padding-bottom: 0.08em;
+    overflow: visible;
+  }
+
+  .site-shell--home .home-main#top > section > .max-w-3xl,
+  .site-shell .home-main#top > section > .max-w-3xl,
+  .site-shell--home .home-main#top .portfolio-section__intro,
+  .site-shell .home-main#top .portfolio-section__intro {
+    width: 100%;
+    max-width: min(100%, 72rem);
+    overflow: hidden;
+  }
+
+  .site-shell--home .home-main#top #kompetenzen > .max-w-3xl,
+  .site-shell .home-main#top #kompetenzen > .max-w-3xl {
+    overflow: visible;
+  }
+
+  .site-shell--home .home-main#top .problems-panel,
+  .site-shell .home-main#top .problems-panel {
+    grid-template-columns: minmax(32rem, 0.62fr) minmax(0, 1fr);
+  }
+
+  .site-shell--home .home-main#top #kompetenzen > .max-w-3xl,
+  .site-shell .home-main#top #kompetenzen > .max-w-3xl {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .site-shell--home .home-main#top #kompetenzen > .max-w-3xl h2,
+  .site-shell .home-main#top #kompetenzen > .max-w-3xl h2 {
+    width: 100%;
+    max-width: none;
+  }
+
+  .site-shell--home
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(1),
+  .site-shell
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(1) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .site-shell--home
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(2),
+  .site-shell
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(2) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .site-shell--home
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(3),
+  .site-shell
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(3) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .site-shell--home
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(4),
+  .site-shell
+    .home-main#top
+    #kompetenzen
+    > .service-card-grid
+    > .service-card:nth-child(4) {
+    grid-column: auto;
+    grid-row: auto;
+  }
+}

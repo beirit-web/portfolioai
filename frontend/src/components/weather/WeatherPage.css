@@ -51,13 +51,6 @@
     var(--weather-page-canvas);
 }
 
-.botanic-weather .weather-page-shell {
-  width: min(calc(100vw - clamp(1.25rem, 3vw, 4rem)), 104rem);
-  max-width: 104rem;
-  padding-block: clamp(1rem, 2vw, 2.4rem) clamp(2rem, 4vw, 4rem);
-  padding-inline: 0;
-}
-
 .botanic-weather .weather-page-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -771,10 +764,6 @@
 }
 
 @media (max-width: 48rem) {
-  .botanic-weather .weather-page-shell {
-    width: min(100%, calc(100vw - 0.75rem));
-    padding-block: 5.25rem 2rem;
-  }
 
   .botanic-weather .weather-widget--page .weather-current-header,
   .botanic-weather .weather-widget .weather-current-temperature,

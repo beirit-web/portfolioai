@@ -12,33 +12,21 @@
     .site-nav-link,
     .site-mobile-menu-panel__link,
     .site-nav-toggle,
-    .site-nav-toggle__text,
-    .site-header-mobile-login,
-    .site-header-cta
-  ),
+    .site-nav-toggle__text),
+.site-shell
+  :where(
+    .site-nav-link,
+    .site-mobile-menu-panel__link):visited,
 .site-shell
   :where(
     .site-nav-link,
     .site-mobile-menu-panel__link,
-    .site-header-mobile-login,
-    .site-header-cta
-  ):visited,
+    .site-nav-toggle):hover,
 .site-shell
   :where(
     .site-nav-link,
     .site-mobile-menu-panel__link,
-    .site-nav-toggle,
-    .site-header-mobile-login,
-    .site-header-cta
-  ):hover,
-.site-shell
-  :where(
-    .site-nav-link,
-    .site-mobile-menu-panel__link,
-    .site-nav-toggle,
-    .site-header-mobile-login,
-    .site-header-cta
-  ):focus-visible,
+    .site-nav-toggle):focus-visible,
 .site-shell :where(.site-nav-link, .site-mobile-menu-panel__link).is-active {
   color: var(--beirit-logo-ink);
 }
@@ -63,30 +51,8 @@
   background: rgba(64, 185, 236, 0.14);
 }
 
-.site-shell .site-header-cta--primary,
-.site-shell .site-header-cta--secondary,
-.site-shell .site-header-mobile-login {
-  border-color: rgba(2, 102, 235, 0.24);
-  background: linear-gradient(135deg, #f8fcff 0%, #dff5ff 100%);
-  color: var(--beirit-logo-ink);
-}
-
-.site-shell .site-header-cta--primary:hover,
-.site-shell .site-header-cta--primary:focus-visible,
-.site-shell .site-header-cta--secondary:hover,
-.site-shell .site-header-cta--secondary:focus-visible,
-.site-shell .site-header-mobile-login:hover,
-.site-shell .site-header-mobile-login:focus-visible {
-  border-color: rgba(6, 155, 251, 0.48);
-  background: linear-gradient(135deg, #dff5ff 0%, #a5e3fa 100%);
-  color: var(--beirit-logo-ink);
-  box-shadow: 0 0.75rem 1.5rem rgba(2, 56, 147, 0.16);
-}
-
 .site-shell .site-header-nav--optimized .site-nav-link:focus-visible,
-.site-shell .site-nav-toggle:focus-visible,
-.site-shell .site-header-mobile-login:focus-visible,
-.site-shell .site-header-cta:focus-visible {
+.site-shell .site-nav-toggle:focus-visible {
   outline-color: rgba(6, 155, 251, 0.58);
   box-shadow: 0 0 0 0.2rem rgba(64, 185, 236, 0.24);
 }
@@ -468,13 +434,6 @@
 .site-header-nav--optimized .site-nav-link:focus-visible {
   border-radius: 0.25rem;
   box-shadow: 0 0 0 0.18rem rgba(14, 165, 233, 0.28);
-}
-
-.site-header-nav--optimized .site-header-cta {
-  min-height: 2.75rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
 }
 
 @media (min-width: 2400px) {
@@ -996,26 +955,17 @@
   :where(
     .site-nav-link,
     .site-nav-toggle,
-    .site-nav-toggle__text,
-    .site-header-mobile-login,
-    .site-header-cta
-  ),
+    .site-nav-toggle__text),
 .site-header
-  :where(.site-nav-link, .site-header-mobile-login, .site-header-cta):visited,
+  :where(.site-nav-link):visited,
 .site-header
   :where(
     .site-nav-link,
-    .site-nav-toggle,
-    .site-header-mobile-login,
-    .site-header-cta
-  ):hover,
+    .site-nav-toggle):hover,
 .site-header
   :where(
     .site-nav-link,
-    .site-nav-toggle,
-    .site-header-mobile-login,
-    .site-header-cta
-  ):focus-visible,
+    .site-nav-toggle):focus-visible,
 .site-header .site-nav-link.is-active,
 .site-mobile-menu-panel__link,
 .site-mobile-menu-panel__link:visited,
@@ -1045,26 +995,6 @@
   background: rgba(64, 185, 236, 0.14) !important;
 }
 
-.site-header .site-header-cta--primary,
-.site-header .site-header-cta--secondary,
-.site-header .site-header-mobile-login {
-  border-color: rgba(2, 102, 235, 0.24) !important;
-  background: linear-gradient(135deg, #f8fcff 0%, #dff5ff 100%) !important;
-  color: var(--beirit-logo-ink) !important;
-}
-
-.site-header .site-header-cta--primary:hover,
-.site-header .site-header-cta--primary:focus-visible,
-.site-header .site-header-cta--secondary:hover,
-.site-header .site-header-cta--secondary:focus-visible,
-.site-header .site-header-mobile-login:hover,
-.site-header .site-header-mobile-login:focus-visible {
-  border-color: rgba(6, 155, 251, 0.48) !important;
-  background: linear-gradient(135deg, #dff5ff 0%, #a5e3fa 100%) !important;
-  color: var(--beirit-logo-ink) !important;
-  box-shadow: 0 0.75rem 1.5rem rgba(2, 56, 147, 0.16) !important;
-}
-
 /* Reserve a clear lane for the floating scroll button beside the footer links. */
 .site-shell .site-footer .site-footer__links {
   min-width: 0;
@@ -1072,9 +1002,7 @@
 }
 
 .site-header .site-nav-link:focus-visible,
-.site-header .site-nav-toggle:focus-visible,
-.site-header .site-header-mobile-login:focus-visible,
-.site-header .site-header-cta:focus-visible {
+.site-header .site-nav-toggle:focus-visible {
   outline-color: rgba(6, 155, 251, 0.58) !important;
   box-shadow: 0 0 0 0.2rem rgba(64, 185, 236, 0.24) !important;
 }

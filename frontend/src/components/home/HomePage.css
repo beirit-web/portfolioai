@@ -140,7 +140,6 @@
     .home-main#top
     :where(
       .problems-panel__copy,
-      .benefits-section__header,
       .portfolio-section__intro
     ) {
     width: 100%;
@@ -969,10 +968,7 @@
     :where(
       .problems-panel__copy h2,
       .home-services-heading__title,
-      .benefits-section__header h2,
       .portfolio-section__intro h2,
-      .testimonials-section > h2,
-      .faq-section__title,
       .technology-proof-section h2
     ) {
     font-size: clamp(2.65rem, 3.2vw, 3.35rem);
@@ -982,16 +978,14 @@
 
   .problems-panel__copy,
   .portfolio-section__intro,
-  .home-services-heading,
-  .benefits-section__header {
+  .home-services-heading {
     width: min(100%, 64rem);
     max-width: 64rem;
   }
 
   .problems-panel__copy h2,
   .portfolio-section__intro h2,
-  .home-services-heading__title,
-  .benefits-section__header h2 {
+  .home-services-heading__title {
     max-width: min(100%, 32ch);
   }
 
@@ -1289,22 +1283,19 @@
     max-width: 58rem;
   }
 
-  .portfolio-section__intro,
-  .benefits-section__header {
+  .portfolio-section__intro {
     width: min(100%, 72rem);
     max-width: 72rem;
   }
 
-  .home-main#top .portfolio-section > .portfolio-section__intro.max-w-3xl,
-  .home-main#top .benefits-section__header.max-w-3xl {
+  .home-main#top .portfolio-section > .portfolio-section__intro.max-w-3xl {
     width: min(100%, 72rem);
     max-width: 72rem;
     margin-right: 0;
     margin-left: 0;
   }
 
-  .portfolio-section__intro h2,
-  .benefits-section__header h2 {
+  .portfolio-section__intro h2 {
     max-width: min(100%, 36ch);
   }
 
@@ -2115,15 +2106,14 @@
 }
 
 /* Beirit Web logo palette for text-bearing controls. */
-.site-shell--home .home-main :where(.hero-stage__cta, .portfolio-contact-button, .project-overview-card__secondary-button, .faq-question, .section-cta-strip__button, .submit-button, .portfolio-card__action),
-.site-shell--home .home-main :where(.hero-stage__cta, .portfolio-contact-button, .project-overview-card__secondary-button, .section-cta-strip__button, .portfolio-card__action):visited,
-.site-shell--home .home-main :where(.hero-stage__cta, .portfolio-contact-button, .project-overview-card__secondary-button, .faq-question, .section-cta-strip__button, .submit-button, .portfolio-card__action):hover,
-.site-shell--home .home-main :where(.hero-stage__cta, .portfolio-contact-button, .project-overview-card__secondary-button, .faq-question, .section-cta-strip__button, .submit-button, .portfolio-card__action):focus-visible {
+.site-shell--home .home-main :where( .portfolio-contact-button, .project-overview-card__secondary-button, .section-cta-strip__button, .portfolio-card__action),
+.site-shell--home .home-main :where( .portfolio-contact-button, .project-overview-card__secondary-button, .section-cta-strip__button, .portfolio-card__action):visited,
+.site-shell--home .home-main :where( .portfolio-contact-button, .project-overview-card__secondary-button, .section-cta-strip__button, .portfolio-card__action):hover,
+.site-shell--home .home-main :where( .portfolio-contact-button, .project-overview-card__secondary-button, .section-cta-strip__button, .portfolio-card__action):focus-visible {
   color: #042354 !important;
 }
 
 .site-shell--home .home-main .portfolio-contact-button,
-.site-shell--home .home-main .submit-button,
 .site-shell--home .home-main#top a.portfolio-contact-button.portfolio-contact-button--projects {
   border-color: #40b9ec !important;
   background: linear-gradient(135deg, #bae6fd 0%, #7dd3fc 52%, #40b9ec 100%) !important;
@@ -2131,9 +2121,7 @@
 }
 
 .site-shell--home .home-main .portfolio-contact-button:hover,
-.site-shell--home .home-main .portfolio-contact-button:focus-visible,
-.site-shell--home .home-main .submit-button:hover,
-.site-shell--home .home-main .submit-button:focus-visible {
+.site-shell--home .home-main .portfolio-contact-button:focus-visible {
   border-color: #069bfb !important;
   background: linear-gradient(135deg, #dff5ff 0%, #a5e3fa 48%, #69c9f2 100%) !important;
   color: #042354 !important;
