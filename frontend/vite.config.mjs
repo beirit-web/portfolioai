@@ -1,7 +1,7 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { projectsI18nPlugin } from "./src/lib/projectsI18nPlugin.mjs";
-import { aboutI18nPlugin } from "./src/lib/aboutI18nPlugin.mjs";
+import { projectsI18nPlugin } from "./src/lib/projectsI18nPlugin.ts";
+import { aboutI18nPlugin } from "./src/lib/aboutI18nPlugin.ts";
 import { djangoAccountProxy } from "./vite.django-proxy.mjs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -27,14 +27,14 @@ export default defineConfig(({ command }) => ({
     chunkSizeWarningLimit: 650,
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, "src/main.jsx"),
-        home: path.resolve(__dirname, "src/home.js"),
+        main: path.resolve(__dirname, "src/main.tsx"),
+        home: path.resolve(__dirname, "src/home.ts"),
         "home-rendering": path.resolve(__dirname, "src/home-rendering.css"),
-        about: path.resolve(__dirname, "src/about.jsx"),
-        projects: path.resolve(__dirname, "src/projects.js"),
-        "project-detail": path.resolve(__dirname, "src/project-detail.js"),
-        "project-detail-app": path.resolve(__dirname, "src/project-detail.jsx"),
-        "projects-app": path.resolve(__dirname, "src/projects.jsx"),
+        about: path.resolve(__dirname, "src/about.tsx"),
+        projects: path.resolve(__dirname, "src/projects.ts"),
+        "project-detail": path.resolve(__dirname, "src/project-detail.ts"),
+        "project-detail-app": path.resolve(__dirname, "src/project-detail.tsx"),
+        "projects-app": path.resolve(__dirname, "src/projects.tsx"),
         "site": path.resolve(__dirname, "src/site.css"),
         "about-shell": path.resolve(__dirname, "src/about-shell.css"),
         "mobile-pages": path.resolve(__dirname, "src/mobile-pages.css"),

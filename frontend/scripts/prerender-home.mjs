@@ -18,12 +18,12 @@ try {
       contents: `
         import React from "react";
         import { renderToString } from "preact-render-to-string";
-        import { HomeMain } from "./src/App.jsx";
-        import { SiteHeader, PageFooter } from "./src/components/shared/PageShell.jsx";
+        import { HomeMain } from "./src/App.tsx";
+        import { SiteHeader, PageFooter } from "./src/components/shared/PageShell.tsx";
         import de from "./src/i18n/locales/de.json";
         import ru from "./src/i18n/locales/ru.json";
         import uk from "./src/i18n/locales/uk.json";
-        import { createTranslationStore } from "./src/i18n/runtime.js";
+        import { createTranslationStore } from "./src/i18n/runtime.ts";
         const { createTranslator } = createTranslationStore({ de, ru, uk });
         export default Object.fromEntries(["de", "ru", "uk"].map(language => [
           language, renderToString(React.createElement(HomeMain, { t: createTranslator(language), language })),

@@ -54,7 +54,7 @@ kombinieren; jede Gruppe läuft dabei einmal in der angegebenen Reihenfolge.
 | Gruppe | Umfang |
 | --- | --- |
 | `data` | Tests des Prüflaufs, der Testserverhelfer und des Datenprüfers sowie Prüfung der Portfolio-Quelldaten |
-| `frontend` | Übersetzungs-, Skript- und UI-Modultests, alle drei Builds und DeutschLive-TypeScript-Prüfung |
+| `frontend` | TypeScript-Prüfung der drei Oberflächen, Übersetzungs-, Skript- und UI-Modultests sowie alle drei Builds |
 | `backend` | `pip check`, Django-Systemcheck, Migrationsprüfung und Backendtests |
 | `browser` | Allgemeine Browserprüfungen und Wohnungssuche mit Mobil- und Desktopansicht |
 
@@ -183,6 +183,7 @@ npm --prefix frontend run test:housing -- --project=mobile
 | `server/.venv/bin/python` fehlt oder Pakete können nicht geladen werden | Abhängigkeiten gemäß [Installation](../README.md#lokal-starten) einrichten. |
 | Playwright findet Chromium nicht | Chromium mit dem Befehl unter „Voraussetzungen“ installieren. |
 | Oberfläche fehlt oder zeigt einen älteren Stand | Gruppe `frontend` ausführen, anschließend den Browserlauf wiederholen. |
+| `error TS…` | Typfehler an der gemeldeten Stelle beheben; gezielt prüfen mit `npm --prefix frontend run typecheck`. |
 | `permission denied for local sockets` | Browserprüflauf in der Ausführungsumgebung gezielt für lokale Sockets freigeben. |
 | `port is already in use` | Eigenen vorherigen Testserver am gemeldeten Port beenden und erneut prüfen. |
 

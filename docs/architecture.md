@@ -11,9 +11,9 @@ Portfolio-Oberfläche, von DeutschLive und der Wohnungssuche.
 
 | Ordner | Aufgabe |
 | --- | --- |
-| [frontend/](../frontend/) | Portfolio-Oberfläche, gemeinsame Build-Werkzeuge, Node- und Browsertests |
+| [frontend/](../frontend/) | TypeScript-Quellen der Portfolio-Oberfläche, gemeinsame Build-Werkzeuge, Node- und Browsertests |
 | [apps/deutsch-live/](../apps/deutsch-live/) | TypeScript-Oberfläche mit React-API und Preact-Laufzeit für Sprachlernen, Quiz, Notenrechner und Audioplayer |
-| [apps/wohnungssuche/](../apps/wohnungssuche/) | React/Preact-Oberfläche für Angebote, Suchprofile und Suchorte |
+| [apps/wohnungssuche/](../apps/wohnungssuche/) | TypeScript-Oberfläche mit React-API und Preact-Laufzeit für Angebote, Suchprofile und Suchorte |
 | [server/](../server/) | Django-Konfiguration, Datenmodelle, APIs, Templates und statische Dateien |
 | [scripts/](../scripts/) | Zentraler Prüflauf für lokale Entwicklung und CI sowie Daten- und Browserhelfer |
 | [frontend/scripts/](../frontend/scripts/) | Frontend-Prüfungen, Übersetzungskontrolle und Performance-Werkzeuge |

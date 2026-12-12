@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import test from "node:test";
-import { normalizeTechnologyLabel, sortTechnologyLabels, technologyLogos, technologyLogoSrc } from "./technologyLogos.mjs";
+import { normalizeTechnologyLabel, sortTechnologyLabels, technologyLogos, technologyLogoSrc } from "./technologyLogos.ts";
 
 test("technology aliases resolve to the same name and logo", () => {
   for (const [alias, canonical] of [["HTML5", "HTML"], ["CSS3", "CSS"], ["JS", "JavaScript"], ["Node", "Node.js"], ["nodeJS", "Node.js"], ["SCSS", "Sass"], ["TailwindCSS", "Tailwind CSS"], ["iNaturalist", "iNaturalist API"]]) {

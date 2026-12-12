@@ -1,15 +1,13 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import { createProjectsPresentationCatalog, projectsI18nPlugin, selectProjectsTranslations } from "./projectsI18nPlugin.mjs";
-import { languageServicesCaseStudy } from "../components/home/portfolio/languageServicesCaseStudy.mjs";
-import { normalizeApiProject, portfolioProjectPath, portfolioSlugFor, projectPreviewImage, projectTechnologyTags, sortedPortfolioItems } from "../components/home/portfolio/portfolioPresentation.mjs";
-import { technicalGlossary } from "../components/shared/technicalGlossary.mjs";
-import { technologyLogoSrc } from "../components/shared/technologyLogos.mjs";
+import { createProjectsPresentationCatalog, projectsI18nPlugin, selectProjectsTranslations } from "./projectsI18nPlugin.ts";
+import { languageServicesCaseStudy } from "../components/home/portfolio/languageServicesCaseStudy.ts";
+import { normalizeApiProject, portfolioProjectPath, portfolioSlugFor, projectPreviewImage, projectTechnologyTags, sortedPortfolioItems } from "../components/home/portfolio/portfolioPresentation.ts";
+import { technicalGlossary } from "../components/shared/technicalGlossary.ts";
+import { createTranslationStore } from "../i18n/runtime.ts";
+import { technologyLogoSrc } from "../components/shared/technologyLogos.ts";
 import { fileURLToPath } from "node:url";
-
-const runtimeSource = await readFile(new URL("../i18n/runtime.js", import.meta.url), "utf8");
-const { createTranslationStore } = await import(`data:text/javascript;base64,${Buffer.from(runtimeSource).toString("base64")}`);
 
 async function loadLocale(language) {
   return JSON.parse(await readFile(new URL(`../i18n/locales/${language}.json`, import.meta.url), "utf8"));

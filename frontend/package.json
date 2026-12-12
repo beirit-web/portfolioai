@@ -4,10 +4,11 @@
   "private": true,
   "main": "index.js",
   "scripts": {
-    "test": "npm run check:i18n && npm run test:scripts && npm run test:portfolio && npm run test:lib",
+    "test": "npm run typecheck && npm run check:i18n && npm run test:scripts && npm run test:portfolio && npm run test:lib",
+    "typecheck": "tsc -p tsconfig.json && tsc -p ../apps/wohnungssuche/tsconfig.json",
     "test:scripts": "node --test scripts/*.test.mjs",
-    "test:lib": "node --test src/lib/*.test.mjs",
-    "test:portfolio": "node --test src/components/home/portfolio/portfolioPresentation.test.mjs src/components/shared/technologyLogos.test.mjs",
+    "test:lib": "node --import tsx --test src/lib/*.test.mjs",
+    "test:portfolio": "node --import tsx --test src/components/home/portfolio/portfolioPresentation.test.mjs src/components/shared/technologyLogos.test.mjs",
     "check:i18n": "node scripts/check-i18n.cjs",
     "dev": "vite --config vite.config.mjs",
     "build": "npm run build:accounts && vite build --config vite.config.mjs && node scripts/prerender-home.mjs",
@@ -30,6 +31,9 @@
   "devDependencies": {
     "@playwright/test": "^1.62.1",
     "@tailwindcss/postcss": "4.3.3",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@types/three": "^0.184.1",
     "@vitejs/plugin-react": "5.2.0",
     "autoprefixer": "10.6.1",
     "esbuild": "0.28.2",
@@ -39,6 +43,8 @@
     "preact-render-to-string": "6.8.1",
     "react": "^18.3.1",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
     "vite": "7.3.7"
   },
   "dependencies": {

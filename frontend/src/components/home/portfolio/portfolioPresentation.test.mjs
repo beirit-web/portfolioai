@@ -13,7 +13,7 @@ import {
   projectTechnologyTags,
   selectCarouselProjects,
   sortedPortfolioItems,
-} from "./portfolioPresentation.mjs";
+} from "./portfolioPresentation.ts";
 
 const desktop = { src: "/desktop.webp", label: "Desktop" };
 const mobile = { src: "/mobile.webp", label: "Mobile" };
@@ -171,7 +171,7 @@ test("all supported languages provide card labels and existing cover artwork for
 });
 
 test("Vokabelbox is part of the language platform and never a standalone published project", async () => {
-  const { isProjectPublished, portfolioSlugFor } = await import("./portfolioPresentation.mjs");
+  const { isProjectPublished, portfolioSlugFor } = await import("./portfolioPresentation.ts");
   assert.equal(isProjectPublished({ title: "Vokabelbox", slug: "vokabelbox", published: true }), false);
   assert.equal(isProjectPublished({ title: "Vokabelbox", images: [{ src: "/static/images/portfolio-vokabelbox-desktop.webp" }] }), false);
   for (const language of ["de", "ru", "uk"]) {
@@ -184,7 +184,7 @@ test("Vokabelbox is part of the language platform and never a standalone publish
 });
 
 test("weather is integrated into Botanic in every portfolio language", async () => {
-  const { isProjectPublished, portfolioSlugFor } = await import("./portfolioPresentation.mjs");
+  const { isProjectPublished, portfolioSlugFor } = await import("./portfolioPresentation.ts");
   assert.equal(isProjectPublished({ slug: "wetter", published: true }), false);
   assert.equal(isProjectPublished({ title: "Wetter", published: true }), false);
   assert.equal(isProjectPublished({ slug: "enbt-botanic", published: true }), true);
@@ -197,7 +197,7 @@ test("weather is integrated into Botanic in every portfolio language", async () 
 });
 
 test("DeutschLive and its music player belong to the language platform in every language", async () => {
-  const { isProjectPublished, portfolioSlugFor } = await import("./portfolioPresentation.mjs");
+  const { isProjectPublished, portfolioSlugFor } = await import("./portfolioPresentation.ts");
   assert.equal(isProjectPublished({ slug: "musikplayer", published: true }), false);
   assert.equal(isProjectPublished({ slug: "deutschlive", published: true }), false);
   for (const language of ["de", "ru", "uk"]) {

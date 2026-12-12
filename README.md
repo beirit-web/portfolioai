@@ -27,7 +27,7 @@ den zugehörigen Demo-Screenshot.
 | :-----------------------: | :-------------------: | :-----------------: |
 |   [![Sprachen][c1]][s1]   |   [![Shop][c2]][s2]   | [![Wohnen][c3]][s3] |
 |      Lernen und Quiz      | Katalog und Warenkorb | Angebote und Filter |
-| React, TypeScript, Django |  Django, JavaScript   |   Preact, Django    |
+| React, TypeScript, Django |  Django, JavaScript   | TypeScript, Preact, Django |
 |      [Quellcode][q1]      |    [Quellcode][q2]    |   [Quellcode][q3]   |
 
 |  Botanic mit Wetter   |    Vertragsgenerator    |     Notenrechner      |

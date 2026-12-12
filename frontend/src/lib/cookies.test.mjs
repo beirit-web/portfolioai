@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { runInNewContext } from "node:vm";
+import { transformSync } from "esbuild";
 
-const source = readFileSync(new URL("./cookies.js", import.meta.url), "utf8");
+const source = transformSync(readFileSync(new URL("./cookies.ts", import.meta.url), "utf8"), { loader: "ts" }).code;
 
 function getCookie(cookie, name = "csrftoken") {
   const readCookie = runInNewContext(`${source.replace(/^export /gm, "")}\ngetCookie`, { document: { cookie } });
