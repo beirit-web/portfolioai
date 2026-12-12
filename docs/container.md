@@ -214,6 +214,16 @@ Adresse wird informiert, die neue Adresse bekommt einen 30 Minuten gültigen
 Einmallink. Erst dessen Bestätigung mit Passwort ändert Login und Wiederherstellung.
 Alle bisherigen Sitzungen und API-Anmeldetokens werden dabei ungültig.
 
+## Kontakt für Sicherheitsmeldungen
+
+`/.well-known/security.txt` nennt die Adresse aus `SECURITY_CONTACT_EMAIL`.
+Ohne diesen Wert antwortet die Seite mit 404. Die Adresse ist öffentlich und wird
+nur über die Runtime-Konfiguration des Hostings gesetzt, nicht im Repository.
+Auch die Sprachdienstleistungs-Website verwendet diese Variable. Ihr Overlay
+beantwortet die Seite selbst, damit nie der Beispielkontakt des älteren Backends
+erscheint. Außerdem leitet es `/register/` zur Startseite um; `/login/` bleibt für
+die Verwaltung erreichbar.
+
 ## Kontaktformular und E-Mail-Weiterleitung
 
 Das Kontaktformular speichert jede gültige Anfrage in der Datenbank und sendet

@@ -60,6 +60,36 @@ class PreparationSiteTests(unittest.TestCase):
         self.assertEqual(self.site.response("/impressum/", query="lang=unknown")[1]["Location"], "/impressum.html")
         self.assertEqual(self.site.response("/termin/")[1]["Location"], "/#launch-title")
 
+    def test_assets_are_cached_and_pages_are_revalidated(self):
+        for path, expected in {
+            "/": "no-cache", "/index.html": "no-cache", "/robots.txt": "no-cache",
+            "/styles.css": "public, max-age=300", "/translations.js": "public, max-age=300",
+            "/portrait.webp": "public, max-age=86400", "/favicon.svg": "public, max-age=86400",
+        }.items():
+            with self.subTest(path=path):
+                headers = self.site.response(path)[1]
+                self.assertEqual(headers["Cache-Control"], expected)
+                self.assertEqual(headers["Cross-Origin-Resource-Policy"], "same-origin")
+
+    def test_registration_is_closed(self):
+        for path in ["/register", "/register/"]:
+            with self.subTest(path=path):
+                status, headers, _ = self.site.response(path)
+                self.assertEqual((status, headers["Location"]), (302, "/"))
+                self.assertEqual(self.site.response(path, "POST")[0], 405)
+        self.assertIsNone(self.site.response("/login/"))
+
+    def test_security_txt_uses_only_the_configured_contact(self):
+        path = "/.well-known/security.txt"
+        with patch.dict("os.environ", {"SECURITY_CONTACT_EMAIL": "security@example.com"}):
+            status, headers, body = self.site.response(path)
+        self.assertEqual((status, headers["Content-Type"]), (200, "text/plain; charset=utf-8"))
+        self.assertIn(b"Contact: mailto:security@example.com\n", body)
+        self.assertIn(b"Canonical: https://languages.example.com" + path.encode(), body)
+        self.assertRegex(body.decode(), r"Expires: \d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ")
+        with patch.dict("os.environ", {"SECURITY_CONTACT_EMAIL": ""}):
+            self.assertEqual(self.site.response(path)[0], 404)
+
     def test_missing_build_files_fail_before_startup(self):
         with TemporaryDirectory() as directory:
             with self.assertRaises(FileNotFoundError):

@@ -17,6 +17,7 @@ app_name = "pages"
 urlpatterns = [
   path("favicon.ico", RedirectView.as_view(url="/static/images/beirit-web-favicon-mini.svg", permanent=True), name="favicon"),
   path("robots.txt", views.robots_txt, name="robots_txt"),
+  path(".well-known/security.txt", views.security_txt, name="security_txt"),
   path("sitemap.xml", views.sitemap_xml, name="sitemap_xml"),
   path("", views.home, name="home"),
   path("demos/sprachdienstleistungen/", language_services_demo, name="language_services_demo"),

@@ -1,9 +1,11 @@
 """Serve an explicit list of public files without exposing the source directory."""
 
+from datetime import datetime, timedelta, timezone
+import os
 from pathlib import Path
 from urllib.parse import parse_qs, urlencode
 
-from .seo import load_translations, render_page
+from .seo import load_translations, render_page, validate_origin
 
 
 FILES = {
@@ -28,9 +30,18 @@ REDIRECTS = {
     "/leistungen/": "/#angebot",
     "/kontakt/": "/#launch-title", "/termin/": "/#launch-title",
     "/buchen/": "/#launch-title", "/spenden/": "/#launch-title",
+    # No customer accounts yet: the old sign-up form must not accept new ones.
+    "/register": "/", "/register/": "/",
 }
+SECURITY_TXT = "/.well-known/security.txt"
+# Names stay the same between releases, so lifetimes are short. Pages are always
+# revalidated; everything else a page needs can be reused on the next visit.
+PAGE_CACHE = "no-cache"
+CODE_CACHE = "public, max-age=300"
+IMAGE_CACHE = "public, max-age=86400"
 SECURITY_HEADERS = {
-    "Cache-Control": "no-store",
+    "Cache-Control": PAGE_CACHE,
+    "Cross-Origin-Resource-Policy": "same-origin",
     "X-Robots-Tag": "noindex, nofollow",
     "X-Content-Type-Options": "nosniff",
     "X-Frame-Options": "DENY",
@@ -40,6 +51,17 @@ SECURITY_HEADERS = {
         "base-uri 'none'; connect-src 'none'; form-action 'none'; frame-ancestors 'none'"
     ),
 }
+
+
+def security_txt(contact, origin):
+    """RFC 9116 contact for security reports, with an expiry renewed per request."""
+    expires = datetime.now(timezone.utc) + timedelta(days=180)
+    return "\n".join([
+        f"Contact: mailto:{contact}",
+        f"Expires: {expires:%Y-%m-%dT%H:%M:%SZ}",
+        "Preferred-Languages: de, ru, uk",
+        f"Canonical: {validate_origin(origin)}{SECURITY_TXT}",
+    ]) + "\n"
 
 
 class PreparationSite:
@@ -54,7 +76,7 @@ class PreparationSite:
 
     def response(self, path, method="GET", query="", origin="https://languages.example.com"):
         filename = "index.html" if path == "/" else path.removeprefix("/")
-        if filename not in FILES and path not in REDIRECTS and path not in {"/robots.txt", "/sitemap.xml"}:
+        if filename not in FILES and path not in REDIRECTS and path not in {"/robots.txt", "/sitemap.xml", SECURITY_TXT}:
             return None
         headers = dict(SECURITY_HEADERS)
         if method not in {"GET", "HEAD"}:
@@ -75,6 +97,13 @@ class PreparationSite:
             rules = ["User-agent: *", "Allow: /$", "Allow: /?", *[f"Allow: /{name}" for name in FILES], "Disallow: /"]
             body = ("\n".join(rules) + "\n").encode()
             headers["Content-Type"] = "text/plain; charset=utf-8"
+        elif path == SECURITY_TXT:
+            contact = os.environ.get("SECURITY_CONTACT_EMAIL", "").strip()
+            headers["Content-Type"] = "text/plain; charset=utf-8"
+            if not contact:
+                # Never fall through to the sample contact of the existing backend.
+                return 404, headers, b"" if method == "HEAD" else b"Not found\n"
+            body = security_txt(contact, origin).encode()
         elif path == "/sitemap.xml":
             # No pages are submitted for indexing while preparation noindex is active.
             body = b'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"/>'
@@ -85,6 +114,9 @@ class PreparationSite:
                 language = language if language in {"de", "ru"} else "de"
                 body = render_page(body.decode(), filename, language, origin, self.translations).encode()
                 headers["Content-Language"] = language
+            else:
+                is_image = FILES[filename].startswith("image/")
+                headers["Cache-Control"] = IMAGE_CACHE if is_image else CODE_CACHE
             headers["Content-Type"] = FILES[filename]
         headers["Content-Length"] = str(len(body))
         return 200, headers, b"" if method == "HEAD" else body

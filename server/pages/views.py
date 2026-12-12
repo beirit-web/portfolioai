@@ -4,7 +4,7 @@ import html
 import json
 import logging
 from pathlib import Path
-from datetime import date, timedelta
+from datetime import date, timedelta, timezone as datetime_timezone
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from django.contrib.auth import authenticate, login, logout
@@ -643,6 +643,23 @@ def robots_txt(_request):
     ]
     if host:
         lines.append(f"Host: {host}")
+    return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
+
+
+@require_GET
+def security_txt(_request):
+    """RFC 9116 contact for security reports; absent until an address is configured."""
+    contact = settings.SECURITY_CONTACT_EMAIL
+    if not contact:
+        raise Http404
+    # Build the timestamp per request so the file never expires while it is served.
+    expires = timezone.now().astimezone(datetime_timezone.utc) + timedelta(days=180)
+    lines = [
+        f"Contact: mailto:{contact}",
+        f"Expires: {expires:%Y-%m-%dT%H:%M:%SZ}",
+        "Preferred-Languages: de, ru, uk",
+        f"Canonical: {build_absolute_site_url(reverse('pages:security_txt'))}",
+    ]
     return HttpResponse("\n".join(lines) + "\n", content_type="text/plain; charset=utf-8")
 
 
