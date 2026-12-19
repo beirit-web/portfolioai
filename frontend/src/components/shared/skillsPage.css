@@ -3,8 +3,8 @@
 
 .site-shell .home-main#top > .service-overview-grid,
 .site-shell .home-main#top > section:has(> .site-info-panel) {
-  width: min(100%, 92rem);
-  max-width: 92rem;
+  width: min(100%, 90rem);
+  max-width: 90rem;
 }
 
 .site-shell .home-main#top > .service-overview-grid {

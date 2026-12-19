@@ -68,7 +68,7 @@
           "text": "Anbieterangaben und offizielle Informationen an einer festen Stelle."
         },
         "legal": {
-          "title": "Nutzungsbedingungen",
+          "title": "Projektbedingungen",
           "text": "Rechtliche Rahmenbedingungen, Datenschutz und wichtige Hinweise gesammelt."
         },
         "account": {
@@ -411,7 +411,7 @@
     "donate_link": "Spenden",
     "imprint_link": "Impressum",
     "privacy_link": "Datenschutz",
-    "legal_link": "Nutzungsbedingungen",
+    "legal_link": "Projektbedingungen",
     "account_link": "Mein Konto",
     "dashboard_link": "Dashboard",
     "deploy_badge": "Update 02.04.2026: Service-Verzeichnis, gezielte Profilauswahl und Kalender-Markierungen für Wochenenden und Feiertage in Niedersachsen aktualisiert.",

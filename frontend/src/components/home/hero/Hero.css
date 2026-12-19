@@ -282,15 +282,15 @@
 
 .hero-stage--portfolio .hero-stage__action--primary,
 .hero-stage--portfolio .hero-stage__action--primary:visited {
-  border-color: #7dd3fc;
-  background: #7dd3fc;
-  color: #042354;
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
   box-shadow: 0 0.6rem 1.8rem rgba(2, 6, 23, 0.28);
 }
 
 .hero-stage--portfolio .hero-stage__action--primary:hover {
-  border-color: #bae6fd;
-  background: #bae6fd;
+  border-color: #115e59;
+  background: #115e59;
 }
 
 .hero-stage--portfolio .hero-stage__action--secondary,

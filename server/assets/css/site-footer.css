@@ -1,6 +1,6 @@
 /* One footer for every portfolio page: used by the Preact pages (header-nav.css)
-   and by the server-rendered legal pages. Sizes are in px because the root font
-   size differs between these pages. */
+   and by the server-rendered legal pages. Sizes are in px so that the footer
+   stays the same on every page. */
 .site-footer.site-footer {
   position: relative;
   box-sizing: border-box;

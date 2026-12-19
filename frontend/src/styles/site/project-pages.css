@@ -352,8 +352,8 @@
 
   .portfolio-project-hero,
   .portfolio-project-page {
-    width: min(100%, 94rem);
-    max-width: 94rem;
+    width: min(100%, 90rem);
+    max-width: 90rem;
   }
 
   .portfolio-project-hero__grid {
@@ -363,15 +363,6 @@
   .portfolio-project-hero__preview.portfolio-card__desktop-preview,
   .portfolio-project-hero__preview.portfolio-card__preview {
     aspect-ratio: 16 / 9;
-  }
-}
-
-@media (min-width: 110rem) {
-
-  .portfolio-project-hero,
-  .portfolio-project-page {
-    width: min(100%, 104rem);
-    max-width: 104rem;
   }
 }
 

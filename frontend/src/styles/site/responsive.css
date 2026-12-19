@@ -358,7 +358,7 @@ section p,
 
 @media (min-width: 1500px) {
   :root {
-    --pro-max: min(100%, 92rem);
+    --pro-max: min(100%, 90rem);
     --pro-section-x: 2rem;
   }
 }
@@ -1073,5 +1073,14 @@ html
     > .service-card:nth-child(4) {
     grid-column: auto;
     grid-row: auto;
+  }
+}
+
+/* On wide screens the page content starts and ends with the header (1440px with 2rem on each side). */
+@media (min-width: 64rem) {
+  .site-shell--page .site-page-main > :where(.page-hero, .project-overview, .service-overview-grid, .mx-auto),
+  .portfolio-project-hero.portfolio-project-hero,
+  .portfolio-project-page.portfolio-project-page {
+    padding-inline: 2rem;
   }
 }

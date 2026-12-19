@@ -117,7 +117,9 @@
   border: 0;
   border-radius: 0;
   background: #f1f5f4;
-  box-shadow: none;
+  /* The grey area reaches both screen edges, so no box is visible. */
+  box-shadow: 0 0 0 100vmax #f1f5f4;
+  clip-path: inset(0 -100vmax);
 }
 
 .site-shell .home-main > .portfolio-project-page::before,

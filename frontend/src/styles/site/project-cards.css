@@ -859,8 +859,8 @@
 
 .project-overview {
   display: grid;
-  width: min(100%, 92rem);
-  max-width: 92rem;
+  width: min(100%, 90rem);
+  max-width: 90rem;
   gap: 1.25rem;
 }
 

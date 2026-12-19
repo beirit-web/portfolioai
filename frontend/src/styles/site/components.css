@@ -1687,9 +1687,7 @@
     padding: 0;
     border: none;
     border-radius: 999px;
-    background:
-      radial-gradient(circle at 30% 23%, rgba(255, 255, 255, 0.96) 0 7%, rgba(186, 230, 253, 0.7) 8%, transparent 25%),
-      radial-gradient(circle at 36% 31%, #38bdf8 0%, #0369a1 34%, #023893 64%, #020617 100%);
+    background: #0f766e;
     color: #f8fafc;
     box-shadow: none;
     isolation: isolate;
@@ -1731,9 +1729,7 @@
 
   .footer-link--scroll-top:hover,
   .footer-link--scroll-top:focus-visible {
-    background:
-      radial-gradient(circle at 28% 21%, #ffffff 0 8%, rgba(224, 242, 254, 0.82) 9%, transparent 27%),
-      radial-gradient(circle at 36% 31%, #7dd3fc 0%, #0284c7 34%, #023893 66%, #020617 100%);
+    background: #115e59;
     color: #ffffff;
     filter: saturate(1.08) brightness(1.03);
     transform: translate3d(0, -0.18rem, 0) scale(1.04);
@@ -1741,7 +1737,7 @@
   }
 
   .footer-link--scroll-top:focus-visible {
-    outline: 3px solid rgba(125, 211, 252, 0.9);
+    outline: 3px solid #0f766e;
     outline-offset: 4px;
   }
 
@@ -1798,78 +1794,12 @@
 }
 
 @layer components {
-  @media (min-width: 1200px) {
-    html {
-      font-size: 18px;
-    }
-  }
-
-  @media (min-width: 1600px) {
-    html {
-      font-size: 20px;
-    }
-  }
-
-  @media (min-width: 1920px) {
-    html {
-      font-size: 21px;
-    }
-  }
-
-  @media (min-width: 2200px) {
-    html {
-      font-size: 21.5px;
-    }
-  }
-
-  @media (min-width: 2560px) {
-    html {
-      font-size: 22px;
-    }
-  }
-
   :root {
     --max: 1440px;
     --max-readable: 68ch;
     --section-y: clamp(6rem, 9vw, 10rem);
     --card-pad: clamp(2rem, 2.7vw, 3.25rem);
     --grid-gap: clamp(2rem, 3vw, 3.5rem);
-  }
-
-  @media (min-width: 1600px) {
-    :root {
-      --max: 1600px;
-      --page-x: clamp(3rem, 4.5vw, 6rem);
-      --section-y: clamp(7rem, 9vw, 12rem);
-      --card-pad: clamp(2.5rem, 2.8vw, 3.8rem);
-      --grid-gap: clamp(2.5rem, 3.2vw, 4.5rem);
-    }
-  }
-
-  @media (min-width: 1920px) {
-    :root {
-      --max: 1800px;
-      --page-x: clamp(4rem, 5vw, 7rem);
-      --section-y: clamp(8rem, 9vw, 13rem);
-      --card-pad: clamp(2.75rem, 3vw, 4.25rem);
-      --grid-gap: clamp(3rem, 3.6vw, 5rem);
-    }
-  }
-
-  @media (min-width: 2000px) {
-    :root {
-      --max: 2020px;
-      --page-x: clamp(3rem, 4vw, 7rem);
-      --section-y: clamp(8.5rem, 9vw, 14rem);
-      --grid-gap: clamp(3.25rem, 3.8vw, 5.5rem);
-    }
-  }
-
-  @media (min-width: 2400px) {
-    :root {
-      --max: 2240px;
-      --page-x: clamp(3rem, 4vw, 8rem);
-    }
   }
 
   .site-shell {

@@ -148,8 +148,8 @@ html.js-motion-ready {
 }
 
 .site-shell--page .page-hero {
-  width: min(100%, 92rem);
-  max-width: 92rem;
+  width: min(100%, 90rem);
+  max-width: 90rem;
   padding-top: calc(var(--site-header-height, 4.5rem) + 3rem);
   padding-bottom: 2.25rem;
 }
