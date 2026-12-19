@@ -150,18 +150,17 @@
   width: min(100%, 22rem);
   aspect-ratio: 3 / 4;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 0.85rem;
-  background: rgba(15, 23, 42, 0.34);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.16),
-    0 1rem 2rem rgba(2, 6, 23, 0.18);
+  border: 0;
+  border-radius: 24px;
+  background: transparent;
+  box-shadow: 0 1rem 2rem rgba(2, 6, 23, 0.28);
 }
 
 .site-shell .home-main .about-photo-card__picture img {
   display: block;
   width: 100%;
   height: 100%;
+  border-radius: inherit;
   object-fit: cover;
   object-position: center top;
 }
@@ -207,15 +206,16 @@
   display: grid;
   gap: 0.85rem;
   max-width: min(100%, 30rem);
+  margin-inline: auto;
   margin-top: 1.25rem;
 }
 
 .site-shell .home-main .about-tech-carousel__stage {
   display: grid;
-  min-height: 8.5rem;
+  min-height: 10.5rem;
   place-items: center;
-  gap: 0.35rem;
-  border-radius: 0;
+  align-content: center;
+  gap: 0.6rem;
   background: transparent;
   color: #0f766e;
   text-align: center;
@@ -223,21 +223,22 @@
 }
 
 .site-shell .home-main .about-tech-carousel__icon {
-  width: clamp(2.65rem, 7vw, 4rem);
-  height: clamp(2.65rem, 7vw, 4rem);
+  width: 5.5rem;
+  height: 5.5rem;
   stroke-width: 1.65;
 }
 
 .site-shell .home-main .about-tech-carousel__stage strong {
-  font-size: var(--type-2xl);
-  line-height: 1.1;
+  font-size: var(--type-lg);
+  line-height: 1.3;
 }
 
 .site-shell .home-main .about-tech-carousel__stage span {
   color: #475569;
   font-size: var(--type-sm);
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 500;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
 }
 
 .site-shell .home-main .about-tech-carousel__rail {
@@ -254,28 +255,34 @@
 
 .site-shell .home-main .about-tech-carousel__item {
   display: grid;
+  justify-items: center;
+  gap: 0.9rem;
   min-width: 0;
-  place-items: center;
-  gap: 0.45rem;
   color: #0f766e;
   text-align: center;
-  transition: color 220ms ease, opacity 220ms ease, transform 220ms ease;
 }
 
 .site-shell .home-main .about-tech-carousel__item-icon {
-  width: clamp(1.9rem, 3vw, 2.6rem);
-  height: clamp(1.9rem, 3vw, 2.6rem);
-  stroke-width: 1.75;
+  width: 4.5rem;
+  height: 4.5rem;
+  object-fit: contain;
+  stroke-width: 1.5;
+  transition: transform 320ms ease;
 }
 
 .site-shell .home-main .about-tech-carousel__item strong {
-  font-size: var(--type-md);
-  line-height: 1.15;
+  font-size: var(--type-base);
+  font-weight: 600;
+  line-height: 1.4;
+  transition: color 320ms ease;
 }
 
-.site-shell .home-main .about-tech-carousel__item.is-active {
-  color: #0d9488;
-  animation: about-tech-item-active 620ms ease both;
+.site-shell .home-main .about-tech-carousel__item.is-active .about-tech-carousel__item-icon {
+  transform: scale(1.12);
+}
+
+.site-shell .home-main .about-tech-carousel__item.is-active strong {
+  color: #0f766e;
 }
 
 .site-shell .home-main .about-tech-carousel__button {
@@ -410,18 +417,6 @@ body:has(.about-hero-grid),
   }
 }
 
-@keyframes about-tech-item-active {
-  0% {
-    opacity: 0.72;
-    transform: translateY(0.2rem) scale(0.96);
-  }
-
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1.08);
-  }
-}
-
 @media (min-width: 48rem) {
   .site-shell .home-main .about-photo-card {
     grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.48fr);
@@ -434,6 +429,7 @@ body:has(.about-hero-grid),
   .site-shell .home-main .about-profile-panel__facts {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-area: facts;
+    margin-top: 1rem;
   }
 
   .site-shell .home-main .about-photo-card__placeholder {
@@ -478,9 +474,8 @@ body:has(.about-hero-grid),
   .site-shell .home-main .about-tech-carousel__rail {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
-    align-items: start;
-    gap: clamp(0.85rem, 2vw, 1.4rem);
-    min-height: 6.75rem;
+    gap: 2.75rem 1.5rem;
+    padding-block: 1.25rem 1.5rem;
   }
 }
 
@@ -521,9 +516,8 @@ body:has(.about-hero-grid),
   }
 
   .site-shell .home-main .about-photo-card__picture {
-    width: 100%;
-    margin-inline: 0;
-    border-radius: 0;
+    width: calc(100% - 2 * clamp(0.9rem, 2.5vw, 1.4rem));
+    margin-inline: auto;
   }
 
   .site-shell .home-main .about-photo-card__picture img {
@@ -536,8 +530,11 @@ body:has(.about-hero-grid),
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-shell .home-main .about-tech-carousel__stage,
-  .site-shell .home-main .about-tech-carousel__item.is-active {
+  .site-shell .home-main .about-tech-carousel__stage {
     animation: none;
+  }
+
+  .site-shell .home-main .about-tech-carousel__item-icon {
+    transition: none;
   }
 }
