@@ -45,6 +45,15 @@ test("about leads on to projects and contact", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 });
 
+test("about shows three real examples whose links work", async ({ page }) => {
+  await page.goto("/ueber-mich");
+  const examples = page.locator(".about-examples a");
+  await expect(examples).toHaveText(["Wohnungssuche", "Terminkalender", "DeutschLive"]);
+  for (const link of await examples.all()) {
+    expect((await page.request.get((await link.getAttribute("href"))!)).status()).toBe(200);
+  }
+});
+
 test("the technology carousel turns by itself, can be paused and runs on", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/ueber-mich");
@@ -88,6 +97,29 @@ test("with reduced motion the carousel only moves by hand and runs in a circle",
   await page.mouse.move(track.x + track.width * 0.4, y, { steps: 4 });
   await page.mouse.up();
   await expect(active).toHaveText("Django");
+});
+
+test("the code stands around the portrait and never behind the text", async ({ page }) => {
+  for (const width of [320, 390, 600, 767, 768, 1024, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/ueber-mich");
+    const overlaps = await page.evaluate(() => {
+      const card = document.querySelector(".about-photo-card")!;
+      const portrait = document.querySelector(".about-photo-card__picture")!;
+      const picture = portrait.getBoundingClientRect();
+      const top = picture.top - parseFloat(getComputedStyle(portrait).marginTop);
+      const style = getComputedStyle(card, "::before");
+      const wide = innerWidth >= 768;
+      // The area starts at the gap beside the portrait, on phones at the portrait's row.
+      const start = wide ? picture.right - parseFloat(getComputedStyle(card).gridTemplateColumns.split(" ")[1]) + parseFloat(style.left) : 0;
+      return [...card.querySelectorAll("h1, p, .about-profile-panel__facts span")].filter(element => {
+        const box = element.getBoundingClientRect();
+        if (wide) return box.right > start + 1;
+        return box.bottom > top + 1 && box.top < top + parseFloat(style.height) - 1;
+      }).map(element => element.textContent);
+    });
+    expect(overlaps, `width ${width}`).toEqual([]);
+  }
 });
 
 test("about keeps its navigation and returns from another page", async ({ page, isMobile }) => {

@@ -306,12 +306,12 @@ function StandalonePage({ routeKey, projectSlug, t, language, onNavigate, contac
         </header>
         <div className="contact-panel">
           <React.Suspense fallback={<div className="contact-form contact-form--loading contact-mobile-stage" aria-hidden="true" />}>
+            <ContactDetails language={language} />
             <ContactForm
               language={language}
               selectedSubject={selectedSubject}
               t={t}
             />
-            <ContactDetails language={language} />
           </React.Suspense>
         </div>
       </section>

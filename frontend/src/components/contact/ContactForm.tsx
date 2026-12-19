@@ -121,11 +121,8 @@ export default function ContactForm({ selectedSubject = "", initialMessage = "",
       aria-busy={status === "loading"} data-status={status}>
       <input type="text" name="company" className="contact-form__honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <header className="portfolio-contact-form__heading">
-        <span className="portfolio-contact-form__heading-icon"><ContactIcon name="message" /></span>
-        <div>
-          <h2 id="contact-form-title">{t("forms.title")}</h2>
-          <p id="contact-form-instructions" className="portfolio-contact-form__instructions">{t("forms.requiredHint")}</p>
-        </div>
+        <h2 id="contact-form-title">{t("forms.title")}</h2>
+        <p id="contact-form-instructions" className="portfolio-contact-form__instructions">{t("forms.requiredHint")}</p>
       </header>
       <fieldset className="portfolio-contact-form__body" disabled={status === "loading"}>
         <div className="portfolio-contact-form__fields">
@@ -134,7 +131,7 @@ export default function ContactForm({ selectedSubject = "", initialMessage = "",
             const Control = (name === "message" ? "textarea" : "input") as "input";
             return (
               <div className={`portfolio-contact-form__field portfolio-contact-form__field--${name}`} key={name}>
-                <label htmlFor={name}><ContactIcon name={name} />{t(`forms.fields.${name}`)}</label>
+                <label htmlFor={name}>{t(`forms.fields.${name}`)}</label>
                 <Control id={name} name={name} type={name === "message" ? undefined : name === "email" ? "email" : "text"}
                   {...{ rows: name === "message" ? 6 : undefined }}
                   autoComplete={name === "name" || name === "email" ? name : undefined}
@@ -155,7 +152,7 @@ export default function ContactForm({ selectedSubject = "", initialMessage = "",
               aria-describedby={errors.privacy_consent ? "privacy_consent-error" : undefined} />
             <span>{t("forms.privacy.text")}</span>
           </label>
-          <a href={publicPageUrl("/datenschutz/")}><ContactIcon name="shield" />{t("forms.privacy.link")}</a>
+          <a href={publicPageUrl("/datenschutz/")} target="_blank" rel="noopener"><ContactIcon name="shield" />{t("forms.privacy.link")}</a>
           {errors.privacy_consent ? <p id="privacy_consent-error" className="portfolio-contact-form__error">{errors.privacy_consent}</p> : null}
         </div>
       </fieldset>

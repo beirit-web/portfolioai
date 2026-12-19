@@ -1,8 +1,8 @@
 
 const factIcons: Record<string, string> = {
-  software: "service-responsive.svg",
-  development: "service-fullstack.svg",
-  repair: "service-optimization.svg",
+  fullstack: "service-fullstack.svg",
+  python: "python.svg",
+  react: "react.svg",
   germany: "about-germany.svg",
 };
 

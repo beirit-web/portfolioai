@@ -36,17 +36,22 @@
   width: 100%;
   min-width: 0;
   align-items: start;
-  /* Program code behind the portrait; the text stands on a calm dark area. */
-  --code: url("/static/images/about-code.svg");
-  --glow: radial-gradient(circle at 85% 25%, #115e59, transparent 34rem);
+  position: relative;
   background:
-    linear-gradient(rgba(13, 31, 38, 0.92), rgba(13, 31, 38, 0.92)),
-    var(--code) 0 0.5rem no-repeat,
-    var(--glow),
+    radial-gradient(circle at 85% 25%, #115e59, transparent 34rem),
     #0d1f26;
   padding: clamp(0.9rem, 2.5vw, 1.4rem);
   color: #f1f5f9;
   overflow: hidden;
+}
+
+/* Program code around the portrait. It has its own area, so it can never
+   slide behind the text, whatever the width. */
+.site-shell .home-main .about-photo-card::before {
+  position: absolute;
+  background: url("/static/images/about-code.svg") no-repeat;
+  content: "";
+  pointer-events: none;
 }
 
 .site-shell .home-main .about-hero-grid {
@@ -142,6 +147,7 @@
 }
 
 .site-shell .home-main .about-photo-card__picture {
+  position: relative;
   display: block;
   justify-self: center;
   width: min(100%, 22rem);
@@ -190,6 +196,48 @@
 
 .site-shell .home-main .about-section > p + p {
   margin-top: 0.75rem;
+}
+
+.site-shell .home-main .about-examples {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-shell .home-main .about-examples a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  color: #0f766e;
+  font-size: var(--type-md);
+  font-weight: 700;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+.site-shell .home-main .about-examples a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.site-shell .home-main .about-examples a:focus-visible {
+  outline: 3px solid #0f766e;
+  outline-offset: 3px;
+}
+
+.site-shell .home-main .about-examples svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.site-shell .home-main .about-examples p {
+  margin: 0;
+  color: #475569;
+  font-size: var(--type-base);
+  line-height: 1.65;
 }
 
 /* The active technology stands large in the middle, its neighbours shrink outwards. */
@@ -408,7 +456,9 @@ body:has(.about-hero-grid),
 
 @media (min-width: 48rem) {
   .site-shell .home-main .about-photo-card {
-    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.48fr);
+    --gap: clamp(5rem, 16.5vw, 15rem);
+    --block: clamp(2rem, 4vw, 3.5rem);
+    grid-template-columns: minmax(0, 1fr) clamp(14rem, 28vw, 22rem);
     /* The flexible outer rows centre text and facts next to the portrait. */
     grid-template-rows: 1fr auto auto 1fr;
     grid-template-areas:
@@ -416,7 +466,16 @@ body:has(.about-hero-grid),
       "copy photo"
       "facts photo"
       ". photo";
-    column-gap: clamp(2rem, 5vw, 4.5rem);
+    column-gap: var(--gap);
+  }
+
+  /* From the end of the text to the edge of the window. */
+  .site-shell .home-main .about-photo-card::before {
+    grid-area: photo;
+    inset: calc(-1 * var(--block)) -100vw calc(-1 * var(--block)) calc(-1 * var(--gap));
+    background-position: 0 0.6rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7rem);
+    mask-image: linear-gradient(90deg, transparent, #000 7rem);
   }
 
   .site-shell .home-main .about-profile-panel__facts {
@@ -459,6 +518,15 @@ body:has(.about-hero-grid),
     grid-column: 2;
   }
 
+  /* The first link starts at the height of the heading. */
+  .site-shell .home-main .about-examples {
+    margin-top: -0.55rem;
+  }
+
+  .site-shell .home-main .about-section--tech h2 {
+    margin-bottom: 0.5rem;
+  }
+
   /* The carousel uses the full width below its heading. */
   .site-shell .home-main .about-section--tech {
     display: block;
@@ -488,34 +556,8 @@ body:has(.about-hero-grid),
 
   /* The background fills the window, its content ends with the sections below. */
   .site-shell .home-main .about-photo-card {
-    background:
-      linear-gradient(90deg, #0d1f26 calc(50% + 6rem), rgba(13, 31, 38, 0.2) calc(50% + 14rem)),
-      var(--code) calc(50% + 31rem) 0.6rem no-repeat,
-      var(--glow),
-      #0d1f26;
-    padding-block: clamp(2rem, 4vw, 3.5rem);
+    padding-block: var(--block);
     padding-inline: max(2rem, calc((100% - 75rem) / 2));
-  }
-}
-
-/* Room for the beginning of the code lines between text and portrait. */
-@media (min-width: 80rem) {
-  .site-shell .home-main .about-photo-card {
-    background:
-      linear-gradient(90deg, #0d1f26 50%, rgba(13, 31, 38, 0.12) calc(50% + 9rem)),
-      var(--code) calc(50% + 24.5rem) 0.6rem no-repeat,
-      var(--glow),
-      #0d1f26;
-  }
-
-  .site-shell .home-main .about-photo-card__placeholder .about-hero-copy,
-  .site-shell .home-main .about-profile-panel__facts {
-    max-width: 37rem;
-  }
-
-  .site-shell .home-main .about-profile-panel__facts {
-    grid-template-columns: repeat(2, max-content);
-    column-gap: 3rem;
   }
 }
 
@@ -530,19 +572,33 @@ body:has(.about-hero-grid),
   }
 
   .site-shell .home-main .about-photo-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
     margin-inline: 0;
     padding: 0;
   }
 
   .site-shell .home-main .about-photo-card__placeholder {
     margin-bottom: 0;
-    padding: 2rem clamp(0.9rem, 2.5vw, 1.4rem) 1.5rem;
+    grid-row: 1;
+    padding: 2rem clamp(0.9rem, 2.5vw, 1.4rem) 1rem;
+  }
+
+  /* The code gets the row of the portrait: above, beside and below it. */
+  .site-shell .home-main .about-photo-card::before {
+    grid-area: 2 / 1 / 3 / 2;
+    inset: 0;
+    background-position: -2rem 0.5rem;
+    background-size: 40rem auto;
+    -webkit-mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(transparent, #000 1.5rem, #000 calc(100% - 2.5rem), transparent);
   }
 
   .site-shell .home-main .about-profile-panel__facts {
+    grid-row: 3;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.45rem 0.75rem;
-    margin-top: 1.25rem;
+    margin-top: 0.5rem;
     padding: 0 clamp(0.9rem, 2.5vw, 1.4rem) 1.75rem;
   }
 
@@ -560,8 +616,10 @@ body:has(.about-hero-grid),
   }
 
   .site-shell .home-main .about-photo-card__picture {
-    width: calc(100% - 2 * clamp(0.9rem, 2.5vw, 1.4rem));
-    margin-inline: auto;
+    grid-area: 2 / 1;
+    justify-self: end;
+    width: min(66%, 20rem);
+    margin: 3.25rem clamp(0.9rem, 2.5vw, 1.4rem) 2.25rem;
   }
 
   .site-shell .home-main .about-photo-card__picture img {

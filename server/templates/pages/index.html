@@ -41,7 +41,7 @@
     <link rel="shortcut icon" type="image/svg+xml" href="{% static 'images/beirit-web-favicon-mini.svg' %}" />
     {% if react_route_path == '/ueber-mich' %}
       {% vite_modulepreload_assets 'src/about.tsx' %}
-      <link rel="preload" as="image" href="{% static 'images/eugen-360.webp' %}" imagesrcset="{% static 'images/eugen-360.webp' %} 360w, {% static 'images/eugen-540.webp' %} 540w" imagesizes="(min-width: 48rem) 22rem, calc(100vw - 2px)" />
+      <link rel="preload" as="image" href="{% static 'images/eugen-360.webp' %}" imagesrcset="{% static 'images/eugen-360.webp' %} 360w, {% static 'images/eugen-540.webp' %} 540w" imagesizes="(min-width: 48rem) 22rem, 66vw" />
     {% elif react_route_path == '/kontakt' %}
       {% vite_modulepreload_assets 'src/components/contact/ContactForm.tsx' 'src/components/contact/ContactDetails.tsx' %}
     {% endif %}

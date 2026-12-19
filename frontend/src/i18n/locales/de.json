@@ -663,7 +663,7 @@
     },
     "privacy": {
       "text": "Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden.",
-      "link": "Datenschutzerklärung öffnen",
+      "link": "Datenschutzerklärung öffnen (neuer Tab)",
       "hint": "Die Zustimmung wird mit Zeitpunkt gespeichert. Nutzung nur zur Bearbeitung der Anfrage."
     },
     "validation": {

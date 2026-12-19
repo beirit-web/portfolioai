@@ -67,3 +67,23 @@ test("tablet contact layout keeps controls usable and retains input when rotatin
   await expect(page.locator("#contact-form-status")).toContainText("Ihre Nachricht wurde gespeichert.");
   expect(deliveries).toBe(1);
 });
+
+test("the contact person stands above the form on phones and beside it on wide screens", async ({ page }) => {
+  for (const [width, beside] of [[390, false], [820, false], [1280, true]] as const) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/kontakt");
+    const person = (await page.locator(".contact-details").boundingBox())!;
+    const form = (await page.locator(".portfolio-contact-form").boundingBox())!;
+    if (beside) expect(person.x).toBeGreaterThanOrEqual(form.x + form.width);
+    else expect(person.y + person.height).toBeLessThanOrEqual(form.y);
+  }
+});
+
+test("reading the privacy policy keeps the message", async ({ page, context }) => {
+  await page.goto("/kontakt");
+  await page.locator("#message").fill("Noch nicht gesendet.");
+  const opened = context.waitForEvent("page");
+  await page.locator(".portfolio-contact-form__privacy a").click();
+  await expect(await opened).toHaveURL(/\/datenschutz\/$/);
+  await expect(page.locator("#message")).toHaveValue("Noch nicht gesendet.");
+});
