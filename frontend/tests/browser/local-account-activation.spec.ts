@@ -101,7 +101,8 @@ test("registration, activation, login, password recovery and password-confirmed 
     await route.continue();
   });
   await page.evaluate(() => addEventListener("submit", () => {
-    setTimeout(() => dispatchEvent(new Event("focus")), 100);
+    // Repeat it: the page skips a check while the one from loading is still running.
+    setInterval(() => dispatchEvent(new Event("focus")), 100);
   }));
   await page.getByRole("button", { name: "Konto endgültig löschen", exact: true }).click();
   await expect.poll(() => refused).toBeGreaterThan(0);
