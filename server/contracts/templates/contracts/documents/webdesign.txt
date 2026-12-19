@@ -1,0 +1,33 @@
+{% autoescape off %}Webdesign-Auftrag
+
+Auftraggeber:
+{{ auftraggeber|default:"______________________________" }}
+
+Auftragnehmer:
+{{ auftragnehmer|default:"______________________________" }}
+
+1. Projekt
+{{ projekt|default:"______________________________" }}
+
+2. Leistungsumfang
+{{ umfang|default:"______________________________" }}
+
+3. Vergütung
+Festpreis: {{ preis|default:"________________ EUR" }}
+Umsatzsteuer: {{ ust|default:"______________________________" }}
+Zahlungsplan: {{ zahlung|default:"______________________________" }}
+
+4. Termin, Korrekturen und Abnahme
+Geplante Fertigstellung: {{ fertigstellung|default:"________________" }}
+{{ abnahme|default:"______________________________" }}
+
+5. Nutzungsrechte
+{{ rechte|default:"______________________________" }}
+
+6. Weitere Vereinbarungen
+{{ zusatz|default:"Keine weiteren Vereinbarungen." }}
+
+{{ ort|default:"______________________________" }}, {{ datum|default:"________________" }}
+
+Unterschrift Auftraggeber: ______________________________
+Unterschrift Auftragnehmer: ______________________________{% endautoescape %}

@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@import "../tailwind-compat.css";
+@import "../../server/assets/css/inter-font.css";
+@import "../../server/assets/css/typography.css";
+@import "../../server/assets/css/footer-links.css";
+
+/* Later files override earlier ones. Keep this order. */
+@import "./styles/site/base.css";
+@import "./styles/site/components.css";
+@import "./styles/site/homepage.css";
+@import "./styles/site/contrast-and-about.css";
+@import "./styles/site/project-cards.css";
+@import "./styles/site/responsive.css";
+@import "./styles/site/contact-and-mobile.css";
+@import "./styles/site/project-pages.css";
+@import "./styles/site/project-report.css";
+
+@config "../tailwind.config.ts";
+/* These scripts belong to pages with their own stylesheets. */
+@source not "../static-scripts";

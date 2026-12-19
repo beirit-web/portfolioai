@@ -1,0 +1,198 @@
+{% extends "admin/base_site.html" %}
+{% comment %}Month view of the occupied times, made for the phone: tap a day, see its entries and what visitors see, add or remove.{% endcomment %}
+
+{% block extrastyle %}{{ block.super }}
+<style>
+  .cal-page { display: grid; gap: 1rem; max-width: 44rem; }
+  .cal-page h2, .cal-page h3 { margin: 0; padding: 0; background: none; color: inherit; text-transform: none; letter-spacing: 0; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+  .cal-head h2 { font-size: 1.25rem; text-align: center; flex: 1; }
+  .cal-nav { display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; border: 1px solid var(--hairline-color, #dbe3ec); border-radius: 12px; font-size: 1.4rem; font-weight: 700; text-decoration: none; }
+  .cal-tools { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cal-tools a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 .9rem; border: 1px solid var(--hairline-color, #dbe3ec); border-radius: 999px; font-weight: 600; text-decoration: none; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; }
+  .cal-grid .cal-wd { padding: .25rem 0; text-align: center; font-size: .8rem; font-weight: 700; color: var(--body-quiet-color, #64748b); }
+  .cal-day { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-height: 52px; padding: 6px 2px; border: 1px solid var(--hairline-color, #dbe3ec); border-radius: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 1rem; line-height: 1.2; }
+  .cal-day:hover, .cal-day:focus-visible { border-color: var(--link-fg, #2563eb); }
+  .cal-day.is-other { opacity: .45; }
+  .cal-day.is-closed, .cal-day.is-past { color: var(--body-quiet-color, #64748b); font-weight: 500; }
+  .cal-day.is-today { outline: 2px solid var(--link-fg, #2563eb); outline-offset: -2px; }
+  .cal-day.is-selected { background: var(--link-fg, #2563eb); border-color: var(--link-fg, #2563eb); color: #fff; opacity: 1; }
+  .cal-day.is-blocked { background: repeating-linear-gradient(135deg, transparent 0 6px, rgba(220, 38, 38, .14) 6px 9px); }
+  .cal-day.is-selected.is-blocked { background: var(--link-fg, #2563eb); }
+  .cal-count { display: inline-flex; align-items: center; justify-content: center; min-width: 1.3rem; height: 1.3rem; padding: 0 .3rem; border-radius: 999px; background: #f59e0b; color: #1f2937; font-size: .75rem; font-weight: 800; }
+  .cal-lock { font-size: .7rem; font-weight: 800; color: #dc2626; }
+  .cal-day.is-selected .cal-lock { color: #fff; }
+  .cal-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0; padding: 0; list-style: none; font-size: .85rem; color: var(--body-quiet-color, #64748b); }
+  #content .cal-legend li { list-style: none; padding: 0; }
+  #content .cal-legend li::before { content: none; }
+  .cal-legend .cal-count { margin-right: .3rem; }
+  .cal-panel { display: grid; gap: .9rem; padding: 1rem; border: 1px solid var(--hairline-color, #dbe3ec); border-radius: 14px; scroll-margin-top: 1rem; }
+  .cal-panel h3 { font-size: 1.15rem; }
+  .cal-status { margin: 0; padding: .7rem .9rem; border-radius: 10px; font-weight: 700; background: rgba(37, 99, 235, .1); }
+  .cal-status.is-open { background: rgba(22, 163, 74, .14); }
+  .cal-status.is-full, .cal-status.is-closed { background: rgba(220, 38, 38, .12); }
+  .cal-status.is-past { background: rgba(100, 116, 139, .14); }
+  .cal-messages { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  #content .cal-messages > li { list-style: none; margin: 0; padding: .75rem .9rem; border-radius: 10px; font-weight: 700; line-height: 1.4; }
+  #content .cal-messages > li::before { content: none; }
+  .cal-message.is-success { background: #dcfce7; color: #14532d; border-left: 5px solid #16a34a; }
+  .cal-message.is-error { background: #fee2e2; color: #7f1d1d; border-left: 5px solid #dc2626; }
+  .cal-entries { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+  #content .cal-entries > li { list-style: none; padding: .6rem .8rem; }
+  #content .cal-entries > li::before { content: none; }
+  .cal-entry { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding: .6rem .8rem; border-radius: 10px; background: rgba(245, 158, 11, .14); }
+  .cal-entry strong { font-size: 1.1rem; }
+  .cal-entry-main { display: grid; gap: .15rem; min-width: 0; }
+  .cal-entry-main span { overflow-wrap: anywhere; }
+  .cal-entry-topic { font-weight: 600; }
+  .cal-entry-address, .cal-source { font-size: .9rem; color: var(--body-quiet-color, #64748b); }
+  .cal-entry form { margin: 0; }
+  .cal-empty { margin: 0; color: var(--body-quiet-color, #64748b); }
+  .cal-confirm { display: grid; gap: .5rem; width: 100%; }
+  .cal-form { display: grid; gap: .8rem; margin: 0; }
+  .cal-form h4 { margin: 0; font-size: 1rem; }
+  .cal-times { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; }
+  .cal-form label { display: grid; gap: .3rem; font-weight: 700; }
+  #content .cal-form input[type="text"] { box-sizing: border-box; width: 100%; min-height: 48px; padding: .4rem .6rem; font-size: 1.05rem; border-radius: 10px; }
+  .cal-form label small { font-weight: 400; color: var(--body-quiet-color, #64748b); }
+  #content .cal-form input[type="time"] { box-sizing: border-box; width: 100%; min-height: 48px; padding: .4rem .6rem; font-size: 1.15rem; border-radius: 10px; }
+  .cal-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+  .cal-btn { min-height: 48px; padding: .55rem 1.2rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 10px; background: var(--body-bg, #fff); color: var(--body-fg, #1f2937); font-size: 1rem; font-weight: 700; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+  #content .cal-btn.is-primary, #content .cal-btn.is-primary:hover { border-color: var(--default-button-bg, #205067); background: var(--default-button-bg, #205067); color: #fff; }
+  #content .cal-btn.is-danger, #content .cal-btn.is-danger:hover { border-color: #b91c1c; background: #b91c1c; color: #fff; }
+  .cal-btn.is-small { min-height: 44px; padding: .4rem .9rem; font-size: .95rem; }
+  .cal-btn.is-wide { width: 100%; }
+  .cal-hint { margin: 0; font-size: .9rem; color: var(--body-quiet-color, #64748b); }
+  @media (max-width: 480px) {
+    .cal-page { gap: .8rem; }
+    .cal-grid { gap: 3px; }
+    .cal-day { min-height: 46px; padding: 5px 1px; font-size: .95rem; border-radius: 8px; }
+    .cal-times { grid-template-columns: 1fr; }
+    .cal-actions .cal-btn { flex: 1 1 auto; }
+  }
+</style>
+{% endblock %}
+
+{% block breadcrumbs %}
+<div class="breadcrumbs">
+  <a href="{% url 'admin:index' %}">Start</a> › Kalender
+</div>
+{% endblock %}
+
+{% block messages %}{% if not panel %}{{ block.super }}{% endif %}{% endblock %}
+
+{% block content_title %}<h1>Kalender</h1>{% endblock %}
+
+{% block content %}
+<div class="cal-page">
+  <div class="cal-head">
+    <a class="cal-nav" href="{{ previous_url }}" aria-label="Vorheriger Monat">‹</a>
+    <h2>{{ month_title }}</h2>
+    <a class="cal-nav" href="{{ next_url }}" aria-label="Nächster Monat">›</a>
+  </div>
+
+  <div class="cal-grid">
+    {% for name in weekdays %}<span class="cal-wd" aria-hidden="true">{{ name }}</span>{% endfor %}
+    {% for week in rows %}{% for cell in week %}
+      <a class="cal-day{% if not cell.in_month %} is-other{% endif %}{% if cell.today %} is-today{% endif %}{% if cell.selected %} is-selected{% endif %}{% if cell.blocked %} is-blocked{% endif %} is-{{ cell.state }}"
+         href="{{ cell.url }}" aria-label="{{ cell.label }}"{% if cell.selected %} aria-current="date"{% endif %}>
+        <span>{{ cell.number }}</span>
+        {% if cell.count %}<span class="cal-count" aria-hidden="true">{{ cell.count }}</span>{% endif %}
+        {% if cell.blocked %}<span class="cal-lock" aria-hidden="true">zu</span>{% endif %}
+      </a>
+    {% endfor %}{% endfor %}
+  </div>
+
+  <ul class="cal-legend">
+    <li><span class="cal-count">1</span>Belegungen am Tag</li>
+    <li><span class="cal-lock">zu</span> ganzer Tag gesperrt</li>
+    <li>Blau umrandet: heute</li>
+  </ul>
+
+  {% if panel %}
+  <section class="cal-panel" id="tag" aria-labelledby="cal-day-title">
+    <h3 id="cal-day-title">{{ panel.title }}</h3>
+    {% if messages %}
+      {# Shown here, not at the top: after saving, the page opens at this day. #}
+      <ul class="cal-messages" role="status">
+        {% for message in messages %}<li class="cal-message is-{{ message.tags }}">{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    <p class="cal-status is-{{ panel.state }}">{{ panel.status }}</p>
+
+    {% if panel.entries %}
+      <ul class="cal-entries">
+        {% for item in panel.entries %}
+          <li class="cal-entry">
+            <span class="cal-entry-main">
+              <strong>{{ item.entry.start_time|time:"H:i" }}–{{ item.entry.end_time|time:"H:i" }} Uhr{% if item.entry.name %} · {{ item.entry.name }}{% endif %}</strong>
+              {% if item.entry.topic %}<span class="cal-entry-topic">{{ item.entry.topic }}</span>{% endif %}
+              {% if item.entry.address %}<span class="cal-entry-address">{{ item.entry.address }}</span>{% endif %}
+              {% if item.desktop %}<span class="cal-source">Aus dem Desktop-Kalender – dort ändern oder löschen.</span>{% endif %}
+            </span>
+            {% if can.delete and not item.desktop %}
+              {% if item.confirm %}
+                <form method="post" class="cal-confirm">{% csrf_token %}
+                  <input type="hidden" name="action" value="delete">
+                  <input type="hidden" name="date" value="{{ panel.day|date:'Y-m-d' }}">
+                  <input type="hidden" name="appointment" value="{{ item.entry.pk }}">
+                  <span>Diese Belegung wirklich löschen?</span>
+                  <span class="cal-actions">
+                    <button type="submit" class="cal-btn is-danger is-small">Ja, löschen</button>
+                    <a class="cal-btn is-small" href="{{ panel.cancel_url }}">Abbrechen</a>
+                  </span>
+                </form>
+              {% else %}
+                <a class="cal-btn is-small" href="{{ item.confirm_url }}">Löschen</a>
+              {% endif %}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="cal-empty">Keine Belegung an diesem Tag.</p>
+    {% endif %}
+
+    {% if can.add and not panel.blocked %}
+      <form method="post" class="cal-form">{% csrf_token %}
+        <h4>Neue Belegung</h4>
+        <input type="hidden" name="action" value="add">
+        <input type="hidden" name="date" value="{{ panel.day|date:'Y-m-d' }}">
+        <div class="cal-times">
+          <label>Von <input type="time" name="start_time" value="{{ panel.start }}" step="300" required></label>
+          <label>Bis <input type="time" name="end_time" value="{{ panel.end }}" step="300" required></label>
+        </div>
+        <label><span>Name <small>(optional)</small></span><input type="text" name="name" maxlength="120" autocomplete="off"></label>
+        <label><span>Thema <small>(optional)</small></span><input type="text" name="topic" maxlength="200" autocomplete="off"></label>
+        <label><span>Adresse <small>(optional)</small></span><input type="text" name="address" maxlength="250" autocomplete="off"></label>
+        <button type="submit" class="cal-btn is-primary is-wide">Eintragen</button>
+        <p class="cal-hint">Zwischen zwei Belegungen bleibt mindestens eine Stunde frei. Öffentlich erscheint nur „frei ab“ – eine Stunde nach dem letzten Ende. Name, Thema und Adresse sieht nur die Verwaltung.</p>
+      </form>
+    {% endif %}
+
+    {% if panel.blocked and can.unblock %}
+      <form method="post" class="cal-actions">{% csrf_token %}
+        <input type="hidden" name="action" value="unblock">
+        <input type="hidden" name="date" value="{{ panel.day|date:'Y-m-d' }}">
+        <button type="submit" class="cal-btn is-wide">Sperre aufheben</button>
+      </form>
+    {% elif not panel.blocked and can.block %}
+      <form method="post" class="cal-actions">{% csrf_token %}
+        <input type="hidden" name="action" value="block">
+        <input type="hidden" name="date" value="{{ panel.day|date:'Y-m-d' }}">
+        <button type="submit" class="cal-btn is-wide">Ganzen Tag sperren</button>
+      </form>
+    {% endif %}
+  </section>
+  {% else %}
+    <p class="cal-hint">Tippe auf einen Tag, um seine Belegungen zu sehen oder eine neue einzutragen.</p>
+  {% endif %}
+
+  <div class="cal-tools">
+    <a href="{{ today_url }}">Heute</a>
+    <a href="{{ list_url }}">Alle Belegungen als Liste</a>
+    {% if closed_list_url %}<a href="{{ closed_list_url }}">Gesperrte Tage als Liste</a>{% endif %}
+  </div>
+</div>
+{% endblock %}

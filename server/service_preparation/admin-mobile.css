@@ -1,0 +1,787 @@
+/* Layout fixes for the language-services administration.
+   Loaded after the styles in admin/base_site.html, so equal rules win here. */
+
+/* Light and dark design. admin-theme.js turns Django's choice "auto" into
+   the device setting and writes it to data-admin-theme. Without that script
+   the website's light page must not show through the dark panels, so the
+   dark design stays complete until the script has run. */
+html[data-theme="light"]:not([data-admin-theme]) body.admin-home-style::before,
+html[data-theme="light"]:not([data-admin-theme]) body.admin-home-style::after {
+  background: none;
+}
+
+/* Date and time pickers open above the form, on a solid panel. */
+body.admin-home-style .calendarbox,
+body.admin-home-style .clockbox {
+  z-index: 1000;
+  overflow: hidden;
+  border: 1px solid var(--admin-border-strong);
+  border-radius: 14px;
+  background: var(--admin-picker-bg, #141c18);
+  color: var(--admin-text);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+}
+
+body.admin-home-style .calendarbox .calendar,
+body.admin-home-style .calendarbox .calendar table,
+body.admin-home-style .calendarbox .calendar th,
+body.admin-home-style .calendarbox .calendar td,
+body.admin-home-style .calendarbox .calendar-shortcuts,
+body.admin-home-style .clockbox ul.timelist,
+body.admin-home-style .clockbox h2 {
+  background: transparent;
+  color: var(--admin-text);
+}
+
+body.admin-home-style .calendarbox .calendar caption,
+body.admin-home-style .clockbox h2 {
+  background: var(--admin-accent);
+  color: var(--admin-on-accent, #08111d);
+}
+
+body.admin-home-style .calendarbox .calendar th {
+  color: var(--admin-text-muted);
+}
+
+body.admin-home-style .calendarbox .calendar td a,
+body.admin-home-style .calendarbox .calendar-shortcuts a,
+body.admin-home-style .clockbox ul.timelist a {
+  color: var(--admin-text);
+}
+
+body.admin-home-style .calendarbox .calendar td a:hover,
+body.admin-home-style .calendarbox .calendar td a:focus-visible,
+body.admin-home-style .clockbox ul.timelist a:hover,
+body.admin-home-style .clockbox ul.timelist a:focus-visible {
+  background: var(--admin-accent-soft);
+}
+
+body.admin-home-style .calendarbox .calendar td.selected a,
+body.admin-home-style .calendarbox .calendar td.today a {
+  background: var(--admin-accent);
+  color: var(--admin-on-accent, #08111d);
+}
+
+body.admin-home-style .calendarbox .calendar td.nonday {
+  background: transparent;
+}
+
+body.admin-home-style .calendar-cancel,
+body.admin-home-style .calendar-cancel a {
+  background: var(--admin-panel-soft);
+  color: var(--admin-text);
+}
+
+/* The light design: white panels on a pale green-grey page, dark text and a
+   darker accent, so every text keeps its contrast. */
+html[data-admin-theme="light"] {
+  color-scheme: light;
+  --primary: #0f766e;
+  --secondary: #e3efea;
+  --accent: #0f766e;
+  --primary-fg: #ffffff;
+  --body-fg: #14231c;
+  --body-bg: #ffffff;
+  --body-quiet-color: #4b5c53;
+  --body-loud-color: #0b1712;
+  --header-color: #14231c;
+  --header-branding-color: #14231c;
+  --header-bg: #ffffff;
+  --header-link-color: #14231c;
+  --breadcrumbs-fg: #4b5c53;
+  --breadcrumbs-link-fg: #0f766e;
+  --breadcrumbs-bg: #ffffff;
+  --link-fg: #0f766e;
+  --link-hover-color: #115e59;
+  --link-selected-fg: #0f766e;
+  --hairline-color: #e1e9e4;
+  --border-color: #d3dfd8;
+  --error-fg: #b91c1c;
+  --message-success-bg: #dcfce7;
+  --message-warning-bg: #fef3c7;
+  --message-error-bg: #fee2e2;
+  --darkened-bg: #f3f7f5;
+  --selected-bg: #e4f1ec;
+  --selected-row: #e6f4f0;
+  --button-fg: #14231c;
+  --button-bg: #ffffff;
+  --button-hover-bg: #eaf4f0;
+  --default-button-bg: #0f766e;
+  --default-button-hover-bg: #115e59;
+  --close-button-bg: #e3efea;
+  --close-button-hover-bg: #d3e6de;
+  --delete-button-bg: #b91c1c;
+  --delete-button-hover-bg: #991b1b;
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: #0f766e;
+  --object-tools-hover-bg: #115e59;
+  --admin-bg-base: #edf3ef;
+  --admin-panel: #ffffff;
+  --admin-panel-soft: #f5f9f7;
+  --admin-home-surface-soft: #ffffff;
+  --admin-border: #d3dfd8;
+  --admin-border-strong: rgba(15, 118, 110, 0.4);
+  --admin-text: #14231c;
+  --admin-text-muted: #4b5c53;
+  --admin-accent: #0f766e;
+  --admin-accent-strong: #0f766e;
+  --admin-accent-soft: rgba(15, 118, 110, 0.09);
+  --admin-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  --admin-picker-bg: #ffffff;
+  --admin-on-accent: #ffffff;
+}
+
+html[data-admin-theme="light"],
+html[data-admin-theme="light"] body,
+html[data-admin-theme="light"] body.admin-home-style {
+  background: linear-gradient(180deg, #f4f8f6 0%, #edf3ef 100%);
+  color: var(--admin-text);
+}
+
+html[data-admin-theme="light"] body.admin-home-style::before,
+html[data-admin-theme="light"] body.admin-home-style::after {
+  background: none;
+}
+
+/* Main panels */
+html[data-admin-theme="light"] #header,
+html[data-admin-theme="light"] body.admin-home-style #header,
+html[data-admin-theme="light"] #nav-sidebar,
+html[data-admin-theme="light"] div.breadcrumbs,
+html[data-admin-theme="light"] #content,
+html[data-admin-theme="light"] body.admin-home-style #content,
+html[data-admin-theme="light"] #footer,
+html[data-admin-theme="light"] #content-related,
+html[data-admin-theme="light"] .login #content-main,
+html[data-admin-theme="light"] .admin-explorer-hero,
+html[data-admin-theme="light"] .admin-app-browser__hero,
+html[data-admin-theme="light"] .admin-tree-panel,
+html[data-admin-theme="light"] .admin-folder-section,
+html[data-admin-theme="light"] .admin-app-browser__models,
+html[data-admin-theme="light"] .admin-context-sidebar,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .changelist-form-container {
+  border-color: var(--admin-border);
+  background: #ffffff;
+  color: var(--admin-text);
+  box-shadow: var(--admin-shadow);
+}
+
+/* Boxes inside the panels */
+html[data-admin-theme="light"] fieldset,
+html[data-admin-theme="light"] .module,
+html[data-admin-theme="light"] .aligned .fieldset,
+html[data-admin-theme="light"] .inline-group fieldset,
+html[data-admin-theme="light"] .selector-available,
+html[data-admin-theme="light"] .selector-chosen,
+html[data-admin-theme="light"] .submit-row,
+html[data-admin-theme="light"] #content-related .module,
+html[data-admin-theme="light"] #recent-actions-module .actionlist li,
+html[data-admin-theme="light"] .admin-explorer-group,
+html[data-admin-theme="light"] .admin-subfolder,
+html[data-admin-theme="light"] .admin-folder-card,
+html[data-admin-theme="light"] .admin-explorer-item,
+html[data-admin-theme="light"] .admin-entry,
+html[data-admin-theme="light"] .admin-context-facts__row,
+html[data-admin-theme="light"] .admin-context-list__item,
+html[data-admin-theme="light"] .app-auth tbody th[scope="row"],
+html[data-admin-theme="light"] .app-auth tbody td,
+html[data-admin-theme="light"] [id="admin-app-list"] .module tbody th[scope="row"],
+html[data-admin-theme="light"] [id="admin-app-list"] .module tbody td,
+html[data-admin-theme="light"] #changelist-filter,
+html[data-admin-theme="light"] #changelist .actions,
+html[data-admin-theme="light"] #toolbar,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody th,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody td,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .paginator {
+  border-color: var(--admin-border);
+  background: var(--admin-panel-soft);
+  color: var(--admin-text);
+  box-shadow: none;
+}
+
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:nth-child(even) th,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:nth-child(even) td {
+  background: #ffffff;
+}
+
+/* Headings of boxes and tables */
+html[data-admin-theme="light"] .admin-explorer-group__header,
+html[data-admin-theme="light"] fieldset.module h2,
+html[data-admin-theme="light"] .module h2,
+html[data-admin-theme="light"] .module caption,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table thead th {
+  border-color: var(--admin-border);
+  background: #e6f1ec;
+  color: var(--admin-text);
+}
+
+/* Hover and the current entry */
+html[data-admin-theme="light"] .admin-folder-card:hover,
+html[data-admin-theme="light"] .admin-folder-card:focus-visible,
+html[data-admin-theme="light"] .admin-explorer-item:hover,
+html[data-admin-theme="light"] .admin-explorer-item:focus-within,
+html[data-admin-theme="light"] .admin-entry:hover,
+html[data-admin-theme="light"] .admin-entry:focus-within,
+html[data-admin-theme="light"] #nav-sidebar tr.current-model,
+html[data-admin-theme="light"] .app-auth tbody tr:hover th[scope="row"],
+html[data-admin-theme="light"] .app-auth tbody tr:hover td,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:hover th,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:hover td {
+  background: #e4f1ec;
+  border-color: var(--admin-border-strong);
+}
+
+/* Buttons, links shaped as buttons and fields */
+html[data-admin-theme="light"] #toggle-nav-sidebar,
+html[data-admin-theme="light"] .toggle-nav-sidebar,
+html[data-admin-theme="light"] body.admin-home-style .admin-brand,
+html[data-admin-theme="light"] body.admin-home-style .admin-brand__mark,
+html[data-admin-theme="light"] body.admin-home-style #user-tools a,
+html[data-admin-theme="light"] body.admin-home-style #user-tools button,
+html[data-admin-theme="light"] #footer .admin-footer__links a,
+html[data-admin-theme="light"] .admin-explorer-hero__actions a,
+html[data-admin-theme="light"] .admin-app-browser__actions a,
+html[data-admin-theme="light"] .admin-entry__actions a,
+html[data-admin-theme="light"] .admin-workspace-links a,
+html[data-admin-theme="light"] .admin-inline-action,
+html[data-admin-theme="light"] .admin-explorer-item__actions .addlink,
+html[data-admin-theme="light"] .admin-explorer-item__actions .viewlink,
+html[data-admin-theme="light"] .admin-explorer-item__actions .changelink,
+html[data-admin-theme="light"] .app-auth tbody td .addlink,
+html[data-admin-theme="light"] .app-auth tbody td .viewlink,
+html[data-admin-theme="light"] .app-auth tbody td .changelink,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .paginator a:link,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .paginator a:visited,
+html[data-admin-theme="light"] #toolbar form input[type="submit"],
+html[data-admin-theme="light"] #changelist .actions .button,
+html[data-admin-theme="light"] .button,
+html[data-admin-theme="light"] input[type="submit"],
+html[data-admin-theme="light"] input[type="button"],
+html[data-admin-theme="light"] .submit-row a,
+html[data-admin-theme="light"] body.admin-home-style #toolbar form input[type="submit"],
+html[data-admin-theme="light"] body.admin-home-style #changelist .actions .button,
+html[data-admin-theme="light"] body.admin-home-style .button,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"],
+html[data-admin-theme="light"] body.admin-home-style input[type="button"] {
+  border-color: var(--admin-border);
+  background: #ffffff;
+  color: var(--admin-text);
+  box-shadow: none;
+}
+
+html[data-admin-theme="light"] #footer .admin-footer__links a:hover,
+html[data-admin-theme="light"] .admin-explorer-hero__actions a:hover,
+html[data-admin-theme="light"] .admin-entry__actions a:hover,
+html[data-admin-theme="light"] .admin-workspace-links a:hover,
+html[data-admin-theme="light"] .admin-inline-action:hover,
+html[data-admin-theme="light"] .admin-explorer-item__actions a:hover,
+html[data-admin-theme="light"] .app-auth tbody td a:hover,
+html[data-admin-theme="light"] body.admin-home-style #user-tools a:hover,
+html[data-admin-theme="light"] body.admin-home-style #user-tools button:hover,
+html[data-admin-theme="light"] body.admin-home-style .button:hover,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"]:hover {
+  border-color: var(--admin-border-strong);
+  background: #e4f1ec;
+  color: var(--admin-text);
+}
+
+html[data-admin-theme="light"] .button.default,
+html[data-admin-theme="light"] input[type="submit"].default,
+html[data-admin-theme="light"] .submit-row input.default,
+html[data-admin-theme="light"] .object-tools a,
+html[data-admin-theme="light"] body.admin-home-style .button.default,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"].default,
+html[data-admin-theme="light"] body.admin-home-style .submit-row input.default,
+html[data-admin-theme="light"] body.admin-home-style .object-tools a,
+html[data-admin-theme="light"] .paginator .this-page {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+html[data-admin-theme="light"] body.admin-home-style .button.default:hover,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"].default:hover,
+html[data-admin-theme="light"] body.admin-home-style .object-tools a:hover {
+  background: #115e59;
+  color: #ffffff;
+}
+
+html[data-admin-theme="light"] .deletelink,
+html[data-admin-theme="light"] .button.deletelink,
+html[data-admin-theme="light"] .submit-row a.deletelink {
+  border-color: #fca5a5;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+html[data-admin-theme="light"] input,
+html[data-admin-theme="light"] textarea,
+html[data-admin-theme="light"] select,
+html[data-admin-theme="light"] #nav-filter,
+html[data-admin-theme="light"] body.admin-home-style.change-list #toolbar #searchbar {
+  border-color: #c5d3cb;
+  background: #ffffff;
+  color: var(--admin-text);
+  box-shadow: none;
+}
+
+html[data-admin-theme="light"] select option,
+html[data-admin-theme="light"] select optgroup,
+html[data-admin-theme="light"] body.admin-home-style select option,
+html[data-admin-theme="light"] body.admin-home-style select optgroup {
+  background: #ffffff;
+  color: var(--admin-text);
+}
+
+/* Texts that were written in light colours for the dark design */
+html[data-admin-theme="light"] .admin-folder-card__title,
+html[data-admin-theme="light"] .admin-explorer-group__name,
+html[data-admin-theme="light"] .admin-explorer-item__name:hover,
+html[data-admin-theme="light"] .admin-explorer-item__name:focus-visible,
+html[data-admin-theme="light"] .admin-entry__name:hover,
+html[data-admin-theme="light"] .admin-entry__name:focus-visible,
+html[data-admin-theme="light"] .admin-context-list__title:hover,
+html[data-admin-theme="light"] .admin-context-list__title:focus-visible {
+  color: var(--admin-text);
+}
+
+html[data-admin-theme="light"] .messagelist .success { color: #14532d; }
+html[data-admin-theme="light"] .messagelist .warning { color: #713f12; }
+html[data-admin-theme="light"] .messagelist .error,
+html[data-admin-theme="light"] .messagelist .danger,
+html[data-admin-theme="light"] .errornote,
+html[data-admin-theme="light"] ul.errorlist,
+html[data-admin-theme="light"] p.errornote { color: #7f1d1d; }
+html[data-admin-theme="light"] .admin-status-pill--new { color: #854d0e; }
+html[data-admin-theme="light"] .admin-status-pill--cancelled { color: #b91c1c; }
+
+/* Django 5 wraps label and field of a form row in one more box. The two
+   columns of the row now belong to that box; before, label and field shared
+   the narrow label column, and texts broke after every word. */
+body.admin-home-style .aligned .form-row {
+  display: block;
+}
+
+body.admin-home-style .aligned .form-row > div {
+  min-width: 0;
+}
+
+body.admin-home-style .aligned .form-row .flex-container {
+  display: grid;
+  grid-template-columns: minmax(11rem, 13rem) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem 1rem;
+}
+
+body.admin-home-style .aligned .form-row .flex-container > label {
+  grid-column: 1;
+  width: auto;
+  min-width: 0;
+}
+
+body.admin-home-style .aligned .form-row .flex-container > :not(label) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+body.admin-home-style .aligned .form-row .flex-container.checkbox-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+body.admin-home-style .aligned .form-row .flex-container.checkbox-row > label {
+  padding: 0;
+}
+
+body.admin-home-style .aligned .form-row > div > .help,
+body.admin-home-style .aligned .form-row > div > .errorlist {
+  margin-left: calc(13rem + 1rem);
+}
+
+body.admin-home-style .aligned .form-row .readonly {
+  padding-top: 0.8rem;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+
+/* Long texts get the whole width of the form. */
+body.admin-home-style .aligned .form-row textarea,
+body.admin-home-style .aligned .form-row .vLargeTextField {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+body.admin-home-style .aligned .form-row .vTextField,
+body.admin-home-style .aligned .form-row input[type="email"],
+body.admin-home-style .aligned .form-row input[type="url"] {
+  width: min(100%, 36rem);
+  box-sizing: border-box;
+}
+
+/* Lists with a filter column were wider than the page and ran past its right
+   edge. The page column may now shrink; a wide table scrolls in its box. */
+body.admin-home-style #content-start {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.admin-home-style #content,
+body.admin-home-style #changelist .changelist-form-container {
+  min-width: 0;
+}
+
+body.admin-home-style #changelist .changelist-form-container {
+  flex: 1 1 auto;
+}
+
+body.admin-home-style #changelist .results {
+  overflow-x: auto;
+}
+
+/* Model names in the side menu break between words, not inside them. */
+body.admin-home-style #nav-sidebar .admin-explorer-item__name {
+  word-break: normal;
+  overflow-wrap: normal;
+  hyphens: auto;
+}
+
+@media (max-width: 820px) {
+  body.admin-home-style .aligned .form-row .flex-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.35rem;
+  }
+
+  body.admin-home-style .aligned .form-row .flex-container > :not(label) {
+    grid-column: 1;
+  }
+
+  body.admin-home-style .aligned .form-row > div > .help,
+  body.admin-home-style .aligned .form-row > div > .errorlist {
+    margin-left: 0;
+  }
+
+  body.admin-home-style .aligned .form-row .readonly {
+    padding-top: 0;
+  }
+
+  /* The delete link was cut off at the bottom of the button row. */
+  body.admin-home-style .submit-row a.deletelink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: auto;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+  }
+}
+
+@media (max-width: 820px) {
+  /* A fixed height squeezed the header and laid its buttons over the page. */
+  body.admin-home-style #container {
+    height: auto;
+    min-height: 100vh;
+  }
+
+  body.admin-home-style #header {
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+    height: auto;
+  }
+
+  body.admin-home-style #user-tools {
+    display: flex;
+    flex-flow: row wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    /* Hides the "/" separators, which are plain text between the links. */
+    font-size: 0;
+  }
+
+  body.admin-home-style #user-tools > * {
+    margin: 0;
+    font-size: 0.8rem;
+  }
+
+  body.admin-home-style #user-tools a,
+  body.admin-home-style #user-tools button {
+    width: auto;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  body.admin-home-style #user-tools a,
+  body.admin-home-style #user-tools button,
+  body.admin-home-style .object-tools a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Form rows: labels above fields, and no field wider than the screen. */
+  body.admin-home-style .form-row > div,
+  body.admin-home-style .form-row .flex-container,
+  body.admin-home-style .form-row .related-widget-wrapper {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body.admin-home-style .form-row .flex-container {
+    flex-wrap: wrap;
+  }
+
+  body.admin-home-style .form-row .flex-container > label {
+    flex: 1 0 100%;
+    width: 100%;
+  }
+
+  body.admin-home-style .form-row .flex-container.checkbox-row {
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  body.admin-home-style .form-row .flex-container.checkbox-row > label {
+    flex: 1 1 auto;
+    width: auto;
+    margin: 0;
+    padding: 0.6rem 0;
+  }
+
+  body.admin-home-style .form-row .readonly,
+  body.admin-home-style .form-row p {
+    overflow-wrap: anywhere;
+  }
+
+  body.admin-home-style .form-row .select2-container,
+  body.admin-home-style .form-row textarea,
+  body.admin-home-style .form-row select,
+  body.admin-home-style .form-row input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Smaller text makes iPhones zoom into the page when a field gets focus. */
+  body.admin-home-style textarea,
+  body.admin-home-style select,
+  body.admin-home-style input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"]) {
+    min-height: 2.75rem;
+    font-size: 1rem;
+  }
+
+  body.admin-home-style #changelist-search > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  body.admin-home-style #changelist-search #searchbar {
+    flex: 1 1 8rem;
+    width: auto;
+    min-width: 0;
+  }
+
+  body.admin-home-style #changelist-form .actions {
+    padding: 0.75rem;
+  }
+
+  /* The entries come first, the long list of filters follows. */
+  body.admin-home-style #changelist > .changelist-form-container {
+    order: 1;
+  }
+
+  body.admin-home-style #changelist > #changelist-filter {
+    order: 2;
+  }
+
+  body.admin-home-style #changelist-filter li a,
+  body.admin-home-style #result_list tbody th a {
+    display: flex;
+    align-items: center;
+    min-height: 2.5rem;
+  }
+}
+
+/* Start page overview: what needs attention, mobile first. */
+.service-overview {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--admin-border, rgba(148, 163, 184, 0.18));
+  border-radius: 1.25rem;
+  background: var(--admin-panel, rgba(23, 29, 26, 0.9));
+  color: var(--admin-text, #e5f2ec);
+}
+
+.service-overview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.service-overview__head h2 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.35rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.service-overview__head p {
+  margin: 0;
+  color: var(--admin-text-muted, #a7b8b0);
+  font-size: 0.9rem;
+}
+
+.service-overview__cards {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.service-overview__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--admin-border, rgba(148, 163, 184, 0.18));
+  border-radius: 1rem;
+  background: var(--admin-panel-soft, rgba(255, 255, 255, 0.03));
+}
+
+.service-overview__card.is-attention {
+  border-color: var(--admin-accent, #45d6b5);
+  box-shadow: inset 4px 0 0 var(--admin-accent, #45d6b5);
+}
+
+.service-overview__card h3 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--admin-text-muted, #a7b8b0);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.service-overview__value {
+  margin: 0;
+  color: var(--admin-text, #e5f2ec);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.service-overview__detail {
+  margin: 0;
+  color: var(--admin-text-muted, #a7b8b0);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.service-overview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.service-overview__actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--admin-border, rgba(148, 163, 184, 0.28));
+  border-radius: 0.7rem;
+  color: var(--admin-text, #e5f2ec);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.service-overview__actions a.service-overview__primary {
+  border-color: var(--admin-accent, #45d6b5);
+  background: var(--admin-accent, #45d6b5);
+  color: var(--admin-on-accent, #06231b);
+}
+
+.service-overview__actions a:hover,
+.service-overview__actions a:focus-visible {
+  border-color: var(--admin-accent, #45d6b5);
+  background: var(--admin-accent-soft, rgba(69, 214, 181, 0.14));
+  color: var(--admin-text, #e5f2ec);
+}
+
+.service-overview__actions a.service-overview__primary:hover,
+.service-overview__actions a.service-overview__primary:focus-visible {
+  background: var(--admin-accent-strong, #2fbf9e);
+  color: var(--admin-on-accent, #06231b);
+}
+
+.service-quicklinks__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--admin-accent, #45d6b5);
+  color: var(--admin-on-accent, #06231b);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (min-width: 760px) {
+  .service-overview {
+    padding: 1.5rem;
+  }
+  .service-overview__cards {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+}
+
+/* Login: a narrow card in the middle with one clear main button. */
+body.login #container,
+body.admin-home-style.login #container {
+  width: min(calc(100% - 1.5rem), 27.5rem);
+  max-width: 27.5rem;
+  margin-inline: auto;
+}
+
+body.login #content-main {
+  float: none;
+  width: auto;
+}
+
+/* "html" outranks the light design's plain white buttons; the login keeps its main button in colour. */
+html body.login .submit-row input[type="submit"],
+html body.login .submit-row input[type="submit"]:focus {
+  min-height: 48px;
+  border: 1px solid var(--admin-accent, #45d6b5);
+  background: var(--admin-accent, #45d6b5);
+  color: var(--admin-on-accent, #06231b);
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+html body.login .submit-row input[type="submit"]:hover {
+  background: var(--admin-accent-strong, #2fbf9e);
+  border-color: var(--admin-accent-strong, #2fbf9e);
+}

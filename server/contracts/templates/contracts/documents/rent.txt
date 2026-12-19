@@ -1,0 +1,36 @@
+{% autoescape off %}Mietvertrag
+
+Zwischen
+Vermieter:
+{{ vermieter|default:"______________________________" }}
+
+und
+Mieter:
+{{ mieter|default:"______________________________" }}
+
+wird folgender Mietvertrag geschlossen.
+
+1. Mietobjekt
+{{ adresse|default:"______________________________" }}
+
+2. Mietdauer
+{{ laufzeit }}
+
+3. Miete und Kaution
+Monatliche Kaltmiete: {{ miete|default:"________________ EUR" }}
+Nebenkosten-Vorauszahlung: {{ nebenkosten|default:"________________ EUR" }}
+Gesamtmiete: {{ gesamtmiete|default:"________________ EUR" }}
+Kaution: {{ kaution|default:"________________ EUR" }}
+Zahlungsfrist: {{ zahlbarBis|default:"______________________________" }}{% if nebenkostenhinweis %}
+{{ nebenkostenhinweis }}{% endif %}
+
+4. Übergabezustand
+{{ uebergabe|default:"Der Übergabezustand wird bei Übergabe dokumentiert." }}
+
+5. Weitere Vereinbarungen
+{{ zusatz|default:"Keine zusätzlichen Vereinbarungen." }}
+
+{{ ort|default:"______________________________" }}, {{ datum|default:"________________" }}
+
+Unterschrift Vermieter: ______________________________
+Unterschrift Mieter: ______________________________{% endautoescape %}

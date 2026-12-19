@@ -1,0 +1,5 @@
+/* Fix the cascade-layer order before any component stylesheet is bundled.
+   Components such as LanguageSwitcher and UiPrimitives bring their own
+   layered CSS and are imported before main.css; without this line their
+   "components" layer would be declared before Tailwind's base layer. */
+@layer properties, theme, base, components, utilities;

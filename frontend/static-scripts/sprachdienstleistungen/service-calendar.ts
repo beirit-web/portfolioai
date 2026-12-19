@@ -1,0 +1,448 @@
+/* Availability calendar of the language services site with non-binding appointment requests. Individual appointments stay on the server. */
+(() => {
+  if (customElements.get("service-calendar")) return;
+  const stylesheet = new URL("service-calendar.css", (document.currentScript as HTMLScriptElement).src).href;
+  const copy: Record<string, any> = {
+    de: {
+      title: "Terminkalender", badge: "Unverbindlich",
+      note: "Wählen Sie einen freien Tag und senden Sie eine Anfrage. Der Termin gilt erst nach meiner Bestätigung per E-Mail.",
+      previous: "Vorheriger Monat", next: "Nächster Monat", today: "Heute", back: "Zurück", forward: "Weiter",
+      free: "Verfügbar", closed: "Nicht verfügbar", selected: "Ausgewählter Tag",
+      availableFrom: (time: string) => `Frei ab ${time} Uhr`,
+      loading: "Verfügbarkeit wird geladen …", error: "Verfügbarkeit derzeit nicht abrufbar.", retry: "Erneut versuchen", unknown: "Verfügbarkeit ausstehend",
+      weekdays: ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"],
+      requestDay: "Diesen Tag anfragen",
+      hintTitle: "Kurz vorab",
+      hints: ["Telefonisch und online: deutschlandweit", "Persönlich: Helmstedt und Umgebung", "Unverbindlich: Bestätigung per E-Mail"],
+      telegramLead: "Lieber kurz schreiben?", telegram: "Auf Telegram schreiben", newWindow: "öffnet Telegram in einem neuen Fenster",
+      formTitle: (date: string) => `Terminanfrage für ${date}`,
+      chooseFreeDay: "Bitte wählen Sie im Kalender einen verfügbaren Tag.",
+      time: "Wunschzeit ab", timeOption: (time: string) => `${time} Uhr`,
+      format: "Gesprächsform", formats: { person: "Persönlich", phone: "Telefonisch", online: "Online" },
+      name: "Name", email: "E-Mail-Adresse", phone: "Telefonnummer (optional)",
+      message: "Worum geht es?", messageHint: "Zum Beispiel: Termin beim Bürgeramt, Arztgespräch oder Telefonat mit der Krankenkasse.",
+      privacy: "Ich stimme zu, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden.", privacyLink: "Datenschutzhinweise",
+      submit: "Anfrage senden", sending: "Wird gesendet …", cancel: "Abbrechen",
+      binding: "Die Anfrage ist unverbindlich und kostenlos. Ich melde mich per E-Mail, um den Termin zu bestätigen oder einen anderen vorzuschlagen.",
+      sentTitle: "Danke, Ihre Anfrage ist eingegangen.",
+      sentText: (date: string, time: string) => `Wunschtermin: ${date}, ab ${time} Uhr.`,
+      sentFormat: "Gesprächsform", sentEmail: "Antwort an",
+      nextTitle: "So geht es weiter",
+      nextSteps: [
+        "Ich prüfe Ihre Anfrage und den gewünschten Termin.",
+        "Sie erhalten eine E-Mail mit meiner Bestätigung oder einem anderen Terminvorschlag. Bitte prüfen Sie auch den Spam-Ordner.",
+        "Erst mit meiner Bestätigung ist der Termin vereinbart. Bis dahin ist nichts verbindlich.",
+      ],
+      again: "Weitere Anfrage",
+      errors: {
+        name: "Bitte geben Sie Ihren Namen ein.", email: "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
+        phone: "Bitte prüfen Sie die Telefonnummer.", format: "Bitte wählen Sie eine Gesprächsform.",
+        message: "Bitte beschreiben Sie Ihr Anliegen in mindestens 10 Zeichen.", privacy: "Bitte bestätigen Sie die Datenschutzhinweise.",
+        date: "Dieser Tag ist nicht mehr verfügbar. Bitte wählen Sie einen anderen.", time: "Diese Uhrzeit ist nicht mehr verfügbar. Bitte wählen Sie eine andere.",
+        summary: "Bitte prüfen Sie die markierten Angaben.", rate: "Zu viele Anfragen in kurzer Zeit. Bitte versuchen Sie es später erneut.",
+        network: "Die Anfrage konnte gerade nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+      },
+    },
+    ru: {
+      title: "Календарь встреч", badge: "Без обязательств",
+      note: "Выберите свободный день и отправьте заявку. Встреча считается назначенной только после моего подтверждения по электронной почте.",
+      previous: "Предыдущий месяц", next: "Следующий месяц", today: "Сегодня", back: "Назад", forward: "Далее",
+      free: "Доступно", closed: "Недоступно", selected: "Выбранный день",
+      availableFrom: (time: string) => `Свободно с ${time}`,
+      loading: "Загрузка свободного времени …", error: "Свободное время сейчас недоступно.", retry: "Повторить", unknown: "Ожидание свободного времени",
+      weekdays: ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"],
+      requestDay: "Запросить этот день",
+      hintTitle: "Коротко",
+      hints: ["По телефону и онлайн: по всей Германии", "Лично: Хельмштедт и окрестности", "Без обязательств: подтверждение по электронной почте"],
+      telegramLead: "Удобнее написать?", telegram: "Написать в Telegram", newWindow: "откроет Telegram в новом окне",
+      formTitle: (date: string) => `Заявка на встречу: ${date}`,
+      chooseFreeDay: "Пожалуйста, выберите в календаре свободный день.",
+      time: "Желаемое время с", timeOption: (time: string) => time,
+      format: "Формат встречи", formats: { person: "Лично", phone: "По телефону", online: "Онлайн" },
+      name: "Имя", email: "Адрес электронной почты", phone: "Номер телефона (необязательно)",
+      message: "О чём идёт речь?", messageHint: "Например: приём в ведомстве, разговор с врачом или звонок в больничную кассу.",
+      privacy: "Я согласен(на), что мои данные будут сохранены для обработки заявки.", privacyLink: "Защита данных",
+      submit: "Отправить заявку", sending: "Отправка …", cancel: "Отмена",
+      binding: "Заявка ни к чему не обязывает и бесплатна. Я отвечу по электронной почте, чтобы подтвердить встречу или предложить другое время.",
+      sentTitle: "Спасибо, ваша заявка получена.",
+      sentText: (date: string, time: string) => `Желаемая встреча: ${date}, с ${time}.`,
+      sentFormat: "Формат встречи", sentEmail: "Ответ на адрес",
+      nextTitle: "Что будет дальше",
+      nextSteps: [
+        "Я проверю Вашу заявку и желаемую дату.",
+        "Вы получите письмо с моим подтверждением или предложением другого времени. Пожалуйста, проверьте также папку «Спам».",
+        "Встреча считается назначенной только после моего подтверждения. До этого ничего не является обязательным.",
+      ],
+      again: "Новая заявка",
+      errors: {
+        name: "Пожалуйста, укажите ваше имя.", email: "Пожалуйста, укажите действительный адрес электронной почты.",
+        phone: "Пожалуйста, проверьте номер телефона.", format: "Пожалуйста, выберите формат встречи.",
+        message: "Пожалуйста, опишите ваш вопрос (не менее 10 символов).", privacy: "Пожалуйста, подтвердите согласие с правилами защиты данных.",
+        date: "Этот день больше недоступен. Пожалуйста, выберите другой.", time: "Это время больше недоступно. Пожалуйста, выберите другое.",
+        summary: "Пожалуйста, проверьте отмеченные поля.", rate: "Слишком много заявок за короткое время. Пожалуйста, попробуйте позже.",
+        network: "Сейчас не удалось отправить заявку. Пожалуйста, попробуйте позже.",
+      },
+    },
+  };
+  /** Public Telegram account of the brand Beirit Web. */
+  const TELEGRAM_URL = "https://t.me/Beirit_Web";
+  const TELEGRAM_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M5.4 11.7 17 7.2c.6-.2 1 .1.9.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9Z"/></svg>';
+  const FIELDS = ["time", "format", "name", "email", "phone", "message", "privacy"];
+  const dateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  const atNoon = (year: number, month: number, day: number) => new Date(year, month, day, 12);
+  const escape = (value: string) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+  const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
+  const clock = (total: number) => `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
+  /** The first free time, then every half hour until 16:00. */
+  const timeChoices = (first: string) => {
+    const choices = [first];
+    for (let total = Math.floor(minutes(first) / 30) * 30 + 30; total <= 16 * 60; total += 30) choices.push(clock(total));
+    return choices;
+  };
+  type Draft = { time: string; format: string; name: string; email: string; phone: string; message: string; privacy: boolean; website: string };
+  const emptyDraft = (): Draft => ({ time: "", format: "", name: "", email: "", phone: "", message: "", privacy: false, website: "" });
+
+  class ServiceCalendar extends HTMLElement {
+    declare today: Date;
+    declare selected: Date;
+    declare month: Date;
+    declare content: HTMLDivElement;
+    /** Outside the content, so that changing the day or month keeps what was typed. */
+    declare requestBox: HTMLDivElement;
+    declare observer: MutationObserver;
+    declare controller: AbortController;
+    /** First free time per day, null for a closed day. */
+    declare availability: Record<string, string | null> | null;
+    declare loadError: boolean;
+    declare formOpen: boolean;
+    declare draft: Draft;
+    declare errors: Record<string, string>;
+    declare formError: string;
+    declare sending: boolean;
+    declare sent: { date: string; time: string; format: string; email: string } | null;
+    /** Months still to search for the first free day; 0 once the visitor chose a day or one was found. */
+    declare autoPick: number;
+    /** Language, day and times the form was last built for. */
+    declare formKey: string;
+    static get observedAttributes() { return ["lang"]; }
+    connectedCallback() {
+      if (!this.shadowRoot) {
+        this.today = new Date();
+        this.selected = atNoon(this.today.getFullYear(), this.today.getMonth(), this.today.getDate());
+        this.month = atNoon(this.selected.getFullYear(), this.selected.getMonth(), 1);
+        this.formOpen = false;
+        this.draft = emptyDraft();
+        this.errors = {};
+        this.formError = "";
+        this.sending = false;
+        this.sent = null;
+        this.autoPick = 3;
+        const root = this.attachShadow({ mode: "open" });
+        const link = document.createElement("link");
+        link.rel = "stylesheet";
+        link.href = stylesheet;
+        this.content = document.createElement("div");
+        this.requestBox = document.createElement("div");
+        this.requestBox.className = "request";
+        root.append(link, this.content, this.requestBox);
+        root.addEventListener("click", (event) => this.onClick(event));
+        root.addEventListener("keydown", (event) => this.onKeydown(event as KeyboardEvent));
+        root.addEventListener("input", (event) => this.onInput(event));
+        root.addEventListener("change", (event) => this.onInput(event));
+        root.addEventListener("submit", (event) => this.onSubmit(event));
+        document.addEventListener("click", (event) => this.onServiceLink(event));
+      }
+      this.observer = new MutationObserver(() => this.render());
+      this.observer.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      this.loadAvailability();
+    }
+    disconnectedCallback() { this.observer?.disconnect(); this.controller?.abort(); }
+    attributeChangedCallback() { if (this.content) this.render(); }
+    get language() {
+      const language = (document.documentElement.lang || this.lang || "de").slice(0, 2);
+      return copy[language] ? language : "de";
+    }
+    /** Times that can still be requested on the selected day: none in the past, today only from 30 minutes ahead. */
+    get choices() {
+      const free = this.availability?.[dateKey(this.selected)];
+      const key = dateKey(this.selected), today = dateKey(new Date());
+      if (!free || key < today) return [];
+      const now = new Date(), soonest = now.getHours() * 60 + now.getMinutes() + 30;
+      return timeChoices(free).filter((value) => key > today || minutes(value) >= soonest);
+    }
+    async loadAvailability() {
+      this.controller?.abort();
+      const controller = new AbortController();
+      this.controller = controller;
+      const month = dateKey(this.month).slice(0, 7);
+      this.availability = null;
+      this.loadError = false;
+      this.render();
+      let timedOut = false;
+      const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 8000);
+      try {
+        const response = await fetch(`/api/calendar-availability/?month=${month}`, {
+          signal: controller.signal, credentials: "omit", cache: "no-store",
+          headers: { Accept: "application/json" },
+        });
+        if (!response.ok) throw new Error("Availability unavailable");
+        const payload = await response.json();
+        const count = atNoon(this.month.getFullYear(), this.month.getMonth() + 1, 0).getDate();
+        if (payload.month !== month || !payload.days || Object.keys(payload.days).length !== count) throw new Error("Invalid response");
+        const days: Record<string, string | null> = {};
+        for (let day = 1; day <= count; day++) {
+          const key = `${month}-${String(day).padStart(2, "0")}`;
+          const value = payload.days[key];
+          if (value !== null && (typeof value !== "string" || !/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value))) throw new Error("Invalid response");
+          days[key] = value;
+        }
+        if (controller.signal.aborted) return;
+        this.availability = days;
+        if (this.pickFirstFreeDay()) return;
+      } catch (error) {
+        if (controller.signal.aborted && !timedOut) return;
+        this.loadError = true;
+      } finally {
+        clearTimeout(timeout);
+      }
+      this.render();
+    }
+    /** On first load, move from a closed today to the first requestable day, at most a few months ahead. */
+    pickFirstFreeDay() {
+      if (!this.autoPick || this.choices.length) { this.autoPick = 0; return false; }
+      const count = atNoon(this.month.getFullYear(), this.month.getMonth() + 1, 0).getDate();
+      for (let day = this.selected.getDate() + 1; day <= count; day++) {
+        const date = atNoon(this.month.getFullYear(), this.month.getMonth(), day);
+        if (this.availability?.[dateKey(date)]) { this.selected = date; this.autoPick = 0; return false; }
+      }
+      if (--this.autoPick === 0) return false;
+      this.selected = atNoon(this.month.getFullYear(), this.month.getMonth() + 1, 1);
+      this.month = this.selected;
+      this.loadAvailability();
+      return true;
+    }
+    /** "Anfragen" links on the service cards preselect their meeting format and open the form. */
+    onServiceLink(event: Event) {
+      const link = (event.target as Element).closest?.("a[data-request-format]") as HTMLAnchorElement | null;
+      if (!link || !(link.dataset.requestFormat in copy.de.formats)) return;
+      this.autoPick = 0;
+      this.draft.format = link.dataset.requestFormat;
+      this.sent = null;
+      if (this.choices.length) { this.formOpen = true; this.render(); this.renderForm(); }
+      else if (this.formOpen) this.renderForm();
+    }
+    select(date: Date, focus = false) {
+      this.autoPick = 0;
+      const monthChanged = dateKey(date).slice(0, 7) !== dateKey(this.month).slice(0, 7);
+      this.selected = date;
+      this.month = atNoon(date.getFullYear(), date.getMonth(), 1);
+      if (monthChanged) this.loadAvailability();
+      else this.render();
+      if (focus) this.shadowRoot.querySelector<HTMLElement>(`[data-date="${dateKey(date)}"]`)?.focus();
+    }
+    onClick(event: Event) {
+      const button = (event.target as Element).closest("button");
+      if (!button || button.type === "submit") return;
+      const action = button.dataset.action;
+      if (action === "retry") { this.loadAvailability(); return; }
+      if (action === "request" || action === "again") {
+        this.formOpen = true;
+        this.sent = null;
+        this.errors = {};
+        this.formError = "";
+        if (action === "again") this.draft = { ...emptyDraft(), name: this.draft.name, email: this.draft.email, phone: this.draft.phone };
+        this.renderForm();
+        this.requestBox.querySelector<HTMLElement>("select, input")?.focus();
+        this.requestBox.scrollIntoView?.({ block: "nearest" });
+        return;
+      }
+      if (action === "cancel") {
+        this.formOpen = false;
+        this.renderForm();
+        this.shadowRoot.querySelector<HTMLElement>('[data-action="request"]')?.focus();
+        return;
+      }
+      if (button.dataset.date) {
+        const [year, month, day] = button.dataset.date.split("-").map(Number);
+        this.select(atNoon(year, month - 1, day), true);
+      } else if (action) {
+        this.select(action === "today" ? atNoon(this.today.getFullYear(), this.today.getMonth(), this.today.getDate())
+          : atNoon(this.month.getFullYear(), this.month.getMonth() + (action === "next" ? 1 : -1), 1));
+        this.shadowRoot.querySelector<HTMLElement>(`[data-action="${action}"]`)?.focus();
+      }
+    }
+    onKeydown(event: KeyboardEvent) {
+      if (!(event.target as HTMLElement).dataset.date) return;
+      const offset = ({ ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 } as Record<string, number>)[event.key];
+      if (offset === undefined) return;
+      event.preventDefault();
+      this.select(atNoon(this.selected.getFullYear(), this.selected.getMonth(), this.selected.getDate() + offset), true);
+    }
+    onInput(event: Event) {
+      const field = event.target as HTMLInputElement;
+      const name = field.name as keyof Draft;
+      if (!field.form || !(name in this.draft)) return;
+      (this.draft as any)[name] = field.type === "checkbox" ? field.checked : field.value;
+      if (this.errors[name]) {
+        // Clear a corrected message in place, without rebuilding the form under the cursor.
+        delete this.errors[name];
+        field.removeAttribute("aria-invalid");
+        this.requestBox.querySelector(`#${name}-error`)?.remove();
+      }
+    }
+    validate() {
+      const d = this.draft, errors: Record<string, string> = {};
+      if (d.name.trim().length < 2) errors.name = "name";
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email.trim())) errors.email = "email";
+      if (d.phone.trim() && !/^[0-9+()/ .-]{5,40}$/.test(d.phone.trim())) errors.phone = "phone";
+      if (!d.format) errors.format = "format";
+      if (d.message.trim().length < 10) errors.message = "message";
+      if (!d.privacy) errors.privacy = "privacy";
+      return errors;
+    }
+    async onSubmit(event: Event) {
+      event.preventDefault();
+      const choices = this.choices;
+      if (this.sending || !choices.length) return;
+      const t = copy[this.language];
+      const date = dateKey(this.selected);
+      const time = choices.includes(this.draft.time) ? this.draft.time : choices[0];
+      this.errors = this.validate();
+      this.formError = Object.keys(this.errors).length ? t.errors.summary : "";
+      if (this.formError) { this.renderForm(); this.focusFirstError(); return; }
+      this.sending = true;
+      this.renderForm();
+      const d = this.draft;
+      try {
+        const response = await fetch("/api/calendar-request/", {
+          method: "POST", credentials: "omit", cache: "no-store",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            date, time, format: d.format, name: d.name.trim(), email: d.email.trim(), phone: d.phone.trim(),
+            message: d.message.trim(), privacy: d.privacy, website: d.website, language: this.language,
+          }),
+        });
+        if (response.status === 201) {
+          this.sent = { date, time, format: d.format, email: d.email.trim() };
+          this.draft = { ...emptyDraft(), name: d.name, email: d.email, phone: d.phone };
+        } else if (response.status === 400) {
+          const payload = await response.json().catch(() => ({}));
+          this.errors = Object.fromEntries(Object.keys(payload.errors || {}).filter((key) => key in t.errors).map((key) => [key, key]));
+          this.formError = Object.keys(this.errors).length ? t.errors.summary : t.errors.network;
+          if (this.errors.date || this.errors.time) this.loadAvailability();
+        } else {
+          this.formError = response.status === 429 ? t.errors.rate : t.errors.network;
+        }
+      } catch (error) {
+        this.formError = t.errors.network;
+      } finally {
+        this.sending = false;
+      }
+      this.renderForm();
+      if (this.sent) this.requestBox.querySelector<HTMLElement>(".sent h3")?.focus();
+      else this.focusFirstError();
+    }
+    focusFirstError() {
+      const first = FIELDS.find((name) => this.errors[name]);
+      const target = first ? this.requestBox.querySelector<HTMLElement>(`[name="${first}"]`) : this.requestBox.querySelector<HTMLElement>(".form-error");
+      target?.focus();
+    }
+    renderForm() {
+      const language = this.language;
+      const choices = this.choices;
+      this.formKey = `${language}|${dateKey(this.selected)}|${choices.join()}`;
+      const t = copy[language];
+      if (!this.formOpen) { this.requestBox.replaceChildren(); return; }
+      const locale = ({ de: "de-DE", ru: "ru-RU" } as Record<string, string>)[language];
+      const longDate = (value: Date) => new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(value);
+      if (this.sent) {
+        const [year, month, day] = this.sent.date.split("-").map(Number);
+        this.requestBox.innerHTML = `<section class="sent" role="status" lang="${language}"><span class="check" aria-hidden="true">✓</span><div>
+          <h3 tabindex="-1">${t.sentTitle}</h3><p>${escape(t.sentText(longDate(atNoon(year, month - 1, day)), this.sent.time))}</p>
+          <dl class="summary"><dt>${t.sentFormat}</dt><dd>${escape(t.formats[this.sent.format] || "")}</dd><dt>${t.sentEmail}</dt><dd>${escape(this.sent.email)}</dd></dl>
+          <h4>${t.nextTitle}</h4><ol class="next-steps">${t.nextSteps.map((step: string) => `<li>${step}</li>`).join("")}</ol>
+          <button type="button" data-action="again">${t.again}</button></div></section>`;
+        return;
+      }
+      const free = choices.length > 0;
+      const d = this.draft;
+      const error = (name: string) => this.errors[name] ? `<p class="field-error" id="${name}-error">${t.errors[this.errors[name]]}</p>` : "";
+      const invalid = (name: string) => this.errors[name] ? ` aria-invalid="true" aria-describedby="${name}-error"` : "";
+      const time = choices.includes(d.time) ? d.time : choices[0] || "";
+      const privacyHref = `datenschutz.html${language === "ru" ? "?lang=ru" : ""}`;
+      this.requestBox.innerHTML = `<form class="request-form" lang="${language}" novalidate aria-labelledby="request-title" aria-busy="${this.sending}">
+        <h3 id="request-title">${free ? t.formTitle(longDate(this.selected)) : t.chooseFreeDay}</h3>
+        <p class="binding">${t.binding}</p>
+        ${this.formError ? `<p class="form-error" role="alert" tabindex="-1">${this.formError}</p>` : ""}
+        <fieldset ${free && !this.sending ? "" : "disabled"}>
+          <div class="grid">
+            <label class="field">${t.time}<select name="time"${invalid("time")}>${choices.map((value) => `<option value="${value}"${value === time ? " selected" : ""}>${t.timeOption(value)}</option>`).join("")}</select>${error("time")}${error("date")}</label>
+            <fieldset class="field formats"${invalid("format")}><legend>${t.format}</legend><div class="choices">${Object.entries(t.formats).map(([value, label]) =>
+              `<label class="choice"><input type="radio" name="format" value="${value}"${d.format === value ? " checked" : ""}><span>${label}</span></label>`).join("")}</div>${error("format")}</fieldset>
+            <label class="field">${t.name}<input name="name" autocomplete="name" maxlength="120" required value="${escape(d.name)}"${invalid("name")}>${error("name")}</label>
+            <label class="field">${t.email}<input name="email" type="email" autocomplete="email" maxlength="254" required value="${escape(d.email)}"${invalid("email")}>${error("email")}</label>
+            <label class="field">${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="40" value="${escape(d.phone)}"${invalid("phone")}>${error("phone")}</label>
+          </div>
+          <label class="field">${t.message}<span class="hint">${t.messageHint}</span><textarea name="message" rows="4" maxlength="2000" required${invalid("message")}>${escape(d.message)}</textarea>${error("message")}</label>
+          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" value="${escape(d.website)}"></label>
+          <label class="consent"><input type="checkbox" name="privacy"${d.privacy ? " checked" : ""}${invalid("privacy")}><span>${t.privacy} <a href="${privacyHref}" target="_blank" rel="noopener">${t.privacyLink}</a></span></label>${error("privacy")}
+          <div class="actions"><button type="submit" class="primary">${this.sending ? t.sending : t.submit}</button><button type="button" data-action="cancel">${t.cancel}</button></div>
+        </fieldset>
+      </form>`;
+      if (time !== d.time) d.time = time;
+    }
+    render() {
+      const focused = (this.shadowRoot.activeElement as HTMLElement)?.dataset;
+      const focusDate = focused?.date;
+      const focusAction = focused?.action;
+      const language = this.language;
+      const t = copy[language];
+      const locale = ({ de: "de-DE", ru: "ru-RU" } as Record<string, string>)[language];
+      const longDate = (date: Date) => new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(date);
+      const monthLabel = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(this.month);
+      const year = this.month.getFullYear(), month = this.month.getMonth();
+      const offset = (this.month.getDay() + 6) % 7;
+      const count = atNoon(year, month + 1, 0).getDate();
+      const todayKey = dateKey(new Date());
+      const days = Array.from({ length: 42 }, (_, index) => {
+        const day = index - offset + 1;
+        if (day < 1 || day > count) return '<span class="blank" aria-hidden="true"></span>';
+        const date = atNoon(year, month, day), key = dateKey(date);
+        // Days that are over count as closed, like weekends and blocked days.
+        const state = !this.availability ? "unknown" : this.availability[key] === null || key < todayKey ? "closed" : "free";
+        return `<button type="button" class="day ${state}" data-date="${key}" aria-label="${longDate(date)}, ${t[state]}" aria-pressed="${key === dateKey(this.selected)}" tabindex="${key === dateKey(this.selected) ? 0 : -1}" ${key === dateKey(this.today) ? 'aria-current="date"' : ""}><span>${day}</span><span class="dot" aria-hidden="true"></span></button>`;
+      }).join("");
+      const time = dateKey(this.selected) < todayKey ? null : this.availability?.[dateKey(this.selected)];
+      const requestable = this.choices.length > 0;
+      this.content.innerHTML = `<section class="calendar" lang="${language}" aria-label="${t.title}">
+        <p class="notice"><span class="badge">${t.badge}</span> <span>${t.note}</span></p>
+        <div class="layout"><div class="month-view">
+          <div class="toolbar"><h3 aria-live="polite" class="month-label">${monthLabel}</h3><div class="controls">
+            <button type="button" data-action="previous" aria-label="${t.previous}">${t.back}</button><button type="button" data-action="today">${t.today}</button><button type="button" data-action="next" aria-label="${t.next}">${t.forward}</button>
+          </div></div>
+          <div class="weekdays" aria-hidden="true">${t.weekdays.map((day: string) => `<span>${day}</span>`).join("")}</div>
+          <div class="days" role="group" aria-label="${monthLabel}">${days}</div>
+          <ul class="legend">${["free", "closed"].map(state => `<li class="${state}"><span class="dot" aria-hidden="true"></span>${t[state]}</li>`).join("")}</ul>
+        </div><aside class="agenda" aria-live="polite"><p class="eyebrow">${t.selected}</p><h3>${longDate(this.selected)}</h3>
+          <p class="availability" aria-busy="${!this.availability && !this.loadError}">${this.loadError ? t.error : !this.availability ? t.loading : time === null ? t.closed : t.availableFrom(time)}</p>
+          ${this.loadError ? `<button type="button" data-action="retry">${t.retry}</button>` : ""}
+          ${requestable && !(this.formOpen && !this.sent) ? `<button type="button" class="primary" data-action="request">${t.requestDay}</button>` : ""}
+          <div class="hints"><h4>${t.hintTitle}</h4><ul>${t.hints.map((hint: string) => `<li>${hint}</li>`).join("")}</ul>
+            <p class="telegram-lead">${t.telegramLead}</p>
+            <a class="telegram" href="${TELEGRAM_URL}" target="_blank" rel="noopener" aria-label="${t.telegram} (${t.newWindow})">${TELEGRAM_ICON}<span>${t.telegram}</span></a></div>
+        </aside></div>
+      </section>`;
+      this.dataset.ready = "true";
+      // Rebuild only when the day, its times or the language changed, so typing is never interrupted.
+      if (this.formOpen && !this.sending && this.formKey !== `${language}|${dateKey(this.selected)}|${this.choices.join()}`
+          && (!this.sent || !this.formKey.startsWith(`${language}|`))) this.renderForm();
+      if (focusDate) this.shadowRoot.querySelector<HTMLElement>(`[data-date="${focusDate}"]`)?.focus();
+      else if (focusAction) {
+        const target = this.shadowRoot.querySelector<HTMLElement>(`[data-action="${focusAction}"]`)
+          || this.shadowRoot.querySelector('[aria-pressed="true"]');
+        target?.focus();
+      }
+    }
+  }
+  customElements.define("service-calendar", ServiceCalendar);
+})();

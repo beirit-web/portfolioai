@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Персональный тренер в Хельмштедте: фитнес и бокс на русском | Тренер Макс</title>
+    <meta
+      name="description"
+      content="Персональные и групповые тренировки, фитнес и бокс на русском и украинском языке. Хельмштедт, Брауншвейг, Вольфсбург. Запишись на пробную тренировку."
+    />
+    <!-- Портфолио-демо: trainer-max.example — зарезервированный пример домена. Для настоящего сайта заменить на его адрес. -->
+    <link rel="canonical" href="https://trainer-max.example/" />
+    <link rel="alternate" hreflang="ru" href="https://trainer-max.example/" />
+    <link rel="alternate" hreflang="uk" href="https://trainer-max.example/uk.html" />
+    <link rel="alternate" hreflang="de" href="https://trainer-max.example/de.html" />
+    <link rel="alternate" hreflang="en" href="https://trainer-max.example/en.html" />
+    <link rel="alternate" hreflang="x-default" href="https://trainer-max.example/" />
+    <!-- Демо в портфолио: вымышленный тренер, поэтому не индексировать -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#16325f" />
+
+    <!-- Favicon: оранжевая M на синем -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2316325f'/%3E%3Cpath d='M14 50V14h8l10 16 10-16h8v36h-8V28L32 43 22 28v22z' fill='%23f26b1d'/%3E%3C/svg%3E"
+    />
+
+    <!-- Open Graph (превью в Telegram, WhatsApp, Facebook) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ru_RU" />
+    <meta property="og:site_name" content="Тренер Макс" />
+    <meta
+      property="og:title"
+      content="Персональный тренер в Хельмштедте: фитнес и бокс на русском"
+    />
+    <meta
+      property="og:description"
+      content="Персональные и групповые тренировки, фитнес и бокс на русском и украинском. Хельмштедт, Брауншвейг, Вольфсбург."
+    />
+    <meta property="og:url" content="https://trainer-max.example/" />
+    <!-- Картинка 1200×630 лежит рядом (og-image.jpg, фото: Samuel Girven, Unsplash). Для настоящего сайта заменить на своё фото. -->
+    <meta
+      property="og:image"
+      content="https://trainer-max.example/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Персональный тренер Макс в спортзале"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Структурированные данные для Google (LocalBusiness) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "@id": "https://trainer-max.example/#business",
+        "name": "Макс Мустерман – персональный тренер",
+        "description": "Персональные и групповые тренировки, фитнес и бокс на русском и украинском языке в Хельмштедте, Брауншвейге и Вольфсбурге.",
+        "url": "https://trainer-max.example/",
+        "image": "https://trainer-max.example/og-image.jpg",
+        "telephone": "+49 30 23125 042",
+        "email": "max@trainer-max.example",
+        "currenciesAccepted": "EUR",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Musterstraße 1",
+          "postalCode": "38350",
+          "addressLocality": "Helmstedt",
+          "addressRegion": "Niedersachsen",
+          "addressCountry": "DE"
+        },
+        "areaServed": [
+          { "@type": "City", "name": "Helmstedt" },
+          { "@type": "City", "name": "Braunschweig" },
+          { "@type": "City", "name": "Wolfsburg" }
+        ],
+        "knowsLanguage": ["ru", "uk", "de"],
+        "founder": { "@id": "https://trainer-max.example/#max" },
+        "employee": { "@id": "https://trainer-max.example/#max" },
+        "sameAs": ["https://t.me/trainer_max_example"],
+        "makesOffer": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Персональные тренировки"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Групповые занятия" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Бокс" }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": "Пробная тренировка" }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Структурированные данные: тренер (Person) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "@id": "https://trainer-max.example/#max",
+        "name": "Макс Мустерман",
+        "alternateName": "Тренер Макс",
+        "jobTitle": "Персональный тренер по фитнесу и боксу",
+        "description": "Персональный тренер с медалями и многолетним опытом в боксе и фитнесе. Тренирует на русском и украинском языке.",
+        "url": "https://trainer-max.example/",
+        "image": "https://trainer-max.example/og-image.jpg",
+        "telephone": "+49 30 23125 042",
+        "knowsLanguage": [
+          "ru",
+          "uk",
+          "de"
+        ],
+        "knowsAbout": [
+          "Персональные тренировки",
+          "Фитнес",
+          "Бокс",
+          "Функциональный тренинг"
+        ],
+        "award": [
+          "Золото, открытый турнир по боксу, Брауншвейг, 2019",
+          "Кубок клуба по боксу, Вольфсбург, 2021"
+        ],
+        "hasCredential": {
+          "@type": "EducationalOccupationalCredential",
+          "name": "Лицензия фитнес-тренера B"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Helmstedt",
+          "addressRegion": "Niedersachsen",
+          "addressCountry": "DE"
+        },
+        "worksFor": {
+          "@id": "https://trainer-max.example/#business"
+        },
+        "sameAs": [
+          "https://t.me/trainer_max_example"
+        ]
+      }
+    </script>
+
+    <!-- Структурированные данные: частые вопросы (FAQPage). Тексты должны совпадать с блоком #faq -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Нужен ли опыт, чтобы начать?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Многие приходят с нуля. На первой тренировке я смотрю твою форму и подбираю нагрузку под твой уровень."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Где проходят тренировки?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "В Хельмштедте, Брауншвейге и Вольфсбурге: в зале «Пример-Фитнес», Musterstraße 1, Helmstedt, летом также на свежем воздухе в парке. Место обсудим при записи."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "На каком языке проходят тренировки?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "На русском или украинском, как тебе удобнее. При желании можно и на немецком."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Что взять с собой?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Спортивную одежду, чистую обувь для зала, воду и полотенце. Для бокса пригодятся бинты, если они у тебя есть."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Как записаться?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Заполни форму ниже и отправь готовое сообщение в Telegram или просто позвони по номеру +49 30 23125 042."
+            }
+          }
+        ]
+      }
+    </script>
+
+    <!-- Шрифты лежат локально в папке fonts (SIL Open Font License, см. fonts/OFL-*.txt) -->
+    <link
+      rel="preload"
+      href="fonts/inter-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/oswald-cyrillic.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <!-- Python загружается, когда посетитель приближается к форме -->
+    <script src="load-python.js" defer></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Иконки (медаль, кубок, диплом) в цветах сайта -->
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-dumbbell" viewBox="0 0 24 24">
+        <rect x="7" y="10.8" width="10" height="2.4" rx="1.2" fill="#16325f" />
+        <rect x="3.6" y="6.5" width="3.6" height="11" rx="1.4" fill="#f26b1d" />
+        <rect x="16.8" y="6.5" width="3.6" height="11" rx="1.4" fill="#f26b1d" />
+        <rect x="1.4" y="9.2" width="2.4" height="5.6" rx="1" fill="#16325f" />
+        <rect x="20.2" y="9.2" width="2.4" height="5.6" rx="1" fill="#16325f" />
+      </symbol>
+      <symbol id="i-group" viewBox="0 0 24 24">
+        <circle cx="12" cy="7" r="3.2" fill="#f26b1d" />
+        <path d="M6.2 20a5.8 5.8 0 0 1 11.6 0z" fill="#f26b1d" />
+        <circle cx="5" cy="9" r="2.4" fill="#16325f" />
+        <path d="M.8 19a4.2 4.2 0 0 1 6.9-3.2A7.6 7.6 0 0 0 5.6 19z" fill="#16325f" />
+        <circle cx="19" cy="9" r="2.4" fill="#16325f" />
+        <path d="M23.2 19a4.2 4.2 0 0 0-6.9-3.2 7.6 7.6 0 0 1 2.1 3.2z" fill="#16325f" />
+      </symbol>
+      <symbol id="i-glove" viewBox="0 0 24 24">
+        <path d="M8.5 2.5h6.2A5.3 5.3 0 0 1 20 7.8v4.4a4.3 4.3 0 0 1-4.3 4.3H9.6a3.6 3.6 0 0 1-3.6-3.6V5a2.5 2.5 0 0 1 2.5-2.5z" fill="#f26b1d" />
+        <path d="M6 8.6H4.9A2.4 2.4 0 0 0 2.5 11v.8a3.4 3.4 0 0 0 3.4 3.4h.8" fill="#f26b1d" stroke="#c2410c" stroke-width="1.2" />
+        <path d="M9.5 6.5h6.5" stroke="#ffffff" stroke-width="1.4" stroke-linecap="round" opacity="0.7" />
+        <rect x="7.6" y="16.5" width="11" height="5" rx="1.4" fill="#16325f" />
+        <path d="M10.5 18.2h5M10.5 19.9h5" stroke="#ffffff" stroke-width="0.9" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-medal" viewBox="0 0 24 24">
+        <polygon points="5.5,2 9.5,2 13,9.5 9.5,9.5" fill="#16325f" />
+        <polygon points="18.5,2 14.5,2 11,9.5 14.5,9.5" fill="#f26b1d" />
+        <circle cx="12" cy="15.5" r="6" fill="#f26b1d" />
+        <circle cx="12" cy="15.5" r="3.6" fill="none" stroke="#ffffff" stroke-width="1.4" />
+      </symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24">
+        <path d="M7 5H4.2v1.4A3.6 3.6 0 0 0 7.8 10M17 5h2.8v1.4A3.6 3.6 0 0 1 16.2 10" fill="none" stroke="#16325f" stroke-width="1.8" stroke-linecap="round" />
+        <path d="M7 3h10v5.2a5 5 0 0 1-10 0z" fill="#f26b1d" />
+        <rect x="11" y="13" width="2" height="4" fill="#16325f" />
+        <path d="M7.5 21v-1a2.8 2.8 0 0 1 2.8-2.8h3.4a2.8 2.8 0 0 1 2.8 2.8v1z" fill="#16325f" />
+      </symbol>
+      <symbol id="i-diploma" viewBox="0 0 24 24">
+        <rect x="2.9" y="3.9" width="18.2" height="13.2" rx="1.6" fill="none" stroke="#16325f" stroke-width="1.8" />
+        <path d="M6.5 8h8M6.5 11.2h5" stroke="#16325f" stroke-width="1.6" stroke-linecap="round" />
+        <path d="M15 16v6l2-1.4 2 1.4v-6" fill="#16325f" />
+        <circle cx="17" cy="14.5" r="3.1" fill="#f26b1d" />
+      </symbol>
+    </svg>
+
+    <!-- Ссылка обратно в портфолио: не часть сайта тренера -->
+    <nav class="portfolio-bar" aria-label="Портфолио">
+      <a class="wrap" href="/projekte"><span aria-hidden="true">←</span> Все проекты</a>
+    </nav>
+
+    <header>
+      <div class="wrap">
+        <div class="logo">Макс Мустерман</div>
+        <nav class="lang" aria-label="Язык страницы">
+          <a href="index.html" hreflang="ru" lang="ru" aria-current="page">RU</a>
+          <a href="uk.html" hreflang="uk" lang="uk">UA</a>
+          <a href="de.html" hreflang="de" lang="de">DE</a>
+          <a href="en.html" hreflang="en" lang="en">EN</a>
+        </nav>
+        <a class="btn" href="#zapis">Записаться</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="wrap hero">
+        <div>
+          <div class="kicker">Фитнес · Бокс · Персональные тренировки</div>
+          <h1>Тренируйся на родном языке</h1>
+          <p class="muted" style="font-size: 18px; max-width: 520px">
+            Персональный тренер с медалями и многолетним опытом. Объясняю и
+            показываю по-русски и по-украински. Хельмштедт, Брауншвейг,
+            Вольфсбург.
+          </p>
+          <div class="btn-row">
+            <a class="btn primary" href="#zapis">Записаться на тренировку</a>
+            <a class="btn" href="#faq">Частые вопросы</a>
+          </div>
+        </div>
+        <div class="slot" style="position: relative">
+          Фото тренера
+          <!-- Фото: Samuel Girven, Unsplash (бесплатная лицензия), лежит рядом как trainer.webp. Для настоящего сайта заменить на своё. -->
+          <img
+            src="trainer.webp"
+            alt="Персональный тренер Макс в спортзале в Хельмштедте"
+            width="900"
+            height="1125"
+            loading="eager"
+            style="position: absolute; inset: 0"
+          />
+          <div class="hero-badge"><strong>15</strong> <span>лет в спорте</span></div>
+        </div>
+      </section>
+
+      <section class="band">
+        <div class="wrap section">
+          <h2>Что я предлагаю</h2>
+          <div class="grid">
+            <div class="card">
+              <span class="card-icon" aria-hidden="true"><svg><use href="#i-dumbbell" /></svg></span>
+              <h3>Персональные тренировки</h3>
+              <p class="muted">
+                Программа под тебя: похудеть, набрать форму, стать сильнее.
+                Слежу за техникой на каждом повторе.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon" aria-hidden="true"><svg><use href="#i-group" /></svg></span>
+              <h3>Групповые занятия</h3>
+              <p class="muted">
+                Небольшие группы в зале или летом в парке. Дешевле, веселее, и
+                есть с кем соревноваться.
+              </p>
+            </div>
+            <div class="card">
+              <span class="card-icon" aria-hidden="true"><svg><use href="#i-glove" /></svg></span>
+              <h3>Бокс</h3>
+              <p class="muted">
+                Стойка, удары, работа на лапах и мешке. Для начинающих и для
+                тех, кто хочет вернуться в ринг.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap section" aria-labelledby="zal">
+        <h2 id="zal">В зале</h2>
+        <p class="muted" style="max-width: 640px">
+          Просторный зал с тренажёрами, свободными весами и кардиозоной. Здесь
+          проходят персональные и групповые тренировки.
+        </p>
+        <ul class="gallery" role="list">
+          <li>
+            <figure>
+              <img
+                src="photos/gym-floor-560.webp"
+                srcset="photos/gym-floor-560.webp 560w, photos/gym-floor.webp 1120w"
+                sizes="(min-width: 960px) 280px, 50vw"
+                width="560"
+                height="420"
+                loading="lazy"
+                alt="Светлый зал с силовыми тренажёрами"
+              />
+              <figcaption>Силовые тренажёры</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img
+                src="photos/gym-partner-560.webp"
+                srcset="photos/gym-partner-560.webp 560w, photos/gym-partner.webp 1120w"
+                sizes="(min-width: 960px) 280px, 50vw"
+                width="560"
+                height="420"
+                loading="lazy"
+                alt="Две спортсменки тренируют пресс в паре на коврике"
+              />
+              <figcaption>Тренировки в паре</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img
+                src="photos/gym-weights-560.webp"
+                srcset="photos/gym-weights-560.webp 560w, photos/gym-weights.webp 1120w"
+                sizes="(min-width: 960px) 280px, 50vw"
+                width="560"
+                height="420"
+                loading="lazy"
+                alt="Гантели и диски для штанги"
+              />
+              <figcaption>Свободные веса</figcaption>
+            </figure>
+          </li>
+          <li>
+            <figure>
+              <img
+                src="photos/gym-cardio-560.webp"
+                srcset="photos/gym-cardio-560.webp 560w, photos/gym-cardio.webp 1120w"
+                sizes="(min-width: 960px) 280px, 50vw"
+                width="560"
+                height="420"
+                loading="lazy"
+                alt="Беговые дорожки и эллиптические тренажёры у окна"
+              />
+              <figcaption>Кардиозона</figcaption>
+            </figure>
+          </li>
+        </ul>
+        <!-- Фото с Wikimedia Commons, авторы и лицензии в README.md -->
+        <p class="photo-credits">
+          <span>Фото с Wikimedia Commons, обрезаны:</span>
+          <a href="https://commons.wikimedia.org/wiki/File:Fitness_Center_Equipment.jpg">Teddyhtsai</a> (CC0),
+          <a href="https://commons.wikimedia.org/wiki/File:Health1.jpg">Wesam elzokm</a>
+          (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>),
+          <a href="https://commons.wikimedia.org/wiki/File:Weight_training_gear_(23673556034).jpg">StockyPics</a> (CC0),
+          <a href="https://commons.wikimedia.org/wiki/File:Gym_Fitness_Center_(22370915258).jpg">Carl Lender</a>
+          (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).
+        </p>
+      </section>
+
+      <section class="wrap section two">
+        <div>
+          <h2>Обо мне</h2>
+          <p class="muted" style="font-size: 18px">
+            Всю жизнь в спорте: бокс, фитнес, тренерская работа. Родом из Харькова, тренирую
+            больше десяти лет: новичков, подростков и любителей бокса.
+          </p>
+          <div class="stats">
+            <div>
+              <div class="num">15</div>
+              <div class="muted">лет в спорте</div>
+            </div>
+            <div>
+              <div class="num">12</div>
+              <div class="muted">медалей</div>
+            </div>
+            <div>
+              <div class="num">RU · UA</div>
+              <div class="muted">язык тренировок</div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3>Достижения</h3>
+          <ul class="awards" role="list">
+            <li>
+              <figure class="award">
+                <div class="award-photo">
+                  <!-- Заменить на фото: <img src="medal.webp" alt="Медаль Макса: [ТУРНИР, ГОД]" loading="lazy" /> -->
+                  <svg class="ph-icon" aria-hidden="true"><use href="#i-medal" /></svg>
+                </div>
+                <figcaption>
+                  <svg aria-hidden="true"><use href="#i-medal" /></svg>
+                  <strong>Золото, 1 место</strong>
+                  <span>Открытый турнир по боксу, Брауншвейг, 2019</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="award">
+                <div class="award-photo">
+                  <!-- Заменить на фото: <img src="trophy.webp" alt="Кубок Макса: [ТУРНИР, ГОД]" loading="lazy" /> -->
+                  <svg class="ph-icon" aria-hidden="true"><use href="#i-trophy" /></svg>
+                </div>
+                <figcaption>
+                  <svg aria-hidden="true"><use href="#i-trophy" /></svg>
+                  <strong>Кубок клуба по боксу</strong>
+                  <span>Вольфсбург, 2021</span>
+                </figcaption>
+              </figure>
+            </li>
+            <li>
+              <figure class="award">
+                <div class="award-photo">
+                  <!-- Заменить на фото: <img src="diploma.webp" alt="Сертификат тренера Макса" loading="lazy" /> -->
+                  <svg class="ph-icon" aria-hidden="true"><use href="#i-diploma" /></svg>
+                </div>
+                <figcaption>
+                  <svg aria-hidden="true"><use href="#i-diploma" /></svg>
+                  <strong>Лицензия фитнес-тренера B</strong>
+                  <span>Курс тренеров, 2018</span>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+          <div
+            class="slot"
+            style="
+              aspect-ratio: 16/9;
+              width: 100%;
+              max-height: none;
+            "
+          >
+            <!-- Заглушка: замените на <img src="medals.webp" alt="Медали Макса"> -->
+            <svg
+              viewBox="0 0 640 360"
+              width="100%"
+              height="100%"
+              preserveAspectRatio="xMidYMid slice"
+              role="img"
+              aria-label="Три медали: золото, серебро и бронза"
+            >
+              <rect width="640" height="360" fill="#E4EAF3" />
+              <g transform="translate(180 0)">
+                <polygon points="-40,20 -8,20 18,170 -14,170" fill="#16325F" />
+                <polygon points="40,20 8,20 -18,170 14,170" fill="#F26B1D" />
+                <circle cx="0" cy="215" r="58" fill="#C0C7D1" />
+                <circle
+                  cx="0"
+                  cy="215"
+                  r="44"
+                  fill="none"
+                  stroke="#9AA4B2"
+                  stroke-width="4"
+                />
+                <text
+                  x="0"
+                  y="232"
+                  text-anchor="middle"
+                  font-family="Oswald, sans-serif"
+                  font-weight="700"
+                  font-size="48"
+                  fill="#6B7686"
+                >
+                  2
+                </text>
+              </g>
+              <g transform="translate(320 -20)">
+                <polygon points="-40,20 -8,20 18,170 -14,170" fill="#16325F" />
+                <polygon points="40,20 8,20 -18,170 14,170" fill="#F26B1D" />
+                <circle cx="0" cy="215" r="66" fill="#E8B931" />
+                <circle
+                  cx="0"
+                  cy="215"
+                  r="50"
+                  fill="none"
+                  stroke="#C99A1C"
+                  stroke-width="4"
+                />
+                <text
+                  x="0"
+                  y="234"
+                  text-anchor="middle"
+                  font-family="Oswald, sans-serif"
+                  font-weight="700"
+                  font-size="54"
+                  fill="#9A7412"
+                >
+                  1
+                </text>
+              </g>
+              <g transform="translate(460 10)">
+                <polygon points="-40,20 -8,20 18,170 -14,170" fill="#16325F" />
+                <polygon points="40,20 8,20 -18,170 14,170" fill="#F26B1D" />
+                <circle cx="0" cy="215" r="54" fill="#C9803F" />
+                <circle
+                  cx="0"
+                  cy="215"
+                  r="40"
+                  fill="none"
+                  stroke="#A5652C"
+                  stroke-width="4"
+                />
+                <text
+                  x="0"
+                  y="231"
+                  text-anchor="middle"
+                  font-family="Oswald, sans-serif"
+                  font-weight="700"
+                  font-size="44"
+                  fill="#7E4A1C"
+                >
+                  3
+                </text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="faq" class="band">
+        <div class="wrap section">
+          <h2>Частые вопросы</h2>
+          <div class="faq">
+          <details>
+            <summary>Нужен ли опыт, чтобы начать?</summary>
+            <p class="muted">Нет. Многие приходят с нуля. На первой тренировке я смотрю твою форму и подбираю нагрузку под твой уровень.</p>
+          </details>
+          <details>
+            <summary>Где проходят тренировки?</summary>
+            <p class="muted">В Хельмштедте, Брауншвейге и Вольфсбурге: в зале «Пример-Фитнес», Musterstraße 1, Helmstedt, летом также на свежем воздухе в парке. Место обсудим при записи.</p>
+          </details>
+          <details>
+            <summary>На каком языке проходят тренировки?</summary>
+            <p class="muted">На русском или украинском, как тебе удобнее. При желании можно и на немецком.</p>
+          </details>
+          <details>
+            <summary>Что взять с собой?</summary>
+            <p class="muted">Спортивную одежду, чистую обувь для зала, воду и полотенце. Для бокса пригодятся бинты, если они у тебя есть.</p>
+          </details>
+          <details>
+            <summary>Как записаться?</summary>
+            <p class="muted">Заполни форму ниже и отправь готовое сообщение в Telegram или просто позвони по номеру +49 30 23125 042.</p>
+          </details>
+          </div>
+        </div>
+      </section>
+
+      <section id="zapis" class="wrap section">
+        <h2>Запись на тренировку</h2>
+        <p class="muted" style="max-width: 640px">
+          Заполни пару полей. Сообщение для Telegram соберётся само, останется
+          только отправить.
+        </p>
+        <form id="form" action="#zapis">
+          <label
+            >Имя<input
+              id="f-name"
+              autocomplete="given-name"
+              placeholder="Например, Андрей"
+          /></label>
+          <label
+            >Что интересует
+            <select id="f-type">
+              <option>Персональная тренировка</option>
+              <option>Групповые занятия</option>
+              <option>Бокс</option>
+              <option>Пробная тренировка</option>
+            </select>
+          </label>
+          <label
+            >Город
+            <select id="f-city">
+              <option>Хельмштедт</option>
+              <option>Брауншвейг</option>
+              <option>Вольфсбург</option>
+              <option>Другой</option>
+            </select>
+          </label>
+          <label
+            >Уровень
+            <select id="f-level">
+              <option>Новичок</option>
+              <option>Уже тренируюсь</option>
+              <option>Опытный</option>
+            </select>
+          </label>
+          <label class="full"
+            >Цель или пожелания<textarea
+              id="f-goal"
+              placeholder="Похудеть к лету, удобно по вечерам…"
+            ></textarea>
+          </label>
+          <div class="full form-actions">
+            <button class="btn primary" id="btn-make" type="button" disabled>
+              Собрать сообщение
+            </button>
+            <span class="status" id="status">Форма загружается…</span>
+          </div>
+        </form>
+        <div class="out" id="out" aria-live="polite">Здесь появится текст сообщения.</div>
+        <div class="btn-row three">
+          <button class="btn" id="btn-copy" type="button" disabled>
+            Скопировать
+          </button>
+          <a
+            class="btn primary"
+            id="btn-tg"
+            href="https://t.me/trainer_max_example"
+            target="_blank"
+            rel="noopener"
+            >Открыть Telegram</a
+          >
+          <a class="btn" href="tel:+493023125042">+49 30 23125 042</a>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <span>© Макс Мустерман</span>
+        <span class="footer-links">
+          <a href="impressum.html">Impressum</a>
+          <a href="datenschutz.html">Datenschutz</a>
+        </span>
+      </div>
+    </footer>
+
+    <!-- Вся логика страницы на Python (PyScript + MicroPython). Обе библиотеки лежат в папке vendor, без внешних серверов. -->
+    <script type="mpy" config='{"interpreter": "vendor/micropython/micropython.mjs"}'>
+      from pyscript import document, window, when
+
+      TELEGRAM = "trainer_max_example"   # ник тренера в Telegram, без @
+
+
+      def value(field_id):
+          return document.getElementById(field_id).value.strip()
+
+
+      def build_message():
+          name = value("f-name") or "—"
+          lines = [
+              "Здравствуйте, Макс!",
+              "Меня зовут " + name + ".",
+              "Интересует: " + value("f-type"),
+              "Город: " + value("f-city"),
+              "Уровень: " + value("f-level"),
+          ]
+          goal = value("f-goal")
+          if goal:
+              lines.append("Цель: " + goal)
+          lines.append("Когда можно начать?")
+          return "\n".join(lines)
+
+
+      @when("submit", "#form")
+      def submit(event):
+          # Enter in a field builds the message instead of reloading the page.
+          event.preventDefault()
+          make(event)
+
+
+      @when("click", "#btn-make")
+      def make(event):
+          text = build_message()
+          out = document.getElementById("out")
+          out.innerText = text
+          out.style.color = "var(--fg)"
+          document.getElementById("btn-copy").disabled = False
+          link = "https://t.me/" + TELEGRAM
+          document.getElementById("btn-tg").href = link
+          document.getElementById("status").innerText = "Готово: скопируй и отправь в Telegram."
+
+
+      @when("click", "#btn-copy")
+      def copy(event):
+          text = document.getElementById("out").innerText
+          try:
+              window.navigator.clipboard.writeText(text)
+              document.getElementById("status").innerText = "Скопировано."
+          except Exception:
+              document.getElementById("status").innerText = "Выдели текст и скопируй вручную."
+
+
+      document.getElementById("btn-make").disabled = False
+      document.getElementById("status").innerText = "Всё готово. Заполни форму."
+    </script>
+  </body>
+</html>

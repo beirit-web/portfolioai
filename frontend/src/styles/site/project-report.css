@@ -1,0 +1,309 @@
+/* Project reports: one quiet surface, a left-aligned intro with the cover
+   beside it, and white cards only where content belongs together. */
+
+.site-shell .home-main#top .portfolio-project-hero {
+  gap: 1.5rem;
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.site-shell .home-main .portfolio-project-hero__grid {
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: center;
+}
+
+.site-shell .home-main .portfolio-project-hero__copy {
+  gap: 1.15rem;
+  align-content: center;
+}
+
+.site-shell .home-main .portfolio-project-hero .portfolio-project-hero__copy h1 {
+  text-align: left;
+  text-wrap: balance;
+}
+
+.site-shell .home-main .portfolio-project-hero__copy > p {
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.site-shell .home-main .portfolio-project-hero__copy .portfolio-card__meta {
+  gap: 0.5rem;
+}
+
+.site-shell .home-main#top .portfolio-project-hero__copy .portfolio-card__meta > span {
+  border: 1px solid #d5dedd;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 0.3rem 0.75rem;
+  font-weight: 600;
+}
+
+.portfolio-project-hero__cover {
+  max-width: 27rem;
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 1.25rem 2.5rem rgba(15, 23, 42, 0.14);
+}
+
+@media (min-width: 768px) {
+  .site-shell .home-main .portfolio-project-hero__grid {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-shell .home-main .portfolio-project-hero__grid {
+    grid-template-columns: minmax(0, 1fr) 27rem;
+  }
+}
+
+/* Actions: the first one leads, the others stay outlined. */
+
+.portfolio-project-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: stretch;
+  margin-top: 0.35rem;
+}
+
+.site-shell .home-main#top .portfolio-project-hero__actions > a {
+  flex: 0 1 auto;
+  justify-content: center;
+  margin: 0;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 3rem;
+  padding-inline: 1.25rem;
+  text-align: center;
+}
+
+.site-shell .home-main#top .portfolio-project-hero__actions > .project-overview-card__secondary-button:first-child {
+  border-color: #0f766e;
+  background: #0f766e;
+  color: #ffffff;
+}
+
+.site-shell .home-main#top .portfolio-project-hero__actions > .project-overview-card__secondary-button:first-child:is(:hover, :focus-visible) {
+  border-color: #115e59;
+  background: #115e59;
+}
+
+/* Phones: the leading action fills the row, the others share rows in pairs. */
+@media (max-width: 639px) {
+  .portfolio-project-hero__actions {
+    gap: 0.6rem;
+  }
+
+  .site-shell .home-main#top .portfolio-project-hero__actions > a {
+    flex: 1 1 calc(50% - 0.3rem);
+    padding-inline: 0.6rem;
+    line-height: 1.3;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .site-shell .home-main#top .portfolio-project-hero__actions > a:first-child {
+    flex-basis: 100%;
+  }
+}
+
+/* Report body */
+
+.site-shell .home-main > .portfolio-project-page {
+  gap: clamp(2.5rem, 5vw, 4rem);
+  padding-top: clamp(2rem, 4vw, 3.5rem);
+  border: 0;
+  border-radius: 0;
+  background: #f1f5f4;
+  box-shadow: none;
+}
+
+.site-shell .home-main > .portfolio-project-page::before,
+.site-shell .home-main > .portfolio-project-page::after {
+  content: none;
+}
+
+.site-shell .home-main .portfolio-project-page .portfolio-card__details-grid {
+  gap: 1.25rem;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid > article {
+  height: auto;
+  gap: 0.85rem;
+  border: 1px solid #dde5e4;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: clamp(1.15rem, 2vw, 1.75rem);
+  box-shadow: none;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid > article > p {
+  color: #475569;
+  font-size: var(--type-base);
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.site-shell .home-main .portfolio-project-checklist li {
+  font-weight: 500;
+}
+
+/* A long implementation stands beside the two short texts instead of
+   stretching them; otherwise all three share one row. */
+@media (min-width: 901px) {
+  .site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid:not(:has(> .portfolio-card__result)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid:has(> .portfolio-card__implementation > p:nth-of-type(3)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto 1fr;
+  }
+
+  .site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid > .portfolio-card__implementation:has(> p:nth-of-type(3)) {
+    grid-row: span 2;
+    grid-column: 2;
+  }
+}
+
+/* Every part of the report starts with the same kind of heading. */
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid > article > span,
+.site-shell .home-main#top .portfolio-project-page :is(.portfolio-card__features-title, .portfolio-card__proof-title),
+.site-shell .home-main#top .portfolio-project-page :is(.portfolio-project-decision, .portfolio-project-gallery) > h2 {
+  display: block;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  color: #1e293b;
+  font-family: var(--font-display);
+  font-size: var(--type-xl);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-align: left;
+  text-transform: none;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid > article > span {
+  color: #0f766e;
+  font-size: var(--type-lg);
+}
+
+.site-shell .home-main#top .portfolio-project-page > :is(
+  .portfolio-project-decision,
+  .portfolio-project-gallery,
+  .portfolio-card__features,
+  .portfolio-card__proof
+) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.1rem;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.site-shell .home-main#top .portfolio-project-decision > p {
+  max-width: 70ch;
+  color: #475569;
+  font-size: var(--type-md);
+  line-height: 1.65;
+}
+
+.site-shell .home-main .portfolio-project-gallery {
+  contain: layout paint;
+}
+
+/* 960px matches the widest preview file, so the full screenshot stays a click away. */
+@media (min-width: 601px) {
+  .portfolio-project-gallery__grid {
+    grid-template-columns: min(960px, 75%) minmax(0, 1fr);
+  }
+
+  .portfolio-project-gallery__figure--mobile {
+    justify-self: start;
+  }
+}
+
+.portfolio-project-gallery__figure a {
+  border-color: #dde5e4;
+  border-radius: 12px;
+}
+
+.portfolio-project-gallery__figure figcaption {
+  font-weight: 500;
+}
+
+/* Features and technologies */
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__features .portfolio-card__feature-list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__features .portfolio-card__feature-list > li {
+  min-height: 0;
+  border: 1px solid #dde5e4;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 1rem 1.1rem;
+  box-shadow: none;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__feature-list strong {
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__feature-list small {
+  color: #475569;
+  font-weight: 400;
+}
+
+@media (min-width: 640px) {
+  .site-shell .home-main#top .portfolio-project-page .portfolio-card__features .portfolio-card__feature-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .site-shell .home-main#top .portfolio-project-page .portfolio-card__features .portfolio-card__feature-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__proof > .technology-tags {
+  justify-content: flex-start;
+  gap: 0.6rem;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__proof .technology-tag {
+  border: 1px solid #dde5e4;
+  border-radius: 999px;
+  background: #ffffff;
+  padding: 0.4rem 0.9rem 0.4rem 0.6rem;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__proof .technology-tag > :is(img, svg) {
+  flex-basis: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.site-shell .home-main#top .portfolio-project-note {
+  max-width: none;
+  border: 0;
+  border-top: 1px solid #d5dedd;
+  border-radius: 0;
+  background: none;
+  padding: 1.25rem 0 0;
+  color: #475569;
+  font-size: var(--type-sm);
+  font-weight: 400;
+  box-shadow: none;
+}

@@ -1,0 +1,62 @@
+{% load botanic_ui %}
+<form method="get" class="search-form" role="search">
+  <input type="hidden" name="tab" value="search">
+  <label class="search-field"><span class="sr-only">{{ search_form.q.label }}</span>{% botanic_icon 'search' %}{{ search_form.q }}</label>
+  <button class="button button--primary" type="submit">{% t "Suchen" %}{% botanic_icon 'next' %}</button>
+</form>
+{% if search_form.errors %}
+  <div class="form-errors" role="alert">
+    {{ search_form.q.errors }}{{ search_form.page.errors }}
+  </div>
+{% endif %}
+{# Botanical names find the same plants in every language. #}
+<div class="quick-searches" aria-label="{% t "Pflanzensuchen" %}">
+  <a href="?tab=search&amp;q=Monstera">Monstera</a>
+  <a href="?tab=search&amp;q=Pilea">Pilea</a>
+  <a href="?tab=search&amp;q=Ficus">Ficus</a>
+  <a href="?tab=search&amp;q=Lavandula">Lavandula</a>
+</div>
+{% if api_error %}
+  <div class="empty-state error-state" role="alert">
+    {% botanic_icon 'alert' %}
+    <h2>{% t "Suche gerade nicht verfügbar" %}</h2>
+    <p>{% t api_error %}</p>
+    <a class="button button--secondary" href="?tab=search&amp;q={{ query|urlencode }}">{% t "Erneut versuchen" %}</a>
+  </div>
+{% elif results %}
+  <div class="results-heading">
+    <h2>{% t "Ergebnisse für „{query}“" query=query %}</h2>
+    <span>{% t "{count} Arten" count=total %}</span>
+  </div>
+  <div class="plant-grid">
+    {% for species in results %}
+      <article class="species-card">
+        <a class="species-link" href="{% url 'botanic:species' species.pk %}">{% include 'botanic/photo.html' %}
+          <div class="species-body">
+            <h3>{{ species.name }}</h3>
+            <p class="scientific">{{ species.scientific_name }}</p>
+            <span class="card-action">{% t "Ansehen" %}{% botanic_icon 'next' %}</span>
+          </div>
+        </a>
+        {% include 'botanic/photo_credit.html' %}
+      </article>
+    {% endfor %}
+  </div>
+  {% if has_previous or has_next %}
+    <nav class="pagination" aria-label="{% t "Suchergebnisse" %}">
+      {% if has_previous %}
+        <a class="button button--secondary" href="{{ previous_url }}">{% botanic_icon 'previous' %}{% t "Zurück" %}</a>
+      {% endif %}
+      <span>{% t "Seite {number}" number=page_number %}</span>
+      {% if has_next %}
+        <a class="button button--secondary" href="{{ next_url }}">{% t "Weiter" %}{% botanic_icon 'next' %}</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% elif not search_form.errors %}
+  <div class="empty-state">
+    {% botanic_icon 'search' %}
+    <h2>{% t "Keine Pflanzen gefunden" %}</h2>
+    <p>{% t "Kein Treffer für „{query}“." query=query %}</p>
+  </div>
+{% endif %}

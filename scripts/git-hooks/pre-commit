@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+python3 "$root/scripts/check_portfolio_data.py"
+python3 "$root/scripts/check_portfolio_data.py" --staged
+python3 "$root/scripts/check_portfolio_data.py" --local-env

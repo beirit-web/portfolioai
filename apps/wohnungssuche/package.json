@@ -1,0 +1,20 @@
+{
+  "name": "portfolio-wohnungssuche",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Readable sources for the public Wohnungssuche Bodensee demo",
+  "scripts": {
+    "build": "node ../../frontend/node_modules/vite/bin/vite.js build --config vite.config.ts",
+    "dev": "node ../../frontend/node_modules/vite/bin/vite.js --config vite.config.ts"
+  },
+  "dependencies": {
+    "preact": "10.29.8",
+    "lucide-react": "0.468.0"
+  },
+  "devDependencies": {
+    "vite": "7.3.8"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

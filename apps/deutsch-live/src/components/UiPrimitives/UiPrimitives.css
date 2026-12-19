@@ -1,0 +1,170 @@
+/* Form fields and empty states of the shared UI primitives. Buttons, panels and .form-control (with its textarea variant) stay in main.css because other rules there build on them. */
+@reference "../../styles/main.css";
+@layer components {
+  [data-theme="dark"] .app-panel {
+    background-color: rgba(15, 23, 42, 0.88);
+    border-color: rgba(71, 85, 105, 0.72);
+    box-shadow: var(--dl-shadow-panel);
+  }
+
+  [data-theme="dark"] .surface-item {
+    background-color: rgba(2, 6, 23, 0.58);
+    border-color: rgba(51, 65, 85, 0.88);
+  }
+
+  .skeleton-block {
+    @apply motion-loading rounded-xl bg-slate-200/80 dark:bg-slate-800/80;
+    background-image: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+    background-size: 200% 100%;
+  }
+
+  [data-theme="dark"] .skeleton-block {
+    background-color: rgba(30, 41, 59, 0.88);
+    background-image: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.12), transparent);
+  }
+
+  .app-button {
+    @apply inline-flex min-w-0 max-w-full items-center justify-center gap-2 rounded-xl text-center font-black transition duration-200 ease-out disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-700 disabled:opacity-100 dark:disabled:bg-slate-800 dark:disabled:text-slate-200;
+    min-height: var(--dl-touch-target);
+  }
+
+  .app-button svg {
+    @apply h-4 w-4 shrink-0;
+  }
+
+  .app-button--sm {
+    @apply px-4 py-2 text-sm;
+  }
+
+  .app-button--md {
+    @apply px-5 py-3 text-sm sm:text-base;
+  }
+
+  .app-button--primary {
+    @apply bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/20 hover:bg-cyan-400;
+  }
+
+  .app-button--secondary {
+    @apply border border-slate-300/80 bg-white/80 text-slate-800 hover:border-cyan-400 hover:text-indigo-700 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-100 dark:hover:text-cyan-200;
+  }
+
+  .app-button--danger {
+    @apply bg-red-600 text-white shadow-sm shadow-red-600/20 hover:bg-red-500 dark:bg-red-500 dark:text-white;
+  }
+
+  .app-button--ghost {
+    @apply text-slate-700 hover:bg-cyan-500/10 hover:text-indigo-700 dark:text-slate-200 dark:hover:text-cyan-200;
+  }
+
+  .form-control {
+    @apply w-full rounded-xl border border-slate-500 bg-white px-4 py-3 text-slate-950 outline-none transition duration-200 ease-out placeholder:text-slate-600 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-slate-600 disabled:opacity-100 dark:border-slate-400 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400 dark:disabled:bg-slate-800 dark:disabled:text-slate-300;
+    min-height: var(--dl-touch-target);
+  }
+
+  .form-control--textarea {
+    @apply min-h-36 resize-y;
+  }
+
+  .app-panel {
+    @apply rounded-xl border bg-white/70 p-3 dark:bg-slate-900/70 sm:rounded-[1.25rem] sm:p-5;
+    border-color: var(--dl-color-border);
+    box-shadow: var(--dl-shadow-card);
+  }
+
+  .surface-item {
+    @apply rounded-xl border bg-white/75 p-3 dark:bg-slate-950/40;
+    border-color: var(--dl-color-border);
+  }
+
+  .section-grid {
+    @apply grid gap-6;
+  }
+
+  .section-grid--split {
+    @apply lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-start;
+  }
+
+  .section-grid--stats {
+    @apply grid gap-4 sm:grid-cols-3;
+  }
+}
+
+@layer components {
+  @media (prefers-contrast: more) {
+    .app-panel,
+    .surface-item {
+      border-color: var(--dl-color-text-muted);
+    }
+  }
+}
+
+@layer components {
+  @media (max-width: 480px) {
+    .app-panel {
+      @apply rounded-xl p-3;
+    }
+
+    .section-shell {
+      @apply p-3;
+    }
+
+    .surface-item {
+      @apply rounded-xl p-3;
+    }
+
+    .section-grid {
+      @apply gap-3;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .section-shell {
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  .section-grid,
+  .section-grid--stats {
+    gap: 0.85rem;
+    grid-template-columns: 1fr;
+  }
+
+  .app-panel,
+  .surface-item {
+    border-radius: 0.9rem;
+  }
+}
+
+@layer components {
+  .form-field {
+    @apply block;
+  }
+
+  .form-label {
+    @apply mb-2 block text-sm font-bold text-slate-800 dark:text-slate-100;
+  }
+  .empty-state {
+    @apply rounded-xl border border-dashed border-slate-300/80 bg-white/55 p-4 text-slate-600 dark:border-slate-700 dark:bg-slate-950/35 dark:text-slate-300;
+  }
+
+  .empty-state__icon {
+    @apply mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-700 dark:text-cyan-200;
+  }
+
+  .empty-state__icon svg {
+    @apply h-5 w-5;
+  }
+
+  .empty-state__title {
+    @apply font-black text-slate-900 dark:text-white;
+  }
+
+  .empty-state__body {
+    @apply mt-1 text-sm font-semibold leading-6;
+  }
+
+  .empty-state__action {
+    @apply mt-3;
+  }
+}
