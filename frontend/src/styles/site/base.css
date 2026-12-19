@@ -1,22 +1,6 @@
 @layer base {
   :root {
     color-scheme: light;
-    --bd-light-page: #f8fafc;
-    --bd-light-surface: #ffffff;
-    --bd-light-surface-soft: #f1f5f9;
-    --bd-light-surface-raised: #ffffff;
-    --bd-light-text: #1e293b;
-    --bd-light-heading: #1e293b;
-    --bd-light-body: #334155;
-    --bd-light-muted: #475569;
-    --bd-light-border: #cbd5e1;
-    --bd-light-border-strong: #0f766e;
-    --bd-light-accent: #0f766e;
-    --bd-light-accent-hover: #115e59;
-    --bd-light-focus: #0284c7;
-    --bd-light-danger: #b91c1c;
-    --bd-light-success: #047857;
-    --bd-font-family: var(--font-main);
     --page: #f6f7f4;
     --page-soft: #eef5f2;
     --surface: rgba(255, 255, 255, 0.92);

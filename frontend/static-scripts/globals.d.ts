@@ -22,10 +22,6 @@ interface AuthSessionConfig {
 interface Window {
   AUTH_SESSION_CONFIG: Partial<Record<keyof AuthSessionConfig, string | number | boolean>>;
   ContractInputs: { clear(fieldOrId: ContractField | string): void; refresh(root?: ParentNode): void };
-  I18N_COMPLETE_LOCALES: string[];
-  I18N_DATA_URL: string;
-  I18N_LOCALE_URLS: Record<string, string>;
-  PREFERRED_LANG: string;
   TRANSLATIONS: Record<string, any>;
   VOCAB_CONTENT: { words: VocabularyWord[]; vocabulary: Record<string, Record<string, string>> };
   VOCAB_I18N: { applyLanguage(language: string | null, save?: boolean): void };
@@ -49,6 +45,6 @@ interface BeforeInstallPromptEvent extends Event {
 
 type ContractField = HTMLInputElement | HTMLTextAreaElement;
 
-// Node loads two of the files for the translation check.
+// Node loads the vocabulary for the translation check.
 declare var module: { exports: unknown } | undefined;
 declare function require(path: string): any;

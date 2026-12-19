@@ -53,9 +53,9 @@ kombinieren; jede Gruppe läuft dabei einmal in der angegebenen Reihenfolge.
 
 | Gruppe | Umfang |
 | --- | --- |
-| `data` | Tests des Prüflaufs, der Testserverhelfer und des Datenprüfers sowie Prüfung der Portfolio-Quelldaten |
+| `data` | Tests des Prüflaufs, der Testserverhelfer, des Datenprüfers und des Deploy-Skripts sowie Prüfung der Portfolio-Quelldaten |
 | `frontend` | TypeScript-Prüfung der drei Oberflächen, Übersetzungs-, Skript- und UI-Modultests sowie alle drei Builds |
-| `backend` | `pip check`, Django-Systemcheck, Migrationsprüfung und Backendtests |
+| `backend` | `pip check`, Django-Systemcheck, Migrationsprüfung, Backendtests und Einbau der Sprachdienstleistungs-Website |
 | `browser` | Allgemeine Browserprüfungen und Wohnungssuche mit Mobil- und Desktopansicht |
 
 Die Befehle eines geplanten Laufs lassen sich ohne Ausführung anzeigen:
@@ -65,6 +65,10 @@ python3 scripts/check_beirit.py --list
 ```
 
 Auch `--list` lässt sich mit `--group` kombinieren.
+
+Auf GitHub wird ein fehlgeschlagener Browsertest einmal wiederholt. Besteht er
+dann, bleibt der Lauf grün und der Test erscheint dort als „flaky“. Lokal gilt
+er sofort als Fehler.
 
 ## Builds und Testdaten
 

@@ -19,6 +19,8 @@ def check_steps(workspace, groups):
             (workspace, [sys.executable, "scripts/test_check_beirit.py"]),
             (workspace, [sys.executable, "scripts/test_browser_servers.py"]),
             (workspace, [sys.executable, "scripts/test_portfolio_data.py"]),
+            (workspace, [sys.executable, "scripts/test_deploy.py"]),
+            (workspace, [sys.executable, "scripts/test_setup_fly_contact_mail.py"]),
             (workspace, [sys.executable, "scripts/check_portfolio_data.py"]),
         ],
         "frontend": [
@@ -33,6 +35,7 @@ def check_steps(workspace, groups):
             (workspace / "server", [sys.executable, "manage.py", "check"]),
             (workspace / "server", [sys.executable, "manage.py", "makemigrations", "--check", "--dry-run"]),
             (workspace / "server", [sys.executable, "manage.py", "test", "--noinput"]),
+            (workspace, [sys.executable, "-m", "unittest", "discover", "-s", "scripts", "-p", "test_service_preparation.py"]),
             (workspace / "server", [sys.executable, "-m", "django", "test", "service_calendar.checks", "--settings=service_calendar.isolated_settings", "--noinput"]),
             (workspace / "server", [sys.executable, "-m", "django", "makemigrations", "service_calendar", "--settings=service_calendar.isolated_settings", "--check", "--dry-run"]),
         ],

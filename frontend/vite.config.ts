@@ -53,8 +53,6 @@ export default defineConfig(({ command }) => ({
         "hero": path.resolve(__dirname, "src/components/home/hero/Hero.css"),
         "weather-page": path.resolve(__dirname, "src/components/weather/WeatherPage.css"),
         "technical-label": path.resolve(__dirname, "src/components/shared/TechnicalLabel.css"),
-        "faq-section": path.resolve(__dirname, "src/components/home/FaqSection.css"),
-        "technology-proof-section": path.resolve(__dirname, "src/components/home/TechnologyProofSection.css"),
       },
       output: {
         manualChunks(id) {

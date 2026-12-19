@@ -79,7 +79,7 @@ class RealtimeTests(TestCase):
             content_type="application/json",
         )
 
-        with patch("lessons.views.send_user_notification", return_value=True) as send_notification:
+        with patch("lessons.views.practice.send_user_notification", return_value=True) as send_notification:
             response = self.client.post(
                 "/deutschlive/api/writing/exercises/",
                 data={"topicId": "baeckerei", "prompt": "Bestellung schreiben", "text": "Ich hätte gern Brot."},

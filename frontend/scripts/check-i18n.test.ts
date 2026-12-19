@@ -43,7 +43,7 @@ test("static attributes support either quote style, whitespace and source-file d
   assert.deepEqual(keys.get("text"), files);
 });
 
-test("missing entries identify languages and templates, including the Ukrainian vocabulary", () => {
+test("missing entries identify languages and templates", () => {
   const keys = new Map([["weather.title", ["weather.html"]], ["vocab.start", ["vocab.html"]], ["toString", ["base.html"]]]);
   const missing = check.missingTranslations(keys, {
     de: { weather: { title: "Wetter" }, vocab: { start: "Start" } },
@@ -51,17 +51,8 @@ test("missing entries identify languages and templates, including the Ukrainian 
     uk: { vocab: {} },
   });
   assert.deepEqual(missing, [
-    { key: "weather.title", languages: ["ru"], files: ["weather.html"] },
+    { key: "weather.title", languages: ["ru", "uk"], files: ["weather.html"] },
     { key: "vocab.start", languages: ["uk"], files: ["vocab.html"] },
-    { key: "toString", languages: ["de", "ru"], files: ["base.html"] },
+    { key: "toString", languages: ["de", "ru", "uk"], files: ["base.html"] },
   ]);
-});
-
-test("locale overlays preserve unrelated entries and replace arrays without modifying base data", () => {
-  const base = { nav: { home: "Start", menu: "Menü" }, items: ["Alt"] };
-  const overlay = { nav: { home: "Neu" }, items: ["Eins", "Zwei"] };
-  assert.deepEqual(check.mergeTranslationTree(base, overlay), {
-    nav: { home: "Neu", menu: "Menü" }, items: ["Eins", "Zwei"],
-  });
-  assert.deepEqual(base, { nav: { home: "Start", menu: "Menü" }, items: ["Alt"] });
 });

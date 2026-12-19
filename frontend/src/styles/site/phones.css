@@ -1,0 +1,60 @@
+/* Text on phones: avoid narrow headline columns and cramped card copy. */
+
+@media (max-width: 767px) {
+  :root {
+    --pro-section-x: clamp(1.15rem, 5.6vw, 1.45rem);
+    --page-x: clamp(1.15rem, 5.6vw, 1.45rem);
+  }
+
+  .site-shell,
+  .site-shell .home-main,
+  .site-shell .home-main#top,
+  .site-shell
+    .home-main#top
+    > :where(
+      section,
+      .contact-section) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .site-shell
+    .home-main
+    :where(h1, h2, h3, h4, p, li, span, strong, small, a, button, label) {
+    min-width: 0;
+    letter-spacing: 0;
+    overflow-wrap: break-word;
+    word-break: normal;
+  }
+
+  .site-shell .home-main :where(p, li, small, label) {
+    hyphens: auto;
+    text-wrap: pretty;
+  }
+
+  .site-shell .home-main :where(h1, h2, h3, h4, strong) {
+    hyphens: none;
+    text-wrap: balance;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      section p,
+      .service-card p,
+      .contact-panel p) {
+    width: 100%;
+    max-width: 100%;
+    font-size: var(--type-base);
+    line-height: 1.62;
+  }
+
+  .site-shell
+    .home-main
+    :where(
+      .service-card,
+      .portfolio-card,
+      .contact-panel) {
+    padding: clamp(1rem, 5vw, 1.25rem);
+  }
+}

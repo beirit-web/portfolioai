@@ -137,7 +137,7 @@ def verify_email(request, uidb64, token):
     )
     response = redirect(next_url)
     if urlsplit(next_url).path.startswith("/deutschlive/"):
-        from lessons.views import _set_auth_token
+        from lessons.access import _set_auth_token
 
         _set_auth_token(response, user)
     return response
@@ -196,7 +196,7 @@ def account_login_redirect(request, user):
         target = urlunsplit(parsed._replace(query=urlencode(query)))
     response = redirect(target)
     if urlsplit(target).path.startswith("/deutschlive/"):
-        from lessons.views import _set_auth_token
+        from lessons.access import _set_auth_token
 
         _set_auth_token(response, user)
     return response

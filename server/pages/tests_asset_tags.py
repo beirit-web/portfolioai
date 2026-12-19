@@ -6,8 +6,8 @@ from pages.templatetags.asset_tags import asset_url, inline_asset
 
 class AssetUrlTagTests(SimpleTestCase):
     def test_asset_url_appends_a_stable_version_query(self):
-        first = asset_url("css/main.css")
-        second = asset_url("css/main.css")
+        first = asset_url("css/impressum.css")
+        second = asset_url("css/impressum.css")
 
         self.assertEqual(first, second)
         self.assertIn("/static/", first)
@@ -16,7 +16,7 @@ class AssetUrlTagTests(SimpleTestCase):
 
     def test_asset_url_renders_inside_templates(self):
         rendered = Template(
-            "{% load asset_tags %}<script src=\"{% asset_url 'js/main.js' %}\"></script>"
+            "{% load asset_tags %}<script src=\"{% asset_url 'js/account.js' %}\"></script>"
         ).render(Context())
 
         self.assertIn('/static/', rendered)

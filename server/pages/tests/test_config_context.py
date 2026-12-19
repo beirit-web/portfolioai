@@ -38,5 +38,4 @@ class AuthSessionContextTests(SimpleTestCase):
         response = self.client.get("/")
         self.assertEqual(response.status_code, 503)
         self.assertIn("Fiktive Wartung", response.content.decode())
-        self.assertIn(b'"isAuthenticated": false', response.content)
         self.assertNotIn(b"AttributeError", response.content)

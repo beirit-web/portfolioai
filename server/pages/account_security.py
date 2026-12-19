@@ -26,6 +26,30 @@ def consume_budget(scope, value, limit):
     return bool(LoginAttemptBucket.objects.filter(key=key, attempts__lt=limit).update(attempts=F("attempts") + 1))
 
 
+# Views are recognised by module and name. A renamed or moved view must be changed
+# here too; test_account_safety checks that every entry still exists.
+REGISTER_VIEWS = {
+    ("pages.session_views", "register"),
+    ("pages.housing_views", "housing_register_api"),
+    ("lessons.views.account", "register"),
+}
+RECOVERY_VIEWS = {
+    ("pages.account_views", "AccountPasswordResetView"),
+    ("pages.verification", "AccountVerificationResendView"),
+}
+EMAIL_CHANGE_VIEWS = {
+    ("pages.email_change", "confirm_email_change"),
+}
+SENSITIVE_VIEWS = {
+    ("pages.session_views", "profile_page"),
+    ("pages.session_views", "delete_account"),
+    ("lessons.views.account", "delete_account"),
+    ("lessons.views.account", "change_password"),
+    ("django.contrib.auth.views", "PasswordChangeView"),
+    ("django.contrib.admin.sites", "password_change"),
+}
+
+
 class AccountSubmissionLimitMiddleware:
     """Apply budgets after CSRF validation, including every alias of a view."""
 
@@ -40,18 +64,13 @@ class AccountSubmissionLimitMiddleware:
             return None
         view_class = getattr(view_func, "view_class", None)
         view = (view_func.__module__, view_class.__name__ if view_class else view_func.__name__)
-        if view in {("pages.session_views", "register"), ("pages.housing_views", "housing_register_api"), ("lessons.views", "register")}:
+        if view in REGISTER_VIEWS:
             scope = "register"
-        elif view in {("pages.account_views", "AccountPasswordResetView"), ("pages.verification", "AccountVerificationResendView")}:
+        elif view in RECOVERY_VIEWS:
             scope = "recovery"
-        elif view == ("pages.email_change", "confirm_email_change"):
+        elif view in EMAIL_CHANGE_VIEWS:
             scope = "email_change"
-        elif view in {
-            ("pages.session_views", "profile_page"), ("pages.session_views", "delete_account"),
-            ("lessons.views", "delete_account"), ("lessons.views", "change_password"),
-            ("django.contrib.auth.views", "PasswordChangeView"),
-            ("django.contrib.admin.sites", "password_change"),
-        }:
+        elif view in SENSITIVE_VIEWS:
             if not request.user.is_authenticated:
                 return None
             scope = "sensitive"

@@ -1,18 +1,29 @@
 {% extends "base_public.html" %}
+{% load static %}
 
-{% block title %}Wir sind gleich wieder da{% endblock %}
+{% block title %}Wir sind gleich wieder da | Beirit Web{% endblock %}
+{% block meta_robots %}noindex{% endblock %}
+{% block body_attrs %} class="maintenance"{% endblock %}
 
-{% block body_attrs %} class="has-topnav maintenance-page theme-dark-locked"{% endblock %}
+{# Everything inline: during an update no other page or file has to answer. #}
+{% block base_styles %}
+  <style>{% inline_asset 'css/typography.css' %}</style>
+  <style>
+    body { display: grid; min-height: 100vh; margin: 0; place-items: center; background: #fff; color: #1e293b; font-family: var(--font-main); }
+    main { box-sizing: border-box; display: grid; justify-items: center; gap: 1rem; max-width: 36rem; padding: 2rem 1rem; text-align: center; }
+    h1, p { margin: 0; }
+    h1 { font-size: var(--type-3xl); font-weight: 700; line-height: 1.1; text-wrap: balance; }
+    p { color: #475569; font-size: var(--type-md); line-height: 1.6; }
+  </style>
+{% endblock %}
+{% block page_bootstrap %}{% endblock %}
+{% block footer_link_styles %}{% endblock %}
 
 {% block content %}
-  <main class="page-shell has-topnav template-page template-page--narrow">
-    <header class="hero-card hero-card--static template-hero">
-      <p class="section-kicker">Update läuft</p>
-      <h1>Wir sind gleich wieder da</h1>
-      <p class="section-intro">
-        {{ message|default:"Wir deployen gerade eine neue Version. Bitte in Kürze erneut versuchen." }}
-      </p>
-      <p class="template-inline-note">Danke für Ihre Geduld.</p>
-    </header>
+  <main>
+    <img src="{% static 'images/beirit-web-logo-160.webp' %}" alt="Beirit Web" width="96" height="96" />
+    <h1>Wir sind gleich wieder da</h1>
+    <p>{{ message|default:"Wir deployen gerade eine neue Version. Bitte in Kürze erneut versuchen." }}</p>
+    <p>Danke für Ihre Geduld.</p>
   </main>
 {% endblock %}

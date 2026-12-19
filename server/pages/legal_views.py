@@ -3,23 +3,23 @@
 from django.conf import settings
 from django.http import Http404, HttpResponse
 from django.shortcuts import redirect, render
-from django.urls import reverse
 from django.utils.cache import patch_vary_headers
 
 from .seo import imprint_page_metadata, legal_page_metadata, privacy_page_metadata
 from .seo_views import build_absolute_site_url
-from .view_context import build_base_context, get_preferred_language
+from .view_context import build_base_context
+from .womens_day import TEXTS
 
 
 def womens_day(request):
     context = build_base_context(request)
-    context["back_home_href"] = reverse("pages:home")
-    context["back_home_label"] = (
-        "Zur Startseite"
-        if get_preferred_language(request) == "de"
-        else "На главную"
-    )
-    return render(request, "pages/weltfrauentag.html", context)
+    context["nav_meta"] = imprint_page_metadata(context["initial_lang"], build_absolute_site_url)
+    context["initial_lang"] = context["nav_meta"]["language"]
+    context["texts"] = TEXTS[context["initial_lang"]]
+    response = render(request, "pages/weltfrauentag.html", context)
+    response["Content-Language"] = context["initial_lang"]
+    patch_vary_headers(response, ("Accept-Language",))
+    return response
 
 
 def manual(request):

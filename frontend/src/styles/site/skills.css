@@ -1,0 +1,176 @@
+/* Skills page. */
+@layer components {
+
+  .service-card {
+    flex-direction: column;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.9)), radial-gradient(circle at 86% 8%, rgba(45, 212, 191, 0.11), transparent 11rem);
+  }
+
+  .service-card {
+    min-height: 15rem;
+  }
+}
+
+/* Source: homepage-custom.css */
+.site-shell .home-main .service-overview-card__heading {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.site-shell .home-main .service-overview-card__illustration {
+  display: block;
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+
+.site-shell .home-main .service-overview-grid .portfolio-card__feature-list > li {
+  grid-template-columns: 1.65rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.site-shell .home-main .service-overview-grid .portfolio-card__feature-list-icon-wrap,
+.site-shell .home-main .service-overview-grid .portfolio-card__feature-list-icon {
+  display: block;
+  width: 1.65rem;
+  height: 1.65rem;
+  object-fit: contain;
+  transform: none;
+}
+
+/* Professional homepage refinement: clear content hierarchy and quieter cards. */
+.home-main .service-card {
+  min-width: 0;
+  padding: clamp(1.25rem, 2vw, 1.65rem);
+  border-color: rgba(15, 118, 110, 0.16);
+  box-shadow: 0 14px 38px rgba(15, 23, 42, 0.07);
+}
+
+.home-main .service-card__path {
+  display: grid;
+  gap: 0.8rem;
+  margin-top: 1.15rem;
+}
+
+.home-main .service-card__path > div {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.8rem;
+  border-top: 0;
+}
+
+.home-main .service-card__path dd {
+  margin: 0;
+  color: #44403c;
+  font-size: var(--type-base);
+  line-height: 1.65;
+}
+
+@media (max-width: 47.99rem) {
+  .home-main .service-card {
+    padding: 1.15rem;
+  }
+
+  .site-shell .home-main :is( .service-card, .portfolio-card) h3 {
+    text-align: left;
+  }
+}
+
+.site-shell--page .page-hero:has(+ .service-overview-grid) {
+  padding-bottom: 1.125rem;
+}
+
+@media (max-width: 47.99rem) {
+  .site-shell--page .page-hero:has(+ .service-overview-grid) {
+    padding-bottom: 0.75rem;
+  }
+}
+
+/* Equal title heights keep the two columns of the skills page aligned. */
+.site-shell .home-main .service-overview-grid h2 {
+  max-width: none;
+  font-size: var(--type-xl);
+}
+
+.home-main#top .service-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  padding: clamp(1.35rem, 1.8vw, 1.8rem);
+}
+
+.home-main#top .service-card > p {
+  max-width: 62ch;
+  font-size: var(--type-base);
+  line-height: 1.72;
+}
+
+@media (max-width: 47.99rem) {
+  .home-main#top .service-card {
+    gap: 1.1rem;
+    padding-top: 1.1rem;
+    padding-bottom: 1.1rem;
+  }
+
+  .home-main#top .service-card {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+}
+
+.service-card {
+  min-height: auto;
+  height: max-content;
+  padding: clamp(1.15rem, 1.8vw, 1.55rem);
+}
+
+/* Final mobile menu layout: readable links in a compact panel. */
+.site-shell .home-main .site-info-panel {
+  border: 0;
+  color: var(--text);
+  box-shadow: none;
+}
+
+/* Final header logo alignment. */
+.site-shell .home-main .site-info-panel :where(h2, h3, .text-stone-950) {
+  color: var(--text);
+}
+
+.site-shell .home-main .site-info-panel :where(p, .text-stone-700) {
+  color: #334155;
+}
+
+.site-shell .home-main .site-info-panel .eyebrow {
+  color: var(--accent);
+}
+
+.site-shell .home-main .site-info-panel__card {
+  border: 0;
+  color: var(--text);
+  box-shadow: -0.55rem 0 1.15rem rgba(15, 118, 110, 0.1), 0.55rem 0 1.15rem rgba(15, 118, 110, 0.1), inset 0.45rem 0 0.75rem rgba(255, 255, 255, 0.86), inset -0.45rem 0 0.75rem rgba(15, 23, 42, 0.06);
+}
+
+.site-shell .home-main .service-overview-grid > .service-card {
+  border: 0;
+  box-shadow: -0.65rem 0 1.3rem rgba(15, 118, 110, 0.1), 0.65rem 0 1.3rem rgba(14, 165, 233, 0.09), inset 0.5rem 0 0.85rem rgba(255, 255, 255, 0.86), inset -0.5rem 0 0.85rem rgba(15, 23, 42, 0.06);
+}
+
+@media (max-width: 767px) {
+  .site-shell .home-main :where( .service-card, .portfolio-card) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 900px) {
+  .site-shell .home-main :where( .service-card, .portfolio-card) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    width: 100%;
+    max-width: 100%;
+  }
+}

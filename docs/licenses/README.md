@@ -34,6 +34,7 @@ Font Awesome und Inter. Vorhandene Urheberhinweise und Quellkommentare der
 | Devicon-Technologielogos                     | [Lizenz][devicon]                  |
 | Lucide-Symbole                               | [Lizenz][lucide]                   |
 | iNaturalist                                  | [Lizenz][inaturalist]              |
+| Unsplash: Fotos der Weltfrauentag-Seite      | [Herkunft][unsplash]               |
 | Caveat: Latin-/Cyrillic-Webfonts             | [Original-OFL 1.1][caveat]         |
 | Cormorant Garamond: Latin-/Cyrillic-Webfonts | [Original-OFL 1.1][cormorant]      |
 | Inter: Latin-/Cyrillic-Webfonts              | [Original-OFL 1.1][inter]          |
@@ -67,6 +68,7 @@ benötigten OpenType-Funktionen. Gestaltung und Copyright-Angaben sind unveränd
 [deutschlive-preact]: ../../apps/deutsch-live/public/preact-LICENSE.txt
 [devicon]: ../../server/assets/images/devicon-LICENSE.txt
 [lucide]: ../../server/assets/images/lucide-LICENSE.txt
+[unsplash]: ../../server/assets/images/unsplash-LICENSE.txt
 [inaturalist]: ../../server/assets/images/inaturalist-LICENSE.txt
 [inter]: inter-OFL.txt
 [inter-quelle]: https://www.npmjs.com/package/@fontsource-variable/inter

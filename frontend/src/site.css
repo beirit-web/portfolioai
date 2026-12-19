@@ -4,16 +4,18 @@
 @import "../../server/assets/css/typography.css";
 @import "../../server/assets/css/footer-links.css";
 
-/* Later files override earlier ones. Keep this order. */
+/* Shared rules first, then one file per page. Later files override earlier ones; keep this order. */
 @import "./styles/site/base.css";
 @import "./styles/site/components.css";
-@import "./styles/site/homepage.css";
-@import "./styles/site/contrast-and-about.css";
-@import "./styles/site/project-cards.css";
+@import "./styles/site/page-frame.css";
+@import "./styles/site/cards.css";
 @import "./styles/site/responsive.css";
-@import "./styles/site/contact-and-mobile.css";
-@import "./styles/site/project-pages.css";
-@import "./styles/site/project-report.css";
+@import "./styles/site/phones.css";
+@import "./styles/site/contact.css";
+@import "./styles/site/project-overview.css";
+@import "./styles/site/project-detail.css";
+@import "./styles/site/skills.css";
+@import "./styles/site/footer.css";
 @import "./components/shared/skillsPage.css";
 
 @config "../tailwind.config.ts";

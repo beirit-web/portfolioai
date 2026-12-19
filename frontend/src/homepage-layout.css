@@ -152,7 +152,7 @@ html body {
       transparent 20rem
     ),
     linear-gradient(180deg, #f0fdfa 0, #f7f6f2 24rem, #f8fafc 100%);
-  color: #1e293b;
+  color: var(--text);
 }
 
 html .site-shell--home {
@@ -168,7 +168,7 @@ html .site-shell--home {
       transparent 20rem
     ),
     linear-gradient(180deg, #f0fdfa 0, #f7f6f2 24rem, #f8fafc 100%);
-  color: #1e293b;
+  color: var(--text);
 }
 
 /* Optimized site navigation */
@@ -206,22 +206,12 @@ html .site-shell--home {
   margin: 0;
 }
 
-/* Sections may reveal as a unit. Nested elements must not stay transparent while
-   their grid tracks continue to reserve space. */
-.js-motion-ready .home-main section [data-reveal] {
-  opacity: 1;
-  transform: none;
-}
-
 /* Sections whose content is placed directly in the shared content column. */
 .home-main
   > :where(
     .problems-section,
     #kompetenzen,
-    .portfolio-section,
-    #preise,
-    .contact-section
-  ) {
+    .portfolio-section) {
   display: grid;
   grid-template-columns:
     [full-start] minmax(var(--home-gutter), 1fr)
@@ -235,10 +225,7 @@ html .site-shell--home {
   > :where(
     .problems-section,
     #kompetenzen,
-    .portfolio-section,
-    #preise,
-    .contact-section
-  )
+    .portfolio-section)
   > * {
   grid-column: content;
   width: 100%;
@@ -249,26 +236,11 @@ html .site-shell--home {
 }
 
 /* Sections that already have one semantic inner wrapper. */
-.home-main
-  > :where(
-    #profil,
-    .faq-section) {
-  padding: var(--home-section-y) var(--home-gutter);
-}
-
-.home-main > :where( #profil) > div {
-  width: min(100%, var(--home-max));
-  max-width: var(--home-max);
-  min-width: 0;
-  margin-inline: auto;
-  padding-inline: 0;
-}
 
 .home-main
   :where(
     #kompetenzen > .max-w-3xl,
-    .portfolio-section__intro,
-    #preise > .max-w-3xl) {
+    .portfolio-section__intro) {
   width: 100%;
   max-width: var(--home-copy-max);
 }
@@ -277,9 +249,7 @@ html .site-shell--home {
 .home-main
   :where(
     .problems-grid,
-    .service-card-grid,
-    .faq-list
-  ) {
+    .service-card-grid) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-auto-flow: row;
@@ -294,19 +264,11 @@ html .site-shell--home {
   padding-left: 0;
 }
 
-.home-main :where( .faq-list) {
-  list-style: none;
-  margin-bottom: 0;
-  padding-left: 0;
-}
-
 .home-main
   :where(
     .problem-card,
     .service-card,
-    .portfolio-card,
-    .faq-item
-  ) {
+    .portfolio-card) {
   min-width: 0;
   min-height: 0;
   height: 100%;
@@ -315,23 +277,6 @@ html .site-shell--home {
 }
 
 /* Complex panels are grids; their small internal UI groups remain flex. */
-.home-main
-  :where(
-    .contact-section,
-    #profil > div) {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(1.5rem, 3vw, 3rem);
-}
-
-.home-main
-  :where(
-    .contact-panel
-  ) {
-  padding-right: clamp(0.9rem, 2vw, 1.5rem);
-  padding-left: clamp(0.9rem, 2vw, 1.5rem);
-}
 
 .home-main
   :where(
@@ -343,22 +288,11 @@ html .site-shell--home {
 
 .home-main
   :where(
-    .section-cta-strip,
-    .section-cta-strip--compact,
-    .portfolio-card__meta,
-    .portfolio-card__proof) {
+    .portfolio-card__meta) {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
-}
-
-.home-main :where(.section-cta-strip, .section-cta-strip--compact) {
-  justify-content: flex-start;
-}
-
-.home-main :where(.section-cta-strip__button) {
-  flex: 0 1 auto;
 }
 
 @media (min-width: 40rem) {
@@ -374,10 +308,6 @@ html .site-shell--home {
   :root {
     --home-gutter: clamp(1rem, 2.5vw, 2.5rem);
   }
-
-  .home-main :where(#profil > div, .contact-section) {
-    grid-template-columns: minmax(18rem, 0.72fr) minmax(0, 1.28fr);
-  }
 }
 
 @media (min-width: 73.75rem) {
@@ -392,8 +322,7 @@ html .site-shell--home {
   }
 
   .home-main #kompetenzen,
-  .home-main .portfolio-section,
-  .home-main #preise {
+  .home-main .portfolio-section {
     grid-template-columns:
       [full-start] minmax(var(--home-gutter), 1fr)
       [content-start] minmax(0, var(--home-max))
@@ -401,14 +330,13 @@ html .site-shell--home {
       [full-end];
   }
 
-  .home-main :where(#kompetenzen > *, .portfolio-section > *, #preise > *) {
+  .home-main :where(#kompetenzen > *, .portfolio-section > *) {
     grid-column: content;
   }
 
   /* Override the former sidebar compositions, including their ID specificity. */
   .home-main#top #kompetenzen > .max-w-3xl,
-  .home-main#top .portfolio-section > .portfolio-section__intro,
-  .home-main#top #preise > .max-w-3xl {
+  .home-main#top .portfolio-section > .portfolio-section__intro {
     grid-column: content;
     width: 100%;
     max-width: var(--home-copy-max);
@@ -419,15 +347,6 @@ html .site-shell--home {
     width: 100%;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     margin-top: clamp(2rem, 4vw, 3rem);
-  }
-
-  .home-main#top #kompetenzen > .section-cta-strip,
-  .home-main#top .portfolio-section > .section-cta-strip,
-  .home-main#top #preise > p,
-  .home-main#top #preise > .section-cta-strip {
-    grid-column: content;
-    width: 100%;
-    max-width: none;
   }
 }
 
@@ -475,19 +394,6 @@ html .site-shell--home {
     --home-section-y: clamp(2.5rem, 11vw, 3.5rem);
     --home-grid-gap: 0.85rem;
   }
-
-  .home-main
-    :where(
-      .section-cta-strip,
-      .section-cta-strip--compact
-    ) {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .home-main :where(.section-cta-strip__button) {
-    width: 100%;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -502,9 +408,7 @@ html .site-shell--home {
   > :where(
     .problems-section,
     #kompetenzen,
-    .portfolio-section,
-    .contact-section
-  ) {
+    .portfolio-section) {
   content-visibility: auto;
   contain-intrinsic-size: auto 48rem;
 }

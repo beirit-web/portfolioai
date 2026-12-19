@@ -2,7 +2,7 @@
  * Konsistenz-Check fuer Uebersetzungen:
  * - Sammelt statische i18n-Keys aus gemeinsamen und app-eigenen Django-Templates
  * - Prueft data-i18n, data-i18n-title, data-i18n-aria-label, data-i18n-placeholder
- * - Prueft DE/RU aus i18n-data.js, Locale-Overlays und gemeinsamem Vokabelbox-Modul
+ * - Prueft DE/RU/UK im gemeinsamen Vokabelbox-Modul; alle anderen Seiten rendert Django fertig uebersetzt
  * Exit-Code 1 bei fehlenden Keys (fuer CI/Pre-Commit nutzbar).
  */
 
@@ -14,40 +14,9 @@ const defaultServerDir = path.resolve(__dirname, "../../server");
 
 type Tree = Record<string, any>;
 
-const isPlainObject = (value: unknown): value is Tree =>
-  value !== null && typeof value === "object" && !Array.isArray(value);
-
-export const mergeTranslationTree = (base: any, overlay: any): any => {
-  if (!isPlainObject(overlay)) return overlay;
-
-  const merged: Tree = isPlainObject(base) ? { ...base } : {};
-  for (const [key, value] of Object.entries(overlay)) {
-    merged[key] = isPlainObject(value)
-      ? mergeTranslationTree(merged[key], value)
-      : value;
-  }
-  return merged;
-};
-
-const readLocaleOverlay = (localesDir: string, lang: string) => {
-  const localePath = path.join(localesDir, `${lang}.json`);
-  if (!fs.existsSync(localePath)) return {};
-  return JSON.parse(fs.readFileSync(localePath, "utf8"));
-};
-
-export function loadTranslations(serverDir: string) {
-  const require = createRequire(import.meta.url);
-  const base = require(path.join(serverDir, "assets/js/i18n-data.js"));
-  const vocabulary = require(path.join(serverDir, "assets/vokabelbox/translations.js"));
-  const localesDir = path.join(serverDir, "assets/locales");
-  return {
-    ...base,
-    ...Object.fromEntries(["de", "ru"].map(language => [language, mergeTranslationTree(
-      mergeTranslationTree(base[language], { vocab: vocabulary[language] }),
-      readLocaleOverlay(localesDir, language),
-    )])),
-    uk: { vocab: vocabulary.uk },
-  };
+export function loadTranslations(serverDir: string): Tree {
+  const vocabulary = createRequire(import.meta.url)(path.join(serverDir, "assets/vokabelbox/translations.js"));
+  return Object.fromEntries(["de", "ru", "uk"].map(language => [language, { vocab: vocabulary[language] }]));
 }
 
 const collectHtmlFiles = (dir: string): string[] => {
@@ -91,8 +60,7 @@ const getNested = (dict: unknown, pathStr: string) =>
 export function missingTranslations(keys: Map<string, string[]>, translations: Tree) {
   const missing = [];
   for (const [key, files] of keys) {
-    const languages = key.startsWith("vocab.") ? ["de", "ru", "uk"] : ["de", "ru"];
-    const absent = languages.filter(language => getNested(translations[language], key) === undefined);
+    const absent = ["de", "ru", "uk"].filter(language => getNested(translations[language], key) === undefined);
     if (absent.length) missing.push({ key, languages: absent, files });
   }
   return missing;
@@ -109,7 +77,7 @@ function main() {
     }
     return 1;
   }
-  console.log(`OK: ${keys.size} Keys in ${files.length} Templates abgedeckt (DE/RU, Vokabelbox zusätzlich UK).`);
+  console.log(`OK: ${keys.size} Keys in ${files.length} Templates abgedeckt (DE/RU/UK).`);
   return 0;
 }
 

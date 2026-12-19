@@ -23,7 +23,6 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
       <div
         class="weather-widget weather-widget--page"
         aria-label="{% t "Wetteransicht" %}"
-        data-i18n-aria-label="weather.widget_aria"
         data-auto-search="true"
       >
         <div class="weather-widget-grid">
@@ -37,9 +36,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 class="weather-search-form"
                 role="search"
                 aria-label="{% t "Wetter nach Ort suchen" %}"
-                data-i18n-aria-label="weather.search_form_aria"
               >
-                <label for="cityInput" class="visually-hidden" data-i18n="weather.search_label">{% t "Ort suchen" %}</label>
+                <label for="cityInput" class="visually-hidden">{% t "Ort suchen" %}</label>
                 <div class="weather-search-field">
                   <span class="weather-search-icon">🔍</span>
                   <input
@@ -49,37 +47,36 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                     autocapitalize="words"
                     spellcheck="false"
                     placeholder="{% t "Ort suchen (z. B. Hamburg)" %}"
-                    data-i18n-placeholder="weather.search_placeholder"
                     value="{% t "Hamburg" %}"
                   />
                 </div>
               </form>
 
               <div class="weather-actions">
-                <button id="loadBtn" type="button" class="load-btn weather-refresh-btn btn-primary" data-i18n="weather.refresh_button">{% t "Jetzt aktualisieren" %}</button>
+                <button id="loadBtn" type="button" class="load-btn weather-refresh-btn btn-primary">{% t "Jetzt aktualisieren" %}</button>
               </div>
             </div>
 
             <div class="weather-status" id="statusMsg" aria-live="polite"></div>
           </section>
 
-          <section class="weather-current-card" aria-label="{% t "Aktuelle Wetterlage" %}" data-i18n-aria-label="weather.current_aria">
+          <section class="weather-current-card" aria-label="{% t "Aktuelle Wetterlage" %}">
             <div class="weather-current-header">
               <div>
                 <h2 id="cityName">{% t "Hamburg" %}</h2>
-                <div class="weather-current-subtitle" id="timeText" data-i18n="weather.default_not_loaded">{% t "Wetter noch nicht geladen" %}</div>
+                <div class="weather-current-subtitle" id="timeText">{% t "Wetter noch nicht geladen" %}</div>
                 <div class="weather-current-temperature">
                   <div class="weather-current-temperature-value" id="tempNow">--</div>
-                  <div class="weather-current-meta" id="miniNow"><span data-i18n="weather.max_short">{% t "Max" %}</span>: -- • <span data-i18n="weather.min_short">{% t "Min" %}</span>: --</div>
+                  <div class="weather-current-meta" id="miniNow"><span>{% t "Max" %}</span>: -- • <span>{% t "Min" %}</span>: --</div>
                 </div>
               </div>
-              <div class="weather-current-rain-pill" id="rainNow"><span data-i18n="weather.rain_probability">{% t "Regenwahrscheinlichkeit" %}</span>&nbsp;--</div>
+              <div class="weather-current-rain-pill" id="rainNow"><span>{% t "Regenwahrscheinlichkeit" %}</span>&nbsp;--</div>
             </div>
 
             <div class="weather-insights" id="weatherInsights" aria-live="polite">
               <div class="weather-insight weather-insight--summary">
                 <div class="weather-insight__label" id="weatherSummaryLabel">
-                  <span data-i18n="weather.summary_title">{% t "Heute relevant" %}</span>
+                  <span>{% t "Heute relevant" %}</span>
                 </div>
                 <div class="weather-insight__value" id="weatherSummaryText">--</div>
                 <div class="weather-insight__hint weather-insight__tip" id="clothingTip" hidden></div>
@@ -87,14 +84,14 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               </div>
               <div class="weather-insight">
                 <div class="weather-insight__label" id="rainWindowLabel">
-                  <span data-i18n="weather.rain_window_title">{% t "Regen-Zeitfenster" %}</span>
+                  <span>{% t "Regen-Zeitfenster" %}</span>
                 </div>
                 <div class="weather-insight__value" id="rainWindowValue">--</div>
                 <div class="weather-insight__hint" id="rainWindowHint">--</div>
               </div>
               <div class="weather-insight">
                 <div class="weather-insight__label" id="sunTimesLabel">
-                  <span data-i18n="weather.sun_times_title">{% t "Sonnenzeiten" %}</span>
+                  <span>{% t "Sonnenzeiten" %}</span>
                 </div>
                 <div class="weather-insight__value" id="sunTimesValue">--</div>
                 <div class="weather-insight__hint" id="sunTimesHint">--</div>
@@ -109,27 +106,27 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
           <div class="weather-details" id="weatherDetails">
             <div class="weather-metrics-grid">
               <div class="weather-metric-card">
-                <div class="weather-metric-label" id="windLabel" data-i18n="weather.card_wind">{% t "Wind" %}</div>
+                <div class="weather-metric-label" id="windLabel">{% t "Wind" %}</div>
                 <div class="weather-metric-value" id="windValue">--</div>
                 <div class="weather-metric-hint" id="windHint">--</div>
               </div>
               <div class="weather-metric-card">
-                <div class="weather-metric-label" id="humidityLabel" data-i18n="weather.card_humidity">{% t "Luftfeuchte" %}</div>
+                <div class="weather-metric-label" id="humidityLabel">{% t "Luftfeuchte" %}</div>
                 <div class="weather-metric-value" id="humValue">--</div>
                 <div class="weather-metric-hint" id="humHint">--</div>
               </div>
               <div class="weather-metric-card">
-                <div class="weather-metric-label" id="uvLabel" data-i18n="weather.card_uv">{% t "UV-Index" %}</div>
+                <div class="weather-metric-label" id="uvLabel">{% t "UV-Index" %}</div>
                 <div class="weather-metric-value" id="uvValue">--</div>
                 <div class="weather-metric-hint" id="uvHint">--</div>
               </div>
               <div class="weather-metric-card">
-                <div class="weather-metric-label" id="precipLabel" data-i18n="weather.card_precip">{% t "Regenrisiko" %}</div>
+                <div class="weather-metric-label" id="precipLabel">{% t "Regenrisiko" %}</div>
                 <div class="weather-metric-value" id="precipValue">--</div>
                 <div class="weather-metric-hint" id="precipHint">--</div>
               </div>
               <div class="weather-metric-card weather-metric-card--pressure">
-                <div class="weather-metric-label" id="pressureLabel" data-i18n="weather.card_pressure">{% t "Luftdruck" %}</div>
+                <div class="weather-metric-label" id="pressureLabel">{% t "Luftdruck" %}</div>
                 <div class="weather-metric-value" id="pressureValue">--</div>
                 <div class="weather-metric-hint" id="pressureHint">--</div>
               </div>
@@ -137,13 +134,13 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
             <section class="weather-forecast" id="forecast" aria-labelledby="forecastTitle" aria-live="polite">
               <div class="weather-forecast__header">
-                <h3 id="forecastTitle" data-i18n="weather.forecast_title">{% t "5-Tage-Ausblick" %}</h3>
-                <span data-i18n="weather.forecast_note">{% t "Temperatur und Regenrisiko" %}</span>
+                <h3 id="forecastTitle">{% t "5-Tage-Ausblick" %}</h3>
+                <span>{% t "Temperatur und Regenrisiko" %}</span>
               </div>
               <div class="weather-forecast__list" id="forecastList"></div>
             </section>
             <div class="weather-hourly" id="hourlyBox">
-              <h3 id="hourlyTitle" data-i18n="weather.hourly_title">{% t "Nächste 24 Stunden" %}</h3>
+              <h3 id="hourlyTitle">{% t "Nächste 24 Stunden" %}</h3>
               <div class="weather-hourly-strip" id="hourlyStrip"></div>
             </div>
 
@@ -151,8 +148,8 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
               <header class="weather-health__header">
                 <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-info" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
                 <div>
-                  <h3 id="healthTitle" data-i18n="weather.health_title">{% t "Gesundheit & Wetter" %}</h3>
-                  <p id="healthIntro" data-i18n="weather.health_intro">{% t "Orientierung für wetterempfindliche Menschen" %}</p>
+                  <h3 id="healthTitle">{% t "Gesundheit & Wetter" %}</h3>
+                  <p id="healthIntro">{% t "Orientierung für wetterempfindliche Menschen" %}</p>
                 </div>
               </header>
 
@@ -160,28 +157,28 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 <article class="weather-health-card">
                   <div class="weather-health-card__heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-air-vent" aria-hidden="true"><path d="M6 12H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><path d="M6 8h12"></path><path d="M18.3 17.7a2.5 2.5 0 0 1-3.16 3.83 2.53 2.53 0 0 1-1.14-2V12"></path><path d="M6.6 15.6A2 2 0 1 0 10 17v-5"></path></svg>
-                    <h4 id="respiratoryTitle" data-i18n="weather.respiratory_title">{% t "Atemwege & Rauchen" %}</h4>
+                    <h4 id="respiratoryTitle">{% t "Atemwege & Rauchen" %}</h4>
                   </div>
-                  <span class="weather-health-card__status" id="respiratoryRisk" data-i18n="weather.health_loading">{% t "Wird geladen" %}</span>
-                  <p id="respiratoryText" data-i18n="weather.respiratory_checking">{% t "Luftqualität und Feinstaub werden geprüft." %}</p>
+                  <span class="weather-health-card__status" id="respiratoryRisk">{% t "Wird geladen" %}</span>
+                  <p id="respiratoryText">{% t "Luftqualität und Feinstaub werden geprüft." %}</p>
                 </article>
 
                 <article class="weather-health-card">
                   <div class="weather-health-card__heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-flower2" aria-hidden="true"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"></path><circle cx="12" cy="8" r="2"></circle><path d="M12 10v12"></path><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"></path><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"></path></svg>
-                    <h4 id="pollenTitle" data-i18n="weather.pollen_title">{% t "Pollen & Asthma" %}</h4>
+                    <h4 id="pollenTitle">{% t "Pollen & Asthma" %}</h4>
                   </div>
-                  <span class="weather-health-card__status" id="pollenRisk" data-i18n="weather.health_loading">{% t "Wird geladen" %}</span>
-                  <p id="pollenText" data-i18n="weather.pollen_checking">{% t "Aktuelle Pollendaten werden geprüft." %}</p>
+                  <span class="weather-health-card__status" id="pollenRisk">{% t "Wird geladen" %}</span>
+                  <p id="pollenText">{% t "Aktuelle Pollendaten werden geprüft." %}</p>
                 </article>
 
                 <article class="weather-health-card">
                   <div class="weather-health-card__heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-heart-pulse" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"></path></svg>
-                    <h4 id="heartTitle" data-i18n="weather.heart_title">{% t "Herz & Kreislauf" %}</h4>
+                    <h4 id="heartTitle">{% t "Herz & Kreislauf" %}</h4>
                   </div>
-                  <span class="weather-health-card__status" id="heartRisk" data-i18n="weather.health_loading">{% t "Wird geladen" %}</span>
-                  <p id="heartText" data-i18n="weather.heart_checking">{% t "Es wird geprüft, ob Hitze oder Kälte den Kreislauf belasten." %}</p>
+                  <span class="weather-health-card__status" id="heartRisk">{% t "Wird geladen" %}</span>
+                  <p id="heartText">{% t "Es wird geprüft, ob Hitze oder Kälte den Kreislauf belasten." %}</p>
                 </article>
               </div>
 
@@ -189,29 +186,29 @@ OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
                 <article class="weather-health-best">
                   <div class="weather-health-planner__heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-clock3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16.5 12"></polyline></svg>
-                    <h4 id="healthBestTitle" data-i18n="weather.health_best_title">{% t "Beste Zeit draußen" %}</h4>
+                    <h4 id="healthBestTitle">{% t "Beste Zeit draußen" %}</h4>
                   </div>
-                  <div class="weather-health-best__value" id="healthBestValue" data-i18n="weather.health_best_loading">{% t "Wird berechnet" %}</div>
-                  <p id="healthBestHint" data-i18n="weather.health_best_checking">{% t "Regen, UV, Temperatur, Luftqualität und Pollen werden verglichen." %}</p>
+                  <div class="weather-health-best__value" id="healthBestValue">{% t "Wird berechnet" %}</div>
+                  <p id="healthBestHint">{% t "Regen, UV, Temperatur, Luftqualität und Pollen werden verglichen." %}</p>
                 </article>
 
                 <section class="weather-health-timeline" aria-labelledby="healthTimelineTitle">
                   <div class="weather-health-planner__heading">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trending-up" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
-                    <h4 id="healthTimelineTitle" data-i18n="weather.health_timeline_title">{% t "Belastung in den nächsten 24 Stunden" %}</h4>
+                    <h4 id="healthTimelineTitle">{% t "Belastung in den nächsten 24 Stunden" %}</h4>
                   </div>
-                  <p class="weather-health-timeline__intro" id="healthTimelineIntro" data-i18n="weather.health_timeline_intro">{% t "So stark können Regen, Temperatur, Luft, Pollen und UV-Strahlung den Körper zusammen belasten." %}</p>
+                  <p class="weather-health-timeline__intro" id="healthTimelineIntro">{% t "So stark können Regen, Temperatur, Luft, Pollen und UV-Strahlung den Körper zusammen belasten." %}</p>
                   <div class="weather-health-timeline__strip" id="healthTimeline" aria-live="polite"></div>
                 </section>
               </div>
 
               <footer class="weather-health__footer">
-                <p id="healthDisclaimer" data-i18n="weather.health_disclaimer">{% t "Allgemeine Orientierung, keine medizinische Diagnose. Bei akuter Atemnot oder Brustschmerz: 112." %}</p>
-                <nav aria-label="{% t "Gesundheitsquellen" %}" data-i18n-aria-label="weather.health_sources_aria">
-                  <a href="https://www.dwd.de/DE/klimaumwelt/ku_beratung/gesundheit/pollen/pollen_node.html" target="_blank" rel="noreferrer" data-i18n="weather.source_dwd_pollen">{% t "DWD Pollen" %}</a>
-                  <a href="https://www.umweltbundesamt.de/themen/luft/luftqualitaet/der-luftqualitaetsindex-lqi" target="_blank" rel="noreferrer" data-i18n="weather.source_uba_air">{% t "UBA Luftqualität" %}</a>
-                  <a href="https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/klima-und-umwelt/wetterfuehligkeit" target="_blank" rel="noreferrer" data-i18n="weather.source_heart">{% t "Deutsche Herzstiftung" %}</a>
-                  <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noreferrer" data-i18n="weather.source_weather_data">{% t "Daten: Open-Meteo/CAMS" %}</a>
+                <p id="healthDisclaimer">{% t "Allgemeine Orientierung, keine medizinische Diagnose. Bei akuter Atemnot oder Brustschmerz: 112." %}</p>
+                <nav aria-label="{% t "Gesundheitsquellen" %}">
+                  <a href="https://www.dwd.de/DE/klimaumwelt/ku_beratung/gesundheit/pollen/pollen_node.html" target="_blank" rel="noreferrer">{% t "DWD Pollen" %}</a>
+                  <a href="https://www.umweltbundesamt.de/themen/luft/luftqualitaet/der-luftqualitaetsindex-lqi" target="_blank" rel="noreferrer">{% t "UBA Luftqualität" %}</a>
+                  <a href="https://herzstiftung.de/ihre-herzgesundheit/gesund-bleiben/klima-und-umwelt/wetterfuehligkeit" target="_blank" rel="noreferrer">{% t "Deutsche Herzstiftung" %}</a>
+                  <a href="https://open-meteo.com/en/docs/air-quality-api" target="_blank" rel="noreferrer">{% t "Daten: Open-Meteo/CAMS" %}</a>
                 </nav>
               </footer>
             </section>

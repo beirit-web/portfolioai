@@ -5,7 +5,7 @@
 }
 
 .site-shell {
-  --beirit-logo-ink: #1e293b;
+  --beirit-logo-ink: var(--text);
 }
 
 .site-shell
@@ -43,7 +43,7 @@
 }
 
 .site-shell .site-header-nav--optimized .site-nav-link::after {
-  background: #0f766e;
+  background: var(--accent);
 }
 
 .site-shell .site-mobile-menu-panel__link:hover,
@@ -180,9 +180,9 @@
 
 .site-header.site-header--optimized .site-nav-toggle[aria-expanded="true"],
 .site-shell > header .site-nav-toggle[aria-expanded="true"] {
-  border-color: #0f766e;
+  border-color: var(--accent);
   background: #fff;
-  color: #1e293b;
+  color: var(--text);
   box-shadow: none;
   transform: none;
 }
@@ -385,7 +385,7 @@
   bottom: 0.14rem;
   height: 2px;
   border-radius: 999px;
-  background: #0f766e;
+  background: var(--accent);
   opacity: 0;
   transform: scaleX(0);
   transform-origin: left center;
@@ -398,7 +398,7 @@
 .site-header-nav--optimized .site-nav-link:focus-visible,
 .site-header-nav--optimized .site-nav-link:active,
 .site-header-nav--optimized .site-nav-link.is-active {
-  color: #0f766e;
+  color: var(--accent);
   outline: none;
   transform: translateY(-1px);
 }
@@ -543,7 +543,7 @@
     border-bottom: 1px solid #dde5e4;
     background: #fff;
     box-shadow: none;
-    color: #1e293b;
+    color: var(--text);
   }
 
   .site-header-nav--optimized {
@@ -617,7 +617,7 @@
     border-radius: 999px;
     background: #fff;
     padding: 0;
-    color: #1e293b;
+    color: var(--text);
     box-shadow: none;
     cursor: pointer;
     transform: none;
@@ -770,7 +770,7 @@
     justify-content: space-between;
     border-radius: 0;
     padding: 0.75rem 0.85rem;
-    color: #1e293b;
+    color: var(--text);
     font-size: var(--type-base);
     font-weight: 600;
     line-height: 1.2;
@@ -815,7 +815,7 @@
   .site-mobile-menu-panel__link:focus-visible,
   .site-mobile-menu-panel__link.is-active {
     background: rgba(20, 184, 166, 0.1);
-    color: #1e293b;
+    color: var(--text);
     outline: none;
     transform: translateY(-1px);
   }
@@ -953,7 +953,7 @@
 }
 
 .site-header .site-header-nav--optimized.site-header-nav--optimized .site-nav-link::after {
-  background: #0f766e;
+  background: var(--accent);
 }
 
 .site-mobile-menu-panel .site-mobile-menu-panel__link:is(:hover, :focus-visible, .is-active) {
@@ -966,5 +966,5 @@
 }
 
 .site-header .site-header-nav--optimized.site-header-nav--optimized .site-nav-link:is(:hover, .is-active) {
-  color: #0f766e;
+  color: var(--accent);
 }

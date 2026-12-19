@@ -26,7 +26,7 @@ export const PROJECT_COVERS: Record<string, ProjectImage> = Object.fromEntries([
 export const PROJECT_OVERVIEW_IMAGE_SIZES = "(max-width: 47.99rem) calc(100vw - 2rem), (max-width: 74rem) calc((100vw - 4rem) / 2), calc((min(100vw, 92rem) - 7rem) / 3)";
 
 // The cover is 27rem wide beside the intro, and the root font grows with the
-// viewport. Keep the source selection aligned with project-report.css.
+// viewport. Keep the source selection aligned with project-detail.css.
 export const PROJECT_DETAIL_IMAGE_SIZES = "(max-width: 47.99rem) calc(88.8vw - 2px), (max-width: 1099px) 17rem, max(30rem, 34vw)";
 const PROJECT_SCREENSHOT_SIZES = "(max-width: 600px) calc(100vw - 3.5rem), (max-width: 63.99rem) calc((100vw - 8rem) * 0.75), (max-width: 89.99rem) calc((min(100vw, 80rem) - 9.5rem) * 0.75), (max-width: 109.99rem) calc((min(100vw, 94rem) - 9.5rem) * 0.75), 70.875rem";
 

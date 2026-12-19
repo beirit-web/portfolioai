@@ -12,7 +12,7 @@ body:has(.contact-page-section),
   min-width: 0;
   max-width: none;
   margin: 0;
-  color: #1e293b;
+  color: var(--text);
 }
 
 .portfolio-contact-form__instructions {
@@ -63,7 +63,7 @@ body:has(.contact-page-section),
   border: 1px solid #94a3b8;
   border-radius: .5rem;
   background: #fff;
-  color: #1e293b;
+  color: var(--text);
   font: inherit;
   font-size: var(--type-base);
 }
@@ -78,7 +78,7 @@ body:has(.contact-page-section),
 }
 
 .portfolio-contact-form :is(input, textarea, button, a):focus-visible {
-  outline: 3px solid #0f766e;
+  outline: 3px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -103,7 +103,7 @@ body:has(.contact-page-section),
   padding: .85rem 1.25rem;
   border: 0;
   border-radius: .5rem;
-  background: #0f766e;
+  background: var(--accent);
   color: #fff;
   font: inherit;
   font-size: var(--type-base);
@@ -112,7 +112,7 @@ body:has(.contact-page-section),
 }
 
 .portfolio-contact-form button:hover:not(:disabled) {
-  background: #115e59;
+  background: var(--accent-strong);
 }
 
 .portfolio-contact-form__privacy {
@@ -136,7 +136,7 @@ body:has(.contact-page-section),
   width: 1.25rem;
   height: 1.25rem;
   margin-top: .15rem;
-  accent-color: #0f766e;
+  accent-color: var(--accent);
 }
 
 .portfolio-contact-form__privacy a {
@@ -145,7 +145,7 @@ body:has(.contact-page-section),
   align-items: center;
   gap: .5rem;
   min-height: 2.75rem;
-  color: #0f766e;
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: .2em;
   font-size: var(--type-sm);
@@ -312,7 +312,7 @@ body:has(.contact-page-section),
   width: 1.25rem;
   height: 1.25rem;
   margin-top: .15rem;
-  color: #0f766e;
+  color: var(--accent);
 }
 
 @media (max-width: 64rem) {

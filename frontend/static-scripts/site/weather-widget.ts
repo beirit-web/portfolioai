@@ -773,7 +773,7 @@ interface StatusPayload {
         .toLowerCase();
 
     const getCurrentLang = () => {
-      const hinted = (document.documentElement.lang || window.PREFERRED_LANG || "de")
+      const hinted = (document.documentElement.lang || "de")
         .toLowerCase()
         .slice(0, 2);
       return DEFAULT_TEXTS[hinted] ? hinted : "de";
@@ -783,11 +783,9 @@ interface StatusPayload {
 
     const getWeatherTexts = () => {
       const lang = getCurrentLang();
-      const translated = window.TRANSLATIONS?.[lang]?.weather || {};
       return {
         ...DEFAULT_TEXTS.de,
         ...(DEFAULT_TEXTS[lang] || {}),
-        ...translated,
       };
     };
 
@@ -1396,7 +1394,7 @@ interface StatusPayload {
             ? texts.humidity_dry
             : texts.humidity_ok;
 
-      uvValueEl.textContent = Number.isFinite(optionalNumber(uv)) ? Math.round(optionalNumber(uv)) : texts.uv_unknown;
+      uvValueEl.textContent = Number.isFinite(optionalNumber(uv)) ? String(Math.round(optionalNumber(uv))) : texts.uv_unknown;
       uvHintEl.textContent =
         optionalNumber(uv) >= 6
           ? texts.uv_high
@@ -2020,10 +2018,6 @@ interface StatusPayload {
         if (forceRefresh) forceRefresh();
       });
     }
-
-    addEventListener("preferred_lang_changed", () => {
-      applyStaticTranslations();
-    });
 
     if (autoSearchOnInit || !loadBtn) {
       loadWeatherWidget({ autoSearch: true });

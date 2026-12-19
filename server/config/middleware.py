@@ -459,7 +459,7 @@ class VersionedStaticCacheMiddleware:
   Add long-lived cache headers for versioned static assets.
 
   This covers local DEBUG responses where Django's static serve path may skip
-  WhiteNoise caching, and also query-versioned assets like `main.css?v=...`.
+  WhiteNoise caching, and also query-versioned assets like `account.js?v=...`.
   """
 
   def __init__(self, get_response):

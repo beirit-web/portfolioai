@@ -1,4 +1,5 @@
 from datetime import timedelta
+from importlib import import_module
 from io import StringIO
 import json
 from pathlib import Path
@@ -17,6 +18,7 @@ from django.core.management import call_command, CommandError
 from django.test import Client, SimpleTestCase, TestCase, override_settings
 from django.utils import timezone
 
+from pages import account_security
 from pages.models import LoginAttemptBucket
 
 
@@ -32,6 +34,17 @@ class AccountSafetyTests(TestCase):
         self.user = get_user_model().objects.create_user(
             username="safe-account@example.test", email="safe-account@example.test", password="Fictional-password-42!",
         )
+
+    def test_limited_views_still_exist_under_their_registered_names(self):
+        views = (
+            account_security.REGISTER_VIEWS | account_security.RECOVERY_VIEWS
+            | account_security.EMAIL_CHANGE_VIEWS | account_security.SENSITIVE_VIEWS
+        )
+        for module_name, name in views:
+            with self.subTest(view=f"{module_name}.{name}"):
+                module = import_module(module_name)
+                view = getattr(module, name, None) or getattr(module.AdminSite, name)
+                self.assertEqual((view.__module__, view.__name__), (module_name, name))
 
     def test_delete_requires_current_password_and_invalidates_other_sessions(self):
         self.client.force_login(self.user)

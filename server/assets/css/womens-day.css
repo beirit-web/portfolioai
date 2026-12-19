@@ -1,677 +1,116 @@
-/* /weltfrauentag/ only; loaded after main.css. */
-.womens-day-section {
-  margin-top: clamp(0.85rem, 1.2vw, 1.25rem);
+/* /weltfrauentag/ only; same frame and width as the imprint. */
+.womens-day-body { margin: 0; background: #fff; color: #1e293b; font-family: var(--font-main); }
+
+.womens-day {
+  box-sizing: border-box;
+  width: min(100%, 75rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 3.5rem) clamp(1rem, 3vw, 2rem) clamp(3rem, 7vw, 5.5rem);
 }
 
-.womens-day-section--page {
-  margin-top: calc(var(--topnav-offset) * 0.26 + 1.15rem);
-}
+.womens-day :is(h1, h2, p) { margin: 0; text-wrap: pretty; }
+.womens-day h1 { font-size: var(--type-3xl); font-weight: 700; line-height: 1.1; overflow-wrap: anywhere; }
+.womens-day h2 { font-size: var(--type-lg); font-weight: 700; line-height: 1.3; }
+.womens-day p { color: #475569; font-size: var(--type-base); line-height: 1.65; }
+.womens-day__header { display: grid; gap: 1rem; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 
-.page-shell > .womens-day-section:first-child {
-  margin-top: calc(var(--topnav-offset) * 0.2 + 0.75rem);
-}
-
-.womens-day-page {
+.womens-day__card {
+  position: relative;
   display: grid;
-  gap: clamp(1.1rem, 1.4vw, 1.8rem);
-  width: 100%;
-  padding-top: calc(var(--topnav-offset) * 0.55 + 1.6rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  align-items: center;
+  border: 1px solid #f9d5e6;
+  border-radius: 1.5rem;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow: hidden;
+  background: linear-gradient(135deg, rgb(255 248 252 / 88%), rgb(254 242 248 / 92%) 46%, rgb(240 249 255 / 92%)),
+    url("/static/images/womens-day-background.webp") center / cover;
 }
 
-.womens-day-page__hero {
-  display: grid;
-  gap: 0.85rem;
-  max-width: 62rem;
-}
+.womens-day__copy { display: grid; justify-items: start; gap: 1rem; }
+.womens-day__copy h2 { color: #4a044e; font-size: var(--type-2xl); line-height: 1.15; }
+.womens-day__copy p { color: #4a044e; }
+.womens-day .womens-day__hint { color: #6b214f; font-size: var(--type-sm); }
 
-.womens-day-page__title {
-  margin: 0;
-  font-size: clamp(2rem, 1.4vw + 1.7rem, 3rem);
-  line-height: 1.02;
-  color: var(--text-light);
-  text-wrap: balance;
-}
-
-.womens-day-page__intro {
-  margin: 0;
-  max-width: 52rem;
-  color: var(--text-muted);
-  font-size: 1.02rem;
-  line-height: 1.7;
-}
-
-.womens-day-page__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-}
-
-.womens-day-page__pill {
+.womens-day__home {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 2.3rem;
-  padding: 0.45rem 0.85rem;
-  border-radius: 999px;
-  background: rgba(244, 114, 182, 0.12);
-  border: 1px solid rgba(244, 114, 182, 0.2);
-  color: var(--text-light);
-  font-size: 0.92rem;
-  font-weight: 700;
+  min-height: 2.75rem;
+  border-radius: 0.5rem;
+  padding: 0 1.25rem;
+  background: #0f766e;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
 }
 
-.womens-day-page__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(18rem, 0.75fr);
-  gap: clamp(1rem, 1.5vw, 1.5rem);
-  align-items: start;
-}
+.womens-day__home:hover { background: #115e59; }
+.womens-day__home:focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
 
-.womens-day-page__aside {
-  display: grid;
-  gap: 0.95rem;
-}
-
-.womens-day-page__panel {
-  display: grid;
-  gap: 0.5rem;
-  padding: 1.15rem 1.1rem;
-  border-radius: 1.2rem;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0)),
-    rgba(20, 18, 33, 0.62);
-  border: 1px solid rgba(244, 114, 182, 0.16);
-  box-shadow: 0 1rem 2rem rgba(20, 18, 33, 0.18);
-}
-
-.womens-day-page__panel-kicker {
-  margin: 0;
-  color: #f9a8d4;
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.womens-day-page__panel h2 {
-  margin: 0;
-  color: var(--text-light);
-  font-size: 1.15rem;
-  line-height: 1.25;
-}
-
-.womens-day-page__panel p:last-child {
-  margin: 0;
-  color: var(--text-muted);
-  line-height: 1.7;
-}
-
-@media (min-width: 72rem) {
-  .womens-day-page {
-    gap: 1.7rem;
-    padding-top: calc(var(--topnav-offset) * 0.58 + 1.7rem);
-  }
-
-  .womens-day-page__hero {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    column-gap: 1.4rem;
-    max-width: none;
-  }
-
-  .womens-day-page__title {
-    font-size: clamp(2.5rem, 1vw + 2.1rem, 3.6rem);
-    max-width: 14ch;
-  }
-
-  .womens-day-page__intro {
-    max-width: 58rem;
-    font-size: 1.08rem;
-  }
-
-  .womens-day-page__meta {
-    justify-content: center;
-    align-self: center;
-    max-width: 22rem;
-  }
-
-  .womens-day-page__layout {
-    grid-template-columns: minmax(0, 1.75fr) minmax(20rem, 0.72fr);
-    gap: 1.4rem;
-  }
-
-  .womens-day-page__aside {
-    position: sticky;
-    top: calc(var(--topnav-offset) + 1.2rem);
-    gap: 1rem;
-  }
-
-  .womens-day-page__panel {
-    padding: 1.2rem 1.15rem;
-    border-radius: 1.3rem;
-  }
-
-  .womens-day-section--page {
-    margin-top: 0;
-  }
-
-  .womens-day-section--page .womens-day-card {
-    grid-template-columns: minmax(0, 1.08fr) minmax(28rem, 35rem);
-    min-height: 100%;
-    padding: 1.55rem;
-    border-radius: 2rem;
-  }
-
-  .womens-day-section--page .womens-day-copy {
-    padding-right: 0.35rem;
-  }
-
-  .womens-day-section--page .womens-day-title {
-    max-width: 12ch;
-    font-size: clamp(2rem, 0.6vw + 1.8rem, 2.6rem);
-  }
-
-  .womens-day-section--page .womens-day-lead {
-    font-size: 1.05rem;
-    max-width: 34rem;
-  }
-
-  .womens-day-section--page .womens-day-effect {
-    min-height: 31rem;
-    border-radius: 1.6rem;
-  }
-
-  .womens-day-section--page .womens-day-actions .btn-primary {
-    min-width: 14.5rem;
-  }
-}
-
-@media (min-width: 90rem) {
-  .womens-day-page {
-    padding-top: calc(var(--topnav-offset) * 0.6 + 1.85rem);
-  }
-
-  .womens-day-page__layout {
-    grid-template-columns: minmax(0, 1.9fr) minmax(21rem, 0.65fr);
-  }
-
-  .womens-day-section--page .womens-day-card {
-    grid-template-columns: minmax(0, 1.14fr) minmax(30rem, 38rem);
-    padding: 1.75rem;
-  }
-
-  .womens-day-section--page .womens-day-effect {
-    min-height: 33rem;
-  }
-}
-
-.womens-day-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 24rem);
-  gap: clamp(1rem, 2vw, 1.8rem);
-  align-items: center;
-  padding: clamp(1.2rem, 2vw, 2rem);
-  border-radius: 1.8rem;
-  overflow: hidden;
-  background:
-    radial-gradient(
-      circle at 8% 14%,
-      rgba(253, 164, 175, 0.18),
-      rgba(255, 255, 255, 0) 28%
-    ),
-    radial-gradient(
-      circle at 92% 12%,
-      rgba(250, 204, 21, 0.15),
-      rgba(255, 255, 255, 0) 22%
-    ),
-    linear-gradient(
-      135deg,
-      rgba(35, 11, 46, 0.96),
-      rgba(105, 23, 92, 0.88) 48%,
-      rgba(67, 15, 42, 0.94)
-    );
-  border: 1px solid rgba(244, 114, 182, 0.26);
-  box-shadow: 0 1.6rem 3.3rem rgba(38, 9, 29, 0.28);
-}
-
-.womens-day-card::before {
-  content: "";
-  position: absolute;
-  inset: auto -5rem -6rem auto;
-  width: 18rem;
-  height: 18rem;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(253, 224, 71, 0.18),
-    rgba(253, 224, 71, 0)
-  );
-  pointer-events: none;
-}
-
-.womens-day-card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(
-      circle at 78% 24%,
-      rgba(255, 255, 255, 0.04),
-      rgba(255, 255, 255, 0) 28%
-    ),
-    linear-gradient(90deg, rgba(35, 11, 46, 0) 36%, rgba(35, 11, 46, 0.3)),
-    url("https://images.unsplash.com/photo-1549048799-482af26246f3?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1600");
-  background-size: auto, auto, cover;
-  background-position:
-    center,
-    center,
-    right center;
-  opacity: 0.18;
-  mix-blend-mode: screen;
-  pointer-events: none;
-}
-
-.womens-day-copy {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 0.95rem;
-  align-content: center;
-  min-width: 0;
-}
-
-.womens-day-title {
-  margin: 0;
-  max-width: 18ch;
-}
-
-.womens-day-lead {
-  margin: 0;
-  max-width: 42rem;
-  color: rgba(241, 245, 249, 0.9);
-  font-size: 1rem;
-  line-height: 1.7;
-}
-
-.womens-day-note {
-  display: grid;
-  gap: 0.35rem;
-  padding: 0.95rem 1rem;
-  border-radius: 1rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(253, 186, 221, 0.22);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
-}
-
-.womens-day-note strong {
-  color: #fde7f3;
-}
-
-.womens-day-note p {
-  margin: 0;
-  color: rgba(241, 245, 249, 0.86);
-  font-size: 0.95rem;
-  line-height: 1.6;
-}
-
-.womens-day-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin-top: 0.15rem;
-}
-
-.womens-day-actions .btn-primary {
-  width: auto;
-}
-
-.womens-day-effect {
+/* The coloured picture lies above the gray one and is cut off at the slider. */
+.womens-day__picture {
   --reveal: 50%;
   position: relative;
-  min-height: 24rem;
-  border-radius: 1.45rem;
+  height: clamp(20rem, 60vw, 32rem);
+  border-radius: 1.25rem;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: #180f22;
-  box-shadow:
-    0 1.2rem 2.6rem rgba(20, 6, 17, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  cursor: ew-resize;
-  user-select: none;
-  touch-action: none;
 }
 
-.womens-day-effect__layer {
+.womens-day__picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.womens-day__gray { filter: grayscale(1) brightness(0.86); }
+.womens-day__color { clip-path: inset(0 calc(100% - var(--reveal)) 0 0); }
+.womens-day__split { position: absolute; inset: 0 auto 0 var(--reveal); width: 3px; margin-left: -1.5px; background: #fff; }
+
+.womens-day__split::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #9d174d;
+  content: "‹ ›";
+  font-size: 1.25rem;
+  font-weight: 700;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0.25rem 1rem rgb(0 0 0 / 25%);
+}
+
+.womens-day .womens-day__caption {
+  position: absolute;
+  inset: auto 1rem 1rem;
+  max-width: 20rem;
+  border-radius: 1rem;
+  padding: 0.85rem 1rem;
+  background: rgb(255 255 255 / 88%);
+  color: #6b214f;
+  font-size: var(--type-sm);
+  line-height: 1.5;
+}
+
+.womens-day__caption strong { display: block; color: #4a044e; font-size: var(--type-base); }
+
+/* The invisible range covers the whole picture: mouse, touch and arrow keys. */
+.womens-day__picture input {
   position: absolute;
   inset: 0;
-  display: flex;
-  align-items: flex-end;
-  padding: 1.1rem;
-  background:
-    linear-gradient(180deg, rgba(16, 18, 31, 0.08), rgba(16, 18, 31, 0.32)),
-    linear-gradient(160deg, rgba(48, 16, 61, 0.18), rgba(16, 37, 65, 0.22)),
-    url("https://images.unsplash.com/photo-1680169281880-ef110a0b085c?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1800");
-  background-size: auto, auto, cover;
-  background-position: center, center, center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
 }
 
-.womens-day-effect__layer::before,
-.womens-day-effect__layer::after {
-  content: "";
-  position: absolute;
-  border-radius: 999px;
-  opacity: 0.9;
-}
+.womens-day__picture:has(input:focus-visible) { outline: 3px solid #9d174d; outline-offset: 3px; }
 
-.womens-day-effect__layer::before {
-  left: 18%;
-  bottom: 18%;
-  width: 0.45rem;
-  height: 42%;
-  background: linear-gradient(
-    180deg,
-    rgba(134, 239, 172, 0.08),
-    rgba(74, 222, 128, 0.9)
-  );
-  transform: rotate(-10deg);
-}
+.womens-day__thought { display: grid; gap: 0.75rem; border-bottom: 1px solid #dde5e4; padding: clamp(1.5rem, 3vw, 2.25rem) 0; }
+.womens-day__thought:last-child { border-bottom: 0; }
 
-.womens-day-effect__layer::after {
-  right: 20%;
-  bottom: 20%;
-  width: 0.45rem;
-  height: 38%;
-  background: linear-gradient(
-    180deg,
-    rgba(134, 239, 172, 0.08),
-    rgba(34, 197, 94, 0.86)
-  );
-  transform: rotate(8deg);
-}
-
-.womens-day-effect__layer--base {
-  filter: grayscale(1) saturate(0.22) brightness(0.86);
-}
-
-.womens-day-effect__layer--reveal {
-  width: var(--reveal);
-  overflow: hidden;
-  border-right: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.womens-day-effect__split {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: var(--reveal);
-  width: 0;
-  transform: translateX(-50%);
-  pointer-events: none;
-}
-
-.womens-day-effect__split::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 0.2rem;
-  border-radius: 999px;
-  transform: translateX(-50%);
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.9),
-    rgba(253, 224, 71, 0.95)
-  );
-  box-shadow: 0 0 1.1rem rgba(255, 255, 255, 0.45);
-}
-
-.womens-day-effect__knob {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 3rem;
-  height: 3rem;
-  border-radius: 999px;
-  transform: translate(-50%, -50%);
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.55);
-  box-shadow:
-    0 0.8rem 1.8rem rgba(17, 24, 39, 0.36),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
-  backdrop-filter: blur(10px);
-}
-
-.womens-day-effect__knob::before,
-.womens-day-effect__knob::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: 0.85rem;
-  height: 0.85rem;
-  border-top: 2px solid rgba(255, 255, 255, 0.95);
-  border-right: 2px solid rgba(255, 255, 255, 0.95);
-}
-
-.womens-day-effect__knob::before {
-  left: 0.72rem;
-  transform: translateY(-50%) rotate(225deg);
-}
-
-.womens-day-effect__knob::after {
-  right: 0.72rem;
-  transform: translateY(-50%) rotate(45deg);
-}
-
-.womens-day-effect__caption {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: 0.45rem;
-  max-width: 16rem;
-  padding: 1rem 1rem 1.05rem;
-  border-radius: 1.15rem;
-  background: rgba(9, 12, 23, 0.38);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(10px);
-}
-
-.womens-day-effect__date {
-  display: inline-flex;
-  width: fit-content;
-  padding: 0.22rem 0.55rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.78rem;
-  letter-spacing: 0.18em;
-}
-
-.womens-day-effect__caption strong {
-  color: #fff7fb;
-  font-size: 1.3rem;
-  line-height: 1.15;
-}
-
-.womens-day-effect__caption span:last-child {
-  color: rgba(255, 255, 255, 0.88);
-  line-height: 1.5;
-  font-size: 0.95rem;
-}
-
-.womens-day-effect__hint {
-  position: absolute;
-  left: 1rem;
-  top: 1rem;
-  z-index: 2;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.2rem;
-  padding: 0.5rem 0.8rem;
-  border-radius: 999px;
-  background: rgba(12, 18, 30, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-}
-
-.womens-day-effect__hint span {
-  color: rgba(248, 250, 252, 0.92);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-html[data-theme="light"] .womens-day-card {
-  background:
-    radial-gradient(
-      circle at 8% 14%,
-      rgba(251, 207, 232, 0.42),
-      rgba(255, 255, 255, 0) 28%
-    ),
-    radial-gradient(
-      circle at 92% 12%,
-      rgba(253, 224, 71, 0.22),
-      rgba(255, 255, 255, 0) 22%
-    ),
-    linear-gradient(
-      135deg,
-      rgba(255, 248, 252, 0.98),
-      rgba(254, 242, 248, 0.96) 46%,
-      rgba(240, 249, 255, 0.98)
-    );
-  border-color: rgba(244, 114, 182, 0.2);
-  box-shadow: 0 1.1rem 2.4rem rgba(190, 24, 93, 0.08);
-}
-
-html[data-theme="light"] .womens-day-page__pill {
-  color: #7a1744;
-  background: rgba(244, 114, 182, 0.1);
-  border-color: rgba(244, 114, 182, 0.18);
-}
-
-html[data-theme="light"] .womens-day-page__panel {
-  background:
-    linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.72),
-      rgba(255, 255, 255, 0.58)
-    ),
-    rgba(255, 255, 255, 0.72);
-  border-color: rgba(244, 114, 182, 0.16);
-  box-shadow: 0 1rem 2rem rgba(190, 24, 93, 0.08);
-}
-
-html[data-theme="light"] .womens-day-page__panel h2 {
-  color: #4a044e;
-}
-
-html[data-theme="light"] .womens-day-page__panel p:last-child {
-  color: #6b214f;
-}
-
-html[data-theme="light"] .womens-day-card::after {
-  opacity: 0.14;
-  mix-blend-mode: multiply;
-}
-
-html[data-theme="light"] .womens-day-lead {
-  color: #4a044e;
-}
-
-html[data-theme="light"] .womens-day-note {
-  background: rgba(255, 255, 255, 0.74);
-  border-color: rgba(244, 114, 182, 0.18);
-}
-
-html[data-theme="light"] .womens-day-note strong {
-  color: #9d174d;
-}
-
-html[data-theme="light"] .womens-day-note p {
-  color: #6b214f;
-}
-
-html[data-theme="light"] .womens-day-effect {
-  border-color: rgba(190, 24, 93, 0.12);
-  box-shadow:
-    0 1rem 2rem rgba(190, 24, 93, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.42);
-}
-
-html[data-theme="light"] .womens-day-effect__caption {
-  background: rgba(255, 255, 255, 0.5);
-  border-color: rgba(255, 255, 255, 0.44);
-}
-
-html[data-theme="light"] .womens-day-effect__hint {
-  background: rgba(255, 255, 255, 0.56);
-  border-color: rgba(190, 24, 93, 0.12);
-}
-
-html[data-theme="light"] .womens-day-effect__hint span {
-  color: #7a1744;
-}
-
-@media (max-width: 56rem) {
-  .womens-day-page__layout {
-    grid-template-columns: 1fr;
-  }
-
-  .womens-day-card {
-    grid-template-columns: 1fr;
-  }
-
-  .womens-day-title {
-    max-width: none;
-  }
-
-  .womens-day-effect {
-    min-height: 21rem;
-  }
-}
-
-@media (max-width: 36rem) {
-  .womens-day-page__title {
-    font-size: 1.7rem;
-  }
-
-  .womens-day-card {
-    padding: 1rem;
-    border-radius: 1.4rem;
-  }
-
-  .womens-day-effect {
-    min-height: 18.5rem;
-  }
-
-  .womens-day-effect__layer {
-    padding: 0.8rem;
-  }
-
-  .womens-day-effect__caption {
-    max-width: 13.5rem;
-    padding: 0.85rem;
-  }
-
-  .womens-day-effect__caption strong {
-    font-size: 1.05rem;
-  }
-
-  .womens-day-effect__caption span:last-child {
-    font-size: 0.86rem;
-  }
-
-  .womens-day-effect__knob {
-    width: 2.55rem;
-    height: 2.55rem;
-  }
-}
-
-@media (min-width: 64rem) and (max-width: 75rem) {
-  .womens-day-section--page {
-    margin-top: calc(var(--topnav-offset) * 0.42 + 1.8rem);
-  }
+@media (min-width: 48rem) {
+  .womens-day__card { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .womens-day__thought { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 3rem; }
 }

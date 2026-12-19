@@ -204,6 +204,16 @@ class ImprintPageTests(TestCase):
         self.assertNotContains(response, "/static/js/i18n-data.js")
 
     @override_settings(LOGIN_REQUIRED=False)
+    def test_womens_day_page_is_rendered_in_the_visitors_language_without_external_images(self):
+        for language, title in (("de", "Weltfrauentag"), ("ru", "Международный женский день"), ("uk", "Міжнародний жіночий день")):
+            with self.subTest(language=language):
+                response = self.client.get("/weltfrauentag/", HTTP_ACCEPT_LANGUAGE=language)
+                self.assertContains(response, f'<html lang="{language}"')
+                self.assertContains(response, f"<h1>{title}</h1>")
+                self.assertContains(response, "/static/images/womens-day-flowers.webp")
+                self.assertNotContains(response, "unsplash.com")
+
+    @override_settings(LOGIN_REQUIRED=False)
     def test_project_terms_need_only_inline_styles_and_navigation_script(self):
         response = self.client.get("/rechtliches/")
         self.assertContains(response, 'class="terms-body"')

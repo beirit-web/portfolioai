@@ -1,6 +1,6 @@
 import React from "react";
 import type { Language, Translate } from "../../types.ts";
-import { ArrowLeft, ArrowRight, CheckCircle2, Database, Pause, Play } from "lucide-react";
+import { ArrowLeft, ArrowRight, Database, Pause, Play } from "lucide-react";
 import AboutFactIcon from "./AboutFactIcon.tsx";
 import TechnologyIcon from "../shared/TechnologyIcon.tsx";
 import { technologyInfo } from "./technologyInfo.ts";
@@ -12,6 +12,8 @@ const aboutPortraitSrcSet = [
 ].join(", ");
 const aboutPortraitFallbackUrl = "/static/images/eugen.png";
 
+const techStack = ["Python", "Django", "React", "JavaScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "HTML", "CSS", "Bootstrap", "Tailwind CSS"];
+
 interface AboutContent {
   facts: Record<string, string>;
   intro: string | string[];
@@ -21,21 +23,10 @@ interface AboutContent {
   examples: Array<{ name: string; href: string; text: string }>;
   workflowTitle: string;
   workflow: string | string[];
-  techStack?: string[];
-  valuesTitle: string;
-  values: string[];
-  hobbyTitle: string;
-  hobbyEyebrow: string;
-  hobbyVideoTitle: string;
-  hobbyVideoText: string;
   techHint: string;
   nextTitle: string;
   projectsCta: string;
   contactCta: string;
-  languageServicesTitle?: string;
-  languageServices?: string | string[];
-  languageServiceItems?: string[];
-  languageServiceNote?: string;
 }
 
 const carouselLabels: Record<Language, { previous: string; next: string; pause: string; resume: string }> = {
@@ -228,13 +219,6 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       ],
       workflowTitle: "Arbeitsweise",
       workflow: "Ich spreche Dinge direkt und verständlich ab. Eine einfache Lösung, die zuverlässig läuft, ist mir lieber als viele Funktionen, die niemand braucht.",
-      techStack: ["Python", "Django", "React", "JavaScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "HTML", "CSS", "Bootstrap", "Tailwind CSS"],
-      valuesTitle: "Werte und Vorteile",
-      values: ["persönliche und direkte Kommunikation", "realistische Einschätzung von Aufwand und Möglichkeiten", "verständliche Absprachen", "wartbare technische Lösungen", "responsive Webentwicklung", "individuelle Web- und Softwarelösungen", "deutschlandweite Zusammenarbeit"],
-      hobbyTitle: "Hobby",
-      hobbyEyebrow: "Privat",
-      hobbyVideoTitle: "Mein alter Freund",
-      hobbyVideoText: "Ein persönlicher Einblick abseits der Projektarbeit.",
       techHint: "Zeigen oder tippen Sie auf ein Symbol, um mehr zu erfahren.",
       nextTitle: "Projekte und Kontakt",
       projectsCta: "Projekte ansehen",
@@ -258,13 +242,6 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       ],
       workflowTitle: "Формат работы",
       workflow: "В центре работы — понятные договорённости, поддерживаемые решения и прямое общение без лишних технических терминов.",
-      techStack: ["Python", "Django", "React", "JavaScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "HTML", "CSS", "Bootstrap", "Tailwind CSS"],
-      valuesTitle: "Ценности и преимущества",
-      values: ["прямая коммуникация", "реалистичная оценка", "поддерживаемая реализация", "адаптация под устройства", "онлайн-сотрудничество по Германии", "немецкий/русский/украинский для сайтов и software-текстов"],
-      hobbyTitle: "Хобби",
-      hobbyEyebrow: "Личное",
-      hobbyVideoTitle: "Мой старый друг",
-      hobbyVideoText: "Небольшой личный фрагмент вне проектной работы.",
       techHint: "Наведите курсор на значок или нажмите на него, чтобы узнать больше.",
       nextTitle: "Проекты и контакт",
       projectsCta: "Посмотреть проекты",
@@ -288,13 +265,6 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       ],
       workflowTitle: "Як я працюю",
       workflow: "Зрозумілі домовленості, пряме спілкування та підтримувані технічні рішення допомагають розв'язувати конкретні завдання.",
-      techStack: ["Python", "Django", "React", "JavaScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "HTML", "CSS", "Bootstrap", "Tailwind CSS"],
-      valuesTitle: "Принципи роботи",
-      values: ["пряме спілкування", "реалістична оцінка обсягу роботи", "зрозумілі домовленості", "підтримуваний код", "адаптивна веброзробка", "онлайн-співпраця в Німеччині"],
-      hobbyTitle: "Хобі",
-      hobbyEyebrow: "Особисте",
-      hobbyVideoTitle: "Мій старий друг",
-      hobbyVideoText: "Невеликий особистий погляд поза роботою над проєктами.",
       techHint: "Наведіть курсор на значок або торкніться його, щоб дізнатися більше.",
       nextTitle: "Проєкти та контакт",
       projectsCta: "Переглянути проєкти",
@@ -306,9 +276,6 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       ? content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
       : <p>{content}</p>
   );
-  const techStack = [...new Set([
-    ...(aboutContent.techStack || t<Array<{ label: string }>>("home.tech.stack").map((item) => item.label)),
-  ])];
   const profilePanel = (
     <aside className="about-profile-panel" aria-label={t("nav.about")}>
       <div className="about-photo-card">
@@ -376,22 +343,6 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
             <h2>{aboutContent.workflowTitle}</h2>
             {renderParagraphs(aboutContent.workflow)}
           </section>
-          {aboutContent.languageServicesTitle ? (
-            <section className="about-section">
-              <h2>{aboutContent.languageServicesTitle}</h2>
-              {renderParagraphs(aboutContent.languageServices)}
-              {aboutContent.languageServiceItems ? (
-                <ul className="about-language-service-list">
-                  {aboutContent.languageServiceItems.map((item) => (
-                    <li key={item}><CheckCircle2 className="h-5 w-5" aria-hidden="true" />{item}</li>
-                  ))}
-                </ul>
-              ) : null}
-              {aboutContent.languageServiceNote ? (
-                <p className="about-language-service-note"><strong>{aboutContent.languageServiceNote}</strong></p>
-              ) : null}
-            </section>
-          ) : null}
           <section className="about-section about-section--tech">
             <h2>{t("home.tech.stackAria")}</h2>
             <p>{aboutContent.techHint}</p>

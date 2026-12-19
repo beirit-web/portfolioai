@@ -80,10 +80,10 @@ controls, placeholders, errors and disabled states use paired opaque colors;
 the dark palette follows `prefers-color-scheme`. Other project pages retain their
 own styles.
 
-`npm --prefix frontend run build:accounts` minifies this stylesheet and the shared
-`frontend/static-scripts/site/main.ts` runtime. The normal frontend build includes this step. Account
-pages do not load the large portfolio stylesheet or the full site translation
-bundle and do not fetch portfolio locale overlays.
+`npm --prefix frontend run build:accounts` minifies this stylesheet; the normal
+frontend build includes this step. The session timeout, the password buttons and
+the protection against sending a form twice are in
+`frontend/static-scripts/site/account.ts`.
 
 `pages/account_translations.json` contains the Russian and Ukrainian translations
 of account copy; German is the source text. Templates, field help, placeholders,

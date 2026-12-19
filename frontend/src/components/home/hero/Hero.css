@@ -282,15 +282,15 @@
 
 .hero-stage--portfolio .hero-stage__action--primary,
 .hero-stage--portfolio .hero-stage__action--primary:visited {
-  border-color: #0f766e;
-  background: #0f766e;
+  border-color: var(--accent);
+  background: var(--accent);
   color: #ffffff;
   box-shadow: 0 0.6rem 1.8rem rgba(2, 6, 23, 0.28);
 }
 
 .hero-stage--portfolio .hero-stage__action--primary:hover {
-  border-color: #115e59;
-  background: #115e59;
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
 }
 
 .hero-stage--portfolio .hero-stage__action--secondary,
@@ -301,7 +301,7 @@
 
 .hero-stage--portfolio .hero-stage__action--secondary:hover {
   border-color: #f8fafc;
-  background: #1e293b;
+  background: var(--text);
 }
 
 .hero-stage--portfolio .hero-stage__action > svg,

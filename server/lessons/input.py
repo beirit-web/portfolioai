@@ -65,3 +65,8 @@ def json_input(**schema):
 
 def invalid_input(message, *, fields=None, code="invalid_input"):
     return JsonResponse({"error": message, "code": code, "fields": fields or {}}, status=400)
+
+
+def _json_body(request):
+    # Every endpoint using this helper declares its schema with @json_input.
+    return request.learning_api_data

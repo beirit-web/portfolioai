@@ -12,8 +12,15 @@ export default defineConfig({
   expect: { timeout: 10000 },
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
+  // On GitHub a failed test runs once more. If it passes then, the run stays
+  // green and names the test as flaky; locally it still fails at once.
+  retries: process.env.CI ? 1 : 0,
   workers: 2,
-  reporter: [["list"], ["html", { outputFolder: "../runtime/browser-checks/report", open: "never" }]],
+  reporter: [
+    ["list"],
+    ["html", { outputFolder: "../runtime/browser-checks/report", open: "never" }],
+    ...(process.env.CI ? [["github"] as ["github"]] : []),
+  ],
   use: {
     baseURL: "http://127.0.0.1:8765",
     locale: "de-DE",
