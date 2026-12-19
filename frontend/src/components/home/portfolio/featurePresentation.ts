@@ -1,5 +1,10 @@
 // Shared classification for client rendering and the server presentation catalog.
 export const featureIconRules = [
+  { patterns: [/^match-score/, /^оценка соответствия/, /^оцінка відповідності/], icon: "Cpu" },
+  { patterns: [/^filter/, /^фильтры/, /^фільтри/], icon: "Bug" },
+  { patterns: [/^nachricht/, /^сообщение/, /^повідомлення/], icon: "MessageSquare" },
+  { patterns: [/^профілі в акаунті/], icon: "ShieldCheck" },
+  { patterns: [/^мобільна/], icon: "MonitorSmartphone" },
   { patterns: [/react/, /vite/], icon: "ReactBrandIcon" },
   { patterns: [/django/], icon: "DjangoBrandIcon" },
   { patterns: [/^python$/, /python/], icon: "PythonBrandIcon" },

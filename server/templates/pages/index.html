@@ -46,6 +46,11 @@
     {% elif react_route_path == '/kontakt' %}
       {% vite_modulepreload_assets 'src/components/contact/ContactForm.tsx' 'src/components/contact/ContactDetails.tsx' %}
     {% endif %}
+    {% if home_main_html %}
+      {# The text wraps once, in its final font, instead of jumping when Inter arrives. #}
+      <link rel="preload" href="/static/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
+      {% if initial_lang|slice:':2' == 'ru' or initial_lang|slice:':2' == 'uk' %}<link rel="preload" href="/static/fonts/inter-cyrillic-v1.woff2" as="font" type="font/woff2" crossorigin />{% endif %}
+    {% endif %}
     {% if react_project_image_preload %}
       <link rel="preload" as="image" href="{{ react_project_image_preload.src }}"{% if react_project_image_preload.srcset %} imagesrcset="{{ react_project_image_preload.srcset }}" imagesizes="{{ react_project_image_preload.sizes }}"{% endif %}{% if react_project_image_preload.media %} media="{{ react_project_image_preload.media }}"{% endif %} fetchpriority="high" />
     {% endif %}

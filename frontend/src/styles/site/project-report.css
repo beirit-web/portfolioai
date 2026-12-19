@@ -146,6 +146,16 @@
   line-height: 1.65;
 }
 
+/* The outcome stands out from the two steps that led to it. */
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid > .portfolio-card__result {
+  border-color: #b9d9d3;
+  background: #e6f3f0;
+}
+
+.site-shell .home-main#top .portfolio-project-page .portfolio-card__details-grid > .portfolio-card__result > p {
+  color: #334155;
+}
+
 .site-shell .home-main .portfolio-project-checklist li {
   font-weight: 500;
 }
@@ -215,18 +225,34 @@
   line-height: 1.65;
 }
 
+/* The heading takes one column of the cards above, the text the other two. */
+@media (min-width: 901px) {
+  .site-shell .home-main#top .portfolio-project-page > .portfolio-project-decision {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: 1.25rem;
+  }
+
+  .portfolio-project-decision > p {
+    grid-column: 2;
+  }
+}
+
 .site-shell .home-main .portfolio-project-gallery {
   contain: layout paint;
 }
 
-/* 960px matches the widest preview file, so the full screenshot stays a click away. */
+/* The columns follow the two capture ratios (1440 x 1000 and 390 x 844),
+   so both screenshots end at the same height. The desktop one stays within
+   960px, its widest preview file; the full screenshot is a click away. */
 @media (min-width: 601px) {
   .portfolio-project-gallery__grid {
-    grid-template-columns: min(960px, 75%) minmax(0, 1fr);
+    max-width: calc(960px + 308px + 1.5rem);
+    grid-template-columns: minmax(0, 1.44fr) minmax(0, 0.462fr);
   }
 
   .portfolio-project-gallery__figure--mobile {
     justify-self: start;
+    width: min(100%, calc(max(12rem, calc(100svh - 10rem)) * var(--portfolio-preview-ratio, 390 / 844)));
   }
 }
 

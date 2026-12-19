@@ -73,8 +73,9 @@ async function prepareDemo(page: Page, slug: string) {
     await page.getByRole("button", { name: /Menü öffnen/ }).click();
     await page.locator('nav[aria-label="Hauptnavigation"]').getByRole("button", { name: "Angebote", exact: true }).click();
     await page.locator(".listing-card").first().waitFor();
-    await page.locator(".controls").evaluate(element => {
-      scrollTo(0, scrollY + element.getBoundingClientRect().top - 60);
+    // Show a whole offer with its match score below the fixed menu bar.
+    await page.locator(".listing-card").first().evaluate(element => {
+      scrollTo(0, scrollY + element.getBoundingClientRect().top - 64);
     });
   }
   if (slug === "trainer-max") {

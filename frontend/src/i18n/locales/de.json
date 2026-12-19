@@ -366,24 +366,42 @@
           "title": "Wohnungssuche Bodensee",
           "type": "Wohnungssuche",
           "status": "Dashboard-Demo",
-          "text": "React-Dashboard mit Suchprofilen, Filtern, Angebotsstatus und Matching-Score. Die Demo zeigt fiktive Wohnungsangebote.",
-          "overviewText": "Wohnungssuche mit Filtern, Suchprofilen und Matching-Score anhand fiktiver Angebote.",
+          "text": "Dashboard für die Wohnungssuche am Bodensee: Filter, Suchprofile, Match-Score und Merkliste, gezeigt mit erfundenen Angeboten.",
+          "overviewText": "Wohnungssuche mit Filtern, Suchprofilen, Match-Score und Merkliste anhand erfundener Angebote.",
           "images": [
             {
               "src": "/static/images/portfolio-wohnungssuche-desktop.webp",
               "label": "Desktop"
             }
           ],
-          "situation": "Wohnungsangebote aus unterschiedlichen erlaubten Quellen sollten strukturiert gesammelt, bewertet und für die weitere Kontaktaufnahme übersichtlich verwaltet werden.",
-          "implementation": "React und Vite bilden die Dashboard-Demo mit Filtern, Suchprofilen und Angebotsstatus. Das Django-Quellprojekt enthält nutzerbezogene Suchprofile und Angebotsverwaltung. Der Portfolio-Server stellt vereinfachte Demo-Endpunkte bereit; bei nicht erreichbarer API zeigt die Oberfläche fiktive Beispielangebote.",
-          "result": "Angebote lassen sich filtern und vergleichen. Suchprofile, Matching-Score und Kontaktstatus sind in einem gemeinsamen Dashboard sichtbar.",
+          "situation": "Wer eine Wohnung sucht, verliert schnell den Überblick: Welche passt zum Budget, welche ist schon gemerkt und wen habe ich bereits angeschrieben?",
+          "implementation": "Eine React-Oberfläche mit Vite zeigt Angebote, Filter und Merkliste. Django speichert Suchprofile und gemerkte Wohnungen getrennt für jedes Konto.",
+          "result": "Passende Wohnungen stehen oben, gemerkte behalten Status und Notiz, und die Nachricht an den Vermieter ist schnell vorbereitet.",
           "features": [
-            "React und Vite",
-            "Django REST Framework",
-            "IMAP-, RSS- und manuelle Quellen",
-            "Matching-Scoring",
-            "Suchprofile",
-            "Demo-Daten mit API-Fallback"
+            {
+              "title": "Match-Score",
+              "text": "Vergleicht jedes Angebot mit den eigenen Wünschen und nennt die Gründe."
+            },
+            {
+              "title": "Filter und Sortierung",
+              "text": "Nach Ort, Miete und Text suchen, die passendsten Wohnungen zuerst."
+            },
+            {
+              "title": "Merkliste",
+              "text": "Wohnungen merken und mit Status und Notiz versehen."
+            },
+            {
+              "title": "Nachricht an Vermieter",
+              "text": "Der Text wird aus den eigenen Angaben vorbereitet."
+            },
+            {
+              "title": "Suchprofile im Konto",
+              "text": "Wünsche und Suchorte bleiben nach der Anmeldung gespeichert."
+            },
+            {
+              "title": "Mobile Ansicht",
+              "text": "Alle Funktionen sind auch auf dem Handy bedienbar."
+            }
           ],
           "tags": [
             "Python",
@@ -396,10 +414,9 @@
             "Vite"
           ],
           "trustSignals": [
-            "Portfolio-Demo",
             "Live erreichbar"
           ],
-          "note": "Portfolio-Demo mit fiktiven Angeboten und vereinfachtem API-Adapter. Die Demo-Endpunkte für Suchprofile und Orte speichern Änderungen nicht dauerhaft; die nutzerbezogene Verwaltung ist im separaten Django-Quellprojekt dokumentiert.",
+          "note": "Alle gezeigten Wohnungen sind erfunden. Ohne Konto bleibt die Merkliste nur in diesem Browser; mit Konto werden Merkliste und Suchprofile auf dem Server gespeichert.",
           "cta": "Demo öffnen",
           "href": "/wohnungssuche/",
           "technologies": [

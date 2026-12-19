@@ -90,6 +90,7 @@ for (const language of ["de", "ru", "uk"]) {
       const firstHeadline = await hero.elementHandle();
       const firstText = await hero.textContent();
       await expect(page.locator("#beirit-root")).toHaveAttribute("data-prerendered-language", language);
+      await expect(page.locator('head link[rel="preload"][as="font"]')).toHaveCount(language === "de" ? 1 : 2);
       await expect(page.locator(".hero-stage__actions a[href='/projekte']")).toBeVisible();
       await expect(page.locator(".problems-grid .problem-card")).toHaveCount(6);
       await expect(page.locator("#kompetenzen .service-card")).toHaveCount(3);

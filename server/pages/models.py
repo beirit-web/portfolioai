@@ -174,7 +174,7 @@ class Project(models.Model):
   image_url = models.CharField("Bestehende Bild-URL", max_length=500, blank=True, default="")
   image_alt = models.CharField("Bildbeschreibung", max_length=240, blank=True, default="")
   technologies = models.CharField("Technologien", max_length=500, blank=True, default="")
-  features = models.TextField("Funktionen", blank=True, default="", help_text="Eine Funktion pro Zeile.")
+  features = models.TextField("Funktionen", blank=True, default="", help_text="Eine Funktion pro Zeile, mit Erklärung: Titel | kurzer Text.")
   category = models.CharField("Kategorie", max_length=100, blank=True, default="")
   status = models.CharField("Status", max_length=24, choices=STATUS_CHOICES, default=STATUS_DEMO)
   status_label = models.CharField("Status-Anzeige", max_length=120, blank=True, default="")
@@ -206,8 +206,13 @@ class Project(models.Model):
     return canonical_portfolio_url(self.image_url)
 
   @property
-  def feature_list(self) -> list[str]:
-    return [line.strip() for line in self.features.splitlines() if line.strip()]
+  def feature_list(self) -> list:
+    """One feature per line; "Title | Explanation" adds a short explanation."""
+    features = []
+    for line in filter(None, map(str.strip, self.features.splitlines())):
+      title, separator, text = (part.strip() for part in line.partition("|"))
+      features.append({"title": title, "text": text} if separator and title and text else line)
+    return features
 
   @property
   def technology_list(self) -> list[str]:

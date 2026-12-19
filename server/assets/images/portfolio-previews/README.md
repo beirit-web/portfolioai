@@ -14,7 +14,7 @@ in `../portfolio-covers/`; clicking a cover opens the original demo screenshot.
 | `online-shop` | `/shop/` | Seeded cake catalog; mobile view scrolled to the first product. |
 | `vertragsgenerator` | `/vertragsgenerator/?template=rent` | Rental-contract editor filled with its own fictional example. |
 | `enbt-botanic` | `/botanic/?tab=plants` | Plant collection of a fictional sample account in the disposable database; the plant pictures are own drawings from `scripts/preview_plants.ts`. |
-| `wohnungssuche-bodensee` | `/wohnungssuche/` | Desktop dashboard; mobile offers and filters. The application's own local demo listings are used. |
+| `wohnungssuche-bodensee` | `/wohnungssuche/` | Desktop dashboard; mobile offers with their match score. The application's own local demo listings are used. |
 | `trainer-max` | `/static/portfolio/trainer-max/index.html` | Desktop start view; mobile shows a real message built by the page's Python from fictional sample answers. |
 | `sprachdienstleistungen` | `/deutschlive/` | Desktop landing page in German; mobile shows the public bakery lesson (`/deutschlive/learn`) with its bilingual learning content. |
 

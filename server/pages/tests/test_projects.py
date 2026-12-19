@@ -127,6 +127,24 @@ class ProjectPortfolioTests(TestCase):
         self.assertEqual(project.description, "Eigene Beschreibung")
         self.assertTrue(other.published)
 
+    def test_housing_texts_explain_each_feature_but_keep_admin_edits(self):
+        migration = import_module("pages.migrations.0068_housing_project_texts")
+        editor = SimpleNamespace(connection=connection)
+        projects = Project.objects.filter(slug="wohnungssuche-bodensee")
+        Project.objects.update_or_create(slug="wohnungssuche-bodensee", defaults={
+            "title": "Wohnungssuche Bodensee", "published": True, **migration.OLD, "result": "Eigenes Ergebnis"})
+        migration.forwards(apps, editor)
+        project = projects.get()
+        self.assertEqual(project.result, "Eigenes Ergebnis")
+        self.assertEqual(project.feature_list[0]["title"], "Match-Score")
+        page = self.client.get("/projekte/wohnungssuche-bodensee").content.decode()
+        self.assertIn("<strong>Merkliste</strong><small>Wohnungen merken", page)
+        migration.backwards(apps, editor)
+        self.assertEqual(projects.get().features, migration.OLD["features"])
+        # Lines without an explanation stay plain titles.
+        self.assertEqual(Project(features="Suche\n\nFilter | Nach Ort\nOffen |").feature_list,
+                         ["Suche", {"title": "Filter", "text": "Nach Ort"}, "Offen |"])
+
     def test_source_links_fill_only_empty_github_addresses(self):
         shop = self.create_project(slug="online-shop")
         custom = self.create_project(slug="enbt-botanic", github_url="https://github.com/example/botanic")
