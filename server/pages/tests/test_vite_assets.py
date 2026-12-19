@@ -78,7 +78,7 @@ class HomeViteAssetsTests(TestCase):
     def test_about_inlines_styles_and_preloads_images_with_its_own_entry(self):
         response = self.client.get("/ueber-mich/")
         self.assertEqual(response.status_code, 200)
-        self.assertContains(response, 'rel="preload" as="image" href="/static/images/about-forest-background.webp" fetchpriority="high"')
+        self.assertNotContains(response, "about-forest-background")
         self.assertContains(response, 'imagesrcset="/static/images/eugen-360.webp 360w, /static/images/eugen-540.webp 540w"')
         self.assertContains(response, "data-vite-inline='src/about-shell.css'")
         self.assertContains(response, "data-vite-inline='src/about-page.css'")

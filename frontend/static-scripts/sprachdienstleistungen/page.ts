@@ -1,5 +1,7 @@
 /* Page behaviour of the language services site:
    - the questions open and close with a short height animation (instantly without JavaScript or with reduced motion);
+   - on phones the navigation folds into a menu button and the story about the owner can be unfolded;
+   - on phones a fixed button leads to the calendar while no other request button is in view;
    - a floating "to the top" button appears once the visitor has scrolled down. */
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
@@ -33,6 +35,54 @@
       };
     });
   });
+
+  const menuButton = document.querySelector<HTMLButtonElement>(".menu-button");
+  const header = document.querySelector<HTMLElement>(".header");
+  if (menuButton && header) {
+    const setMenu = (open: boolean) => {
+      header.classList.toggle("is-menu-open", open);
+      menuButton.setAttribute("aria-expanded", String(open));
+    };
+    menuButton.hidden = false;
+    header.classList.add("has-menu");
+    menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+    header.querySelector(".navigation")?.addEventListener("click", (event) => {
+      if ((event.target as Element).closest("a")) setMenu(false);
+    });
+    addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || menuButton.getAttribute("aria-expanded") !== "true") return;
+      setMenu(false);
+      menuButton.focus();
+    });
+  }
+
+  const aboutToggle = document.querySelector<HTMLButtonElement>(".about-toggle");
+  const story = document.querySelector<HTMLElement>(".about-story");
+  if (aboutToggle && story) {
+    aboutToggle.hidden = false;
+    story.classList.add("is-short");
+    aboutToggle.addEventListener("click", () => {
+      const short = story.classList.toggle("is-short");
+      aboutToggle.setAttribute("aria-expanded", String(!short));
+      // After folding, the visitor stays at the story instead of far below it.
+      if (short) aboutToggle.scrollIntoView({ block: "center" });
+    });
+  }
+
+  const requestBar = document.querySelector<HTMLElement>(".request-bar");
+  const requestPlaces = document.querySelectorAll(".hero-actions, #terminkalender, #kontakt, footer");
+  if (requestBar && requestPlaces.length && "IntersectionObserver" in window) {
+    const inView = new Set<Element>();
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) inView.add(entry.target);
+        else inView.delete(entry.target);
+      }
+      requestBar.hidden = false;
+      document.body.classList.toggle("shows-request-bar", !inView.size);
+    });
+    requestPlaces.forEach((place) => observer.observe(place));
+  }
 
   const toTop = document.querySelector<HTMLButtonElement>(".to-top");
   if (toTop) {

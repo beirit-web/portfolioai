@@ -291,6 +291,11 @@ for (const locale of ["de", "ru", "uk"] as const) {
 
     for (const width of [320, 390, 768]) {
       await page.setViewportSize({ width, height: 900 });
+      // Right after resizing, the browser can still paint the wide layout for a moment.
+      // Wait for the narrow one, then check everything else.
+      const bakeryTitle = page.getByRole("heading", { level: 3, name: landingCopies[locale].bakeryTitle, exact: true });
+      const titleLines = () => bakeryTitle.evaluate(element => element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight));
+      await expect.poll(titleLines, { message: `Bakery heading is squeezed at ${width}px` }).toBeLessThanOrEqual(3.05);
       // Wait for the resized native details and SVG bounds to settle.
       const layoutProblems = () => page.locator("main").evaluate(root => {
         const issues = [], tolerance = 2;
@@ -317,9 +322,6 @@ for (const locale of ["de", "ru", "uk"] as const) {
         return [...new Set(issues)];
       });
       await expect.poll(layoutProblems, { message: `${locale}, 200% text at ${width}px` }).toEqual([]);
-      const bakeryTitle = page.getByRole("heading", { level: 3, name: landingCopies[locale].bakeryTitle, exact: true });
-      const titleLines = await bakeryTitle.evaluate(element => element.getBoundingClientRect().height / parseFloat(getComputedStyle(element).lineHeight));
-      expect(titleLines, `Bakery heading is squeezed at ${width}px`).toBeLessThanOrEqual(3.05);
       for (const control of await page.locator("main a,main summary").all()) {
         await control.scrollIntoViewIfNeeded();
         const box = await control.boundingBox();

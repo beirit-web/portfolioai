@@ -1,4 +1,4 @@
-import { test, expect, type Page, type Request } from "@playwright/test";
+import { test, expect, type Request } from "@playwright/test";
 import { blockExternalRequests } from "./helpers/network.ts";
 import fs from "node:fs";
 import path from "node:path";
@@ -9,13 +9,6 @@ const fullLocalePaths = ["ru", "uk"].map(language => {
   if (!entry) throw new Error(`Missing full ${language} locale in the portfolio build`);
   return `/static/portfolio-dist/${entry.file}`;
 });
-
-async function advanceCarouselClock(page: Page, milliseconds: number) {
-  // Flush Preact's effects before the interval and render its result afterwards.
-  await page.clock.runFor(100);
-  await page.clock.fastForward(milliseconds);
-  await page.clock.runFor(100);
-}
 
 test.beforeEach(async ({ context, baseURL }) => {
   await blockExternalRequests(context, baseURL);
@@ -42,16 +35,63 @@ test("about loads its own entry, starts portrait loading early and avoids projec
   expect(errors).toEqual([]);
 });
 
-test("about retains its technology carousel and navigation", async ({ page, isMobile }) => {
+test("about leads on to projects and contact", async ({ page }) => {
+  await page.goto("/ueber-mich");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: "Kontakt aufnehmen", exact: true })).toHaveAttribute("href", "/kontakt");
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  await main.getByRole("link", { name: "Projekte ansehen", exact: true }).click();
+  await expect(page).toHaveURL(/\/projekte$/);
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+});
+
+test("the technology carousel turns by itself, can be paused and runs on", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/ueber-mich");
-  const activeTechnology = isMobile
-    ? page.locator(".about-tech-carousel__stage strong")
-    : page.locator(".about-tech-carousel__item.is-active strong");
-  await expect(activeTechnology).toHaveText("Python");
-  await page.locator(".about-tech-carousel").scrollIntoViewIfNeeded();
-  await expect(activeTechnology).not.toHaveText("Python", { timeout: 6000 });
-  await page.evaluate(() => scrollTo(0, 0));
+  const carousel = page.getByRole("region", { name: "Technologien und Werkzeuge", exact: true });
+  const active = carousel.locator(".is-active strong");
+  await expect(carousel.getByRole("listitem")).toHaveCount(12);
+  await expect(active).toHaveText("Python");
+  await carousel.scrollIntoViewIfNeeded();
+  await expect(active).not.toHaveText("Python", { timeout: 6000 });
+  await carousel.getByRole("button", { name: "Automatischen Wechsel pausieren", exact: true }).click();
+  // Leaving the region must not undo an explicit pause.
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
+  await expect(carousel).toHaveAttribute("data-rotating", "false");
+  const paused = await active.textContent();
+  await page.waitForTimeout(3500);
+  await expect(active).toHaveText(paused);
+  await carousel.getByRole("button", { name: "Automatischen Wechsel fortsetzen", exact: true }).click();
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
+  await expect(carousel).toHaveAttribute("data-rotating", "true");
+  await expect(active).not.toHaveText(paused, { timeout: 6000 });
+});
+
+test("with reduced motion the carousel only moves by hand and runs in a circle", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/ueber-mich");
+  const carousel = page.getByRole("region", { name: "Technologien und Werkzeuge", exact: true });
+  const active = carousel.locator(".is-active strong");
+  await carousel.scrollIntoViewIfNeeded();
+  await expect(carousel).toHaveAttribute("data-rotating", "false");
+  await expect(carousel.getByRole("button", { name: /Automatischen Wechsel/ })).toHaveCount(0);
+  await carousel.getByRole("button", { name: "Vorherige Technologie", exact: true }).click();
+  await expect(active).toHaveText("Tailwind CSS");
+  await carousel.getByRole("button", { name: "Nächste Technologie", exact: true }).click();
+  await expect(active).toHaveText("Python");
+  const track = (await carousel.getByRole("list").boundingBox())!;
+  const y = track.y + track.height / 2;
+  await page.mouse.move(track.x + track.width * 0.7, y);
+  await page.mouse.down();
+  await page.mouse.move(track.x + track.width * 0.4, y, { steps: 4 });
+  await page.mouse.up();
+  await expect(active).toHaveText("Django");
+});
+
+test("about keeps its navigation and returns from another page", async ({ page, isMobile }) => {
+  await page.goto("/ueber-mich");
   if (isMobile) {
     await page.locator(".site-nav-toggle").click();
     await page.locator('#site-mobile-navigation a[href="/kompetenzen"]').click();
@@ -64,62 +104,34 @@ test("about retains its technology carousel and navigation", async ({ page, isMo
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Entwickler hinter Beirit Web");
 });
 
-test("reduced motion keeps the technology stable and allows manual navigation", async ({ page, isMobile }, testInfo) => {
+test("technologies explain themselves in a tooltip", async ({ page, isMobile }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.clock.install({ time: new Date("2026-10-16T12:00:00Z") });
   await page.goto("/ueber-mich");
   const carousel = page.getByRole("region", { name: "Technologien und Werkzeuge", exact: true });
-  const activeTechnology = page.locator(isMobile ? ".about-tech-carousel__stage strong" : ".about-tech-carousel__item.is-active strong");
+  const tooltip = carousel.getByRole("tooltip");
+  const django = carousel.getByRole("listitem").filter({ hasText: "Django" });
   await carousel.scrollIntoViewIfNeeded();
-  await expect(activeTechnology).toHaveText("Python");
-  await page.clock.pauseAt(new Date("2026-10-16T13:00:00Z"));
-  await advanceCarouselClock(page, 8000);
-  await expect(activeTechnology).toHaveText("Python");
-  await carousel.getByRole("button", { name: "Nächste Technologie", exact: true }).click();
-  await expect(activeTechnology).toHaveText("Django");
-  await carousel.getByRole("button", { name: "Vorherige Technologie", exact: true }).click();
-  await expect(activeTechnology).toHaveText("Python");
-  await expect(carousel.getByRole("button", { name: /Automatischen Wechsel/ })).toHaveCount(0);
-  await page.screenshot({ path: testInfo.outputPath("technology-controls.png") });
-});
-
-test("technology autoplay can stay paused and reacts to motion preference changes", async ({ page, isMobile }) => {
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  await page.clock.install({ time: new Date("2026-10-16T12:00:00Z") });
-  await page.goto("/ueber-mich");
-  const carousel = page.getByRole("region", { name: "Technologien und Werkzeuge", exact: true });
-  const activeTechnology = page.locator(isMobile ? ".about-tech-carousel__stage strong" : ".about-tech-carousel__item.is-active strong");
-  await carousel.scrollIntoViewIfNeeded();
-  await expect(carousel.getByRole("button", { name: "Automatischen Wechsel pausieren", exact: true })).toBeVisible();
-  // Visibility tracking is asynchronous; settle it before freezing browser time.
-  await expect(page.locator(".about-tech-carousel__stage")).toHaveAttribute("aria-live", "off");
-  await page.clock.pauseAt(new Date("2026-10-16T13:00:00Z"));
-  await carousel.getByRole("button", { name: "Automatischen Wechsel pausieren", exact: true }).click();
-  const pausedTechnology = await activeTechnology.textContent();
-  // Leaving the region must not undo an explicit pause.
-  await page.mouse.move(0, 0);
-  await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
-  await advanceCarouselClock(page, 8000);
-  await expect(activeTechnology).toHaveText(pausedTechnology);
-  await expect(carousel.getByRole("button", { name: "Automatischen Wechsel fortsetzen", exact: true })).toHaveAttribute("aria-pressed", "true");
-  await carousel.getByRole("button", { name: "Automatischen Wechsel fortsetzen", exact: true }).click();
-  await expect(carousel.getByRole("button", { name: "Automatischen Wechsel pausieren", exact: true })).toHaveAttribute("aria-pressed", "false");
-  await page.mouse.move(0, 0);
-  await page.evaluate(() => (document.activeElement as HTMLElement)?.blur());
-  await expect.poll(() => carousel.evaluate(element => !element.matches(":hover") && !element.contains(document.activeElement))).toBe(true);
-  await expect.poll(async () => {
-    // Flush the effects after the committed control update and pointer/focus exit.
-    await page.clock.runFor(100);
-    return page.locator(".about-tech-carousel__stage").getAttribute("aria-live");
-  }).toBe("off");
-  await advanceCarouselClock(page, 3000);
-  await expect(activeTechnology).not.toHaveText(pausedTechnology);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.clock.runFor(100);
-  await expect(page.locator(".about-tech-carousel__stage")).toHaveAttribute("aria-live", "polite");
-  const reducedTechnology = await activeTechnology.textContent();
-  await advanceCarouselClock(page, 8000);
-  await expect(activeTechnology).toHaveText(reducedTechnology);
+  await expect(tooltip).toHaveCount(0);
+  if (isMobile) await django.tap(); else await django.hover();
+  await expect(tooltip).toContainText("Python-Framework für Webanwendungen");
+  await expect(django).toHaveAttribute("aria-describedby", "technology-info");
+  const box = (await tooltip.locator("p").boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(0);
+  expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+  if (isMobile) {
+    // A tap on the neighbour switches the tooltip, a second one closes it.
+    const python = carousel.getByRole("listitem").filter({ hasText: "Python" });
+    await python.tap();
+    await expect(tooltip).toContainText("Python");
+    await page.waitForTimeout(400);
+    await expect(tooltip).toContainText("Programmiersprache");
+    await python.tap();
+    await expect(tooltip).toHaveCount(0);
+    await python.tap();
+    await expect(tooltip).toHaveCount(1);
+  }
+  await page.keyboard.press("Escape");
+  await expect(tooltip).toHaveCount(0);
 });
 
 for (const [language, heading] of [["ru-RU", "Разработчик Beirit Web"], ["uk-UA", "Розробник Beirit Web"]]) {

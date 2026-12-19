@@ -27,7 +27,8 @@
       <span class="brand-mark" aria-hidden="true">e<span>↔</span></span>
       <span><strong>Eugen Beirit</strong><small data-i18n="brand">Dolmetsch- &amp; Sprachdienstleistungen</small></span>
     </a>
-    <nav class="navigation" aria-label="Hauptnavigation" data-i18n-aria="navigation">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="hauptmenue" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/><path d="M6 6l12 12M18 6 6 18"/></svg><span data-i18n="menu">Menü</span></button>
+    <nav class="navigation" id="hauptmenue" aria-label="Hauptnavigation" data-i18n-aria="navigation">
       <a href="#angebot" data-i18n="navOffer">Leistungen</a>
       <a href="#situationen" data-i18n="navSituations">Einsatzbereiche</a>
       <a href="#terminkalender" data-i18n="navCalendar">Termine</a>
@@ -44,13 +45,11 @@
       <div class="hero-copy">
         <p class="eyebrow language-pair"><span data-i18n="languageGerman">DEUTSCH</span><svg viewBox="0 0 24 12" width="20" height="10" fill="none" aria-hidden="true" focusable="false"><path d="M1.5 6h21M6 1.5 1.5 6 6 10.5M18 1.5 22.5 6 18 10.5"/></svg><span data-i18n="languageRussian">RUSSISCH</span></p>
         <h1 id="hero-title" data-i18n="heroTitle">Damit aus Worten Verständigung wird.</h1>
-        <p class="hero-lead" data-i18n="heroLead">Ich bin Eugen Beirit. Diese Vorschau zeigt meine geplante deutsch-russische Sprachbegleitung – für Menschen, die bei Gesprächen mit Behörden, Arztpraxen, Banken oder im Alltag sprachliche Unterstützung benötigen.</p>
+        <p class="hero-lead" data-i18n="heroLead">Ich bin Eugen Beirit. Mit deutsch-russischer Sprachbegleitung möchte ich Menschen unterstützen, die bei Gesprächen mit Behörden, Arztpraxen, Banken oder im Alltag sprachliche Hilfe benötigen.</p>
         <div class="hero-actions">
           <a class="button" href="#terminkalender"><span data-i18n="heroAction">Termin anfragen</span><span aria-hidden="true">↘</span></a>
           <a class="button button-secondary" href="#angebot" data-i18n="heroSecondary">Leistungen ansehen</a>
         </div>
-        <div class="status"><span aria-hidden="true"></span><strong data-i18n="status">Vorschau · unverbindlich</strong></div>
-        <p class="status-note" data-i18n="statusNote">Diese Seite ist eine Vorschau im Rahmen meines Portfolios und stellt kein verbindliches Angebot dar. Unverbindliche Terminanfragen sind über den Terminkalender möglich.</p>
       </div>
       <div class="hero-visual">
         <div class="portrait-frame"><img src="portrait.webp" alt="Eugen Beirit" width="720" height="960" fetchpriority="high"></div>
@@ -65,9 +64,9 @@
     <section id="angebot" class="section wrap" aria-labelledby="offer-title">
       <div class="section-heading"><p class="eyebrow" data-i18n="offerEyebrow">SPRACHDIENSTLEISTUNGEN</p><h2 id="offer-title" data-i18n="offerTitle">Sprachliche Unterstützung, die zu Ihrer Situation passt.</h2><p data-i18n="offerLead">Drei Formen der deutsch-russischen Sprachbegleitung für unterschiedliche Gesprächssituationen.</p></div>
       <div class="services">
-        <article class="service"><span class="service-number">01 / <span data-i18n="planned">GEPLANT</span></span><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M10 5 6 8c-2 7 11 20 18 18l3-4-7-5-3 3-5-5 3-3-5-7Z"/></svg><h3 data-i18n="phoneTitle">Telefonische Sprachmittlung</h3><p data-i18n="phoneText">Sprachliche Unterstützung bei Telefonaten, beispielsweise mit Behörden, Arztpraxen, Unternehmen und anderen Einrichtungen.</p><a class="service-link" href="#terminkalender" data-request-format="phone" data-i18n-aria="phoneAria" aria-label="Telefonische Sprachmittlung anfragen"><span data-i18n="requestService">Anfragen</span><span aria-hidden="true">↘</span></a></article>
-        <article class="service"><span class="service-number">02 / <span data-i18n="planned">GEPLANT</span></span><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="7" width="24" height="17" rx="3"/><path d="M10 28h12M16 24v4M10 13h8M10 17h12"/></svg><h3 data-i18n="onlineTitle">Online-Sprachmittlung</h3><p data-i18n="onlineText">Sprachliche Begleitung bei digitalen Gesprächen und Videoterminen – unabhängig vom Standort der Gesprächsteilnehmer.</p><a class="service-link" href="#terminkalender" data-request-format="online" data-i18n-aria="onlineAria" aria-label="Online-Sprachmittlung anfragen"><span data-i18n="requestService">Anfragen</span><span aria-hidden="true">↘</span></a></article>
-        <article class="service"><span class="service-number">03 / <span data-i18n="planned">GEPLANT</span></span><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M25 14c0 7-9 14-9 14S7 21 7 14a9 9 0 1 1 18 0Z"/><circle cx="16" cy="14" r="3"/></svg><h3 data-i18n="personalTitle">Persönliche Sprachbegleitung</h3><p data-i18n="personalText">Unterstützung bei persönlichen Gesprächen und vereinbarten Terminen, beispielsweise bei Behörden, medizinischen Einrichtungen oder Banken.</p><a class="service-link" href="#terminkalender" data-request-format="person" data-i18n-aria="personalAria" aria-label="Persönliche Sprachbegleitung anfragen"><span data-i18n="requestService">Anfragen</span><span aria-hidden="true">↘</span></a></article>
+        <article class="service"><span class="service-number">01</span><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M10 5 6 8c-2 7 11 20 18 18l3-4-7-5-3 3-5-5 3-3-5-7Z"/></svg><h3 data-i18n="phoneTitle">Telefonische Sprachmittlung</h3><p data-i18n="phoneText">Sprachliche Unterstützung bei Telefonaten, beispielsweise mit Behörden, Arztpraxen, Unternehmen und anderen Einrichtungen.</p><a class="service-link" href="#terminkalender" data-request-format="phone" data-i18n-aria="phoneAria" aria-label="Telefonische Sprachmittlung anfragen"><span data-i18n="requestService">Anfragen</span><span aria-hidden="true">↘</span></a></article>
+        <article class="service"><span class="service-number">02</span><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><rect x="4" y="7" width="24" height="17" rx="3"/><path d="M10 28h12M16 24v4M10 13h8M10 17h12"/></svg><h3 data-i18n="onlineTitle">Online-Sprachmittlung</h3><p data-i18n="onlineText">Sprachliche Begleitung bei digitalen Gesprächen und Videoterminen – unabhängig vom Standort der Gesprächsteilnehmer.</p><a class="service-link" href="#terminkalender" data-request-format="online" data-i18n-aria="onlineAria" aria-label="Online-Sprachmittlung anfragen"><span data-i18n="requestService">Anfragen</span><span aria-hidden="true">↘</span></a></article>
+        <article class="service"><span class="service-number">03</span><svg aria-hidden="true" viewBox="0 0 32 32" fill="none"><path d="M25 14c0 7-9 14-9 14S7 21 7 14a9 9 0 1 1 18 0Z"/><circle cx="16" cy="14" r="3"/></svg><h3 data-i18n="personalTitle">Persönliche Sprachbegleitung</h3><p data-i18n="personalText">Unterstützung bei persönlichen Gesprächen und vereinbarten Terminen, beispielsweise bei Behörden, medizinischen Einrichtungen oder Banken.</p><a class="service-link" href="#terminkalender" data-request-format="person" data-i18n-aria="personalAria" aria-label="Persönliche Sprachbegleitung anfragen"><span data-i18n="requestService">Anfragen</span><span aria-hidden="true">↘</span></a></article>
       </div>
       <section class="coverage" aria-labelledby="area-title">
         <h3 id="area-title" data-i18n="areaTitle">Einsatzgebiet</h3>
@@ -97,7 +96,7 @@
       <ol class="process"><li><span>01</span><h3 data-i18n="step1Title">Anliegen klären</h3><p data-i18n="step1Text">Gemeinsam wird besprochen, welche sprachliche Unterstützung benötigt wird.</p></li><li><span>02</span><h3 data-i18n="step2Title">Rahmen abstimmen</h3><p data-i18n="step2Text">Gesprächsform, Termin und Dauer werden vorab abgestimmt.</p></li><li><span>03</span><h3 data-i18n="step3Title">Gespräch begleiten</h3><p data-i18n="step3Text">Die Sprachbegleitung erfolgt entsprechend den getroffenen Vereinbarungen.</p></li></ol>
     </section>
     <section id="terminkalender" class="section wrap calendar-section" aria-labelledby="calendar-title">
-      <div class="section-heading"><p class="eyebrow" data-i18n="calendarEyebrow">TERMINE</p><h2 id="calendar-title" data-i18n="calendarTitle">Terminkalender</h2><p data-i18n="calendarLead">Freie Tage erkennen Sie am grünen Punkt. Wählen Sie einen Tag, Ihre Wunschzeit und die Gesprächsform – die Anfrage dauert nur wenige Minuten.</p></div>
+      <div class="section-heading"><p class="eyebrow" data-i18n="calendarEyebrow">TERMINE</p><h2 id="calendar-title" data-i18n="calendarTitle">Terminkalender</h2><p data-i18n="calendarLead">Freie Tage erkennen Sie am grünen Punkt. Wählen Sie einen Tag, Ihre Wunschzeit und die Gesprächsform – die Anfrage dauert nur wenige Minuten.</p><p class="calendar-note" data-i18n="calendarNote">Diese Website ist noch eine Vorschau. Ihre Anfrage ist deshalb unverbindlich.</p></div>
       <service-calendar><p data-i18n="calendarFallback">Der Kalender und die Terminanfrage benötigen JavaScript.</p></service-calendar>
     </section>
     <section id="grundsaetze" class="section wrap commitments-section" aria-labelledby="commitments-title">
@@ -123,10 +122,10 @@
               <div class="article-columns">
                 <p class="article-opening" data-i18n="origin1">Ich komme ursprünglich aus Kasachstan und lebe seit August 1997 in Deutschland. Die deutsche Sprache begann ich erst nach meiner Ankunft zu erlernen.</p>
                 <p data-i18n="origin2">Aus eigener Erfahrung weiß ich, wie schwierig es sein kann, sich in einem fremden Land ohne ausreichende Sprachkenntnisse zurechtzufinden. Ob beim Arzt, bei Behörden oder in alltäglichen Gesprächen – oftmals fehlen einem genau die Worte, die man in diesem Moment dringend benötigt.</p>
-                <p data-i18n="origin3">Damals standen mir weder Smartphones noch die heutigen Möglichkeiten des Internets und digitaler Übersetzungshilfen zur Verfügung.</p>
+                <p class="about-extra" data-i18n="origin3">Damals standen mir weder Smartphones noch die heutigen Möglichkeiten des Internets und digitaler Übersetzungshilfen zur Verfügung.</p>
               </div>
             </section>
-            <section class="about-chapter" aria-labelledby="career-title">
+            <section class="about-chapter about-extra" aria-labelledby="career-title">
               <h3 id="career-title" data-i18n="careerTitle">Erfahrung in fremdsprachigen Umgebungen</h3>
               <div class="article-columns">
                 <p data-i18n="career1">Meine berufliche Laufbahn begann mit einer Ausbildung zum Koch. Während meines fünfmonatigen Aufenthalts im Disneyland Paris sammelte ich internationale Erfahrungen in der Gastronomie.</p>
@@ -136,13 +135,14 @@
             <blockquote class="about-quote">
               <p data-i18n="aboutQuote">„Ich weiß aus eigener Erfahrung, wie es ist, wenn einem die richtigen Worte fehlen.“</p>
             </blockquote>
-            <section class="about-chapter" aria-labelledby="motivation-title">
+            <section class="about-chapter about-extra" aria-labelledby="motivation-title">
               <h3 id="motivation-title" data-i18n="motivationTitle">Warum ich Menschen sprachlich begleiten möchte</h3>
               <div class="article-columns">
                 <p data-i18n="motivation1">Ich weiß, wie es sich anfühlt, etwas sagen zu wollen, aber nicht die richtigen Worte zu finden. Ebenso weiß ich, wie wichtig es ist, gerade in persönlichen, medizinischen oder behördlichen Gesprächen verstanden zu werden und selbst zu verstehen, was einem mitgeteilt wird.</p>
                 <p data-i18n="motivation2">Mit meinen Deutsch- und Russischkenntnissen sowie meiner persönlichen und beruflichen Lebenserfahrung möchte ich Menschen dabei unterstützen, sprachliche Barrieren zu überwinden, ihre Fragen zu stellen und ihre Anliegen verständlich zu vermitteln.</p>
               </div>
             </section>
+            <button class="about-toggle" type="button" aria-expanded="false" hidden><span data-i18n="aboutMore">Mehr über mich lesen</span><span data-i18n="aboutLess">Weniger anzeigen</span></button>
           </div>
           <aside class="about-sidebar" aria-labelledby="facts-title">
             <section class="about-area" aria-labelledby="facts-title">
@@ -171,25 +171,17 @@
         <details><summary data-i18n="faqDataQuestion">Was passiert mit meinen Angaben aus der Anfrage?</summary><p data-i18n="faqDataAnswer">Ich verwende sie nur, um Ihre Anfrage zu beantworten und den Termin abzustimmen. Einzelheiten finden Sie in den Datenschutzhinweisen.</p></details>
       </div>
     </section>
-    <section class="wrap launch-section" aria-labelledby="launch-title"><div><p class="eyebrow" data-i18n="launchEyebrow">VORSCHAU</p><h2 id="launch-title" data-i18n="launchTitle">Eine Vorschau, kein verbindliches Angebot</h2><p data-i18n="launchLead">Diese Seite ist derzeit Teil meines Portfolios und zeigt, wie meine geplanten Sprachdienstleistungen aussehen sollen. Sie stellt kein verbindliches Angebot dar.</p><p data-i18n="launchText">Unverbindliche Terminanfragen sind schon über den Terminkalender möglich.</p></div><span class="launch-stamp" data-i18n="status">Vorschau · unverbindlich</span></section>
-    <!-- Intentionally empty: future approved public contact renders here; prices are never published while this is a portfolio. -->
-    <section id="release-details" class="section wrap release-details" hidden></section>
-    <section class="publisher-note" id="in-eigener-sache" aria-labelledby="publisher-title">
-      <div class="wrap publisher-note-layout">
-        <header>
-          <p class="eyebrow" data-i18n="publisherEyebrow">IN EIGENER SACHE</p>
-          <h2 id="publisher-title" data-i18n="publisherTitle">Eine Website, die mit dem Angebot wächst.</h2>
-        </header>
-        <div class="publisher-copy">
-          <p data-i18n="publisherIntro">Diese Website gestalte ich selbst. Sie wächst Schritt für Schritt mit der Vorbereitung meiner Sprachdienstleistungen.</p>
-          <p data-i18n="publisherAim">Mir ist es wichtig, dass diese Website verständlich, übersichtlich und für alle Besucher möglichst einfach zu bedienen ist.</p>
-          <p data-i18n="publisherFeedback">Anregungen und Wünsche sind willkommen – zum Beispiel, welche Gesprächssituationen für Sie besonders wichtig sind. Ihre Rückmeldungen helfen mir, Angebot und Website an den Bedürfnissen der Besucher auszurichten.</p>
-          <p data-i18n="publisherThanks">Vielen Dank für Ihr Interesse und Ihre Unterstützung.</p>
-          <p class="publisher-signature" data-i18n="publisherSignature">Eugen Beirit</p>
-        </div>
+    <section class="wrap contact-section" id="kontakt" aria-labelledby="contact-title">
+      <div><p class="eyebrow" data-i18n="contactEyebrow">KONTAKT</p><h2 id="contact-title" data-i18n="contactTitle">Haben Sie noch eine Frage?</h2><p data-i18n="contactLead">Schreiben Sie mir kurz auf Telegram oder wählen Sie einen freien Tag im Terminkalender.</p></div>
+      <div class="contact-actions">
+        <a class="button button-light" href="https://t.me/Beirit_Web" target="_blank" rel="noopener" data-i18n-aria="telegramAria" aria-label="Auf Telegram schreiben (öffnet Telegram in einem neuen Fenster)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M5.4 11.7 17 7.2c.6-.2 1 .1.9.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9Z"/></svg><span data-i18n="telegram">Auf Telegram schreiben</span></a>
+        <a class="button button-outline" href="#terminkalender" data-i18n="heroAction">Termin anfragen</a>
       </div>
     </section>
+    <!-- Intentionally empty: future approved public contact renders here; prices are never published while this is a portfolio. -->
+    <section id="release-details" class="section wrap release-details" hidden></section>
   </main>
+  <div class="request-bar" hidden><a class="button" href="#terminkalender" data-i18n="heroAction">Termin anfragen</a></div>
   <!-- Icon "pointer" from Lucide, ISC License, © Lucide Contributors. -->
   <button class="to-top" type="button" aria-label="Nach oben" data-i18n-aria="toTop" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg></button>
   <footer class="footer wrap"><div><p data-i18n="brand">Dolmetsch- &amp; Sprachdienstleistungen</p><p data-i18n="footerLanguages">Deutsch ↔ Russisch</p><small data-i18n="copyright">© 2026 Eugen Beirit. Alle Rechte vorbehalten.</small></div><nav aria-label="Rechtliche Informationen" data-i18n-aria="legalNavigation"><a href="impressum.html" data-i18n="imprint">Impressum</a><a href="datenschutz.html" data-i18n="privacy">Datenschutz</a></nav></footer>

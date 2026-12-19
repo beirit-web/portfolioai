@@ -28,8 +28,11 @@ test("calendar is visible, handles month boundaries and sends nothing while brow
   const calendar = page.locator("service-calendar");
   await expect(calendar).toHaveAttribute("data-ready", "true");
   await expect(page.getByRole("heading", { name: "Terminkalender", exact: true })).toBeVisible();
-  await page.getByRole("link", { name: /^Termin anfragen/ }).click();
+  await page.locator(".hero-actions").getByRole("link", { name: /^Termin anfragen/ }).click();
   await expect(page).toHaveURL(/#terminkalender$/);
+  // On phones the navigation is folded into the menu button.
+  const menu = page.getByRole("button", { name: "Menü", exact: true });
+  if (await menu.isVisible()) await menu.click();
   await page.getByRole("link", { name: "Termine", exact: true }).click();
   await expect(page).toHaveURL(/#terminkalender$/);
   await expect(calendar.locator(".month-label")).toHaveText("Januar 2028");

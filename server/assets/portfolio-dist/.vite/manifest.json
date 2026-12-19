@@ -79,8 +79,8 @@
       "_arrow-right-BuJq5Ld7.js"
     ]
   },
-  "_index-DrgME_ZI.js": {
-    "file": "assets/index-DrgME_ZI.js",
+  "_index-ufPtaZDT.js": {
+    "file": "assets/index-ufPtaZDT.js",
     "name": "index",
     "imports": [
       "_preload-helper-DAqlcvze.js",
@@ -114,20 +114,20 @@
     "file": "assets/preload-helper-DAqlcvze.js",
     "name": "preload-helper"
   },
-  "_useI18n-CC4SxV30.js": {
-    "file": "assets/useI18n-CC4SxV30.js",
+  "_useI18n-CzuW2cxg.js": {
+    "file": "assets/useI18n-CzuW2cxg.js",
     "name": "useI18n",
     "imports": [
       "_preact-vendor-Jy_Infvu.js",
       "_TechnologyTags-DWxDTd2s.js",
       "_cardActivation-XWZvYh3E.js",
       "_database-jZvIqHqd.js",
-      "_index-DrgME_ZI.js",
+      "_index-ufPtaZDT.js",
       "_mountSiteApp-BCihmlRc.js"
     ]
   },
   "src/about-page.css": {
-    "file": "assets/about-page-D2E5iUAu.css",
+    "file": "assets/about-page-ak4NOKDD.css",
     "src": "src/about-page.css",
     "isEntry": true,
     "name": "about-page",
@@ -145,7 +145,7 @@
     ]
   },
   "src/about.tsx": {
-    "file": "assets/about-C9E7xsQj.js",
+    "file": "assets/about-B4AQtw04.js",
     "name": "about",
     "src": "src/about.tsx",
     "isEntry": true,
@@ -166,7 +166,7 @@
     ]
   },
   "src/components/about/AboutPage.tsx": {
-    "file": "assets/AboutPage-BK0oQlRM.js",
+    "file": "assets/AboutPage-CMw2l5oS.js",
     "name": "AboutPage",
     "src": "src/components/about/AboutPage.tsx",
     "isDynamicEntry": true,
@@ -240,7 +240,7 @@
     ]
   },
   "src/components/projects/PortfolioProjectPage.tsx": {
-    "file": "assets/PortfolioProjectPage-CxSQigD6.js",
+    "file": "assets/PortfolioProjectPage-C3kPj_KV.js",
     "name": "PortfolioProjectPage",
     "src": "src/components/projects/PortfolioProjectPage.tsx",
     "isDynamicEntry": true,
@@ -249,10 +249,10 @@
       "_cardActivation-XWZvYh3E.js",
       "_languageServicesCaseStudy-ChHJkpef.js",
       "_TechnologyTags-DWxDTd2s.js",
-      "_useI18n-CC4SxV30.js",
+      "_useI18n-CzuW2cxg.js",
       "_circle-check-YWIcj5nb.js",
       "_database-jZvIqHqd.js",
-      "_index-DrgME_ZI.js",
+      "_index-ufPtaZDT.js",
       "_preload-helper-DAqlcvze.js",
       "_mountSiteApp-BCihmlRc.js"
     ]
@@ -300,14 +300,14 @@
     ]
   },
   "src/home-portfolio.tsx": {
-    "file": "assets/home-portfolio-CNB4rR0D.js",
+    "file": "assets/home-portfolio-THJVOkNc.js",
     "name": "home-portfolio",
     "src": "src/home-portfolio.tsx",
     "isDynamicEntry": true,
     "imports": [
       "_preact-vendor-Jy_Infvu.js",
       "_homeOverviewCopy-a4nGW4Rt.js",
-      "_index-DrgME_ZI.js",
+      "_index-ufPtaZDT.js",
       "_TechnologyTags-DWxDTd2s.js",
       "_cardActivation-XWZvYh3E.js",
       "_TechnicalLabel-Cwv-tO6i.js",
@@ -326,7 +326,7 @@
     ]
   },
   "src/home.ts": {
-    "file": "assets/home-BumKjJLX.js",
+    "file": "assets/home-lwh6HoE9.js",
     "name": "home",
     "src": "src/home.ts",
     "isEntry": true,
@@ -360,14 +360,14 @@
     "isDynamicEntry": true
   },
   "src/main.tsx": {
-    "file": "assets/main-C6I9nf3J.js",
+    "file": "assets/main-CeMQlpa4.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
     "imports": [
       "_preload-helper-DAqlcvze.js",
       "_preact-vendor-Jy_Infvu.js",
-      "_useI18n-CC4SxV30.js",
+      "_useI18n-CzuW2cxg.js",
       "_cardActivation-XWZvYh3E.js",
       "_mountSiteApp-BCihmlRc.js",
       "_TechnologyTags-DWxDTd2s.js",
@@ -376,7 +376,7 @@
       "_homeOverviewCopy-a4nGW4Rt.js",
       "_file-text-SHWGQ7lY.js",
       "_database-jZvIqHqd.js",
-      "_index-DrgME_ZI.js",
+      "_index-ufPtaZDT.js",
       "_TechnicalLabel-Cwv-tO6i.js",
       "_arrow-left-BgcOUPk0.js"
     ],
@@ -391,7 +391,7 @@
     ]
   },
   "src/mobile-pages.css": {
-    "file": "assets/mobile-pages-Cfp4qr3Q.css",
+    "file": "assets/mobile-pages-CJOb9ni2.css",
     "src": "src/mobile-pages.css",
     "isEntry": true,
     "name": "mobile-pages",
@@ -418,7 +418,7 @@
     ]
   },
   "src/project-detail.ts": {
-    "file": "assets/project-detail-B1fUSpTj.js",
+    "file": "assets/project-detail-BigN_vZY.js",
     "name": "project-detail",
     "src": "src/project-detail.ts",
     "isEntry": true,
@@ -431,20 +431,20 @@
     ]
   },
   "src/project-detail.tsx": {
-    "file": "assets/project-detail-app-BvB-SNaL.js",
+    "file": "assets/project-detail-app-Kqoyr9KI.js",
     "name": "project-detail-app",
     "src": "src/project-detail.tsx",
     "isEntry": true,
     "isDynamicEntry": true,
     "imports": [
       "_preact-vendor-Jy_Infvu.js",
-      "_useI18n-CC4SxV30.js",
+      "_useI18n-CzuW2cxg.js",
       "_mountSiteApp-BCihmlRc.js",
       "_TechnologyTags-DWxDTd2s.js",
       "_cardActivation-XWZvYh3E.js",
       "src/components/projects/PortfolioProjectPage.tsx",
       "_database-jZvIqHqd.js",
-      "_index-DrgME_ZI.js",
+      "_index-ufPtaZDT.js",
       "_preload-helper-DAqlcvze.js",
       "_languageServicesCaseStudy-ChHJkpef.js",
       "_circle-check-YWIcj5nb.js"
@@ -460,7 +460,7 @@
     ]
   },
   "src/projects.ts": {
-    "file": "assets/projects-tHV31GR7.js",
+    "file": "assets/projects-Y8SKy3jv.js",
     "name": "projects",
     "src": "src/projects.ts",
     "isEntry": true,
@@ -473,7 +473,7 @@
     ]
   },
   "src/projects.tsx": {
-    "file": "assets/projects-app-CDLvOhvk.js",
+    "file": "assets/projects-app-D_T9PDPf.js",
     "name": "projects-app",
     "src": "src/projects.tsx",
     "isEntry": true,
@@ -496,7 +496,7 @@
     ]
   },
   "src/site.css": {
-    "file": "assets/site-SoaOESEP.css",
+    "file": "assets/site-D6PPcwD7.css",
     "src": "src/site.css",
     "isEntry": true,
     "name": "site",

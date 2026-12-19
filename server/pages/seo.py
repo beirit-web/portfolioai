@@ -79,7 +79,7 @@ def imprint_page_metadata(language, absolute_url):
             "image_alt": "Beirit Web – Ansichten aus den Webprojekten von Eugen",
             "locale": "de_DE", "navigation": "Hauptnavigation", "home_label": "Beirit Web Startseite",
             "menu": "Menü", "menu_open": "Menü öffnen", "menu_close": "Menü schließen", "skip_to_content": "Zum Inhalt",
-            "links": ("Startseite", "Projekte", "Kompetenzen", "Über mich", "Kontakt"),
+            "links": ("Startseite", "Projekte", "Kompetenzen", "Über", "Kontakt"),
         },
         "ru": {
             "heading": "Импрессум",

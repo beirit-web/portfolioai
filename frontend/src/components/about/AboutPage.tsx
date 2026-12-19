@@ -3,6 +3,7 @@ import type { Language, Translate } from "../../types.ts";
 import { ArrowLeft, ArrowRight, CheckCircle2, Database, Pause, Play } from "lucide-react";
 import AboutFactIcon from "./AboutFactIcon.tsx";
 import TechnologyIcon from "../shared/TechnologyIcon.tsx";
+import { technologyInfo } from "./technologyInfo.ts";
 
 const aboutPortraitUrl = "/static/images/eugen-360.webp";
 const aboutPortraitSrcSet = [
@@ -10,16 +11,6 @@ const aboutPortraitSrcSet = [
   "/static/images/eugen-540.webp 540w",
 ].join(", ");
 const aboutPortraitFallbackUrl = "/static/images/eugen.png";
-
-interface CarouselLabels {
-  title: string;
-  previous: string;
-  next: string;
-  select: string;
-  show: (item: string) => string;
-  pause: string;
-  resume: string;
-}
 
 interface AboutContent {
   facts: Record<string, string>;
@@ -35,21 +26,29 @@ interface AboutContent {
   hobbyEyebrow: string;
   hobbyVideoTitle: string;
   hobbyVideoText: string;
-  cta: string;
+  nextTitle: string;
+  projectsCta: string;
+  contactCta: string;
   languageServicesTitle?: string;
   languageServices?: string | string[];
   languageServiceItems?: string[];
   languageServiceNote?: string;
 }
 
-const carouselLabels: Record<Language, CarouselLabels> = {
-  de: { title: "Technologien und Werkzeuge", previous: "Vorherige Technologie", next: "Nächste Technologie", select: "Technologie auswählen", show: item => `${item} anzeigen`, pause: "Automatischen Wechsel pausieren", resume: "Automatischen Wechsel fortsetzen" },
-  ru: { title: "Технологии и инструменты", previous: "Предыдущая технология", next: "Следующая технология", select: "Выбрать технологию", show: item => `Показать ${item}`, pause: "Приостановить автоматическую смену", resume: "Возобновить автоматическую смену" },
-  uk: { title: "Технології та інструменти", previous: "Попередня технологія", next: "Наступна технологія", select: "Вибрати технологію", show: item => `Показати ${item}`, pause: "Призупинити автоматичну зміну", resume: "Продовжити автоматичну зміну" },
+const carouselLabels: Record<Language, { previous: string; next: string; pause: string; resume: string }> = {
+  de: { previous: "Vorherige Technologie", next: "Nächste Technologie", pause: "Automatischen Wechsel pausieren", resume: "Automatischen Wechsel fortsetzen" },
+  ru: { previous: "Предыдущая технология", next: "Следующая технология", pause: "Приостановить автоматическую смену", resume: "Возобновить автоматическую смену" },
+  uk: { previous: "Попередня технологія", next: "Наступна технологія", pause: "Призупинити автоматичну зміну", resume: "Продовжити автоматичну зміну" },
 };
 
-function AboutTechCarousel({ items, language }: { items: string[]; language: Language }) {
+// Neighbours farther away than this are hidden, so they can change sides unseen.
+const visibleNeighbours = 3;
+
+function TechnologyCarousel({ items, language, title }: { items: string[]; language: Language; title: string }) {
   const carouselRef = React.useRef<HTMLDivElement>(null);
+  const swipeStart = React.useRef<number | null>(null);
+  const closeTimer = React.useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const [infoIndex, setInfoIndex] = React.useState<number | null>(null);
   const [activeIndex, setActiveIndex] = React.useState(0);
   const [isPaused, setIsPaused] = React.useState(false);
   const [isHovered, setIsHovered] = React.useState(false);
@@ -57,30 +56,30 @@ function AboutTechCarousel({ items, language }: { items: string[]; language: Lan
   const [reducedMotion, setReducedMotion] = React.useState(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
   const [isInView, setIsInView] = React.useState(false);
   const labels = carouselLabels[language] || carouselLabels.de;
-  const activeItem = items[activeIndex] || items[0];
-  const hasMultipleItems = items.length > 1;
-  const isRotating = hasMultipleItems && !isPaused && !reducedMotion && !isHovered && !hasFocus && isInView;
+  const isRotating = !isPaused && !reducedMotion && !isHovered && !hasFocus && infoIndex === null && isInView;
 
-  const goToSlide = React.useCallback((index: number) => {
-    if (!items.length) return;
-    setActiveIndex((index + items.length) % items.length);
+  const showInfo = (index: number) => {
+    clearTimeout(closeTimer.current);
+    setInfoIndex(technologyInfo[items[index]] ? index : null);
+  };
+  // The short delay lets the pointer travel onto the tooltip itself.
+  // Only its own tooltip is closed: a tap on a neighbour opens the next one first.
+  const hideInfoSoon = (index: number) => {
+    clearTimeout(closeTimer.current);
+    closeTimer.current = setTimeout(() => setInfoIndex(current => (current === index ? null : current)), 150);
+  };
+
+  const move = React.useCallback((direction: number) => {
+    setInfoIndex(null);
+    setActiveIndex(index => (index + direction + items.length) % items.length);
   }, [items.length]);
-
-  const moveSlide = React.useCallback((direction: number) => {
-    goToSlide(activeIndex + direction);
-  }, [activeIndex, goToSlide]);
-
-  React.useEffect(() => {
-    if (activeIndex <= items.length - 1) return;
-    setActiveIndex(0);
-  }, [activeIndex, items.length]);
 
   React.useEffect(() => {
     if (!window.IntersectionObserver) {
       setIsInView(true);
       return undefined;
     }
-    const observer = new IntersectionObserver((entries) => {
+    const observer = new IntersectionObserver(entries => {
       // Several changes can arrive together; only the latest is current.
       setIsInView(entries[entries.length - 1].isIntersecting);
     });
@@ -98,74 +97,113 @@ function AboutTechCarousel({ items, language }: { items: string[]; language: Lan
 
   React.useEffect(() => {
     if (!isRotating) return undefined;
-    const intervalId = setInterval(() => {
-      setActiveIndex((currentIndex) => (currentIndex + 1) % items.length);
-    }, 2600);
+    const intervalId = setInterval(() => move(1), 2600);
     return () => clearInterval(intervalId);
-  }, [isRotating, items.length]);
+  }, [isRotating, move]);
 
-  if (!items.length) return null;
+  React.useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  React.useEffect(() => {
+    if (infoIndex === null) return undefined;
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setInfoIndex(null); };
+    const closeOutside = (event: PointerEvent) => {
+      if (!carouselRef.current?.contains(event.target as Node)) setInfoIndex(null);
+    };
+    document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("pointerdown", closeOutside);
+    return () => {
+      document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("pointerdown", closeOutside);
+    };
+  }, [infoIndex]);
+
+  // The shortest way around the ring: negative on the left, positive on the right.
+  const distanceTo = (index: number) => {
+    const half = Math.floor(items.length / 2);
+    return ((index - activeIndex + half + items.length) % items.length) - half;
+  };
 
   return (
     <div
       ref={carouselRef}
       className="about-tech-carousel"
-      aria-roledescription="carousel"
       role="region"
-      aria-label={labels.title}
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      onFocus={() => setHasFocus(true)}
-      onBlur={event => {
-        if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false);
-      }}
+      aria-roledescription="carousel"
+      aria-label={title}
+      data-rotating={isRotating ? "true" : "false"}
+      onPointerEnter={event => { if (event.pointerType === "mouse") setIsHovered(true); }}
+      onPointerLeave={() => setIsHovered(false)}
+      onFocus={event => setHasFocus((event.target as HTMLElement).matches(":focus-visible"))}
+      onBlur={() => setHasFocus(false)}
     >
-      <div className="about-tech-carousel__stage" aria-live={isRotating ? "off" : "polite"} key={activeItem}>
-        <TechnologyIcon label={activeItem} fallback={Database} className="about-tech-carousel__icon" />
-        <strong>{activeItem}</strong>
-        <span>{activeIndex + 1} / {items.length}</span>
-      </div>
-      <div className="about-tech-carousel__rail" aria-hidden="true">
+      <ul
+        className="about-tech-carousel__track"
+        role="list"
+        onPointerDown={event => { swipeStart.current = event.clientX; }}
+        onPointerUp={event => {
+          const distance = swipeStart.current === null ? 0 : event.clientX - swipeStart.current;
+          swipeStart.current = null;
+          if (Math.abs(distance) > 30) {
+            move(distance < 0 ? 1 : -1);
+          } else if (event.pointerType !== "mouse") {
+            // Without a mouse, a tap opens and closes the tooltip.
+            const index = Number((event.target as HTMLElement).closest("li")?.dataset.index ?? -1);
+            if (index >= 0 && index !== infoIndex) showInfo(index); else setInfoIndex(null);
+          }
+        }}
+        onPointerCancel={() => { swipeStart.current = null; }}
+      >
         {items.map((item, index) => {
+          const distance = distanceTo(index);
+          const steps = Math.abs(distance);
           return (
-            <div key={item} className={`about-tech-carousel__item${index === activeIndex ? " is-active" : ""}`}>
-              <TechnologyIcon label={item} fallback={Database} className="about-tech-carousel__item-icon" />
+            <li
+              key={item}
+              data-index={index}
+              tabIndex={steps === 0 ? 0 : undefined}
+              aria-describedby={infoIndex === index ? "technology-info" : undefined}
+              onPointerEnter={event => { if (event.pointerType === "mouse") showInfo(index); }}
+              onPointerLeave={event => { if (event.pointerType === "mouse") hideInfoSoon(index); }}
+              onFocus={event => { if (event.currentTarget.matches(":focus-visible")) showInfo(index); }}
+              onBlur={() => hideInfoSoon(index)}
+              className={`about-tech-carousel__item${steps === 0 ? " is-active" : ""}${steps > visibleNeighbours ? " is-far" : ""}`}
+              style={{ "--distance": distance, "--steps": Math.min(steps, visibleNeighbours) } as React.CSSProperties}
+            >
+              <TechnologyIcon label={item} fallback={Database} className="about-tech-carousel__icon" />
               <strong>{item}</strong>
-            </div>
+            </li>
           );
         })}
-      </div>
-      {hasMultipleItems ? (
-        <div className="about-tech-carousel__controls">
-          <button type="button" className="about-tech-carousel__button" onClick={() => moveSlide(-1)} aria-label={labels.previous}>
-            <ArrowLeft className="h-5 w-5" aria-hidden="true" />
-          </button>
-          <div className="about-tech-carousel__dots" aria-label={labels.select}>
-            {items.map((item, index) => (
-              <button
-                key={item}
-                type="button"
-                className={`about-tech-carousel__dot${index === activeIndex ? " is-active" : ""}`}
-                aria-label={labels.show(item)}
-                aria-current={index === activeIndex ? "true" : undefined}
-                onClick={() => goToSlide(index)}
-              />
-            ))}
-          </div>
-          <button type="button" className="about-tech-carousel__button" onClick={() => moveSlide(1)} aria-label={labels.next}>
-            <ArrowRight className="h-5 w-5" aria-hidden="true" />
-          </button>
-          {!reducedMotion ? (
-            <button type="button" className="about-tech-carousel__button" onClick={() => setIsPaused(value => !value)} aria-label={isPaused ? labels.resume : labels.pause} aria-pressed={isPaused}>
-              {isPaused ? <Play className="h-5 w-5" aria-hidden="true" /> : <Pause className="h-5 w-5" aria-hidden="true" />}
-            </button>
-          ) : null}
+      </ul>
+      {infoIndex !== null ? (
+        <div
+          key={infoIndex}
+          id="technology-info"
+          role="tooltip"
+          className="about-tech-tooltip"
+          style={{ "--distance": distanceTo(infoIndex) } as React.CSSProperties}
+          onPointerEnter={() => showInfo(infoIndex)}
+          onPointerLeave={event => { if (event.pointerType === "mouse") hideInfoSoon(infoIndex); }}
+        >
+          <p><strong>{items[infoIndex]}</strong>{technologyInfo[items[infoIndex]][language]}</p>
         </div>
       ) : null}
+      <div className="about-tech-carousel__controls">
+        <button type="button" onClick={() => move(-1)} aria-label={labels.previous}>
+          <ArrowLeft aria-hidden="true" />
+        </button>
+        {!reducedMotion ? (
+          <button type="button" onClick={() => setIsPaused(value => !value)} aria-label={isPaused ? labels.resume : labels.pause}>
+            {isPaused ? <Play aria-hidden="true" /> : <Pause aria-hidden="true" />}
+          </button>
+        ) : null}
+        <button type="button" onClick={() => move(1)} aria-label={labels.next}>
+          <ArrowRight aria-hidden="true" />
+        </button>
+      </div>
     </div>
   );
 }
-
 
 export default function AboutPage({ t, language }: { t: Translate; language: Language }) {
   const aboutContent = ({
@@ -182,8 +220,8 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       ],
       backgroundTitle: "Beruflicher und technischer Hintergrund",
       background: [
-        "Meine Grundlage im IT-Bereich ist eine Weiterbildung zum Full-Stack-Webentwickler. Ich arbeite unter anderem mit React, JavaScript, Python und Django und erweitere meine Kenntnisse kontinuierlich, insbesondere in der Python- und Django-Entwicklung.",
-        "Mein Schwerpunkt liegt auf React, JavaScript, Python und Django sowie auf technisch nachvollziehbaren Fullstack-Lösungen.",
+        "Meine Grundlage im IT-Bereich ist eine Weiterbildung zum Full-Stack-Webentwickler. Ich arbeite unter anderem mit React, JavaScript, Python und Django und erweitere meine Kenntnisse kontinuierlich, insbesondere in Python und Django.",
+        "Mein Schwerpunkt liegt auf technisch nachvollziehbaren Full-Stack-Lösungen.",
       ],
       workflowTitle: "Arbeitsweise",
       workflow: [
@@ -197,7 +235,9 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       hobbyEyebrow: "Privat",
       hobbyVideoTitle: "Mein alter Freund",
       hobbyVideoText: "Ein persönlicher Einblick abseits der Projektarbeit.",
-      cta: "Projekt oder Termin besprechen",
+      nextTitle: "Mehr von mir",
+      projectsCta: "Projekte ansehen",
+      contactCta: "Kontakt aufnehmen",
     },
     ru: {
       facts: {
@@ -210,10 +250,10 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
         "Меня зовут Евгений. Я разрабатываю веб-приложения, программные проекты и цифровые инструменты.",
         "В этом портфолио представлены избранные проекты, технические решения и опыт, полученный в процессе их разработки.",
       ],
-      backgroundTitle: "Профессиональный и технический фон",
-      background: "Моя основа - обучение на full-stack web developer. В портфолио представлены проекты на React, JavaScript, Python и Django.",
+      backgroundTitle: "Профессиональный и технический опыт",
+      background: "Моя основа в ИТ — обучение на full-stack веб-разработчика. В портфолио представлены проекты на React, JavaScript, Python и Django.",
       workflowTitle: "Формат работы",
-      workflow: "В центре работы - понятные договоренности, поддерживаемые решения и прямое общение без лишних технических терминов.",
+      workflow: "В центре работы — понятные договорённости, поддерживаемые решения и прямое общение без лишних технических терминов.",
       techStack: ["Python", "Django", "React", "JavaScript", "Node.js", "Express.js", "MongoDB", "PostgreSQL", "HTML", "CSS", "Bootstrap", "Tailwind CSS"],
       valuesTitle: "Ценности и преимущества",
       values: ["прямая коммуникация", "реалистичная оценка", "поддерживаемая реализация", "адаптация под устройства", "онлайн-сотрудничество по Германии", "немецкий/русский/украинский для сайтов и software-текстов"],
@@ -221,7 +261,9 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       hobbyEyebrow: "Личное",
       hobbyVideoTitle: "Мой старый друг",
       hobbyVideoText: "Небольшой личный фрагмент вне проектной работы.",
-      cta: "Обсудить проект",
+      nextTitle: "Что дальше",
+      projectsCta: "Посмотреть проекты",
+      contactCta: "Связаться со мной",
     },
     uk: {
       facts: {
@@ -242,13 +284,15 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       hobbyEyebrow: "Особисте",
       hobbyVideoTitle: "Мій старий друг",
       hobbyVideoText: "Невеликий особистий погляд поза роботою над проєктами.",
-      cta: "Зв'язатися",
+      nextTitle: "Що далі",
+      projectsCta: "Переглянути проєкти",
+      contactCta: "Зв’язатися зі мною",
     },
   } satisfies Record<Language, AboutContent> as Record<Language, AboutContent>)[language];
   const renderParagraphs = (content: string | string[] | undefined) => (
     Array.isArray(content)
-      ? content.map((paragraph) => <p key={paragraph} className="mt-3">{paragraph}</p>)
-      : <p className="mt-3">{content}</p>
+      ? content.map((paragraph) => <p key={paragraph}>{paragraph}</p>)
+      : <p>{content}</p>
   );
   const techStack = [...new Set([
     ...(aboutContent.techStack || t<Array<{ label: string }>>("home.tech.stack").map((item) => item.label)),
@@ -300,17 +344,17 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
       </section>
 
       <section className="about-page-content mx-auto max-w-7xl px-3 pb-12 text-base leading-8 text-stone-700 sm:px-8 sm:text-lg lg:px-10">
-        <div className="about-content-stack about-content-stack--wide">
-          <article className="about-page-card about-page-card--lead">
+        <div className="about-content-stack">
+          <section className="about-section">
             <h2>{aboutContent.backgroundTitle}</h2>
             {renderParagraphs(aboutContent.background)}
-          </article>
-          <article className="about-page-card">
+          </section>
+          <section className="about-section">
             <h2>{aboutContent.workflowTitle}</h2>
             {renderParagraphs(aboutContent.workflow)}
-          </article>
+          </section>
           {aboutContent.languageServicesTitle ? (
-            <article className="about-page-card">
+            <section className="about-section">
               <h2>{aboutContent.languageServicesTitle}</h2>
               {renderParagraphs(aboutContent.languageServices)}
               {aboutContent.languageServiceItems ? (
@@ -323,12 +367,19 @@ export default function AboutPage({ t, language }: { t: Translate; language: Lan
               {aboutContent.languageServiceNote ? (
                 <p className="about-language-service-note"><strong>{aboutContent.languageServiceNote}</strong></p>
               ) : null}
-            </article>
+            </section>
           ) : null}
-          <article className="about-page-card about-page-card--tech">
+          <section className="about-section about-section--tech">
             <h2>{t("home.tech.stackAria")}</h2>
-            <AboutTechCarousel items={techStack} language={language} />
-          </article>
+            <TechnologyCarousel items={techStack} language={language} title={t("home.tech.stackAria")} />
+          </section>
+          <section className="about-section">
+            <h2>{aboutContent.nextTitle}</h2>
+            <div className="about-actions">
+              <a className="about-action about-action--main" href="/projekte">{aboutContent.projectsCta}</a>
+              <a className="about-action" href="/kontakt">{aboutContent.contactCta}</a>
+            </div>
+          </section>
         </div>
       </section>
     </>

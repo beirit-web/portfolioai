@@ -99,7 +99,7 @@ class PreparationSiteTests(unittest.TestCase):
         body = self.site.response("/")[2].decode()
         self.assertEqual(body.count('src="portrait.webp"'), 1)
         self.assertIn('id="eugen"', body)
-        self.assertIn("Unverbindliche Terminanfragen sind über den Terminkalender möglich.", body)
+        self.assertIn("Diese Website ist noch eine Vorschau. Ihre Anfrage ist deshalb unverbindlich.", body)
         # The request form lives in the calendar component, not in the page itself.
         self.assertNotIn("<form", body)
 
@@ -169,7 +169,7 @@ class PreparationSiteTests(unittest.TestCase):
                         self.assertNotIn('>Eugen<', text)
                         self.assertNotIn('Eugen Beirit', text)
                         if filename == 'index.html':
-                            self.assertIn(self.site.translations['ru']['publisherIntro'], text)
+                            self.assertIn(self.site.translations['ru']['contactLead'], text)
                             self.assertIn(self.site.translations['ru']['origin1'], text)
                             self.assertNotIn('Ich komme ursprünglich', text)
 

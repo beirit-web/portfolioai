@@ -32,7 +32,7 @@ REDIRECTS = {
     "/ueber-mich": "/#eugen", "/ueber-mich/": "/#eugen",
     "/leistungen/": "/#angebot",
     "/kontakt/": "/#terminkalender", "/termin/": "/#terminkalender",
-    "/buchen/": "/#terminkalender", "/spenden/": "/#launch-title",
+    "/buchen/": "/#terminkalender", "/spenden/": "/#kontakt",
     # No customer accounts yet: the old sign-up form must not accept new ones.
     "/register": "/", "/register/": "/",
 }
