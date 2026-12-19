@@ -1,0 +1,71 @@
+/* One footer for every portfolio page: used by the Preact pages (header-nav.css)
+   and by the server-rendered legal pages. Sizes are in px because the root font
+   size differs between these pages. */
+.site-footer.site-footer {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 28px 0 calc(28px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-top: 1px solid #dde5e4;
+  background: #fff;
+  box-shadow: none;
+  color: #475569;
+  font-family: var(--font-main);
+  font-size: 15px;
+  line-height: 1.5;
+}
+.site-footer.site-footer::before { content: none; }
+.site-footer.site-footer .site-footer__inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  width: 100%;
+  max-width: 1440px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.site-footer.site-footer .site-footer__brand { display: grid; gap: 4px; max-width: none; text-align: left; }
+.site-footer.site-footer .site-footer__brand-main { color: #1e293b; font-size: 16px; font-weight: 700; line-height: 1.4; }
+.site-footer.site-footer .site-footer__meta { display: flex; flex-flow: row wrap; align-items: center; gap: 0 8px; }
+.site-footer.site-footer .site-footer__meta-separator { display: inline; color: #0f766e; }
+.site-footer.site-footer .site-footer__small { color: #475569; font-size: 14px; font-weight: 400; line-height: 1.5; }
+.site-footer.site-footer .site-footer__links {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0 20px;
+  min-width: 0;
+  padding: 0;
+}
+.site-footer.site-footer .site-footer__links .footer-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Keep a clear lane for the floating scroll button beside the links. */
+@media (max-width: 1599px) {
+  .site-footer.site-footer .site-footer__links { padding-inline-end: 56px; }
+}
+@media (max-width: 63.99rem) {
+  .site-footer.site-footer .site-footer__inner { flex-direction: column; align-items: flex-start; }
+  .site-footer.site-footer .site-footer__links { justify-content: flex-start; }
+}
+@media (max-width: 47.99rem) {
+  .site-footer.site-footer .site-footer__inner { padding: 0 16px; }
+  .site-footer.site-footer .site-footer__meta { display: grid; }
+  .site-footer.site-footer .site-footer__meta-separator { display: none; }
+}
+@media print { .site-footer.site-footer { display: none; } }

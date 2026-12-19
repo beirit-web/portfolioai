@@ -6,7 +6,7 @@
 .portfolio-project-hero {
   display: grid;
   gap: clamp(1rem, 2vw, 1.35rem);
-  padding-top: clamp(6.5rem, 9vw, 8rem);
+  padding-top: calc(var(--site-header-height, 4.5rem) + 2.5rem);
   padding-bottom: clamp(1.4rem, 3vw, 2.4rem);
 }
 
@@ -844,13 +844,6 @@
     margin-right: auto;
     margin-left: auto;
     text-align: center;
-  }
-
-  .site-shell.site-shell--home .site-footer__inner {
-    width: min(calc(100% - 2rem), 110rem);
-    max-width: 110rem;
-    padding-right: 0;
-    padding-left: 0;
   }
 }
 

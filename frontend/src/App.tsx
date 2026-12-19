@@ -251,7 +251,6 @@ function StandalonePage({ routeKey, projectSlug, t, language, onNavigate, contac
                 key={service.title}
                 id={serviceSectionIds[service.icon] || service.icon.toLowerCase()}
                 className="service-card reveal-card"
-                style={{ border: 0, borderTop: 0, borderRadius: 0, background: "transparent", boxShadow: "none" }}
               >
               <div className="service-overview-card__heading">
                 <CardIllustration name={service.icon} className="service-overview-card__illustration" />

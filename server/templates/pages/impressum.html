@@ -23,7 +23,10 @@
   <style>{% inline_asset 'css/impressum-nav.css' %}</style>
 {% endblock %}
 {% block page_bootstrap %}{% endblock %}
-{% block footer_link_styles %}<style>{% inline_asset 'css/footer-links.css' %}</style>{% endblock %}
+{% block footer_link_styles %}
+  <style>{% inline_asset 'css/footer-links.css' %}</style>
+  <style>{% inline_asset 'css/site-footer.css' %}</style>
+{% endblock %}
 {% block extra_head %}
   <meta name="twitter:url" content="{{ imprint_meta.canonical }}" />
   {% include "partials/legal_navigation_bootstrap.html" %}

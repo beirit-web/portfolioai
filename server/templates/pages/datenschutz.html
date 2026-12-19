@@ -19,8 +19,12 @@
 {% block base_styles %}
   <link rel="preload" href="/static/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <style>{% inline_asset 'css/typography.css' %}</style>
-  <style>{% inline_asset 'css/privacy.css' %}</style>
+  <style>{% inline_asset 'css/legal-pages.css' %}</style>
   <style>{% inline_asset 'css/impressum-nav.css' %}</style>
+{% endblock %}
+{% block footer_link_styles %}
+  <style>{% inline_asset 'css/footer-links.css' %}</style>
+  <style>{% inline_asset 'css/site-footer.css' %}</style>
 {% endblock %}
 {% block body_attrs %} class="privacy-body"{% endblock %}
 {% block extra_head %}
@@ -63,8 +67,29 @@
       </div>
     </header>
 
+    <div class="legal-columns">
+    <nav class="legal-contents" aria-labelledby="legal-contents-title">
+      <h2 id="legal-contents-title">Содержание</h2>
+      <ul>
+        <li><a href="#verantwortlich">Ответственное лицо</a></li>
+        <li><a href="#kontaktformular">Контактная форма и запросы</a></li>
+        <li><a href="#dateiupload">Загрузка файлов</a></li>
+        <li><a href="#email-kommunikation">Коммуникация по электронной почте</a></li>
+        <li><a href="#zwecke">Цели обработки</a></li>
+        <li><a href="#rechtsgrundlagen">Правовые основания</a></li>
+        <li><a href="#deutschlive-aufnahmen">DeutschLive: локальные аудиозаписи</a></li>
+        <li><a href="#serverdaten">Серверные и технические данные</a></li>
+        <li><a href="#verschluesselung">SSL-/TLS-шифрование</a></li>
+        <li><a href="#empfaenger">Получатели и технические поставщики услуг</a></li>
+        <li><a href="#cookies">Cookies и локальное хранение</a></li>
+        <li><a href="#speicherdauer">Срок хранения</a></li>
+        <li><a href="#bereitstellung">Предоставление данных</a></li>
+        <li><a href="#automatisierung">Автоматизированные решения</a></li>
+        <li><a href="#rechte">Ваши права</a></li>
+      </ul>
+    </nav>
     <div class="legal-page">
-      <section class="template-panel legal-section" id="verantwortlich" aria-labelledby="verantwortlich-title">
+      <section class="legal-section" id="verantwortlich" aria-labelledby="verantwortlich-title">
         <h2 id="verantwortlich-title">Ответственное лицо</h2>
         <p>Ответственный за обработку данных:</p>
         <address>
@@ -80,7 +105,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="kontaktformular" aria-labelledby="kontaktformular-title">
+      <section class="legal-section" id="kontaktformular" aria-labelledby="kontaktformular-title">
         <h2 id="kontaktformular-title">Контактная форма и запросы</h2>
         <div class="privacy-contact-columns">
           <div>
@@ -115,7 +140,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="dateiupload" aria-labelledby="dateiupload-title">
+      <section class="legal-section" id="dateiupload" aria-labelledby="dateiupload-title">
         <h2 id="dateiupload-title">Загрузка файлов</h2>
         <p>
           Если вы добровольно загружаете файл, сам файл и содержащаяся в нем информация
@@ -128,7 +153,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="email-kommunikation" aria-labelledby="email-kommunikation-title">
+      <section class="legal-section" id="email-kommunikation" aria-labelledby="email-kommunikation-title">
         <h2 id="email-kommunikation-title">Коммуникация по электронной почте</h2>
         <p>
           При обращении по электронной почте адрес отправителя, содержание сообщения и
@@ -138,7 +163,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="zwecke" aria-labelledby="zwecke-title">
+      <section class="legal-section" id="zwecke" aria-labelledby="zwecke-title">
         <h2 id="zwecke-title">Цели обработки</h2>
         <ul>
           <li>Обработка контактных и проектных запросов</li>
@@ -149,7 +174,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="rechtsgrundlagen" aria-labelledby="rechtsgrundlagen-title">
+      <section class="legal-section" id="rechtsgrundlagen" aria-labelledby="rechtsgrundlagen-title">
         <h2 id="rechtsgrundlagen-title">Правовые основания</h2>
         <dl class="imprint-detail-list">
           <div>
@@ -171,14 +196,14 @@
         </dl>
       </section>
 
-      <section class="template-panel legal-section" id="deutschlive-aufnahmen" aria-labelledby="deutschlive-aufnahmen-title">
+      <section class="legal-section" id="deutschlive-aufnahmen" aria-labelledby="deutschlive-aufnahmen-title">
         <h2 id="deutschlive-aufnahmen-title">DeutschLive: локальные аудиозаписи</h2>
         <p>Функция «Мои записи» сохраняет выбранные вами аудиофайлы и метаданные, например имя файла и время добавления, только в хранилище браузера на вашем устройстве (IndexedDB). Плеер не передаёт эти записи на сервер и не синхронизирует их между устройствами. Посещение сайта и вход в аккаунт регулируются остальными положениями о технических данных и аккаунтах.</p>
         <p>Списки разделены по аккаунтам и гостевому режиму. Записи хранятся до удаления из коллекции или очистки данных сайта; браузер также может удалить их. Выход из аккаунта или удаление аккаунта не очищает локальную коллекцию автоматически. Исходные и скачанные файлы сохраняются независимо от неё. Используйте «Скачать» для сохранения важных файлов.</p>
         <p>Это разделение не заменяет защиту устройства и профиля браузера. Подробные сведения о данных, хранении, доступе и удалении приведены в <a href="/deutschlive/datenschutz">политике конфиденциальности DeutschLive</a>.</p>
       </section>
 
-      <section class="template-panel legal-section" id="serverdaten" aria-labelledby="serverdaten-title">
+      <section class="legal-section" id="serverdaten" aria-labelledby="serverdaten-title">
         <h2 id="serverdaten-title">Серверные и технические данные</h2>
         <p>
           При открытии сайта могут обрабатываться технически необходимые данные, например
@@ -187,7 +212,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="verschluesselung" aria-labelledby="verschluesselung-title">
+      <section class="legal-section" id="verschluesselung" aria-labelledby="verschluesselung-title">
         <h2 id="verschluesselung-title">SSL-/TLS-шифрование</h2>
         <p>
           Этот сайт использует зашифрованное соединение. Благодаря этому данные,
@@ -196,7 +221,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="empfaenger" aria-labelledby="empfaenger-title">
+      <section class="legal-section" id="empfaenger" aria-labelledby="empfaenger-title">
         <h2 id="empfaenger-title">Получатели и технические поставщики услуг</h2>
         <p>
           Для хостинга, электронной коммуникации, обслуживания и безопасности могут
@@ -209,7 +234,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="cookies" aria-labelledby="cookies-title">
+      <section class="legal-section" id="cookies" aria-labelledby="cookies-title">
         <h2 id="cookies-title">Cookies и локальное хранение</h2>
         <ul>
           <li>Для функций входа и безопасности могут использоваться технически необходимые cookies.</li>
@@ -217,7 +242,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="speicherdauer" aria-labelledby="speicherdauer-title">
+      <section class="legal-section" id="speicherdauer" aria-labelledby="speicherdauer-title">
         <h2 id="speicherdauer-title">Срок хранения</h2>
         <p>
           Данные хранятся только столько, сколько это необходимо для обработки,
@@ -225,7 +250,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="bereitstellung" aria-labelledby="bereitstellung-title">
+      <section class="legal-section" id="bereitstellung" aria-labelledby="bereitstellung-title">
         <h2 id="bereitstellung-title">Предоставление данных</h2>
         <p>
           Предоставление персональных данных в принципе добровольно. Однако обязательные
@@ -234,7 +259,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="automatisierung" aria-labelledby="automatisierung-title">
+      <section class="legal-section" id="automatisierung" aria-labelledby="automatisierung-title">
         <h2 id="automatisierung-title">Автоматизированные решения</h2>
         <p>
           Исключительно автоматизированное принятие решений и профилирование в смысле
@@ -242,7 +267,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="rechte" aria-labelledby="rechte-title">
+      <section class="legal-section" id="rechte" aria-labelledby="rechte-title">
         <h2 id="rechte-title">Ваши права</h2>
         <ul>
           <li>Право на получение информации</li>
@@ -259,6 +284,7 @@
           орган по защите данных в связи с обработкой ваших персональных данных.
         </p>
       </section>
+    </div>
     </div>
   </main>
   {% else %}
@@ -286,8 +312,29 @@
       </div>
     </header>
 
+    <div class="legal-columns">
+    <nav class="legal-contents" aria-labelledby="legal-contents-title">
+      <h2 id="legal-contents-title">Inhalt</h2>
+      <ul>
+        <li><a href="#verantwortlich">Verantwortliche Stelle</a></li>
+        <li><a href="#kontaktformular">Kontaktformular und Anfragen</a></li>
+        <li><a href="#dateiupload">Datei-Upload</a></li>
+        <li><a href="#email-kommunikation">E-Mail-Kommunikation</a></li>
+        <li><a href="#zwecke">Zwecke der Verarbeitung</a></li>
+        <li><a href="#rechtsgrundlagen">Rechtsgrundlagen</a></li>
+        <li><a href="#deutschlive-aufnahmen">DeutschLive: lokal gespeicherte Audioaufnahmen</a></li>
+        <li><a href="#serverdaten">Serverdaten und technische Daten</a></li>
+        <li><a href="#verschluesselung">SSL-/TLS-Verschlüsselung</a></li>
+        <li><a href="#empfaenger">Empfänger und technische Dienstleister</a></li>
+        <li><a href="#cookies">Cookies und lokale Speicherung</a></li>
+        <li><a href="#speicherdauer">Speicherdauer</a></li>
+        <li><a href="#bereitstellung">Bereitstellung von Daten</a></li>
+        <li><a href="#automatisierung">Automatisierte Entscheidungen</a></li>
+        <li><a href="#rechte">Ihre Rechte</a></li>
+      </ul>
+    </nav>
     <div class="legal-page">
-      <section class="template-panel legal-section" id="verantwortlich" aria-labelledby="verantwortlich-title">
+      <section class="legal-section" id="verantwortlich" aria-labelledby="verantwortlich-title">
         <h2 id="verantwortlich-title">Verantwortliche Stelle</h2>
         <p>Verantwortlich für die Datenverarbeitung:</p>
         <address>
@@ -303,7 +350,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="kontaktformular" aria-labelledby="kontaktformular-title">
+      <section class="legal-section" id="kontaktformular" aria-labelledby="kontaktformular-title">
         <h2 id="kontaktformular-title">Kontaktformular und Anfragen</h2>
         <div class="privacy-contact-columns">
           <div>
@@ -338,7 +385,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="dateiupload" aria-labelledby="dateiupload-title">
+      <section class="legal-section" id="dateiupload" aria-labelledby="dateiupload-title">
         <h2 id="dateiupload-title">Datei-Upload</h2>
         <p>
           Wenn Sie freiwillig eine Datei hochladen, werden die Datei sowie die darin
@@ -351,7 +398,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="email-kommunikation" aria-labelledby="email-kommunikation-title">
+      <section class="legal-section" id="email-kommunikation" aria-labelledby="email-kommunikation-title">
         <h2 id="email-kommunikation-title">E-Mail-Kommunikation</h2>
         <p>
           Bei einer Kontaktaufnahme per E-Mail werden Absenderadresse, Inhalt und weitere
@@ -361,7 +408,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="zwecke" aria-labelledby="zwecke-title">
+      <section class="legal-section" id="zwecke" aria-labelledby="zwecke-title">
         <h2 id="zwecke-title">Zwecke der Verarbeitung</h2>
         <ul>
           <li>Bearbeitung von Kontakt- und Projektanfragen</li>
@@ -372,7 +419,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="rechtsgrundlagen" aria-labelledby="rechtsgrundlagen-title">
+      <section class="legal-section" id="rechtsgrundlagen" aria-labelledby="rechtsgrundlagen-title">
         <h2 id="rechtsgrundlagen-title">Rechtsgrundlagen</h2>
         <dl class="imprint-detail-list">
           <div>
@@ -394,14 +441,14 @@
         </dl>
       </section>
 
-      <section class="template-panel legal-section" id="deutschlive-aufnahmen" aria-labelledby="deutschlive-aufnahmen-title">
+      <section class="legal-section" id="deutschlive-aufnahmen" aria-labelledby="deutschlive-aufnahmen-title">
         <h2 id="deutschlive-aufnahmen-title">DeutschLive: lokal gespeicherte Audioaufnahmen</h2>
         <p>Die Funktion „Meine Aufnahmen“ speichert selbst ausgewählte Audiodateien und Aufnahmemetadaten, etwa Dateiname und Zeitpunkt des Hinzufügens, ausschließlich im Browser auf Ihrem Gerät (IndexedDB). Der Player übermittelt diese Aufnahmen nicht an den Server und synchronisiert sie nicht zwischen Geräten. Für den Seitenaufruf und die Anmeldung gelten weiterhin die übrigen Hinweise zu technischen Daten und Konten.</p>
         <p>Die Listen sind nach Nutzerkonto beziehungsweise Gastmodus getrennt. Aufnahmen bleiben bis zum Entfernen aus der Sammlung oder Löschen der Website-Daten gespeichert; auch der Browser kann sie entfernen. Abmelden oder Kontolöschung entfernt die lokale Sammlung nicht automatisch. Originaldateien und heruntergeladene Dateien bleiben unabhängig davon erhalten. Nutzen Sie „Herunterladen“ zur Sicherung wichtiger Dateien.</p>
         <p>Diese Trennung ersetzt keinen Schutz Ihres Geräts oder Browserprofils. Einzelheiten zu Daten, Speicherdauer, Zugriff und Löschung stehen in der <a href="/deutschlive/datenschutz">Datenschutzerklärung von DeutschLive</a>.</p>
       </section>
 
-      <section class="template-panel legal-section" id="serverdaten" aria-labelledby="serverdaten-title">
+      <section class="legal-section" id="serverdaten" aria-labelledby="serverdaten-title">
         <h2 id="serverdaten-title">Serverdaten und technische Daten</h2>
         <p>
           Beim Aufruf der Website können technisch notwendige Daten wie IP-Adresse,
@@ -410,7 +457,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="verschluesselung" aria-labelledby="verschluesselung-title">
+      <section class="legal-section" id="verschluesselung" aria-labelledby="verschluesselung-title">
         <h2 id="verschluesselung-title">SSL-/TLS-Verschlüsselung</h2>
         <p>
           Diese Website nutzt eine verschlüsselte Verbindung. Dadurch werden Daten,
@@ -419,7 +466,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="empfaenger" aria-labelledby="empfaenger-title">
+      <section class="legal-section" id="empfaenger" aria-labelledby="empfaenger-title">
         <h2 id="empfaenger-title">Empfänger und technische Dienstleister</h2>
         <p>
           Für Hosting, E-Mail-Kommunikation, Wartung und Sicherheit können technische
@@ -432,7 +479,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="cookies" aria-labelledby="cookies-title">
+      <section class="legal-section" id="cookies" aria-labelledby="cookies-title">
         <h2 id="cookies-title">Cookies und lokale Speicherung</h2>
         <ul>
           <li>Für Login- und Sicherheitsfunktionen können technisch notwendige Cookies verwendet werden.</li>
@@ -440,7 +487,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="speicherdauer" aria-labelledby="speicherdauer-title">
+      <section class="legal-section" id="speicherdauer" aria-labelledby="speicherdauer-title">
         <h2 id="speicherdauer-title">Speicherdauer</h2>
         <p>
           Daten werden nur so lange gespeichert, wie dies für Bearbeitung, Kommunikation
@@ -448,7 +495,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="bereitstellung" aria-labelledby="bereitstellung-title">
+      <section class="legal-section" id="bereitstellung" aria-labelledby="bereitstellung-title">
         <h2 id="bereitstellung-title">Bereitstellung von Daten</h2>
         <p>
           Die Bereitstellung personenbezogener Daten ist grundsätzlich freiwillig.
@@ -457,7 +504,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="automatisierung" aria-labelledby="automatisierung-title">
+      <section class="legal-section" id="automatisierung" aria-labelledby="automatisierung-title">
         <h2 id="automatisierung-title">Automatisierte Entscheidungen</h2>
         <p>
           Es findet keine ausschließlich automatisierte Entscheidungsfindung und kein
@@ -465,7 +512,7 @@
         </p>
       </section>
 
-      <section class="template-panel legal-section" id="rechte" aria-labelledby="rechte-title">
+      <section class="legal-section" id="rechte" aria-labelledby="rechte-title">
         <h2 id="rechte-title">Ihre Rechte</h2>
         <ul>
           <li>Auskunft</li>
@@ -483,6 +530,7 @@
           Daten zu beschweren.
         </p>
       </section>
+    </div>
     </div>
   </main>
   {% endif %}

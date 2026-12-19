@@ -1,10 +1,22 @@
 import type { Language } from "../../types.ts";
+import ContactIcon from "./ContactIcon.tsx";
 
+
+const stepIcons = ["message", "name", "email"];
 
 const labels = {
-  de: { title: "Kontakt", name: "Eugen" },
-  ru: { title: "Контакт", name: "Евгений" },
-  uk: { title: "Контакт", name: "Євген" },
+  de: {
+    title: "Ihre Ansprechperson", name: "Eugen",
+    steps: ["Sie schreiben mir über das Formular.", "Ich lese jede Nachricht persönlich.", "Meine Antwort kommt per E-Mail."],
+  },
+  ru: {
+    title: "Ваше контактное лицо", name: "Евгений",
+    steps: ["Вы пишете мне через форму.", "Я лично читаю каждое сообщение.", "Мой ответ придёт по электронной почте."],
+  },
+  uk: {
+    title: "Ваша контактна особа", name: "Євген",
+    steps: ["Ви пишете мені через форму.", "Я особисто читаю кожне повідомлення.", "Моя відповідь надійде електронною поштою."],
+  },
 };
 
 export default function ContactDetails({ language }: { language: Language }) {
@@ -20,6 +32,9 @@ export default function ContactDetails({ language }: { language: Language }) {
           </div>
         </div>
       </address>
+      <ul className="contact-details__steps">
+        {copy.steps.map((step, index) => <li key={step}><ContactIcon name={stepIcons[index]} /><span>{step}</span></li>)}
+      </ul>
     </aside>
   );
 }

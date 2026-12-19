@@ -180,7 +180,8 @@ test("privacy has readable lists, adjacent contact links and graphite footer sta
   }
   const rights = page.getByRole("region", { name: "Ihre Rechte", exact: true }).getByRole("list");
   const rightColumns = await rights.evaluate(el => getComputedStyle(el).gridTemplateColumns.split(" ").length);
-  expect(rightColumns).toBe(page.viewportSize().width >= 768 ? 4 : 1);
+  // Two columns: the table of contents now stands beside the text.
+  expect(rightColumns).toBe(page.viewportSize().width >= 768 ? 2 : 1);
   const contactLinks = responsible.locator(".privacy-contact-links a");
   await expect(contactLinks).toHaveCount(2);
   if (page.viewportSize().width >= 768) {

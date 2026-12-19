@@ -452,8 +452,8 @@ html .site-shell--home {
 
   .home-main#top section#kompetenzen > .service-card-grid {
     display: grid;
-    width: min(calc(100vw - (2 * var(--home-gutter))), var(--home-max));
-    max-width: var(--home-max);
+    width: 100%;
+    max-width: 77rem; /* the same edges as the panels above and below */
     grid-template-columns: repeat(3, minmax(0, 1fr));
     grid-auto-flow: row;
     grid-auto-rows: auto;
@@ -507,43 +507,4 @@ html .site-shell--home {
   ) {
   content-visibility: auto;
   contain-intrinsic-size: auto 48rem;
-}
-
-.site-footer__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 1.5rem;
-}
-
-.site-footer__brand {
-  display: grid;
-  gap: 0.35rem;
-  max-width: 42rem;
-}
-
-.site-footer__brand > span:first-child {
-  color: var(--text);
-  font-weight: 700;
-}
-
-.site-footer__brand > p {
-  margin-top: 0.35rem;
-}
-
-.site-footer__links {
-  display: flex;
-  flex-wrap: wrap;
-  align-content: start;
-  gap: 0.65rem 1.1rem;
-}
-
-@media (min-width: 48rem) {
-  .site-footer__inner {
-    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
-    align-items: start;
-  }
-
-  .site-footer__links {
-    justify-content: flex-end;
-  }
 }

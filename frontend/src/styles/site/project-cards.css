@@ -990,6 +990,14 @@
   transition: background-color 160ms ease, border-color 160ms ease;
 }
 
+/* The hover frame needs padding; the negative margin keeps the icons in line
+   with the text above. */
+.site-shell .project-overview-card .technology-tags {
+  --technology-padding: 0.2rem 0.4rem;
+  gap: 0.1rem 0.3rem;
+  margin-inline-start: calc(-0.4rem - 1px);
+}
+
 .site-shell .technology-tag > img {
   flex: 0 0 18px;
   width: 18px;
@@ -1328,16 +1336,6 @@
   max-width: 68rem;
   margin-right: auto;
   margin-left: auto;
-}
-
-@media (min-width: 64rem) {
-  .site-footer__inner {
-    padding-right: 4.75rem;
-  }
-
-  .site-footer__links {
-    justify-self: start;
-  }
 }
 
 .site-shell .contact-section.contact-page-section {

@@ -19,10 +19,13 @@
 {% block base_styles %}
   <link rel="preload" href="/static/fonts/inter-latin-v1.woff2" as="font" type="font/woff2" crossorigin />
   <style>{% inline_asset 'css/typography.css' %}</style>
-  <style>{% inline_asset 'css/project-terms.css' %}</style>
+  <style>{% inline_asset 'css/legal-pages.css' %}</style>
   <style>{% inline_asset 'css/impressum-nav.css' %}</style>
 {% endblock %}
-{% block footer_link_styles %}<style>{% inline_asset 'css/footer-links.css' %}</style>{% endblock %}
+{% block footer_link_styles %}
+  <style>{% inline_asset 'css/footer-links.css' %}</style>
+  <style>{% inline_asset 'css/site-footer.css' %}</style>
+{% endblock %}
 {% block extra_head %}
   <meta name="twitter:url" content="{{ legal_meta.canonical }}" />
   {% include "partials/legal_navigation_bootstrap.html" %}
@@ -31,17 +34,21 @@
 {% block topnav %}
   {% include "partials/public_navigation.html" with nav_meta=legal_meta %}
 {% endblock %}
+{% block footer %}
+  {% include "partials/legal_footer.html" with current_legal_page="terms" %}
+{% endblock %}
 {% block base_scripts %}
   <script nonce="{{ request.csp_nonce }}">{% inline_asset 'js/impressum-nav.js' %}</script>
 {% endblock %}
 
 {% block content %}
   {% project_terms_copy initial_lang as terms %}
-  <main aria-labelledby="terms-title" class="page-shell has-topnav template-page template-page--wide legal-page-shell legal-page-shell--terms">
+  <main aria-labelledby="terms-title" class="legal-page-shell">
     <header class="terms-hero" aria-labelledby="terms-title">
       <div class="terms-hero__copy">
         <p class="section-kicker">{{ terms.page.kicker }}</p>
         <h1 id="terms-title">{{ terms.page.title }}</h1>
+        <p class="legal-callout">{% if initial_lang|slice:':2' == 'ru' %}Вымышленные примерные данные для демонстрации портфолио.{% else %}Fiktive Musterangaben für die Portfolio-Demonstration.{% endif %}</p>
         <p class="section-intro">{{ terms.page.lead }}</p>
         <p class="legal-authoritative-note">{{ terms.authoritative_note }}</p>
       </div>
@@ -53,14 +60,29 @@
       </div>
     </header>
 
+    <div class="legal-columns">
+    <nav class="legal-contents" aria-labelledby="legal-contents-title">
+      <h2 id="legal-contents-title">{% if initial_lang|slice:':2' == 'ru' %}Содержание{% else %}Inhalt{% endif %}</h2>
+      <ul>
+        <li><a href="#geltung">{{ terms.page.sections.scope.title }}</a></li>
+        <li><a href="#kontakt">{{ terms.page.sections.request.title }}</a></li>
+        <li><a href="#projektvereinbarung">{{ terms.page.sections.agreement.title }}</a></li>
+        <li><a href="#mitwirkung">{{ terms.page.sections.material.title }}</a></li>
+        <li><a href="#lieferung">{{ terms.page.sections.delivery.title }}</a></li>
+        <li><a href="#zahlung">{{ terms.page.sections.payment.title }}</a></li>
+        <li><a href="#rechte">{{ terms.page.sections.rights.title }}</a></li>
+        <li><a href="#haftung">{{ terms.page.sections.liability.title }}</a></li>
+        <li><a href="#deutschlive-aufnahmen">{% if initial_lang|slice:':2' == 'ru' %}DeutschLive: собственные аудиозаписи{% else %}DeutschLive: eigene Audioaufnahmen{% endif %}</a></li>
+        <li><a href="#datenschutz-hinweis">{{ terms.page.sections.privacy.title }}</a></li>
+      </ul>
+    </nav>
     <div class="legal-page">
-      <p class="legal-callout">{% if initial_lang|slice:':2' == 'ru' %}Вымышленные примерные данные для демонстрации портфолио.{% else %}Fiktive Musterangaben für die Portfolio-Demonstration.{% endif %}</p>
-      <section class="template-panel legal-section" id="geltung">
+      <section class="legal-section" id="geltung">
         <h2>{{ terms.page.sections.scope.title }}</h2>
         <p>{{ terms.page.sections.scope.text }}</p>
       </section>
 
-      <section class="template-panel legal-section" id="kontakt">
+      <section class="legal-section" id="kontakt">
         <h2>{{ terms.page.sections.request.title }}</h2>
         <p>{{ terms.page.sections.request.text }}</p>
         <ul role="list">
@@ -71,12 +93,12 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="projektvereinbarung">
+      <section class="legal-section" id="projektvereinbarung">
         <h2>{{ terms.page.sections.agreement.title }}</h2>
         <p>{{ terms.page.sections.agreement.text }}</p>
       </section>
 
-      <section class="template-panel legal-section" id="mitwirkung">
+      <section class="legal-section" id="mitwirkung">
         <h2>{{ terms.page.sections.material.title }}</h2>
         <ul role="list">
           <li>{{ terms.page.sections.material.items.0 }}</li>
@@ -84,7 +106,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="lieferung">
+      <section class="legal-section" id="lieferung">
         <h2>{{ terms.page.sections.delivery.title }}</h2>
         <ul role="list">
           <li>{{ terms.page.sections.delivery.items.0 }}</li>
@@ -92,7 +114,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="zahlung">
+      <section class="legal-section" id="zahlung">
         <h2>{{ terms.page.sections.payment.title }}</h2>
         <ul role="list">
           <li>{{ terms.page.sections.payment.items.0 }}</li>
@@ -105,7 +127,7 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="rechte">
+      <section class="legal-section" id="rechte">
         <h2>{{ terms.page.sections.rights.title }}</h2>
         <ul role="list">
           <li>{{ terms.page.sections.rights.items.0 }}</li>
@@ -116,12 +138,12 @@
         </ul>
       </section>
 
-      <section class="template-panel legal-section" id="haftung">
+      <section class="legal-section" id="haftung">
         <h2>{{ terms.page.sections.liability.title }}</h2>
         <p>{{ terms.page.sections.liability.text }}</p>
       </section>
 
-      <section class="template-panel legal-section" id="deutschlive-aufnahmen">
+      <section class="legal-section" id="deutschlive-aufnahmen">
         {% if initial_lang|slice:":2" == "ru" %}
         <h2>DeutschLive: собственные аудиозаписи</h2>
         <p>Функция «Мои записи» хранит выбранные аудиофайлы локально в используемом браузере. Записи не загружаются на сервер; синхронизации и серверных резервных копий нет. Сохраняйте важные файлы с помощью команды «Скачать». Данные браузера могут быть удалены; удаление аккаунта не очищает локальную коллекцию автоматически.</p>
@@ -135,13 +157,14 @@
         {% endif %}
       </section>
 
-      <section class="template-panel legal-section" id="datenschutz-hinweis">
+      <section class="legal-section" id="datenschutz-hinweis">
         <h2>{{ terms.page.sections.privacy.title }}</h2>
         <p>
           <span>{{ terms.page.sections.privacy.text_before }}</span>
           <a href="{% url 'pages:privacy' %}">{{ terms.page.sections.privacy.link }}</a>.
         </p>
       </section>
+    </div>
     </div>
   </main>
 {% endblock %}

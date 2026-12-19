@@ -14,6 +14,7 @@
 @import "./styles/site/contact-and-mobile.css";
 @import "./styles/site/project-pages.css";
 @import "./styles/site/project-report.css";
+@import "./components/shared/skillsPage.css";
 
 @config "../tailwind.config.ts";
 /* These scripts belong to pages with their own stylesheets. */

@@ -168,25 +168,28 @@
 
 .site-shell .home-main .about-content-stack {
   display: grid;
-  gap: clamp(1.35rem, 2.6vw, 2.15rem);
+  gap: 1.25rem;
 }
 
 .site-shell .home-main .about-page-card {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: clamp(0.45rem, 1.2vw, 0.85rem) 0;
+  border: 1px solid #dde5e4;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: clamp(1.15rem, 2.2vw, 2rem);
   box-shadow: none;
 }
 
-.site-shell .home-main .about-page-card + .about-page-card {
-  border-top: 1px solid rgba(15, 118, 110, 0.12);
-  padding-top: clamp(1.2rem, 2vw, 1.65rem);
+.site-shell .home-main .about-page-card h2 {
+  margin: 0;
+  color: #1e293b;
+  font-size: var(--type-xl);
+  line-height: 1.25;
 }
 
-.site-shell .home-main .about-page-card--lead {
-  border-color: rgba(15, 118, 110, 0.12);
-  background: transparent;
+.site-shell .home-main .about-page-card > p {
+  color: #475569;
+  font-size: var(--type-base);
+  line-height: 1.65;
 }
 
 .site-shell .home-main .about-page-card .portfolio-card__features {
@@ -204,7 +207,7 @@
   display: grid;
   gap: 0.85rem;
   max-width: min(100%, 30rem);
-  margin-top: 0.35rem;
+  margin-top: 1.25rem;
 }
 
 .site-shell .home-main .about-tech-carousel__stage {
@@ -453,8 +456,13 @@ body:has(.about-hero-grid),
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .site-shell .home-main .about-page-card--lead {
+  .site-shell .home-main .about-page-card--tech {
     grid-column: 1 / -1;
+  }
+
+  /* The background fills the window, its content ends with the cards below. */
+  .site-shell .home-main .about-photo-card {
+    padding-inline: max(2rem, calc((100% - 75rem) / 2));
   }
 }
 
@@ -474,21 +482,11 @@ body:has(.about-hero-grid),
     gap: clamp(0.85rem, 2vw, 1.4rem);
     min-height: 6.75rem;
   }
-
-  .site-shell .home-main .about-content-stack--wide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .site-shell .home-main .about-content-stack--wide .about-page-card--lead,
-  .site-shell .home-main .about-content-stack--wide .about-page-card--tech {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 47.99rem) {
 
-  .site-shell .home-main .about-profile-panel,
-  .site-shell .home-main .about-page-card {
+  .site-shell .home-main .about-profile-panel {
     padding: 0;
   }
 

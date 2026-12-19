@@ -4,6 +4,7 @@
 @import "../tailwind-compat.css";
 @import "./about-shell.css";
 @import "./components/shared/serviceIllustrations.css";
+@import "./components/shared/skillsPage.css";
 @config "../tailwind.config.ts";
 /* These scripts belong to pages with their own stylesheets. */
 @source not "../static-scripts";
@@ -77,19 +78,4 @@ body, .site-shell {
 .site-shell .site-info-panel p { color: #334155; font-size: var(--type-base); line-height: 1.62; }
 .site-shell .site-info-panel__card h3 { color: #1e293b; font-size: var(--type-lg); font-weight: 650; line-height: 1.24; }
 
-.site-shell .site-footer {
-  position: relative;
-  border: 0;
-  background: linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(248, 250, 252, .98)), radial-gradient(circle at 12% 0%, rgba(20, 184, 166, .08), transparent 32%);
-  color: #1e293b;
-  box-shadow: inset 0 1.2rem 2.2rem rgba(255, 255, 255, .86), inset 0 -1.35rem 2.4rem rgba(15, 23, 42, .1);
-}
-.site-shell .site-footer__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; padding-right: 0; }
-.site-shell .site-footer__brand { display: grid; gap: .52rem; text-align: center; }
-.site-footer__brand-main { color: #1e293b; font-size: var(--type-sm); font-weight: 700; line-height: 1.25; }
-.site-shell .site-footer__meta { display: flex; flex-direction: column; align-items: center; gap: .56rem; }
-.site-shell .site-footer__small { color: #475569; font-size: var(--type-xs); font-weight: 650; line-height: 1.45; }
-.site-footer__meta-separator { display: none; }
-.site-shell .site-footer__links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; }
 .site-shell > header .site-menuicon__circle { opacity: 0; }
-.site-shell .footer-link { display: block; padding: .34rem 0 .42rem; font-weight: 650; line-height: 1.2; }
