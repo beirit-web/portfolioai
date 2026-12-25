@@ -1,0 +1,73 @@
+/* Breite, Farben und Überschriften, die alle Abschnitte der Startseite teilen. */
+.site-shell.site-shell--home,
+.site-shell.site-shell--home .home-main#top {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior: none;
+  overscroll-behavior-x: none;
+}
+
+.home-main#top {
+  background: transparent;
+  padding-bottom: 2.75rem;
+}
+
+.home-main#top > section:not(.hero-stage) {
+  width: min(100%, 82rem);
+  margin-inline: auto;
+}
+
+@supports (content-visibility: auto) {
+  .home-main#top > section:not(.hero-stage):not(.problems-section) {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 42rem;
+  }
+}
+
+.home-main#top .hero-stage__tagline {
+  color: rgba(248, 250, 252, 0.94);
+}
+
+.home-main#top :where(h2, h3) {
+  color: var(--text);
+}
+
+.home-main#top :where(p, .text-stone-700) {
+  color: #475569;
+}
+
+@media (min-width: 90rem) {
+  .site-shell--home .home-main#top .home-section-title {
+    width: max-content;
+    max-width: none;
+    white-space: nowrap;
+    text-wrap: nowrap;
+  }
+}
+
+@media (min-width: 40rem) {
+  .site-shell--home .home-main#top {
+    padding-bottom: 4rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .home-main#top > section:not(.hero-stage) {
+    width: 100%;
+  }
+}
+
+.site-shell--home .home-main#top h2 + p {
+  max-width: min(100%, 64ch);
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: balance;
+}
+
+/* Abschnittsüberschriften halten deutlichen Abstand zu ihrer Einleitung. */
+.site-shell--home .home-main#top h2.home-section-title + p {
+  margin-top: 0.9rem;
+}

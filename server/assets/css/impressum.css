@@ -1,0 +1,148 @@
+/* Standalone page defaults formerly supplied by the global stylesheets. */
+:root { color-scheme: light; }
+.imprint-body,
+.imprint-body *,
+.imprint-body *::before,
+.imprint-body *::after {
+  box-sizing: border-box;
+}
+.imprint-body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.imprint-section h2 {
+  overflow-wrap: anywhere;
+  scroll-margin-top: 6rem;
+}
+
+.imprint-page { scroll-margin-top: 6rem; }
+.imprint-skip-link {
+  position: fixed;
+  z-index: 1000;
+  top: .75rem;
+  left: 1rem;
+  padding: .75rem 1rem;
+  border-radius: .4rem;
+  background: #fff;
+  color: #134e4a;
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+.imprint-skip-link:focus { transform: none; outline: 3px solid #0f766e; }
+.imprint-contents ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.imprint-contents a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #115e59;
+  font-size: .9rem;
+  text-decoration: none;
+  text-underline-offset: .2em;
+}
+.imprint-contents a:hover { text-decoration: underline; }
+.imprint-contents a:focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
+.imprint-section .imprint-contact-note { margin-top: .75rem; }
+@media print { .imprint-skip-link, .imprint-contents { display: none; } }
+
+/* Page: plain white, sections divided by thin lines instead of cards. */
+.imprint-body {
+  min-height: 100vh;
+  background: #fff;
+  color: #1e293b;
+}
+/* As wide as the navigation above. */
+.imprint-page {
+  width: min(100%, 75rem);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 3vw, 2rem) clamp(3rem, 7vw, 5.5rem);
+  font-family: var(--font-main);
+}
+.imprint-header { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1rem, 2vw, 1.5rem); }
+.imprint-header h1 {
+  margin: 0;
+  color: #1e293b;
+  font-family: var(--font-display);
+  font-size: var(--type-3xl);
+  font-weight: 700;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.imprint-contents { margin-bottom: clamp(1rem, 2vw, 1.5rem); }
+.imprint-section {
+  min-width: 0;
+  border-top: 1px solid #dde5e4;
+  padding: clamp(1.5rem, 3vw, 2.25rem) 0;
+}
+.imprint-section h2 {
+  margin: 0 0 .75rem;
+  color: #1e293b;
+  font-family: var(--font-display);
+  font-size: var(--type-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+.imprint-section :is(p, address), .imprint-list {
+  margin: 0;
+  color: #475569;
+  font-size: var(--type-base);
+  font-style: normal;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.imprint-section p + :is(p, address) { margin-top: .6rem; }
+.imprint-section address strong { color: #1e293b; font-weight: 600; }
+.imprint-list { display: grid; gap: .4rem; padding: 0; list-style: none; }
+.imprint-list li { position: relative; padding-left: 1rem; }
+.imprint-list li::before {
+  position: absolute;
+  top: .65em;
+  left: 0;
+  width: .36rem;
+  height: .36rem;
+  border-radius: 50%;
+  background: #0f766e;
+  content: "";
+}
+.imprint-contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  border-radius: .5rem;
+  background: #0f766e;
+  padding: .5rem 1.25rem;
+  color: #fff;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+}
+.imprint-contact-link:hover { background: #115e59; }
+.imprint-contact-link:focus-visible { outline: 3px solid #0f766e; outline-offset: 3px; }
+@media (min-width: 48rem) {
+  /* Heading on the left, its text on the right. */
+  .imprint-section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    column-gap: clamp(1.5rem, 4vw, 3rem);
+  }
+  .imprint-section h2 { grid-row: 1 / span 4; margin: 0; }
+  .imprint-section > :not(h2) { grid-column: 2; }
+}
+
+@media print {
+  @page { margin: 16mm; }
+  .imprint-body { background: #fff; color: #000; }
+  .imprint-page { width: 100%; padding: 0; }
+  .imprint-section { break-inside: avoid; border-color: #b8b8b8; }
+  .imprint-section :is(h2, p, address, strong, a), .imprint-list { color: #222; }
+  .imprint-contact-link { background: none; padding: 0; }
+}

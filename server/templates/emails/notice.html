@@ -1,0 +1,92 @@
+{% comment %}
+Benachrichtigung an den Inhaber über eine neue Kontakt- oder Terminanfrage, für beide Websites.
+Die Werte kommen aus service_calendar/brand_mail.py und werden alle maskiert.
+{% endcomment %}<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>{{ titel }}</title>
+    <style>
+      /* Handys: die Karte reicht bis an den Rand, der Text bekommt schmalere Ränder. */
+      @media only screen and (max-width: 600px) {
+        .mail-aussen { padding-left: 0 !important; padding-right: 0 !important; }
+        .mail-karte { border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; }
+        .mail-balken { border-radius: 0 !important; }
+        .mail-innen { padding-left: 16px !important; padding-right: 16px !important; }
+      }
+    </style>
+  </head>
+  <body style="margin:0;padding:0;background-color:{{ marke.seite }};color:#0f172a;font-family:Arial,Helvetica,sans-serif;-webkit-text-size-adjust:100%;">
+    <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;">{{ vorschau }}</div>
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:{{ marke.seite }};">
+      <tr>
+        <td class="mail-aussen" align="center" style="padding:28px 12px;">
+          <!--[if mso]><table role="presentation" width="600"><tr><td><![endif]-->
+          <table class="mail-karte" role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;background-color:#ffffff;border:1px solid {{ marke.rahmen }};border-radius:16px;">
+            <tr>
+              <td class="mail-balken" style="height:6px;line-height:6px;background-color:{{ marke.akzent }};border-radius:16px 16px 0 0;">&nbsp;</td>
+            </tr>
+            <tr>
+              <td class="mail-innen" align="center" style="padding:26px 24px 20px;">
+                {% if logo_quelle %}<img src="{{ logo_quelle }}" alt="{{ marke.logo_text }}" width="{{ marke.logo_groesse }}" height="{{ marke.logo_groesse }}" style="display:block;width:{{ marke.logo_groesse }}px;height:{{ marke.logo_groesse }}px;border:0;{% if marke.logo_rundung %}border-radius:{{ marke.logo_rundung }}px;{% endif %}">{% elif marke.schriftzug %}<p style="margin:0;font-size:24px;font-weight:bold;color:{{ marke.schrift }};">{{ marke.schriftzug.0 }} <span style="color:{{ marke.akzent }};">{{ marke.schriftzug.1 }}</span></p>{% else %}<p style="margin:0;font-size:22px;font-weight:bold;color:{{ marke.schrift }};">{{ marke.name }}</p>{% endif %}
+              </td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 24px;">
+                <p style="margin:0 0 10px;color:{{ marke.link }};font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1.6px;">{{ quelle }}</p>
+                <h1 style="margin:0 0 12px;font-size:28px;line-height:34px;font-weight:bold;color:{{ marke.schrift }};">{{ ueberschrift }}</h1>
+                <p style="margin:0;color:#64748b;font-size:13px;line-height:20px;">Eingegangen am {{ eingegangen_am }}</p>
+              </td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 24px;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;background-color:{{ marke.hell }};border:1px solid {{ marke.hell_rahmen }};border-radius:10px;">
+                  <tr><td style="padding:18px 20px 4px;color:#475569;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1px;">VON</td></tr>
+                  <tr><td style="padding:0 20px 5px;color:{{ marke.schrift }};font-size:18px;line-height:26px;font-weight:bold;overflow-wrap:anywhere;word-break:break-word;">{{ name }}</td></tr>
+                  <tr><td style="padding:0 20px 18px;font-size:14px;line-height:22px;overflow-wrap:anywhere;word-break:break-word;"><a href="{{ mail_link }}" style="color:{{ marke.link }};text-decoration:underline;">{{ email }}</a></td></tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 10px;color:#475569;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1px;">{{ haupt_bezeichnung }}</td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 22px;color:#0f172a;font-size:20px;line-height:28px;font-weight:bold;overflow-wrap:anywhere;word-break:break-word;">{{ haupt_text }}</td>
+            </tr>
+            {% for bezeichnung, wert in zeilen %}
+            <tr>
+              <td class="mail-innen" style="padding:0 24px {% if forloop.last %}22{% else %}4{% endif %}px;color:#334155;font-size:15px;line-height:23px;overflow-wrap:anywhere;word-break:break-word;"><span style="color:#64748b;">{{ bezeichnung }}:</span> {{ wert }}</td>
+            </tr>
+            {% endfor %}
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 10px;color:#475569;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1px;">NACHRICHT</td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 28px;color:#334155;font-size:16px;line-height:27px;overflow-wrap:anywhere;word-break:break-word;">{{ nachricht|linebreaksbr }}</td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 14px;">
+                <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                  <tr><td bgcolor="{{ marke.akzent }}" style="border-radius:8px;mso-padding-alt:14px 24px;"><a href="{{ knopf_link }}" style="display:inline-block;padding:14px 24px;border:1px solid {{ marke.akzent }};border-radius:8px;background-color:{{ marke.akzent }};color:#ffffff;font-size:15px;line-height:20px;font-weight:bold;text-decoration:none;mso-padding-alt:0;">{{ knopf }}&nbsp; →</a></td></tr>
+                </table>
+              </td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:0 24px 28px;color:#64748b;font-size:12px;line-height:19px;">{{ hinweis }}</td>
+            </tr>
+            <tr>
+              <td class="mail-innen" style="padding:20px 24px;border-top:1px solid #e2e8f0;color:#64748b;font-size:12px;line-height:20px;">
+                <strong style="color:{{ marke.schrift }};">{{ marke.name }} · {{ marke.inhaber }}</strong><br>
+                {{ marke.slogan }}<br>
+                {{ fusszeile }}
+              </td>
+            </tr>
+          </table>
+          <!--[if mso]></td></tr></table><![endif]-->
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

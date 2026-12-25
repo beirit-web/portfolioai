@@ -1,0 +1,25 @@
+{% extends "admin/base_site.html" %}
+{% comment %}Zweiter Schritt der Anmeldung: der Code aus der Authenticator-App oder ein Notfallcode.{% endcomment %}
+
+{% block extrastyle %}{{ block.super }}{% include "admin/zweifaktor/stil.html" %}{% endblock %}
+
+{% block breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+
+{% block content %}
+<div class="zf">
+  <section>
+    <h2>Code aus der Authenticator-App</h2>
+    {% if fehler %}<p class="zf-fehler" role="alert">{{ fehler }}</p>{% endif %}
+    <form method="post">{% csrf_token %}
+      <input type="hidden" name="next" value="{{ next }}">
+      <label for="zf-code">Sechsstelliger Code oder Notfallcode</label>
+      <input type="text" id="zf-code" name="code" autocomplete="one-time-code" autocapitalize="none" spellcheck="false" autofocus required>
+      <div class="zf-aktionen"><button type="submit" class="default">Weiter</button></div>
+    </form>
+  </section>
+  <form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}
+    <button type="submit">Abmelden</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% load botanic_ui %}
+{% if not request.user.is_authenticated %}
+  <div class="empty-state account-state">
+    {% botanic_icon 'plants' %}
+    <h2>{% t "Deine Pflanzen, dein Rhythmus." %}</h2>
+    {% if tab == 'plants' %}
+      <p>{% t "Pflanzen hinzufügen, Standorte und Notizen festhalten und individuelle Gießtermine verwalten – mit deiner persönlichen Sammlung in ENBT Botanic." %}</p>
+    {% endif %}
+    <p>{% if tab == 'watering' %}{% t "Für deinen persönlichen Gießplan anmelden." %}{% else %}{% t "Für deine persönliche Pflanzensammlung anmelden." %}{% endif %}</p>
+    <div class="empty-actions">
+      <a class="button button--primary" href="{{ login_url }}">{% botanic_icon 'user' %}{% t "Anmelden" %}</a>
+      <a class="button button--secondary" href="{{ account_register_url }}">{% t "Konto erstellen" %}</a>
+    </div>
+  </div>
+{% else %}
+  <div class="collection-summary">
+    <span><strong>{{ plant_count }}</strong> {% t "Pflanzen" count=plant_count %}</span>
+    <span><strong>{{ due_count }}</strong> {% t "fällig" %}</span>
+    <span><strong>{{ paused_count }}</strong> {% t "pausiert" %}</span>
+  </div>
+  {% if tab == 'plants' %}
+    <form method="get" class="collection-filters" role="search">
+      <input type="hidden" name="tab" value="plants">
+      <label class="search-field">
+        <span class="sr-only">{% t "Sammlung durchsuchen" %}</span>{% botanic_icon 'search' %}<input
+          type="search"
+          name="q"
+          value="{{ query }}"
+          maxlength="80"
+          placeholder="{% t "In deiner Sammlung suchen" %}"
+        >
+      </label>
+      <label class="location-filter"><span class="sr-only">{% t "Standort" %}</span>
+        <select name="location">
+          <option value="">{% t "Alle Standorte" %}</option>
+          {% for room in locations %}
+            <option value="{{ room }}"{% if room == location %} selected{% endif %}>{{ room }}</option>
+          {% endfor %}
+        </select>
+      </label>
+      <button class="icon-button" type="submit" aria-label="{% t "Sammlung filtern" %}" title="{% t "Sammlung filtern" %}">{% botanic_icon 'search' %}</button>
+    </form>
+  {% else %}
+    <nav class="week-strip" aria-label="{% t "Gießtermine der nächsten sieben Tage" %}">
+      {% for day in days %}
+        <a href="{{ day.url }}"{% if day.date == selected_day %} aria-current="date"{% endif %}>
+          <span>{{ day.date|date:'D' }}</span>
+          <strong>{{ day.date|date:'d' }}</strong>
+          <small>{% if day.count %}{{ day.count }}{% else %}–{% endif %}</small>
+        </a>
+      {% endfor %}
+    </nav>
+    <nav class="plan-filters" aria-label="{% t "Gießplan filtern" %}">
+      <a href="?tab=watering&amp;filter=due"{% if filter_key == 'due' and not selected_day %} aria-current="page"{% endif %}>{% t "Fällig" %} <small>{{ due_count }}</small></a>
+      <a href="?tab=watering&amp;filter=upcoming"{% if filter_key == 'upcoming' and not selected_day %} aria-current="page"{% endif %}>{% t "Nächste 7 Tage" %}</a>
+      <a href="?tab=watering&amp;filter=paused"{% if filter_key == 'paused' and not selected_day %} aria-current="page"{% endif %}>{% t "Pausiert" %}</a>
+      <a href="?tab=watering&amp;filter=all"{% if filter_key == 'all' and not selected_day %} aria-current="page"{% endif %}>{% t "Alle" %}</a>
+    </nav>
+    {% if selected_day %}
+      <h2 class="selected-day">{{ selected_day|date:date_formats.day }}</h2>
+    {% endif %}
+    <p class="care-notice">{% t "Vor dem Gießen die Erdfeuchte prüfen. Wasserbedarf verändert sich mit Standort und Jahreszeit." %} <a class="text-link" href="{% url 'botanic:weather' %}">{% t "Wetter und Regenvorhersage ansehen" %}</a></p>
+    {% if outdoor_count %}
+      {# Filled in the browser from the place last shown on the weather page; the server never learns it. #}
+      <section class="weather-plan" aria-live="polite" hidden
+        data-weather-url="{% url 'botanic:weather' %}"
+        data-no-place="{% t "Für Hinweise zu Regen und Frost bei Pflanzen draußen auf der Wetterseite einen Ort wählen." %}"
+        data-choose="{% t "Ort wählen" %}"
+        data-rain="{% t "Regen in {place}: Bei Pflanzen draußen kann das Gießen heute warten." %}"
+        data-frost="{% t "Frost möglich in {place} (bis {temp} °C): Empfindliche Pflanzen draußen hereinholen oder abdecken." %}"
+        data-heat="{% t "Hitze in {place} (bis {temp} °C): Pflanzen draußen öfter prüfen und morgens oder abends gießen." %}"
+        data-calm="{% t "Wetter in {place}: keine besonderen Hinweise für Pflanzen draußen." %}"
+        data-error="{% t "Wetterdaten gerade nicht abrufbar. Bitte die Erde selbst prüfen." %}"
+        data-row-rain="{% t "Regen – Gießen kann warten" %}"
+        data-row-frost="{% t "Frost – hereinholen oder abdecken" %}"
+        data-row-heat="{% t "Hitze – öfter prüfen" %}"
+      ><h2>{% botanic_icon 'weather' %}<span>{% t "Wetter für Pflanzen draußen" %}</span></h2><ul></ul></section>
+    {% endif %}
+  {% endif %}
+  {% if tab == 'watering' and plant_count %}
+    <p class="calendar-export">{% botanic_icon 'calendar' %}<a class="text-link" href="{% url 'botanic:calendar' %}" download>{% t "Gießtermine als Kalenderdatei (.ics)" %}</a> <small>{% t "Mit Erinnerung um 9 Uhr. Nach dem Gießen an einem anderen Tag die Datei neu laden, damit der Kalender stimmt." %}</small></p>
+  {% endif %}
+  {% if plants %}
+    <div class="owned-list" aria-label="{% if tab == 'plants' %}{% t "Eigene Pflanzen" %}{% else %}{% t "Gießtermine" %}{% endif %}">
+      {% for plant in plants %}
+        {% include 'botanic/plant_row.html' %}
+      {% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+      <nav class="pagination" aria-label="{% t "Sammlung" %}">
+        {% if page_obj.has_previous %}
+          <a class="button button--secondary" href="{{ previous_url }}">{% botanic_icon 'previous' %}{% t "Zurück" %}</a>
+        {% endif %}
+        <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+          <a class="button button--secondary" href="{{ next_url }}">{% t "Weiter" %}{% botanic_icon 'next' %}</a>
+        {% endif %}
+      </nav>
+    {% endif %}
+  {% else %}
+    <div class="empty-state">
+      {% if tab == 'plants' %}
+        {% botanic_icon 'sprout' %}
+        <h2>{% if plant_count %}{% t "Keine passenden Pflanzen" %}{% else %}{% t "Noch keine Pflanzen" %}{% endif %}</h2>
+        <a class="button button--primary" href="?tab=search">{% botanic_icon 'plus' %}{% t "Pflanze hinzufügen" %}</a>
+      {% else %}
+        {% botanic_icon 'check' %}
+        <h2>{% if filter_key == 'due' and not selected_day %}{% t "Für heute ist alles erledigt" %}{% else %}{% t "Keine Gießtermine in dieser Ansicht" %}{% endif %}</h2>
+        <a class="button button--secondary" href="?tab=watering&amp;filter=all">{% t "Alle Pflanzen" %}</a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% endif %}

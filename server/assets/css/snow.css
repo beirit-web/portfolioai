@@ -1,0 +1,270 @@
+/* Snow and decoration on the portfolio pages, in the shop and in DeutschLive in the Christmas season; loaded by js/snow.js.
+   It falls in front of the page, but behind the header and the open menu. */
+.snow {
+  position: fixed;
+  inset: 0;
+  z-index: 28;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* Some pages keep their header in a layer of their own; without it the header and
+   the open menu stay in front of the snow and the garland there as well. */
+.is-christmas .site-shell.site-shell--page {
+  isolation: auto;
+}
+
+/* The project pages draw a background behind their content, which needs a layer. */
+.is-christmas .site-page-main {
+  isolation: isolate;
+}
+
+.snowflake {
+  position: absolute;
+  top: 0;
+}
+
+.snowflake svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: #7fb2d6;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.snow-toggle {
+  position: fixed;
+  left: max(1.25rem, env(safe-area-inset-left));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 1.25rem + var(--snow-toggle-lift, 0px));
+  z-index: 29;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  place-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 50%;
+  background: #fff;
+  color: #475569;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.16);
+  cursor: pointer;
+}
+
+.snow-toggle[aria-pressed="true"] {
+  border-color: #1e3a5f;
+  background: #1e3a5f;
+  color: #fff;
+}
+
+/* On phones Botanic keeps its menu at the bottom of the screen; the button sits above it. */
+@media screen and (max-width: 539px) {
+  .botanic-app .snow-toggle {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 5.25rem + var(--snow-toggle-lift, 0px));
+  }
+}
+
+.snow-toggle:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* Garland with baubles, biscuits and lights below the header. */
+.christmas-garland,
+.christmas-lights {
+  background-image: url("../images/christmas/christmas-garland.svg");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  pointer-events: none;
+}
+
+.christmas-garland {
+  position: absolute;
+  top: calc(var(--header-end, 0px) - 8px);
+  right: 0;
+  left: 0;
+  z-index: 27;
+  height: 48px;
+}
+
+.christmas-lights {
+  position: absolute;
+  inset: 0;
+}
+
+.christmas-lights--one {
+  background-image: url("../images/christmas/christmas-lights-1.svg");
+}
+
+.christmas-lights--two {
+  background-image: url("../images/christmas/christmas-lights-2.svg");
+}
+
+.is-snowing .christmas-lights {
+  animation: christmas-twinkle 2.8s ease-in-out infinite alternate;
+}
+
+.is-snowing .christmas-lights--two {
+  animation-delay: -2.8s;
+}
+
+@keyframes christmas-twinkle {
+  from { opacity: 1; }
+  to { opacity: 0.25; }
+}
+
+@media (min-width: 700px) {
+  .christmas-garland {
+    height: 78px;
+  }
+}
+
+/* Botanic's content starts right below its header; it moves down while the garland hangs there. */
+.botanic-app:has(> .christmas-garland:not([hidden])) main {
+  padding-top: 44px;
+}
+
+@media (min-width: 700px) {
+  .botanic-app:has(> .christmas-garland:not([hidden])) main {
+    padding-top: 72px;
+  }
+}
+
+/* The housing search starts right at the top; on phones below its menu bar. */
+body:has(> .christmas-garland:not([hidden])) .app-shell > .workspace {
+  padding-top: 62px;
+}
+
+@media (min-width: 700px) {
+  body:has(> .christmas-garland:not([hidden])) .app-shell > .workspace {
+    padding-top: 92px;
+  }
+}
+
+/* The shop has less room between its navigation and the first line. */
+#shopTop .christmas-garland {
+  height: 38px;
+}
+
+@media (min-width: 700px) {
+  #shopTop .christmas-garland {
+    height: 54px;
+  }
+}
+
+/* A hat on the logo and a small garland on the large title "Beirit Web". */
+.is-christmas .site-logo {
+  position: relative;
+}
+
+/* Fast gerade und mittig auf dem „B“, nicht schräg daneben. */
+.is-christmas .site-logo::after {
+  position: absolute;
+  top: -7px;
+  left: 13px;
+  width: 26px;
+  height: 22px;
+  background: url("../images/christmas/christmas-hat.svg") center / contain no-repeat;
+  content: "";
+  transform: rotate(-4deg);
+}
+
+/* The same hat on the round shop logo and on the DeutschLive logo. */
+.is-christmas .shop-header .backstube-brand,
+.is-christmas .app-nav__brand-mark {
+  position: relative;
+}
+
+.is-christmas .shop-header .backstube-brand::after,
+.is-christmas .app-nav__brand-mark::before {
+  position: absolute;
+  top: -9px;
+  left: -5px;
+  width: 34px;
+  height: 28px;
+  background: url("../images/christmas/christmas-hat.svg") center / contain no-repeat;
+  content: "";
+  transform: rotate(-16deg);
+}
+
+/* Auf dem eckigen DeutschLive-Zeichen sitzt der Hut gerader als auf dem runden Shop-Logo. */
+.is-christmas .app-nav__brand-mark::before {
+  top: -10px;
+  left: 3px;
+  width: 24px;
+  height: 20px;
+  transform: rotate(-5deg);
+}
+
+.is-christmas .hero-stage__headline--brand {
+  position: relative;
+}
+
+.is-christmas .hero-stage__headline--brand::before {
+  position: absolute;
+  bottom: calc(100% - 0.16em);
+  left: 50%;
+  width: 5.5em;
+  height: 0.55em;
+  background: url("../images/christmas/christmas-garland.svg") center / auto 100% repeat-x;
+  content: "";
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* Die beiden „i“ in „Beirit“ tragen statt des Punktes eine Weihnachtskugel:
+   ::before ist die Kugel und deckt den Punkt ab, ::after die goldene Kappe mit Faden. */
+.is-christmas .hero-stage__headline-i {
+  position: relative;
+}
+
+.is-christmas .hero-stage__headline-i::before,
+.is-christmas .hero-stage__headline-i::after {
+  position: absolute;
+  left: 50%;
+  content: "";
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.is-christmas .hero-stage__headline-i::before {
+  top: var(--bauble-top, 0.05em);
+  width: 0.36em;
+  height: 0.36em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 30%, #fff 0 7%, #7ee2a0 16%, #15934a 52%, #064d24 100%);
+  box-shadow: 0 0.04em 0.14em rgba(2, 6, 23, 0.45);
+}
+
+.is-christmas .hero-stage__headline-i::after {
+  top: calc(var(--bauble-top, 0.05em) - 0.2em);
+  width: 0.11em;
+  height: 0.23em;
+  background:
+    linear-gradient(#f6d77a, #b8860b) bottom / 100% 0.08em no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.75), rgba(255, 255, 255, 0.75)) top / 0.025em calc(100% - 0.08em) no-repeat;
+  border-radius: 0 0 0.02em 0.02em;
+}
+
+/* Die erste Kugel ist grün, die zweite blau wie die Marke Beirit Web. */
+.is-christmas .hero-stage__headline-i ~ .hero-stage__headline-i::before {
+  background: radial-gradient(circle at 34% 30%, #fff 0 7%, #8fd3ff 16%, #0b7fd8 52%, #06306b 100%);
+}
+
+/* On phones the shop shows a cart bar at the bottom; the button stays above it. */
+@media (max-width: 899px) {
+  .has-cart-bar .snow-toggle {
+    bottom: calc(env(safe-area-inset-bottom, 0px) + max(5.25rem, 1.25rem + var(--snow-toggle-lift, 0px)));
+  }
+}
+
+@media print {
+  .christmas-garland,
+  .snow,
+  .snow-toggle {
+    display: none;
+  }
+}

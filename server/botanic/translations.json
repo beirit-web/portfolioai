@@ -1,0 +1,1050 @@
+{
+  "Ort suchen": {
+    "ru": "Введите город",
+    "uk": "Шукати місце"
+  },
+  "Jetzt aktualisieren": {
+    "ru": "Обновить сейчас",
+    "uk": "Оновити зараз"
+  },
+  "Wetter noch nicht geladen": {
+    "ru": "Погода еще не загружена",
+    "uk": "Погоду ще не завантажено"
+  },
+  "Max": {
+    "ru": "Макс",
+    "uk": "Макс"
+  },
+  "Min": {
+    "ru": "Мин",
+    "uk": "Мін"
+  },
+  "Regenwahrscheinlichkeit": {
+    "ru": "Вероятность дождя",
+    "uk": "Імовірність дощу"
+  },
+  "Heute relevant": {
+    "ru": "Важно сегодня",
+    "uk": "Важливо сьогодні"
+  },
+  "Regen-Zeitfenster": {
+    "ru": "Период дождя",
+    "uk": "Період дощу"
+  },
+  "Sonnenzeiten": {
+    "ru": "Солнце",
+    "uk": "Сонце"
+  },
+  "Wind": {
+    "ru": "Ветер",
+    "uk": "Вітер"
+  },
+  "Luftfeuchte": {
+    "ru": "Влажность",
+    "uk": "Вологість"
+  },
+  "UV-Index": {
+    "ru": "УФ-индекс",
+    "uk": "УФ-індекс"
+  },
+  "Regenrisiko": {
+    "ru": "Риск дождя",
+    "uk": "Ризик дощу"
+  },
+  "Luftdruck": {
+    "ru": "Атмосферное давление",
+    "uk": "Атмосферний тиск"
+  },
+  "5-Tage-Ausblick": {
+    "ru": "Прогноз на 5 дней",
+    "uk": "Прогноз на 5 днів"
+  },
+  "Temperatur und Regenrisiko": {
+    "ru": "Температура и риск дождя",
+    "uk": "Температура і ризик дощу"
+  },
+  "Nächste 24 Stunden": {
+    "ru": "Ближайшие 24 часа",
+    "uk": "Найближчі 24 години"
+  },
+  "Gesundheit & Wetter": {
+    "ru": "Здоровье и погода",
+    "uk": "Здоров’я і погода"
+  },
+  "Orientierung für wetterempfindliche Menschen": {
+    "ru": "Ориентир для людей, чувствительных к погоде",
+    "uk": "Орієнтир для людей, чутливих до погоди"
+  },
+  "Atemwege & Rauchen": {
+    "ru": "Дыхание и курение",
+    "uk": "Дихання і куріння"
+  },
+  "Wird geladen": {
+    "ru": "Загрузка",
+    "uk": "Завантаження"
+  },
+  "Luftqualität und Feinstaub werden geprüft.": {
+    "ru": "Проверяем качество воздуха и мелкодисперсную пыль.",
+    "uk": "Перевіряємо якість повітря та дрібнодисперсний пил."
+  },
+  "Pollen & Asthma": {
+    "ru": "Пыльца и астма",
+    "uk": "Пилок і астма"
+  },
+  "Aktuelle Pollendaten werden geprüft.": {
+    "ru": "Проверяем актуальные данные о пыльце.",
+    "uk": "Перевіряємо актуальні дані про пилок."
+  },
+  "Herz & Kreislauf": {
+    "ru": "Сердце и кровообращение",
+    "uk": "Серце і кровообіг"
+  },
+  "Es wird geprüft, ob Hitze oder Kälte den Kreislauf belasten.": {
+    "ru": "Проверяем, нагружают ли жара или холод кровообращение.",
+    "uk": "Перевіряємо, чи навантажують спека або холод кровообіг."
+  },
+  "Beste Zeit draußen": {
+    "ru": "Лучшее время на улице",
+    "uk": "Найкращий час надворі"
+  },
+  "Wird berechnet": {
+    "ru": "Рассчитываем",
+    "uk": "Розраховуємо"
+  },
+  "Regen, UV, Temperatur, Luftqualität und Pollen werden verglichen.": {
+    "ru": "Сравниваем дождь, УФ, температуру, качество воздуха и пыльцу.",
+    "uk": "Порівнюємо дощ, УФ, температуру, якість повітря та пилок."
+  },
+  "Belastung in den nächsten 24 Stunden": {
+    "ru": "Нагрузка на организм в ближайшие 24 часа",
+    "uk": "Навантаження на організм у найближчі 24 години"
+  },
+  "So stark können Regen, Temperatur, Luft, Pollen und UV-Strahlung den Körper zusammen belasten.": {
+    "ru": "Насколько сильно дождь, температура, воздух, пыльца и УФ-излучение вместе могут нагружать организм.",
+    "uk": "Наскільки сильно дощ, температура, повітря, пилок та УФ-випромінювання разом можуть навантажувати організм."
+  },
+  "Allgemeine Orientierung, keine medizinische Diagnose. Bei akuter Atemnot oder Brustschmerz: 112.": {
+    "ru": "Общая информация, не медицинский диагноз. При одышке или боли в груди звоните 112.",
+    "uk": "Загальна інформація, не медичний діагноз. У разі гострої задишки або болю в грудях телефонуйте 112."
+  },
+  "DWD Pollen": {
+    "ru": "DWD: пыльца",
+    "uk": "DWD: пилок"
+  },
+  "UBA Luftqualität": {
+    "ru": "UBA: качество воздуха",
+    "uk": "UBA: якість повітря"
+  },
+  "Deutsche Herzstiftung": {
+    "ru": "Немецкий кардиологический фонд",
+    "uk": "Німецький кардіологічний фонд"
+  },
+  "Daten: Open-Meteo/CAMS": {
+    "ru": "Данные: Open-Meteo/CAMS",
+    "uk": "Дані: Open-Meteo/CAMS"
+  },
+  "Wetteransicht": {
+    "ru": "Погода",
+    "uk": "Погода"
+  },
+  "Wetter nach Ort suchen": {
+    "ru": "Поиск погоды по месту",
+    "uk": "Пошук погоди за місцем"
+  },
+  "Aktuelle Wetterlage": {
+    "ru": "Текущая погода",
+    "uk": "Поточна погода"
+  },
+  "Gesundheitsquellen": {
+    "ru": "Источники о здоровье",
+    "uk": "Джерела про здоров’я"
+  },
+  "Ort suchen (z. B. Hamburg)": {
+    "ru": "Введите город, например Hamburg",
+    "uk": "Шукати місце (наприклад, Гамбург)"
+  },
+  "Wetter für Garten & Pflanzen": {
+    "ru": "Погода для сада и растений",
+    "uk": "Погода для саду й рослин"
+  },
+  "Hamburg": {
+    "ru": "Гамбург",
+    "uk": "Гамбург"
+  },
+  "Bitte aktivieren Sie JavaScript, um Wetterdaten nach Ort abzurufen.": {
+    "ru": "Включите JavaScript, чтобы загрузить погоду для места.",
+    "uk": "Увімкніть JavaScript, щоб завантажити погоду для місця."
+  },
+  "Zum Inhalt": {
+    "ru": "К содержанию",
+    "uk": "До вмісту"
+  },
+  "Anmelden": {
+    "ru": "Войти",
+    "uk": "Увійти"
+  },
+  "Kontooptionen": {
+    "ru": "Параметры аккаунта",
+    "uk": "Параметри облікового запису"
+  },
+  "Registrieren": {
+    "ru": "Зарегистрироваться",
+    "uk": "Зареєструватися"
+  },
+  "Passwort vergessen?": {
+    "ru": "Забыли пароль?",
+    "uk": "Забули пароль?"
+  },
+  "Entdecken": {
+    "ru": "Поиск",
+    "uk": "Пошук"
+  },
+  "Meine Pflanzen": {
+    "ru": "Мои растения",
+    "uk": "Мої рослини"
+  },
+  "Gießplan": {
+    "ru": "Полив",
+    "uk": "Полив"
+  },
+  "Wetter": {
+    "ru": "Погода",
+    "uk": "Погода"
+  },
+  "Datenschutz": {
+    "ru": "Конфиденциальность",
+    "uk": "Конфіденційність"
+  },
+  "Alle Projekte": {
+    "ru": "Все проекты",
+    "uk": "Усі проєкти"
+  },
+  "Mein Konto": {
+    "ru": "Мой аккаунт",
+    "uk": "Мій обліковий запис"
+  },
+  "Projekt": {
+    "ru": "Проект",
+    "uk": "Проєкт"
+  },
+  "Fußzeile": {
+    "ru": "Нижняя часть страницы",
+    "uk": "Нижня частина сторінки"
+  },
+  "ENBT Botanic – Pflanzen und Gießplan": {
+    "ru": "ENBT Botanic – растения и план полива",
+    "uk": "ENBT Botanic – рослини та план поливу"
+  },
+  "Wetter für Garten und Pflanzen in ENBT Botanic: Temperatur, Regenfenster, Sonnenzeiten und Vorhersage für deinen gewählten Ort.": {
+    "ru": "Погода для сада и растений в ENBT Botanic: температура, период дождя, время восхода и заката и прогноз для выбранного места.",
+    "uk": "Погода для саду й рослин в ENBT Botanic: температура, період дощу, час сходу й заходу сонця та прогноз для вибраного місця."
+  },
+  "7–10 Tage": {
+    "ru": "7–10 дней",
+    "uk": "7–10 днів"
+  },
+  "7–14 Tage": {
+    "ru": "7–14 дней",
+    "uk": "7–14 днів"
+  },
+  "Abbrechen": {
+    "ru": "Отмена",
+    "uk": "Скасувати"
+  },
+  "Alle": {
+    "ru": "Все",
+    "uk": "Усі"
+  },
+  "Alle Pflanzen": {
+    "ru": "Все растения",
+    "uk": "Усі рослини"
+  },
+  "Alle Standorte": {
+    "ru": "Все места",
+    "uk": "Усі місця"
+  },
+  "Allgemeiner Startwert: 7 Tage, nicht artspezifisch.": {
+    "ru": "Общее начальное значение: 7 дней, без учёта вида.",
+    "uk": "Загальне початкове значення: 7 днів, без урахування виду."
+  },
+  "Anmelden & speichern": {
+    "ru": "Войти и сохранить",
+    "uk": "Увійти й зберегти"
+  },
+  "Ansehen": {
+    "ru": "Открыть",
+    "uk": "Відкрити"
+  },
+  "Art bei iNaturalist": {
+    "ru": "Вид на iNaturalist",
+    "uk": "Вид на iNaturalist"
+  },
+  "Bearbeite eine Pflanze in deiner persönlichen ENBT-Botanic-Sammlung: Standort, Notizen und Gießintervall anpassen und das Gießprotokoll ansehen.": {
+    "ru": "Редактируйте растение в своей коллекции ENBT Botanic: место, заметки, интервал полива и журнал полива.",
+    "uk": "Редагуйте рослину у своїй колекції ENBT Botanic: місце, нотатки, інтервал поливу та журнал поливу."
+  },
+  "Behalte deine individuellen Gießtermine mit ENBT Botanic im Blick: fällige Pflanzen anzeigen, Gießen dokumentieren und Termine bei Bedarf verschieben.": {
+    "ru": "Следите за своим графиком полива в ENBT Botanic: растения, которые пора полить, журнал полива и перенос сроков.",
+    "uk": "Стежте за своїм графіком поливу в ENBT Botanic: рослини, які час полити, журнал поливу й перенесення строків."
+  },
+  "Bildnachweis": {
+    "ru": "Источник фото",
+    "uk": "Джерело фото"
+  },
+  "Bitte die markierten Angaben prüfen.": {
+    "ru": "Проверьте отмеченные поля.",
+    "uk": "Перевірте позначені поля."
+  },
+  "Bitte ein Datum innerhalb der nächsten oder letzten zehn Jahre wählen.": {
+    "ru": "Выберите дату в пределах десяти лет в прошлом или будущем.",
+    "uk": "Виберіть дату в межах десяти років у минулому чи майбутньому."
+  },
+  "Bitte einen Termin wählen oder den Gießplan pausieren.": {
+    "ru": "Выберите дату или поставьте полив на паузу.",
+    "uk": "Виберіть дату або поставте полив на паузу."
+  },
+  "Bitte um 1, 3 oder 7 Tage verschieben.": {
+    "ru": "Перенесите на 1, 3 или 7 дней.",
+    "uk": "Перенесіть на 1, 3 або 7 днів."
+  },
+  "DEINE PFLANZE": {
+    "ru": "ВАШЕ РАСТЕНИЕ",
+    "uk": "ВАША РОСЛИНА"
+  },
+  "DEINE SAMMLUNG": {
+    "ru": "ВАША КОЛЛЕКЦИЯ",
+    "uk": "ВАША КОЛЕКЦІЯ"
+  },
+  "Deine Pflanzen, dein Rhythmus.": {
+    "ru": "Ваши растения, ваш ритм.",
+    "uk": "Ваші рослини, ваш ритм."
+  },
+  "Der Gießplan ist pausiert.": {
+    "ru": "Полив на паузе.",
+    "uk": "Полив на паузі."
+  },
+  "Der Gießplan ist pausiert. Bitte zuerst wieder aktivieren.": {
+    "ru": "Полив на паузе. Сначала снова включите его.",
+    "uk": "Полив на паузі. Спершу знову увімкніть його."
+  },
+  "Die Pflanzenquelle hat eine unvollständige Antwort geliefert.": {
+    "ru": "Источник данных о растениях вернул неполный ответ.",
+    "uk": "Джерело даних про рослини повернуло неповну відповідь."
+  },
+  "Die Pflanzenquelle ist gerade ausgelastet. Bitte in einer Minute erneut versuchen.": {
+    "ru": "Источник данных о растениях сейчас перегружен. Попробуйте через минуту.",
+    "uk": "Джерело даних про рослини зараз перевантажене. Спробуйте за хвилину."
+  },
+  "Die Pflanzenquelle ist gerade nicht verfügbar. Versuche die Anfrage in ENBT Botanic später erneut.": {
+    "ru": "Источник данных о растениях сейчас недоступен. Попробуйте позже в ENBT Botanic.",
+    "uk": "Джерело даних про рослини зараз недоступне. Спробуйте пізніше в ENBT Botanic."
+  },
+  "Die Pflanzenquelle ist momentan nicht erreichbar. Deine gespeicherten Pflanzen bleiben verfügbar.": {
+    "ru": "Источник данных о растениях сейчас недоступен. Ваши сохранённые растения остаются доступны.",
+    "uk": "Джерело даних про рослини зараз недоступне. Ваші збережені рослини залишаються доступними."
+  },
+  "Die Pflanzensuche macht eine kurze Abrufpause. Bitte später erneut suchen.": {
+    "ru": "Поиск растений ненадолго приостановлен. Попробуйте позже.",
+    "uk": "Пошук рослин ненадовго призупинено. Спробуйте пізніше."
+  },
+  "Die oberen Zentimeter der Erde vor dem nächsten Gießen antrocknen lassen. Staunässe vermeiden.": {
+    "ru": "Перед следующим поливом дайте верхним сантиметрам почвы подсохнуть. Избегайте застоя воды.",
+    "uk": "Перед наступним поливом дайте верхнім сантиметрам ґрунту підсохнути. Уникайте застою води."
+  },
+  "Eigene Pflanzen": {
+    "ru": "Ваши растения",
+    "uk": "Ваші рослини"
+  },
+  "Endgültig entfernen": {
+    "ru": "Удалить навсегда",
+    "uk": "Видалити назавжди"
+  },
+  "Entdecke Pflanzenarten im iNaturalist-Katalog und finde Pflegehinweise. Mit ENBT Botanic kannst du Pflanzen zu deiner persönlichen Sammlung hinzufügen.": {
+    "ru": "Находите виды растений в каталоге iNaturalist и советы по уходу. В ENBT Botanic растения можно добавить в свою коллекцию.",
+    "uk": "Знаходьте види рослин у каталозі iNaturalist і поради з догляду. В ENBT Botanic рослини можна додати до своєї колекції."
+  },
+  "Erde zwischen den Wassergaben austrocknen lassen. Im Winter beschreibt die Quelle ein bis zwei Wassergaben im Monat.": {
+    "ru": "Между поливами давайте почве просохнуть. Зимой источник советует поливать один-два раза в месяц.",
+    "uk": "Між поливами давайте ґрунту просохнути. Узимку джерело радить поливати один-два рази на місяць."
+  },
+  "Ergebnisse für „{query}“": {
+    "ru": "Результаты по запросу «{query}»",
+    "uk": "Результати за запитом «{query}»"
+  },
+  "Ergänzende Pflegehinweise": {
+    "ru": "Дополнительные советы по уходу",
+    "uk": "Додаткові поради з догляду"
+  },
+  "Erneut versuchen": {
+    "ru": "Повторить",
+    "uk": "Спробувати ще раз"
+  },
+  "Erst gießen, wenn die oberen Zentimeter der Erde trocken sind. Bei weniger Licht verlängert sich der Abstand.": {
+    "ru": "Поливайте, когда верхние сантиметры почвы высохнут. При меньшем освещении промежуток увеличивается.",
+    "uk": "Поливайте, коли верхні сантиметри ґрунту висохнуть. За меншого освітлення проміжок збільшується."
+  },
+  "Etwa 14 Tage im Sommer, im Winter seltener": {
+    "ru": "Летом примерно раз в 14 дней, зимой реже",
+    "uk": "Улітку приблизно раз на 14 днів, узимку рідше"
+  },
+  "Fällig": {
+    "ru": "Пора полить",
+    "uk": "Час полити"
+  },
+  "Für deine persönliche Pflanzensammlung anmelden.": {
+    "ru": "Войдите, чтобы вести свою коллекцию растений.",
+    "uk": "Увійдіть, щоб вести свою колекцію рослин."
+  },
+  "Für deine persönliche Sammlung anmelden.": {
+    "ru": "Войдите, чтобы сохранить в свою коллекцию.",
+    "uk": "Увійдіть, щоб зберегти до своєї колекції."
+  },
+  "Für deinen persönlichen Gießplan anmelden.": {
+    "ru": "Войдите, чтобы вести свой график полива.",
+    "uk": "Увійдіть, щоб вести свій графік поливу."
+  },
+  "Für diese Art liegt noch kein geprüfter Pflegehinweis vor.": {
+    "ru": "Для этого вида пока нет проверенного совета по уходу.",
+    "uk": "Для цього виду ще немає перевіреної поради з догляду."
+  },
+  "Für heute ist alles erledigt": {
+    "ru": "На сегодня всё сделано",
+    "uk": "На сьогодні все зроблено"
+  },
+  "Für heute ist bereits ein Gießvorgang eingetragen.": {
+    "ru": "Полив на сегодня уже отмечен.",
+    "uk": "Полив на сьогодні вже позначено."
+  },
+  "Gegossen": {
+    "ru": "Полито",
+    "uk": "Полито"
+  },
+  "Geplant": {
+    "ru": "Запланировано",
+    "uk": "Заплановано"
+  },
+  "Gießen, sobald die oberen Zentimeter der Erde antrocknen. Überschüssiges Wasser entfernen; im Winter meist weniger gießen.": {
+    "ru": "Поливайте, как только верхние сантиметры почвы подсохнут. Сливайте лишнюю воду; зимой обычно поливайте меньше.",
+    "uk": "Поливайте, щойно верхні сантиметри ґрунту підсохнуть. Зливайте зайву воду; узимку зазвичай поливайте менше."
+  },
+  "Gießplan filtern": {
+    "ru": "Фильтр графика полива",
+    "uk": "Фільтр графіка поливу"
+  },
+  "Gießplan pausieren": {
+    "ru": "Поставить полив на паузу",
+    "uk": "Поставити полив на паузу"
+  },
+  "Gießprotokoll": {
+    "ru": "Журнал полива",
+    "uk": "Журнал поливу"
+  },
+  "Gießtermin für {name} verschieben": {
+    "ru": "Перенести полив: {name}",
+    "uk": "Перенести полив: {name}"
+  },
+  "Gießtermin verschoben.": {
+    "ru": "Полив перенесён.",
+    "uk": "Полив перенесено."
+  },
+  "Gießtermine": {
+    "ru": "Сроки полива",
+    "uk": "Строки поливу"
+  },
+  "Gießtermine der nächsten sieben Tage": {
+    "ru": "Полив в ближайшие семь дней",
+    "uk": "Полив найближчими сімома днями"
+  },
+  "Gießtermine sind persönliche Erinnerungen, keine Pflegevorgaben. Vor dem Gießen die Erdfeuchte prüfen.": {
+    "ru": "Сроки полива — это личные напоминания, а не правила ухода. Перед поливом проверьте влажность почвы.",
+    "uk": "Строки поливу — це особисті нагадування, а не правила догляду. Перед поливом перевірте вологість ґрунту."
+  },
+  "Gleichmäßig leicht feucht halten, nicht vernässen. Im Winter die Oberfläche antrocknen lassen, den Ballen aber nicht vollständig austrocknen.": {
+    "ru": "Держите почву равномерно слегка влажной, не переливайте. Зимой давайте поверхности подсохнуть, но не пересушивайте ком полностью.",
+    "uk": "Тримайте ґрунт рівномірно трохи вологим, не переливайте. Узимку давайте поверхні підсохнути, але не пересушуйте грудку повністю."
+  },
+  "Heute fällig": {
+    "ru": "Полить сегодня",
+    "uk": "Полити сьогодні"
+  },
+  "In deiner Sammlung suchen": {
+    "ru": "Поиск в вашей коллекции",
+    "uk": "Пошук у вашій колекції"
+  },
+  "Intervall in Tagen": {
+    "ru": "Интервал в днях",
+    "uk": "Інтервал у днях"
+  },
+  "Kein Treffer für „{query}“.": {
+    "ru": "По запросу «{query}» ничего не найдено.",
+    "uk": "За запитом «{query}» нічого не знайдено."
+  },
+  "Kein freigegebenes Foto": {
+    "ru": "Нет свободного фото",
+    "uk": "Немає вільного фото"
+  },
+  "Keine Gießtermine in dieser Ansicht": {
+    "ru": "В этом представлении нет сроков полива",
+    "uk": "У цьому поданні немає строків поливу"
+  },
+  "Keine Pflanzen gefunden": {
+    "ru": "Растения не найдены",
+    "uk": "Рослин не знайдено"
+  },
+  "Keine passenden Pflanzen": {
+    "ru": "Подходящих растений нет",
+    "uk": "Відповідних рослин немає"
+  },
+  "Konto erstellen": {
+    "ru": "Создать аккаунт",
+    "uk": "Створити обліковий запис"
+  },
+  "Nach Erdfeuchte anpassen.": {
+    "ru": "Корректируйте по влажности почвы.",
+    "uk": "Коригуйте за вологістю ґрунту."
+  },
+  "Nach Erdfeuchte, kein fester Tagesabstand": {
+    "ru": "По влажности почвы, без фиксированного интервала",
+    "uk": "За вологістю ґрунту, без фіксованого інтервалу"
+  },
+  "Name deiner Pflanze": {
+    "ru": "Название вашего растения",
+    "uk": "Назва вашої рослини"
+  },
+  "Name oder botanischer Name": {
+    "ru": "Название или ботаническое название",
+    "uk": "Назва або ботанічна назва"
+  },
+  "Noch kein Gießvorgang.": {
+    "ru": "Поливов пока нет.",
+    "uk": "Поливів ще немає."
+  },
+  "Noch keine Pflanzen": {
+    "ru": "Растений пока нет",
+    "uk": "Рослин ще немає"
+  },
+  "Notizen": {
+    "ru": "Заметки",
+    "uk": "Нотатки"
+  },
+  "Nächste 7 Tage": {
+    "ru": "Ближайшие 7 дней",
+    "uk": "Найближчі 7 днів"
+  },
+  "Nächster Gießtermin": {
+    "ru": "Следующий полив",
+    "uk": "Наступний полив"
+  },
+  "Orientierung für Zimmerpflanzen. Geprüft am 02.10.2026.": {
+    "ru": "Ориентир для комнатных растений. Проверено 02.10.2026.",
+    "uk": "Орієнтир для кімнатних рослин. Перевірено 02.10.2026."
+  },
+  "Original": {
+    "ru": "Оригинал",
+    "uk": "Оригінал"
+  },
+  "PFLANZENART": {
+    "ru": "ВИД РАСТЕНИЯ",
+    "uk": "ВИД РОСЛИНИ"
+  },
+  "PFLANZENKATALOG": {
+    "ru": "КАТАЛОГ РАСТЕНИЙ",
+    "uk": "КАТАЛОГ РОСЛИН"
+  },
+  "Pausiert": {
+    "ru": "На паузе",
+    "uk": "На паузі"
+  },
+  "Pflanze & Gießplan": {
+    "ru": "Растение и полив",
+    "uk": "Рослина й полив"
+  },
+  "Pflanze aus deiner Sammlung entfernt.": {
+    "ru": "Растение удалено из вашей коллекции.",
+    "uk": "Рослину видалено з вашої колекції."
+  },
+  "Pflanze bearbeiten": {
+    "ru": "Редактировать растение",
+    "uk": "Редагувати рослину"
+  },
+  "Pflanze entfernen": {
+    "ru": "Удалить растение",
+    "uk": "Видалити рослину"
+  },
+  "Pflanze hinzufügen": {
+    "ru": "Добавить растение",
+    "uk": "Додати рослину"
+  },
+  "Pflanze speichern": {
+    "ru": "Сохранить растение",
+    "uk": "Зберегти рослину"
+  },
+  "Pflanze suchen": {
+    "ru": "Поиск растения",
+    "uk": "Пошук рослини"
+  },
+  "Pflanze und Gießplan gespeichert.": {
+    "ru": "Растение и график полива сохранены.",
+    "uk": "Рослину й графік поливу збережено."
+  },
+  "Pflanzen entdecken": {
+    "ru": "Поиск растений",
+    "uk": "Пошук рослин"
+  },
+  "Pflanzen hinzufügen, Standorte und Notizen festhalten und individuelle Gießtermine verwalten – mit deiner persönlichen Sammlung in ENBT Botanic.": {
+    "ru": "Добавляйте растения, записывайте места и заметки и ведите свой график полива — в личной коллекции ENBT Botanic.",
+    "uk": "Додавайте рослини, записуйте місця й нотатки та ведіть свій графік поливу — в особистій колекції ENBT Botanic."
+  },
+  "Pflanzenkatalog": {
+    "ru": "Каталог растений",
+    "uk": "Каталог рослин"
+  },
+  "Pflanzenquelle nicht verfügbar": {
+    "ru": "Источник данных о растениях недоступен",
+    "uk": "Джерело даних про рослини недоступне"
+  },
+  "Pflanzensuchen": {
+    "ru": "Быстрый поиск растений",
+    "uk": "Швидкий пошук рослин"
+  },
+  "Pflegequellen bei Google suchen": {
+    "ru": "Искать советы по уходу в Google",
+    "uk": "Шукати поради з догляду в Google"
+  },
+  "Sammlung": {
+    "ru": "Коллекция",
+    "uk": "Колекція"
+  },
+  "Sammlung durchsuchen": {
+    "ru": "Поиск по коллекции",
+    "uk": "Пошук у колекції"
+  },
+  "Sammlung filtern": {
+    "ru": "Фильтр коллекции",
+    "uk": "Фільтр колекції"
+  },
+  "Seite {number}": {
+    "ru": "Страница {number}",
+    "uk": "Сторінка {number}"
+  },
+  "Standort": {
+    "ru": "Место",
+    "uk": "Місце"
+  },
+  "Suche gerade nicht verfügbar": {
+    "ru": "Поиск сейчас недоступен",
+    "uk": "Пошук зараз недоступний"
+  },
+  "Suchen": {
+    "ru": "Найти",
+    "uk": "Знайти"
+  },
+  "Suchergebnisse": {
+    "ru": "Результаты поиска",
+    "uk": "Результати пошуку"
+  },
+  "Termin verschieben": {
+    "ru": "Перенести срок",
+    "uk": "Перенести строк"
+  },
+  "Topf, Erde, Beobachtungen …": {
+    "ru": "Горшок, почва, наблюдения …",
+    "uk": "Горщик, ґрунт, спостереження …"
+  },
+  "Verwalte deine persönliche Pflanzensammlung mit ENBT Botanic: Pflanzen hinzufügen, Standorte festhalten und individuelle Gießtermine im Blick behalten.": {
+    "ru": "Ведите свою коллекцию растений в ENBT Botanic: добавляйте растения, записывайте места и следите за сроками полива.",
+    "uk": "Ведіть свою колекцію рослин в ENBT Botanic: додавайте рослини, записуйте місця й стежте за строками поливу."
+  },
+  "Vor dem Gießen die Erdfeuchte prüfen. Wasserbedarf verändert sich mit Standort und Jahreszeit.": {
+    "ru": "Перед поливом проверьте влажность почвы. Потребность в воде зависит от места и времени года.",
+    "uk": "Перед поливом перевірте вологість ґрунту. Потреба у воді залежить від місця й пори року."
+  },
+  "Wasserbedarf": {
+    "ru": "Потребность в воде",
+    "uk": "Потреба у воді"
+  },
+  "Weiter": {
+    "ru": "Далее",
+    "uk": "Далі"
+  },
+  "Wetter und Regenvorhersage ansehen": {
+    "ru": "Посмотреть погоду и прогноз дождя",
+    "uk": "Переглянути погоду й прогноз дощу"
+  },
+  "Zu meinen Pflanzen hinzufügen": {
+    "ru": "Добавить в мои растения",
+    "uk": "Додати до моїх рослин"
+  },
+  "Zum Pflanzenkatalog": {
+    "ru": "В каталог растений",
+    "uk": "До каталогу рослин"
+  },
+  "Zurück": {
+    "ru": "Назад",
+    "uk": "Назад"
+  },
+  "Zwischen den Wassergaben antrocknen lassen. Ein heller Standort kann den Wasserbedarf erhöhen.": {
+    "ru": "Между поливами давайте почве подсохнуть. На светлом месте растению может понадобиться больше воды.",
+    "uk": "Між поливами давайте ґрунту підсохнути. На світлому місці рослині може знадобитися більше води."
+  },
+  "fällig": {
+    "ru": "пора полить",
+    "uk": "час полити"
+  },
+  "optional": {
+    "ru": "необязательно",
+    "uk": "необов’язково"
+  },
+  "pausiert": {
+    "ru": "на паузе",
+    "uk": "на паузі"
+  },
+  "z. B. Monstera am Fenster": {
+    "ru": "напр. монстера у окна",
+    "uk": "напр. монстера біля вікна"
+  },
+  "z. B. Wohnzimmer": {
+    "ru": "напр. гостиная",
+    "uk": "напр. вітальня"
+  },
+  "{name} ({scientific}) in ENBT Botanic: Pflanzeninformationen und verfügbare Pflegehinweise ansehen und die Art zur persönlichen Sammlung hinzufügen.": {
+    "ru": "{name} ({scientific}) в ENBT Botanic: сведения о растении и доступные советы по уходу, а также добавление вида в свою коллекцию.",
+    "uk": "{name} ({scientific}) в ENBT Botanic: відомості про рослину й доступні поради з догляду, а також додавання виду до своєї колекції."
+  },
+  "{name} als gegossen markieren": {
+    "ru": "Отметить полив: {name}",
+    "uk": "Позначити полив: {name}"
+  },
+  "{name} bearbeiten": {
+    "ru": "Редактировать: {name}",
+    "uk": "Редагувати: {name}"
+  },
+  "{name} ist in deiner Sammlung.": {
+    "ru": "{name} добавлено в вашу коллекцию.",
+    "uk": "{name} додано до вашої колекції."
+  },
+  "{name}: Gießen für heute eingetragen.": {
+    "ru": "{name}: полив на сегодня отмечен.",
+    "uk": "{name}: полив на сьогодні позначено."
+  },
+  "Änderungen speichern": {
+    "ru": "Сохранить изменения",
+    "uk": "Зберегти зміни"
+  },
+  "Überfällig": {
+    "ru": "Просрочено",
+    "uk": "Прострочено"
+  },
+  "„{name}“ und das zugehörige Gießprotokoll endgültig entfernen?": {
+    "ru": "Удалить «{name}» и журнал полива навсегда?",
+    "uk": "Видалити «{name}» і журнал поливу назавжди?"
+  },
+  "Pflanzen": {
+    "de": [
+      "Pflanze",
+      "Pflanzen"
+    ],
+    "ru": [
+      "растение",
+      "растения",
+      "растений"
+    ],
+    "uk": [
+      "рослина",
+      "рослини",
+      "рослин"
+    ]
+  },
+  "{count} Arten": {
+    "de": [
+      "{count} Art",
+      "{count} Arten"
+    ],
+    "ru": [
+      "{count} вид",
+      "{count} вида",
+      "{count} видов"
+    ],
+    "uk": [
+      "{count} вид",
+      "{count} види",
+      "{count} видів"
+    ]
+  },
+  "{count} Tage": {
+    "de": [
+      "{count} Tag",
+      "{count} Tage"
+    ],
+    "ru": [
+      "{count} день",
+      "{count} дня",
+      "{count} дней"
+    ],
+    "uk": [
+      "{count} день",
+      "{count} дні",
+      "{count} днів"
+    ]
+  },
+  "Alle {count} Tage": {
+    "de": [
+      "Jeden Tag",
+      "Alle {count} Tage"
+    ],
+    "ru": [
+      "Раз в {count} день",
+      "Раз в {count} дня",
+      "Раз в {count} дней"
+    ],
+    "uk": [
+      "Раз на {count} день",
+      "Раз на {count} дні",
+      "Раз на {count} днів"
+    ]
+  },
+  "{count} Tage überfällig": {
+    "de": [
+      "{count} Tag überfällig",
+      "{count} Tage überfällig"
+    ],
+    "ru": [
+      "Просрочено на {count} день",
+      "Просрочено на {count} дня",
+      "Просрочено на {count} дней"
+    ],
+    "uk": [
+      "Прострочено на {count} день",
+      "Прострочено на {count} дні",
+      "Прострочено на {count} днів"
+    ]
+  },
+  "Startvorschlag: {count} Tage.": {
+    "de": [
+      "Startvorschlag: {count} Tag.",
+      "Startvorschlag: {count} Tage."
+    ],
+    "ru": [
+      "Начальное предложение: {count} день.",
+      "Начальное предложение: {count} дня.",
+      "Начальное предложение: {count} дней."
+    ],
+    "uk": [
+      "Початкова пропозиція: {count} день.",
+      "Початкова пропозиція: {count} дні.",
+      "Початкова пропозиція: {count} днів."
+    ]
+  },
+  "Quelle: {provider}": {
+    "ru": "Источник: {provider}",
+    "uk": "Джерело: {provider}"
+  },
+  "Allgemeine Faustregel für {group}, nicht artspezifisch geprüft.": {
+    "ru": "Общее правило для группы «{group}», не проверено для конкретного вида.",
+    "uk": "Загальне правило для групи «{group}», не перевірене для конкретного виду."
+  },
+  "Zamioculcas": {
+    "ru": "Замиокулькас",
+    "uk": "Заміокулькас"
+  },
+  "Etwa alle 2–3 Wochen, im Winter seltener": {
+    "ru": "Примерно раз в 2–3 недели, зимой реже",
+    "uk": "Приблизно раз на 2–3 тижні, узимку рідше"
+  },
+  "Speichert Wasser in seinen Knollen. Erst gießen, wenn die Erde fast ganz trocken ist; Staunässe vermeiden.": {
+    "ru": "Запасает воду в клубнях. Поливайте, когда почва почти полностью высохнет; избегайте застоя воды.",
+    "uk": "Запасає воду в бульбах. Поливайте, коли ґрунт майже повністю висохне; уникайте застою води."
+  },
+  "Basilikum": {
+    "ru": "Базилик",
+    "uk": "Базилік"
+  },
+  "Häufig, im Sommer oft alle 1–2 Tage": {
+    "ru": "Часто, летом нередко раз в 1–2 дня",
+    "uk": "Часто, улітку нерідко раз на 1–2 дні"
+  },
+  "Erde gleichmäßig feucht halten, aber nicht nass. Am besten morgens und von unten gießen.": {
+    "ru": "Держите почву равномерно влажной, но не мокрой. Лучше поливать утром и снизу.",
+    "uk": "Тримайте ґрунт рівномірно вологим, але не мокрим. Краще поливати зранку й знизу."
+  },
+  "Minze": {
+    "ru": "Мята",
+    "uk": "М’ята"
+  },
+  "Häufig, Erde stets leicht feucht": {
+    "ru": "Часто, почва всегда слегка влажная",
+    "uk": "Часто, ґрунт завжди трохи вологий"
+  },
+  "Minze verträgt keine Trockenheit. Bei warmem Wetter täglich prüfen, Staunässe trotzdem vermeiden.": {
+    "ru": "Мята не переносит засухи. В тёплую погоду проверяйте ежедневно, но избегайте застоя воды.",
+    "uk": "М’ята не переносить посухи. У теплу погоду перевіряйте щодня, але уникайте застою води."
+  },
+  "Mediterrane Kräuter": {
+    "ru": "Средиземноморские травы",
+    "uk": "Середземноморські трави"
+  },
+  "Sparsam, erst bei trockener Erde": {
+    "ru": "Умеренно, только когда почва сухая",
+    "uk": "Помірно, лише коли ґрунт сухий"
+  },
+  "Verträgt Trockenheit besser als Nässe. Durchlässige Erde verwenden und Staunässe unbedingt vermeiden.": {
+    "ru": "Лучше переносит сухость, чем избыток влаги. Используйте рыхлую почву и обязательно избегайте застоя воды.",
+    "uk": "Краще переносить сухість, ніж надлишок вологи. Використовуйте пухкий ґрунт і обов’язково уникайте застою води."
+  },
+  "Kakteen": {
+    "ru": "Кактусы",
+    "uk": "Кактуси"
+  },
+  "Selten, im Winter fast gar nicht": {
+    "ru": "Редко, зимой почти не поливать",
+    "uk": "Рідко, узимку майже не поливати"
+  },
+  "Erst gießen, wenn die Erde vollständig trocken ist, dann durchdringend. Im Winter nur wenig oder gar nicht gießen.": {
+    "ru": "Поливайте, только когда почва полностью высохнет, и тогда обильно. Зимой поливайте мало или совсем не поливайте.",
+    "uk": "Поливайте, лише коли ґрунт повністю висохне, і тоді рясно. Узимку поливайте мало або зовсім не поливайте."
+  },
+  "Sukkulenten": {
+    "ru": "Суккуленты",
+    "uk": "Сукуленти"
+  },
+  "Speichern Wasser in Blättern oder Stamm. Zwischen den Wassergaben vollständig abtrocknen lassen; im Winter seltener gießen.": {
+    "ru": "Запасают воду в листьях или стебле. Между поливами давайте почве полностью высохнуть; зимой поливайте реже.",
+    "uk": "Запасають воду в листі чи стеблі. Між поливами давайте ґрунту повністю висохнути; узимку поливайте рідше."
+  },
+  "Orchideen": {
+    "ru": "Орхидеи",
+    "uk": "Орхідеї"
+  },
+  "Etwa einmal pro Woche": {
+    "ru": "Примерно раз в неделю",
+    "uk": "Приблизно раз на тиждень"
+  },
+  "Wurzeln kurz tauchen oder durchgießen und gut abtropfen lassen. Kein Wasser in den Blattachseln stehen lassen.": {
+    "ru": "Ненадолго окуните корни или пролейте и дайте воде хорошо стечь. Не оставляйте воду в пазухах листьев.",
+    "uk": "Ненадовго занурте корені або пролийте й дайте воді добре стекти. Не залишайте воду в пазухах листків."
+  },
+  "Pfeilwurzgewächse": {
+    "ru": "Марантовые",
+    "uk": "Марантові"
+  },
+  "Gleichmäßig leicht feucht": {
+    "ru": "Равномерно слегка влажно",
+    "uk": "Рівномірно трохи волого"
+  },
+  "Mögen gleichmäßig feuchte Erde und weiches, zimmerwarmes Wasser. Den Wurzelballen nicht austrocknen lassen.": {
+    "ru": "Любят равномерно влажную почву и мягкую воду комнатной температуры. Не пересушивайте земляной ком.",
+    "uk": "Люблять рівномірно вологий ґрунт і м’яку воду кімнатної температури. Не пересушуйте земляну грудку."
+  },
+  "Aronstabgewächse": {
+    "ru": "Ароидные",
+    "uk": "Ароїдні"
+  },
+  "Wenn die oberen Zentimeter trocken sind": {
+    "ru": "Когда верхние сантиметры почвы высохнут",
+    "uk": "Коли верхні сантиметри ґрунту висохнуть"
+  },
+  "Viele Zimmerpflanzen dieser Familie, etwa Philodendron oder Anthurium, mögen leicht feuchte, aber nie nasse Erde.": {
+    "ru": "Многие комнатные растения этого семейства, например филодендрон или антуриум, любят слегка влажную, но никогда не мокрую почву.",
+    "uk": "Багато кімнатних рослин цієї родини, наприклад філодендрон чи антуріум, люблять трохи вологий, але ніколи не мокрий ґрунт."
+  },
+  "Palmen": {
+    "ru": "Пальмы",
+    "uk": "Пальми"
+  },
+  "Wenn die Oberfläche angetrocknet ist": {
+    "ru": "Когда поверхность подсохнет",
+    "uk": "Коли поверхня підсохне"
+  },
+  "Erde leicht feucht halten und nie ganz austrocknen lassen; Staunässe vermeiden. Im Winter etwas weniger gießen.": {
+    "ru": "Держите почву слегка влажной и не давайте ей полностью высохнуть; избегайте застоя воды. Зимой поливайте немного меньше.",
+    "uk": "Тримайте ґрунт трохи вологим і не давайте йому повністю висохнути; уникайте застою води. Узимку поливайте трохи менше."
+  },
+  "Bromelien": {
+    "ru": "Бромелиевые",
+    "uk": "Бромелієві"
+  },
+  "Sparsam": {
+    "ru": "Умеренно",
+    "uk": "Помірно"
+  },
+  "Substrat nur leicht feucht halten. Bei Trichter-Bromelien etwas weiches Wasser in den Blatttrichter geben und regelmäßig erneuern.": {
+    "ru": "Держите субстрат лишь слегка влажным. У бромелий с воронкой наливайте немного мягкой воды в листовую воронку и регулярно её меняйте.",
+    "uk": "Тримайте субстрат лише трохи вологим. У бромелій із лійкою наливайте трохи м’якої води в листкову лійку й регулярно її міняйте."
+  },
+  "Farne": {
+    "ru": "Папоротники",
+    "uk": "Папороті"
+  },
+  "Farne mögen gleichmäßige Feuchte und höhere Luftfeuchtigkeit. Den Wurzelballen nicht austrocknen lassen.": {
+    "ru": "Папоротники любят равномерную влажность почвы и повышенную влажность воздуха. Не пересушивайте земляной ком.",
+    "uk": "Папороті люблять рівномірну вологість ґрунту й підвищену вологість повітря. Не пересушуйте земляну грудку."
+  },
+  "Für Hinweise zu Regen und Frost bei Pflanzen draußen auf der Wetterseite einen Ort wählen.": {
+    "ru": "Чтобы получать подсказки о дожде и заморозках для растений на улице, выберите место на странице погоды.",
+    "uk": "Щоб отримувати підказки про дощ і заморозки для рослин надворі, виберіть місце на сторінці погоди."
+  },
+  "Ort wählen": {
+    "ru": "Выбрать место",
+    "uk": "Вибрати місце"
+  },
+  "Regen in {place}: Bei Pflanzen draußen kann das Gießen heute warten.": {
+    "ru": "{place}: дождь, растения на улице сегодня можно не поливать.",
+    "uk": "{place}: дощ, рослини надворі сьогодні можна не поливати."
+  },
+  "Frost möglich in {place} (bis {temp} °C): Empfindliche Pflanzen draußen hereinholen oder abdecken.": {
+    "ru": "{place}: возможны заморозки (до {temp} °C). Занесите нежные растения в дом или укройте их.",
+    "uk": "{place}: можливі заморозки (до {temp} °C). Занесіть ніжні рослини в дім або вкрийте їх."
+  },
+  "Hitze in {place} (bis {temp} °C): Pflanzen draußen öfter prüfen und morgens oder abends gießen.": {
+    "ru": "{place}: жара (до {temp} °C). Чаще проверяйте растения на улице и поливайте утром или вечером.",
+    "uk": "{place}: спека (до {temp} °C). Частіше перевіряйте рослини надворі й поливайте вранці або ввечері."
+  },
+  "Wetter in {place}: keine besonderen Hinweise für Pflanzen draußen.": {
+    "ru": "{place}: особых подсказок по погоде для растений на улице нет.",
+    "uk": "{place}: особливих підказок щодо погоди для рослин надворі немає."
+  },
+  "Wetterdaten gerade nicht abrufbar. Bitte die Erde selbst prüfen.": {
+    "ru": "Данные о погоде сейчас недоступны. Пожалуйста, проверьте почву сами.",
+    "uk": "Дані про погоду зараз недоступні. Будь ласка, перевірте ґрунт самостійно."
+  },
+  "Regen – Gießen kann warten": {
+    "ru": "Дождь – полив может подождать",
+    "uk": "Дощ – полив може зачекати"
+  },
+  "Frost – hereinholen oder abdecken": {
+    "ru": "Заморозки – занести или укрыть",
+    "uk": "Заморозки – занести або вкрити"
+  },
+  "Hitze – öfter prüfen": {
+    "ru": "Жара – проверять чаще",
+    "uk": "Спека – перевіряти частіше"
+  },
+  "Wetter für Pflanzen draußen": {
+    "ru": "Погода для растений на улице",
+    "uk": "Погода для рослин надворі"
+  },
+  "Gießtermine als Kalenderdatei (.ics)": {
+    "ru": "Даты полива в виде файла календаря (.ics)",
+    "uk": "Дати поливу у вигляді файлу календаря (.ics)"
+  },
+  "Mit Erinnerung um 9 Uhr. Nach dem Gießen an einem anderen Tag die Datei neu laden, damit der Kalender stimmt.": {
+    "ru": "С напоминанием в 9:00. Если вы полили в другой день, загрузите файл заново, чтобы календарь был точным.",
+    "uk": "З нагадуванням о 9:00. Якщо ви полили в інший день, завантажте файл знову, щоб календар був точним."
+  },
+  "ENBT Botanic – Gießplan": {
+    "ru": "ENBT Botanic – график полива",
+    "uk": "ENBT Botanic – графік поливу"
+  },
+  "Standort: {location}": {
+    "ru": "Место: {location}",
+    "uk": "Місце: {location}"
+  },
+  "Vor dem Gießen die Erdfeuchte prüfen.": {
+    "ru": "Перед поливом проверьте влажность почвы.",
+    "uk": "Перед поливом перевірте вологість ґрунту."
+  },
+  "{name} gießen": {
+    "ru": "Полить: {name}",
+    "uk": "Полити: {name}"
+  }
+}

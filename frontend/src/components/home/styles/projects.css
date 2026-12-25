@@ -1,0 +1,84 @@
+/* Rahmen und Einleitung des Projektabschnitts. */
+@media (min-width: 90rem) {
+  .site-shell--home .home-main#top :where(.portfolio-section__intro) {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.site-shell--home .home-main#top #referenzen.portfolio-section {
+  margin-bottom: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.portfolio-section__intro {
+  width: min(100%, 58rem);
+  max-width: 58rem;
+}
+
+.portfolio-section__intro h2 {
+  max-width: min(100%, 30ch);
+  font-size: var(--type-2xl);
+  line-height: 1.18;
+}
+
+.portfolio-section__intro p {
+  max-width: 58ch;
+}
+
+@media (min-width: 48rem) {
+  .site-shell--home .home-main#top :where(.portfolio-section__intro h2) {
+    font-size: var(--type-2xl);
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+
+  .portfolio-section__intro {
+    width: min(100%, 64rem);
+    max-width: 64rem;
+  }
+
+  .portfolio-section__intro h2 {
+    max-width: min(100%, 32ch);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .portfolio-section__intro {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .portfolio-section__intro {
+    width: min(100%, 72rem);
+    max-width: 72rem;
+  }
+
+  .home-main#top .portfolio-section > .portfolio-section__intro.max-w-3xl {
+    justify-self: center;
+    width: min(100%, 72rem);
+    max-width: 72rem;
+  }
+
+  .portfolio-section__intro h2 {
+    max-width: min(100%, 36ch);
+  }
+}
+
+@media (min-width: 160rem) {
+  .site-shell--home .home-main#top > #referenzen.portfolio-section {
+    width: min(calc(100% - 8rem), 150rem);
+    max-width: 150rem;
+  }
+}
+
+.site-shell--home .home-main#top .portfolio-section__intro h2 {
+  width: fit-content;
+  max-width: min(100%, 32ch);
+  margin-inline: auto;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+}

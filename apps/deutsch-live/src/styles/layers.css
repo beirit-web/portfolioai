@@ -1,0 +1,4 @@
+/* Die Reihenfolge der Kaskaden-Layer festlegen, bevor ein Komponenten-Stylesheet gebündelt wird.
+   LanguageSwitcher und UiPrimitives bringen eigenes CSS mit Layern mit und werden vor main.css
+   importiert; ohne diese Zeile stünde ihr Layer "components" vor Tailwinds Layer "base". */
+@layer properties, theme, base, components, utilities;

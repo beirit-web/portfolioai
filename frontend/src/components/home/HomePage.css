@@ -1,0 +1,14 @@
+@import "../../../../server/assets/css/footer-links.css";
+
+/* Zuerst gemeinsame Regeln, dann eine Datei je Abschnitt, in der Reihenfolge der Seite. */
+@import "./styles/layout.css";
+@import "./styles/header.css";
+@import "./styles/problems.css";
+@import "./styles/services.css";
+@import "./styles/projects.css";
+@import "./styles/cards.css";
+@import "./styles/carousel.css";
+@import "./styles/projects-button.css";
+@import "./styles/workflow.css";
+@import "./styles/year-review.css";
+@import "./styles/scroll-top.css";

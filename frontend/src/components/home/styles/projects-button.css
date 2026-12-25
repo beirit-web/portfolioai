@@ -1,0 +1,191 @@
+/* Schaltfläche unter dem Karussell, die zu allen Projekten führt. */
+.portfolio-discover-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.3vw, 0.85rem);
+}
+
+.portfolio-contact-button {
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 0.75rem;
+  padding: 0.85rem 1rem;
+  display: inline-flex;
+  min-height: 2.75rem;
+  gap: 0.55rem;
+  align-items: center;
+  justify-content: center;
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.portfolio-contact-button:visited,
+.portfolio-contact-button:hover,
+.portfolio-contact-button:focus-visible {
+  color: #ffffff;
+}
+
+.portfolio-contact-button:hover {
+  border-color: var(--accent-strong);
+  background: var(--accent-strong);
+  box-shadow: 0 0.55rem 1.2rem rgba(15, 118, 110, 0.2);
+  transform: translateY(-1px);
+}
+
+.portfolio-contact-button:focus-visible {
+  outline: 3px solid rgba(20, 184, 166, 0.3);
+  outline-offset: 3px;
+}
+
+.portfolio-contact-button:active {
+  box-shadow: none;
+  transform: translateY(0);
+}
+
+.portfolio-contact-button svg {
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+
+.portfolio-contact-button:hover svg {
+  transform: translateX(0.18rem);
+}
+
+.portfolio-discover-panel {
+  min-height: 0;
+  padding: 0.1rem 0 0;
+  background: transparent;
+}
+
+@media (max-width: 47.99rem) {
+  .portfolio-discover-panel {
+    min-height: 3.25rem;
+  }
+
+  .portfolio-contact-button {
+    width: min(10rem, 100%);
+    min-height: 3rem;
+  }
+}
+
+/* Schaltfläche zur Projektübersicht: auf diesen Bereich begrenzte Fassung der schrägen Dreifachpfeil-Schaltfläche. */
+.site-shell--home .home-main#top a.portfolio-contact-button.portfolio-contact-button--projects {
+  display: inline-flex;
+  width: fit-content;
+  min-width: 0;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  border: 0 solid var(--accent);
+  border-radius: 0.35rem;
+  background: var(--accent);
+  padding: 0.4rem 0.8rem 0.4rem 1.05rem;
+  color: #f8fafc;
+  text-decoration: none;
+  box-shadow: 0.25rem 0.25rem 0 var(--text);
+  transform: skewX(-15deg);
+  transition: box-shadow 500ms ease, transform 500ms ease, background 500ms ease;
+}
+
+.site-shell--home .home-main#top a.portfolio-contact-button.portfolio-contact-button--projects:hover,
+.site-shell--home .home-main#top a.portfolio-contact-button.portfolio-contact-button--projects:focus-visible {
+  background: var(--accent-strong);
+  color: #f8fafc;
+  outline-color: rgba(15, 118, 110, 0.58);
+  box-shadow: 0.42rem 0.42rem 0 var(--text);
+  transform: skewX(-15deg) translate(-0.08rem, -0.08rem);
+}
+
+.site-shell--home .home-main#top a.portfolio-contact-button.portfolio-contact-button--projects:focus-visible {
+  outline: 3px solid rgba(15, 118, 110, 0.58);
+  outline-offset: 0.45rem;
+}
+
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__label,
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__arrows {
+  transform: skewX(15deg);
+}
+
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__label {
+  color: #f8fafc;
+  font-family: var(--font-main);
+  font-size: var(--type-sm);
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  word-spacing: 0.35em;
+}
+
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__arrows {
+  display: grid;
+  width: 2.15rem;
+  height: 1.4rem;
+  place-items: center;
+}
+
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__arrows svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: none;
+}
+
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__arrow {
+  fill: #ffffff;
+  transition: fill 400ms ease, transform 500ms ease;
+}
+
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__arrow--one {
+  transform: translateX(-60%);
+}
+
+.site-shell--home .portfolio-contact-button--projects .portfolio-projects-cta__arrow--two {
+  transform: translateX(-30%);
+}
+
+.site-shell--home .portfolio-contact-button--projects:hover .portfolio-projects-cta__arrow,
+.site-shell--home .portfolio-contact-button--projects:focus-visible .portfolio-projects-cta__arrow {
+  animation: portfolio-projects-arrow-color 1s infinite;
+  transform: translateX(0);
+}
+
+.site-shell--home .portfolio-contact-button--projects:hover .portfolio-projects-cta__arrow--one,
+.site-shell--home .portfolio-contact-button--projects:focus-visible .portfolio-projects-cta__arrow--one {
+  animation-delay: 600ms;
+}
+
+.site-shell--home .portfolio-contact-button--projects:hover .portfolio-projects-cta__arrow--two,
+.site-shell--home .portfolio-contact-button--projects:focus-visible .portfolio-projects-cta__arrow--two {
+  animation-delay: 400ms;
+}
+
+.site-shell--home .portfolio-contact-button--projects:hover .portfolio-projects-cta__arrow--three,
+.site-shell--home .portfolio-contact-button--projects:focus-visible .portfolio-projects-cta__arrow--three {
+  animation-delay: 200ms;
+}
+
+@keyframes portfolio-projects-arrow-color {
+  0%,
+  100% {
+    fill: #ffffff;
+  }
+
+  50% {
+    fill: #99f6e4;
+  }
+}
+
+/* Farben des Beirit-Web-Logos für Bedienelemente mit Text. */
+.site-shell--home .home-main#top :where(.portfolio-contact-button) {
+  color: var(--accent);
+}

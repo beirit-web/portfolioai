@@ -1,0 +1,20 @@
+// Names that app.ts puts on the window for workspace.ts and assistant.ts.
+declare const config: typeof import("./app/config.ts").config;
+declare const TEMPLATES: typeof import("./app/config.ts").TEMPLATES;
+declare const csrfToken: typeof import("./app/config.ts").csrfToken;
+declare const elements: typeof import("./app/dom.ts").elements;
+declare const STORAGE_PREFIX: typeof import("./app/storage.ts").STORAGE_PREFIX;
+declare const icon: typeof import("./app/dom.ts").icon;
+declare const closeMenus: typeof import("./app/view.ts").closeMenus;
+declare const showToast: typeof import("./app/view.ts").showToast;
+declare const setView: typeof import("./app/view.ts").setView;
+declare const selectSection: typeof import("./app/view.ts").selectSection;
+declare const scheduleDocumentZoom: typeof import("./app/zoom.ts").scheduleDocumentZoom;
+declare const getTemplate: typeof import("./app/form-data.ts").getTemplate;
+declare const getData: typeof import("./app/form-data.ts").getData;
+declare const applyData: typeof import("./app/form.ts").applyData;
+declare const saveDraft: typeof import("./app/storage.ts").saveDraft;
+declare const selectTemplate: typeof import("./app/form.ts").selectTemplate;
+declare const ensureDocumentPreview: typeof import("./app/preview.ts").ensureDocumentPreview;
+declare const updatePreview: typeof import("./app/preview.ts").updatePreview;
+declare const createDocumentContent: typeof import("./app/document-content.ts").createDocumentContent;

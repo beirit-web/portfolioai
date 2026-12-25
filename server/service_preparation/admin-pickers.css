@@ -1,0 +1,63 @@
+/* Loaded after the styles in admin/base_site.html, so equal rules win here. Date and time pickers. */
+
+/* Date and time pickers open above the form, on a solid panel. */
+body.admin-home-style .calendarbox,
+body.admin-home-style .clockbox {
+  z-index: 1000;
+  overflow: hidden;
+  border: 1px solid var(--admin-border-strong);
+  border-radius: 14px;
+  background: var(--admin-picker-bg, #141c18);
+  color: var(--admin-text);
+  box-shadow: var(--admin-picker-shadow, 0 18px 40px rgba(0, 0, 0, 0.35));
+}
+
+body.admin-home-style .calendarbox .calendar,
+body.admin-home-style .calendarbox .calendar table,
+body.admin-home-style .calendarbox .calendar th,
+body.admin-home-style .calendarbox .calendar td,
+body.admin-home-style .calendarbox .calendar-shortcuts,
+body.admin-home-style .clockbox ul.timelist,
+body.admin-home-style .clockbox h2 {
+  background: transparent;
+  color: var(--admin-text);
+}
+
+body.admin-home-style .calendarbox .calendar caption,
+body.admin-home-style .clockbox h2 {
+  background: var(--admin-accent);
+  color: var(--admin-on-accent, #08111d);
+}
+
+body.admin-home-style .calendarbox .calendar th {
+  color: var(--admin-text-muted);
+}
+
+body.admin-home-style .calendarbox .calendar td a,
+body.admin-home-style .calendarbox .calendar-shortcuts a,
+body.admin-home-style .clockbox ul.timelist a {
+  color: var(--admin-text);
+}
+
+body.admin-home-style .calendarbox .calendar td a:hover,
+body.admin-home-style .calendarbox .calendar td a:focus-visible,
+body.admin-home-style .clockbox ul.timelist a:hover,
+body.admin-home-style .clockbox ul.timelist a:focus-visible {
+  background: var(--admin-accent-soft);
+}
+
+body.admin-home-style .calendarbox .calendar td.selected a,
+body.admin-home-style .calendarbox .calendar td.today a {
+  background: var(--admin-accent);
+  color: var(--admin-on-accent, #08111d);
+}
+
+body.admin-home-style .calendarbox .calendar td.nonday {
+  background: transparent;
+}
+
+body.admin-home-style .calendar-cancel,
+body.admin-home-style .calendar-cancel a {
+  background: var(--admin-panel-soft);
+  color: var(--admin-text);
+}

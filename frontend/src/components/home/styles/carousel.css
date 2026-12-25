@@ -1,0 +1,415 @@
+/* Karussell-Bühne, Pfeile und Punkte. */
+.portfolio-carousel {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  width: 100%;
+  gap: clamp(1.1rem, 2vw, 1.6rem);
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  overscroll-behavior-x: contain;
+}
+
+.portfolio-carousel__controls,
+.portfolio-carousel__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.3vw, 0.85rem);
+}
+
+.portfolio-carousel__viewport {
+  position: relative;
+  overflow: hidden;
+  overflow-x: hidden;
+  overflow-x: clip;
+  max-width: 100%;
+  padding-block: clamp(1.15rem, 2.4vw, 1.8rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+}
+
+.portfolio-carousel__viewport:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.portfolio-carousel__viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.portfolio-carousel__viewport.is-dragging .portfolio-carousel__track {
+  transition: none;
+}
+
+.portfolio-carousel__counter {
+  display: none;
+  min-width: 3.75rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--type-sm);
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+}
+
+.portfolio-carousel__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.portfolio-carousel__button,
+.portfolio-carousel__dot {
+  border: 1px solid rgba(15, 118, 110, 0.18);
+  border-radius: 0.75rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.portfolio-carousel__button {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.portfolio-carousel__button:hover,
+.portfolio-carousel__button:focus-visible {
+  border-color: rgba(15, 118, 110, 0.38);
+  background: var(--accent);
+  color: #ffffff;
+  outline: none;
+  transform: translateY(-0.08rem);
+}
+
+.portfolio-carousel__dot {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 1;
+  transition:
+    background 180ms ease,
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.portfolio-carousel__dot::before {
+  content: "";
+  position: absolute;
+  inset: 1rem;
+  border-radius: inherit;
+  background: #5b6b7f;
+  transition:
+    background 180ms ease,
+    inset 180ms ease,
+    transform 180ms ease;
+}
+
+.portfolio-carousel__dot.is-active {
+  background: transparent;
+  opacity: 1;
+  transform: scale(1.08);
+}
+
+.portfolio-carousel__dot.is-active::before {
+  inset: 0.86rem 0.7rem;
+  background: var(--accent);
+}
+
+@media (max-width: 47.99rem) {
+  .portfolio-carousel__viewport {
+    padding-block: 0.75rem;
+  }
+}
+
+@media (min-width: 160rem) {
+  .site-shell--home .home-main#top > #referenzen.portfolio-section > .portfolio-carousel {
+    grid-column: full;
+    justify-self: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-carousel__track,
+  .portfolio-carousel__button,
+  .portfolio-carousel__dot {
+    transition: none;
+  }
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__button {
+  width: clamp(2.7rem, 5vw, 3rem);
+  height: clamp(2.7rem, 5vw, 3rem);
+  flex: 0 0 auto;
+  border: none;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), transparent 36%),
+    linear-gradient(135deg, #f0fdfa 0%, #99f6e4 44%, var(--accent) 100%);
+  color: #ffffff;
+  box-shadow: none;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__button:hover,
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__button:focus-visible {
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), transparent 36%),
+    linear-gradient(135deg, #f0fdfa 0%, #99f6e4 44%, var(--accent) 100%);
+  color: #ffffff;
+  filter: saturate(1.04) brightness(0.98);
+  transform: translateY(0.08rem) scale(0.98);
+  box-shadow: none;
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__button > .lucide {
+  border: none;
+  color: #ffffff;
+  filter: none;
+  stroke-width: 3.2;
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.site-shell.site-shell--home .portfolio-carousel__dots {
+  gap: clamp(0.1rem, 0.45vw, 0.3rem);
+}
+
+.site-shell.site-shell--home .portfolio-carousel__dot {
+  position: relative;
+  width: 2.75rem;
+  min-width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  opacity: 1;
+}
+
+.site-shell.site-shell--home .portfolio-carousel__dot::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 2px);
+  right: 0.35rem;
+  bottom: auto;
+  left: 0.35rem;
+  height: 4px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.75), transparent 36%),
+    linear-gradient(135deg, #f0fdfa 0%, #99f6e4 44%, var(--accent) 100%);
+  box-shadow:
+    inset 0 2px 2px rgba(2, 6, 23, 0.36),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.48);
+  transform: scaleX(0.72);
+  transition: filter 180ms ease, height 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+
+.site-shell.site-shell--home .portfolio-carousel__dot::after {
+  content: none;
+}
+
+.site-shell.site-shell--home .portfolio-carousel__dot.is-active {
+  width: 2.75rem;
+  background: transparent;
+  transform: none;
+}
+
+.site-shell.site-shell--home .portfolio-carousel__dot.is-active::before {
+  top: calc(50% - 3px);
+  right: 0.18rem;
+  bottom: auto;
+  left: 0.18rem;
+  height: 6px;
+  background:
+    radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.82), transparent 36%),
+    linear-gradient(135deg, #f0fdfa 0%, #99f6e4 44%, var(--accent) 100%);
+  box-shadow:
+    inset 0 3px 3px rgba(2, 6, 23, 0.4),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.5);
+  transform: scaleX(1);
+}
+
+.site-shell.site-shell--home .portfolio-carousel__dot:hover::before,
+.site-shell.site-shell--home .portfolio-carousel__dot:focus-visible::before {
+  filter: saturate(1.05) brightness(1.03);
+  transform: scaleX(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__button {
+    transition-duration: 0.01ms;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .site-shell.site-shell--home .portfolio-carousel__dots {
+    display: none;
+  }
+
+  .site-shell.site-shell--home .portfolio-carousel__counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Karussell-Bühne mit fünf Positionen. Nur die Startseite lädt dieses Stylesheet. */
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__track {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: var(--portfolio-stage-height, 52rem);
+  transform: translate3d(var(--portfolio-drag-offset, 0px), 0, 0);
+  transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__slide {
+  --portfolio-card-width: min(46%, 26rem);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  z-index: 0;
+  width: var(--portfolio-card-width);
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  filter: saturate(0.7) contrast(0.96);
+  transform: translate3d(-50%, 3rem, 0) scale(0.78);
+  transition:
+    left 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    width 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 900ms ease,
+    filter 900ms ease,
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: left, width, opacity, transform;
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level2 {
+  left: 11.5%;
+  z-index: 1;
+  opacity: 0.42;
+  transform: translate3d(-50%, 3rem, 0) scale(0.64);
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level1 {
+  left: 24%;
+  z-index: 2;
+  opacity: 0.72;
+  transform: translate3d(-50%, 1.5rem, 0) scale(0.82);
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level0 {
+  --portfolio-card-width: min(60%, 28rem);
+  left: 50%;
+  z-index: 4;
+  opacity: 1;
+  pointer-events: auto;
+  filter: none;
+  transform: translate3d(-50%, 0, 0) scale(1);
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level-1 {
+  left: 76%;
+  z-index: 2;
+  opacity: 0.72;
+  transform: translate3d(-50%, 1.5rem, 0) scale(0.82);
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level-2 {
+  left: 88.5%;
+  z-index: 1;
+  opacity: 0.42;
+  transform: translate3d(-50%, 3rem, 0) scale(0.64);
+}
+
+.site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level-hidden {
+  left: 50%;
+  z-index: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(-50%, 3rem, 0) scale(0.68);
+}
+
+@media (max-width: 47.99rem) {
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__track {
+    transition: transform 640ms cubic-bezier(0.22, 1, 0.36, 1), height 400ms ease;
+  }
+
+  /* Schatten und die höheren Nachbarkarten unterhalb der gezeigten Karte ausblenden. */
+
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__viewport {
+    mask-image: linear-gradient(to top, transparent, #000 1.25rem);
+  }
+
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__slide {
+    --portfolio-card-width: min(86vw, 26rem);
+  }
+
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level2,
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level-2 {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level1 {
+    left: 10%;
+    opacity: 0.34;
+    transform: translate3d(-50%, 1.1rem, 0) scale(0.8);
+  }
+
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level0 {
+    --portfolio-card-width: min(92vw, 30rem);
+    left: 50%;
+    transform: translate3d(-50%, 0, 0) scale(1);
+  }
+
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__slide--level-1 {
+    left: 90%;
+    opacity: 0.34;
+    transform: translate3d(-50%, 1.1rem, 0) scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__track,
+  .site-shell.site-shell--home .home-main#top .portfolio-carousel__slide {
+    transition-duration: 0.01ms;
+  }
+}

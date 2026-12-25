@@ -1,0 +1,127 @@
+/* Seitenhintergrund, Breite und Einleitung jeder Unterseite. */
+/* Textfarben, die auf jeder Karte lesbar bleiben. */
+
+.site-shell
+  .home-main
+  :where(
+    .portfolio-card__details,
+    .portfolio-card__features,
+    .portfolio-card__proof,
+    .section-cta-strip) {
+  color: var(--text);
+}
+
+.site-shell
+  .home-main
+  :where(
+    .portfolio-card__details,
+    .portfolio-card__features,
+    .portfolio-card__proof,
+    .section-cta-strip)
+  :where(p, li, dd, span, small) {
+  color: #334155;
+}
+
+.site-shell
+  .home-main
+  :where(.portfolio-card__features-title, .portfolio-card__proof-title) {
+  color: var(--text);
+}
+
+html.page-is-loaded {
+  scrollbar-gutter: stable;
+}
+
+html.page-is-loaded {
+  background: var(--page);
+}
+
+.site-shell {
+  isolation: isolate;
+  width: 100%;
+  min-width: 320px;
+  overflow-x: clip;
+  background:
+    radial-gradient(
+      circle at 8% 0%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 24rem
+    ),
+    linear-gradient(180deg, var(--page-soft), var(--page) 28rem);
+  color: var(--text);
+}
+
+.site-shell--page .site-page-main {
+  display: grid;
+  row-gap: 2rem;
+  padding-bottom: 0;
+}
+
+.site-shell--page .page-hero {
+  width: min(100%, 90rem);
+  max-width: 90rem;
+  padding-top: calc(var(--site-header-height, 4.5rem) + 3rem);
+  padding-bottom: 2.25rem;
+}
+
+.site-shell--page .page-hero h1 {
+  max-width: min(100%, 56rem);
+  font-size: var(--type-3xl);
+  line-height: 1.1;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  hyphens: auto;
+}
+
+.site-shell--page .page-hero p:not(.eyebrow) {
+  max-width: min(100%, 36rem);
+  font-size: var(--type-base);
+  line-height: 1.7;
+}
+
+@media (max-width: 47.99rem) {
+  .site-shell--page .site-page-main {
+    row-gap: 1rem;
+  }
+
+  .site-shell--page .page-hero {
+    padding-top: 6.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  .site-shell--page .page-hero h1 {
+    font-size: var(--type-3xl);
+    line-height: 1.1;
+  }
+
+  .site-shell--page .page-hero p:not(.eyebrow) {
+    font-size: var(--type-base);
+    line-height: 1.58;
+  }
+}
+
+@media (max-width: 24rem) {
+  .site-shell--page .page-hero h1 {
+    font-size: var(--type-3xl);
+  }
+}
+
+.home-main.site-page-main > section:first-child {
+  padding-top: clamp(6.5rem, 12vw, 9rem);
+}
+
+/* Seiteneinleitungen nutzen dasselbe kühle Grau wie der Kartentext. */
+.site-shell .page-hero .text-stone-700 {
+  color: #475569;
+}
+
+/* Angenehme Zeilenlänge: etwa 60 bis 75 Zeichen. */
+.site-shell .home-main#top > .page-hero > .max-w-3xl {
+  max-width: min(100%, 36rem);
+}
+
+/* Titel über linksbündigem Text beginnen auf Handys an derselben Kante. */
+.site-shell .home-main :is(.project-overview-card, .portfolio-project-decision, .portfolio-project-gallery) h2 {
+  text-align: left;
+}

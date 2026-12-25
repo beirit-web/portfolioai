@@ -1,0 +1,16 @@
+/* Die gemeinsame Kaskade bleibt erhalten; der Build behält nur Selektoren der Projektseite. */
+@import "./site.css";
+
+[data-projects-rendered] [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 47.99rem) {
+  /* Cover-Geometrie exakt halten, während Text und Schlagwörter außerhalb der Ansicht
+     später gesetzt werden. Einmal gerendert, merkt sich auto die gemessene Höhe, wenn
+     der Block übersprungen wird. */
+  .project-overview-card__body {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 25rem;
+  }
+}

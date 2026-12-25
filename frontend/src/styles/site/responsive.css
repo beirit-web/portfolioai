@@ -1,0 +1,382 @@
+/* Den Problem-Block auf Handys im normalen Dokumentfluss halten. Verschachtelte
+   Einblend-Elemente bleiben sonst durchsichtig, belegen aber weiter ihre
+   Rasterspuren; das erscheint als große leere Fläche vor der Projektsuche. */
+
+@media (max-width: 767px) {
+  .problem-card {
+    position: static;
+    min-height: 0;
+    height: auto;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:root {
+  --pro-max: min(100%, 87.5rem);
+  --pro-section-x: clamp(1rem, 3vw, 2.5rem);
+  --pro-section-y: clamp(3.25rem, 6vw, 5.5rem);
+  --pro-radius-card: 1.25rem;
+  --pro-radius-control: 0.875rem;
+  --pro-shadow-card:
+    0 14px 38px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+  --pro-shadow-hover:
+    0 22px 62px rgba(15, 23, 42, 0.13), 0 8px 22px rgba(15, 23, 42, 0.07);
+}
+
+main > section:not(.hero-stage) {
+  padding-top: var(--pro-section-y);
+  padding-bottom: var(--pro-section-y);
+}
+
+section h2 {
+  max-width: 16ch;
+  font-size: var(--type-2xl);
+  line-height: 1.18;
+  letter-spacing: -0.018em;
+}
+
+section p,
+.service-card p {
+  max-width: 65ch;
+  font-size: var(--type-base);
+  line-height: 1.65;
+}
+
+.service-card h3,
+.portfolio-card h3 {
+  font-size: var(--type-lg);
+  line-height: 1.24;
+}
+
+.reveal-card,
+.service-card,
+.portfolio-card,
+.problem-card,
+.contact-panel {
+  border-radius: var(--pro-radius-card);
+  box-shadow: var(--pro-shadow-card);
+}
+
+.reveal-card,
+.service-card,
+.portfolio-card,
+.problem-card {
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.reveal-card:hover,
+.service-card:hover,
+.portfolio-card:hover,
+.problem-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--pro-shadow-hover);
+}
+
+.portfolio-card {
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr;
+}
+
+.portfolio-card__preview {
+  min-height: clamp(12.5rem, 15vw, 16rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.portfolio-card__browser-bar {
+  min-height: 2.25rem;
+  padding: 0 0.9rem;
+}
+
+.portfolio-card__browser-bar::after {
+  content: "portfolio.example.com/projekt";
+  margin-left: 0.65rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.28rem 0.65rem;
+  font-size: var(--type-xs);
+  font-weight: 650;
+}
+
+/* Freien Platz rechts auf dem Desktop nutzen: Einleitungen neben ihre Raster stellen. */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+    transition-duration: 0.001ms;
+  }
+}
+
+/* Anordnung für Tablet und Desktop. */
+
+@media (min-width: 768px) and (max-width: 1179px) {
+  :root {
+    --pro-section-x: clamp(1.5rem, 4vw, 2.5rem);
+    --pro-section-y: clamp(3.5rem, 6vw, 5rem);
+  }
+
+  .portfolio-card__preview {
+    min-height: clamp(13rem, 20vw, 16rem);
+  }
+}
+
+@media (min-width: 1180px) {
+  :root {
+    --pro-section-x: clamp(1.5rem, 2.4vw, 2.25rem);
+    --pro-section-y: clamp(4rem, 5.5vw, 5.75rem);
+  }
+
+  .portfolio-card__preview {
+    min-height: clamp(12.5rem, 13vw, 15.5rem);
+  }
+}
+
+@media (min-width: 1500px) {
+  :root {
+    --pro-max: min(100%, 90rem);
+    --pro-section-x: 2rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --pro-section-y: clamp(2.75rem, 10vw, 4rem);
+  }
+
+  section h2 {
+    max-width: 100%;
+    font-size: var(--type-2xl);
+  }
+
+  .portfolio-card__preview {
+    min-height: 12rem;
+  }
+}
+
+.portfolio-card__preview {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--surface-muted) 92%, var(--surface-solid)),
+    color-mix(in srgb, var(--accent) 12%, var(--surface-solid))
+  );
+  color: var(--text);
+}
+
+.portfolio-card__browser-bar {
+  background: color-mix(in srgb, var(--surface-solid) 86%, transparent);
+}
+
+.portfolio-card__browser-bar::after,
+.portfolio-card__mockup,
+.portfolio-card__mockup strong,
+.portfolio-card__mockup span,
+.portfolio-card__mockup em {
+  color: var(--text);
+}
+
+.portfolio-card__mockup {
+  border-color: var(--border);
+  background: color-mix(in srgb, var(--surface-solid) 84%, transparent);
+  box-shadow: var(--pro-shadow-card);
+}
+
+@media (max-width: 767px) {
+  main > section {
+    min-height: 0;
+    height: auto;
+    max-height: none;
+    flex: none;
+  }
+}
+
+.portfolio-card__situation {
+  display: grid;
+  gap: 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface-muted);
+  padding: 0.95rem;
+}
+
+.portfolio-card__situation > span {
+  color: var(--accent-strong);
+  font-size: var(--type-xs);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.portfolio-card__situation > p {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-base);
+  font-weight: 680;
+  line-height: 1.55;
+}
+
+/* Kontrastschutz: Textfarben passend zur jeweiligen Seitenfläche. */
+
+html {
+  color-scheme: light;
+}
+
+html body,
+html .site-shell {
+  background:
+    radial-gradient(
+      circle at 10% 0%,
+      rgba(13, 148, 136, 0.1),
+      transparent 20rem
+    ),
+    radial-gradient(
+      circle at 92% 8%,
+      rgba(3, 105, 161, 0.08),
+      transparent 20rem
+    ),
+    linear-gradient(180deg, #f0fdfa 0, #f7f6f2 24rem, #f8fafc 100%);
+  color: var(--text);
+}
+
+html
+  .site-shell
+  :where(
+    .portfolio-contact-button
+  ) {
+  color: #ffffff;
+}
+
+/* Problem-Raster: keine sichtbaren Rahmen in diesem Bereich. */
+
+@media (max-width: 767px) {
+  .site-shell .home-main :where(.mt-3.font-display.text-3xl.leading-tight) {
+    max-width: min(100%, 18ch);
+    margin-right: auto;
+    margin-left: auto;
+    text-align: center;
+  }
+}
+
+.site-shell .home-main .portfolio-card__proof {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.6rem;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell .home-main .portfolio-card__proof-title {
+  flex-basis: 100%;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--accent);
+  font-size: var(--type-xs);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.site-shell .home-main .portfolio-card__proof-title::before {
+  display: none;
+}
+
+.site-shell .home-main .portfolio-card__proof > span {
+  display: inline;
+  width: auto;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #475569;
+  font-size: var(--type-xs);
+  font-weight: 650;
+  line-height: 1.45;
+  box-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.site-shell .home-main .portfolio-card__proof > span::before {
+  display: none;
+}
+
+.site-shell .home-main .portfolio-card__proof > span:not(:last-child)::after {
+  color: #94a3b8;
+  content: " /";
+}
+
+/* Abschnittsüberschriften: nur Text, nie wie ein Abzeichen oder eine Schaltfläche. */
+
+.site-shell .home-main#top h2.mt-3.font-display.text-3xl.leading-tight {
+  display: block;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text);
+  cursor: default;
+}
+
+/* Breite Überschriften: auf dem Desktop breit erlaubt, ohne erzwungenen Überlauf. */
+
+@media (min-width: 64rem) {
+  .site-shell .home-main#top h2.mt-3.font-display.text-3xl.leading-tight {
+    width: 100%;
+    max-width: min(100%, 36ch);
+    font-size: var(--type-2xl);
+    line-height: 1.18;
+    white-space: normal;
+    text-wrap: normal;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
+
+  .site-shell
+    .home-main#top
+    :where(
+      .max-w-3xl)
+    h2.mt-3.font-display.text-3xl.leading-tight {
+    width: 100%;
+    max-width: min(100%, 36ch);
+    line-height: 1.14;
+    padding-bottom: 0.08em;
+    overflow: visible;
+  }
+
+  .site-shell .home-main#top > section > .max-w-3xl {
+    width: 100%;
+    max-width: min(100%, 72rem);
+    overflow: hidden;
+  }
+}
+
+/* Auf breiten Bildschirmen beginnt und endet der Seiteninhalt mit der Kopfzeile (1440px mit je 2rem Rand). */
+@media (min-width: 64rem) {
+  .site-shell--page .site-page-main > :where(.page-hero, .project-overview, .service-overview-grid, .mx-auto),
+  .portfolio-project-hero.portfolio-project-hero,
+  .portfolio-project-page.portfolio-project-page {
+    padding-inline: 2rem;
+  }
+}

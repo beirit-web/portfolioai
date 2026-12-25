@@ -1,0 +1,54 @@
+/* Wird mit der Konto-Seite geladen. Gemeinsame Tokens und Hilfsklassen bleiben in main.css.
+   Im Layer utilities, damit die Regeln so stark bleiben wie Tailwind-Klassen im Markup.
+   rounded-xl und rounded-2xl bleiben im Markup, weil App.css auf diese Klassennamen zielt. */
+@reference "../../styles/main.css";
+
+@layer utilities {
+  .account-panel {
+    @apply mt-10 p-3 sm:rounded-[2rem] sm:p-8;
+  }
+
+  .account-kicker {
+    @apply text-sm font-bold uppercase tracking-[0.24em] text-emerald-300;
+  }
+
+  .account-copy {
+    @apply text-slate-300;
+  }
+
+  .account-card {
+    @apply p-3 sm:rounded-[1.5rem] sm:p-5 bg-slate-900/70;
+  }
+
+  .account-card--danger {
+    @apply bg-red-500/10 p-3 sm:rounded-[1.5rem] sm:p-5;
+  }
+
+  .account-fieldset {
+    @apply m-0 min-w-0 border-0 p-0;
+  }
+
+  .account-label {
+    @apply block text-sm font-bold text-slate-300;
+  }
+
+  .account-link {
+    @apply mt-4 inline-flex min-h-11 items-center font-bold underline text-cyan-300;
+  }
+
+  .account-button {
+    @apply inline-flex items-center gap-2 px-5 py-3 font-bold;
+  }
+
+  .account-button--primary {
+    @apply bg-cyan-500 text-slate-950 disabled:cursor-not-allowed disabled:opacity-100 disabled:bg-slate-800 disabled:text-slate-200;
+  }
+
+  .account-button--secondary {
+    @apply border px-4 disabled:opacity-100 border-slate-700 disabled:text-slate-200;
+  }
+
+  .account-button--danger {
+    @apply bg-red-600 text-white;
+  }
+}

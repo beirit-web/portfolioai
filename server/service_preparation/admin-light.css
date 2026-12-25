@@ -1,0 +1,313 @@
+/* Loaded after the styles in admin/base_site.html, so equal rules win here. Colours of the light design. */
+
+/* Light and dark design. admin-theme.js turns Django's choice "auto" into
+   the device setting and writes it to data-admin-theme. Without that script
+   the website's light page must not show through the dark panels, so the
+   dark design stays complete until the script has run. */
+html[data-theme="light"]:not([data-admin-theme]) body.admin-home-style::before,
+html[data-theme="light"]:not([data-admin-theme]) body.admin-home-style::after {
+  background: none;
+}
+
+/* The light design: white panels on a pale green-grey page, dark text and a
+   darker accent, so every text keeps its contrast. Every colour is set here
+   once; the rules below only use the names. */
+html[data-admin-theme="light"] {
+  color-scheme: light;
+
+  /* Colours of this administration */
+  --admin-bg-base: #edf3ef;
+  --admin-panel: #ffffff;
+  --admin-panel-soft: #f5f9f7;
+  --admin-home-surface-soft: #ffffff;
+  --admin-border: #d3dfd8;
+  --admin-border-strong: rgba(15, 118, 110, 0.4);
+  --admin-text: #14231c;
+  --admin-text-muted: #4b5c53;
+  --admin-accent: #0f766e;
+  --admin-accent-strong: var(--admin-accent);
+  --admin-accent-soft: rgba(15, 118, 110, 0.09);
+  --admin-shadow: 0 10px 26px rgba(15, 23, 42, 0.08);
+  --admin-picker-bg: #ffffff;
+  --admin-picker-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  --admin-on-accent: #ffffff;
+  --admin-bg-top: #f4f8f6;
+  --admin-hover-bg: #e4f1ec;
+  --admin-heading-bg: #e6f1ec;
+  --admin-accent-hover: #115e59;
+  --admin-field-border: #c5d3cb;
+  --admin-danger-border: #fca5a5;
+  --admin-danger-bg: #fef2f2;
+  --admin-danger: #b91c1c;
+  --admin-success-text: #14532d;
+  --admin-warning-text: #713f12;
+  --admin-error-text: #7f1d1d;
+  --admin-new-text: #854d0e;
+
+  /* Django's own names */
+  --primary: var(--admin-accent);
+  --secondary: #e3efea;
+  --accent: var(--admin-accent);
+  --primary-fg: #ffffff;
+  --body-fg: var(--admin-text);
+  --body-bg: #ffffff;
+  --body-quiet-color: var(--admin-text-muted);
+  --body-loud-color: #0b1712;
+  --header-color: var(--admin-text);
+  --header-branding-color: var(--admin-text);
+  --header-bg: #ffffff;
+  --header-link-color: var(--admin-text);
+  --breadcrumbs-fg: var(--admin-text-muted);
+  --breadcrumbs-link-fg: var(--admin-accent);
+  --breadcrumbs-bg: #ffffff;
+  --link-fg: var(--admin-accent);
+  --link-hover-color: var(--admin-accent-hover);
+  --link-selected-fg: var(--admin-accent);
+  --hairline-color: #e1e9e4;
+  --border-color: var(--admin-border);
+  --error-fg: var(--admin-danger);
+  --message-success-bg: #dcfce7;
+  --message-warning-bg: #fef3c7;
+  --message-error-bg: #fee2e2;
+  --darkened-bg: #f3f7f5;
+  --selected-bg: var(--admin-hover-bg);
+  --selected-row: #e6f4f0;
+  --button-fg: var(--admin-text);
+  --button-bg: #ffffff;
+  --button-hover-bg: #eaf4f0;
+  --default-button-bg: var(--admin-accent);
+  --default-button-hover-bg: var(--admin-accent-hover);
+  --close-button-bg: #e3efea;
+  --close-button-hover-bg: #d3e6de;
+  --delete-button-bg: var(--admin-danger);
+  --delete-button-hover-bg: #991b1b;
+  --object-tools-fg: #ffffff;
+  --object-tools-bg: var(--admin-accent);
+  --object-tools-hover-bg: var(--admin-accent-hover);
+}
+
+html[data-admin-theme="light"],
+html[data-admin-theme="light"] body,
+html[data-admin-theme="light"] body.admin-home-style {
+  background: linear-gradient(180deg, var(--admin-bg-top) 0%, var(--admin-bg-base) 100%);
+  color: var(--admin-text);
+}
+
+html[data-admin-theme="light"] body.admin-home-style::before,
+html[data-admin-theme="light"] body.admin-home-style::after {
+  background: none;
+}
+
+/* Main panels */
+html[data-admin-theme="light"] #header,
+html[data-admin-theme="light"] body.admin-home-style #header,
+html[data-admin-theme="light"] #nav-sidebar,
+html[data-admin-theme="light"] div.breadcrumbs,
+html[data-admin-theme="light"] #content,
+html[data-admin-theme="light"] body.admin-home-style #content,
+html[data-admin-theme="light"] #footer,
+html[data-admin-theme="light"] #content-related,
+html[data-admin-theme="light"] .login #content-main,
+html[data-admin-theme="light"] .admin-explorer-hero,
+html[data-admin-theme="light"] .admin-app-browser__hero,
+html[data-admin-theme="light"] .admin-tree-panel,
+html[data-admin-theme="light"] .admin-folder-section,
+html[data-admin-theme="light"] .admin-app-browser__models,
+html[data-admin-theme="light"] .admin-context-sidebar,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .changelist-form-container {
+  border-color: var(--admin-border);
+  background: var(--admin-panel);
+  color: var(--admin-text);
+  box-shadow: var(--admin-shadow);
+}
+
+/* Boxes inside the panels */
+html[data-admin-theme="light"] fieldset,
+html[data-admin-theme="light"] .module,
+html[data-admin-theme="light"] .aligned .fieldset,
+html[data-admin-theme="light"] .inline-group fieldset,
+html[data-admin-theme="light"] .selector-available,
+html[data-admin-theme="light"] .selector-chosen,
+html[data-admin-theme="light"] .submit-row,
+html[data-admin-theme="light"] #content-related .module,
+html[data-admin-theme="light"] #recent-actions-module .actionlist li,
+html[data-admin-theme="light"] .admin-explorer-group,
+html[data-admin-theme="light"] .admin-subfolder,
+html[data-admin-theme="light"] .admin-folder-card,
+html[data-admin-theme="light"] .admin-explorer-item,
+html[data-admin-theme="light"] .admin-entry,
+html[data-admin-theme="light"] .admin-context-facts__row,
+html[data-admin-theme="light"] .admin-context-list__item,
+html[data-admin-theme="light"] .app-auth tbody th[scope="row"],
+html[data-admin-theme="light"] .app-auth tbody td,
+html[data-admin-theme="light"] [id="admin-app-list"] .module tbody th[scope="row"],
+html[data-admin-theme="light"] [id="admin-app-list"] .module tbody td,
+html[data-admin-theme="light"] #changelist-filter,
+html[data-admin-theme="light"] #changelist .actions,
+html[data-admin-theme="light"] #toolbar,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody th,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody td,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .paginator {
+  border-color: var(--admin-border);
+  background: var(--admin-panel-soft);
+  color: var(--admin-text);
+  box-shadow: none;
+}
+
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:nth-child(even) th,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:nth-child(even) td {
+  background: var(--admin-panel);
+}
+
+/* Headings of boxes and tables */
+html[data-admin-theme="light"] .admin-explorer-group__header,
+html[data-admin-theme="light"] fieldset.module h2,
+html[data-admin-theme="light"] .module h2,
+html[data-admin-theme="light"] .module caption,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table thead th {
+  border-color: var(--admin-border);
+  background: var(--admin-heading-bg);
+  color: var(--admin-text);
+}
+
+/* Hover and the current entry */
+html[data-admin-theme="light"] .admin-folder-card:hover,
+html[data-admin-theme="light"] .admin-folder-card:focus-visible,
+html[data-admin-theme="light"] .admin-explorer-item:hover,
+html[data-admin-theme="light"] .admin-explorer-item:focus-within,
+html[data-admin-theme="light"] .admin-entry:hover,
+html[data-admin-theme="light"] .admin-entry:focus-within,
+html[data-admin-theme="light"] #nav-sidebar tr.current-model,
+html[data-admin-theme="light"] .app-auth tbody tr:hover th[scope="row"],
+html[data-admin-theme="light"] .app-auth tbody tr:hover td,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:hover th,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist table tbody tr:hover td {
+  background: var(--admin-hover-bg);
+  border-color: var(--admin-border-strong);
+}
+
+/* Buttons, links shaped as buttons and fields */
+html[data-admin-theme="light"] #toggle-nav-sidebar,
+html[data-admin-theme="light"] .toggle-nav-sidebar,
+html[data-admin-theme="light"] body.admin-home-style .admin-brand,
+html[data-admin-theme="light"] body.admin-home-style .admin-brand__mark,
+html[data-admin-theme="light"] body.admin-home-style #user-tools a,
+html[data-admin-theme="light"] body.admin-home-style #user-tools button,
+html[data-admin-theme="light"] #footer .admin-footer__links a,
+html[data-admin-theme="light"] .admin-explorer-hero__actions a,
+html[data-admin-theme="light"] .admin-app-browser__actions a,
+html[data-admin-theme="light"] .admin-entry__actions a,
+html[data-admin-theme="light"] .admin-workspace-links a,
+html[data-admin-theme="light"] .admin-inline-action,
+html[data-admin-theme="light"] .admin-explorer-item__actions .addlink,
+html[data-admin-theme="light"] .admin-explorer-item__actions .viewlink,
+html[data-admin-theme="light"] .admin-explorer-item__actions .changelink,
+html[data-admin-theme="light"] .app-auth tbody td .addlink,
+html[data-admin-theme="light"] .app-auth tbody td .viewlink,
+html[data-admin-theme="light"] .app-auth tbody td .changelink,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .paginator a:link,
+html[data-admin-theme="light"] body.admin-home-style.change-list #changelist .paginator a:visited,
+html[data-admin-theme="light"] #toolbar form input[type="submit"],
+html[data-admin-theme="light"] #changelist .actions .button,
+html[data-admin-theme="light"] .button,
+html[data-admin-theme="light"] input[type="submit"],
+html[data-admin-theme="light"] input[type="button"],
+html[data-admin-theme="light"] .submit-row a,
+html[data-admin-theme="light"] body.admin-home-style #toolbar form input[type="submit"],
+html[data-admin-theme="light"] body.admin-home-style #changelist .actions .button,
+html[data-admin-theme="light"] body.admin-home-style .button,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"],
+html[data-admin-theme="light"] body.admin-home-style input[type="button"] {
+  border-color: var(--admin-border);
+  background: var(--admin-panel);
+  color: var(--admin-text);
+  box-shadow: none;
+}
+
+html[data-admin-theme="light"] #footer .admin-footer__links a:hover,
+html[data-admin-theme="light"] .admin-explorer-hero__actions a:hover,
+html[data-admin-theme="light"] .admin-entry__actions a:hover,
+html[data-admin-theme="light"] .admin-workspace-links a:hover,
+html[data-admin-theme="light"] .admin-inline-action:hover,
+html[data-admin-theme="light"] .admin-explorer-item__actions a:hover,
+html[data-admin-theme="light"] .app-auth tbody td a:hover,
+html[data-admin-theme="light"] body.admin-home-style #user-tools a:hover,
+html[data-admin-theme="light"] body.admin-home-style #user-tools button:hover,
+html[data-admin-theme="light"] body.admin-home-style .button:hover,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"]:hover {
+  border-color: var(--admin-border-strong);
+  background: var(--admin-hover-bg);
+  color: var(--admin-text);
+}
+
+html[data-admin-theme="light"] .button.default,
+html[data-admin-theme="light"] input[type="submit"].default,
+html[data-admin-theme="light"] .submit-row input.default,
+html[data-admin-theme="light"] .object-tools a,
+html[data-admin-theme="light"] body.admin-home-style .button.default,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"].default,
+html[data-admin-theme="light"] body.admin-home-style .submit-row input.default,
+html[data-admin-theme="light"] body.admin-home-style .object-tools a,
+html[data-admin-theme="light"] .paginator .this-page {
+  border-color: var(--admin-accent);
+  background: var(--admin-accent);
+  color: var(--admin-on-accent);
+}
+
+html[data-admin-theme="light"] body.admin-home-style .button.default:hover,
+html[data-admin-theme="light"] body.admin-home-style input[type="submit"].default:hover,
+html[data-admin-theme="light"] body.admin-home-style .object-tools a:hover {
+  background: var(--admin-accent-hover);
+  color: var(--admin-on-accent);
+}
+
+html[data-admin-theme="light"] .deletelink,
+html[data-admin-theme="light"] .button.deletelink,
+html[data-admin-theme="light"] .submit-row a.deletelink {
+  border-color: var(--admin-danger-border);
+  background: var(--admin-danger-bg);
+  color: var(--admin-danger);
+}
+
+html[data-admin-theme="light"] input,
+html[data-admin-theme="light"] textarea,
+html[data-admin-theme="light"] select,
+html[data-admin-theme="light"] #nav-filter,
+html[data-admin-theme="light"] body.admin-home-style.change-list #toolbar #searchbar {
+  border-color: var(--admin-field-border);
+  background: var(--admin-panel);
+  color: var(--admin-text);
+  box-shadow: none;
+}
+
+html[data-admin-theme="light"] select option,
+html[data-admin-theme="light"] select optgroup,
+html[data-admin-theme="light"] body.admin-home-style select option,
+html[data-admin-theme="light"] body.admin-home-style select optgroup {
+  background: var(--admin-panel);
+  color: var(--admin-text);
+}
+
+/* Texts that were written in light colours for the dark design */
+html[data-admin-theme="light"] .admin-folder-card__title,
+html[data-admin-theme="light"] .admin-explorer-group__name,
+html[data-admin-theme="light"] .admin-explorer-item__name:hover,
+html[data-admin-theme="light"] .admin-explorer-item__name:focus-visible,
+html[data-admin-theme="light"] .admin-entry__name:hover,
+html[data-admin-theme="light"] .admin-entry__name:focus-visible,
+html[data-admin-theme="light"] .admin-context-list__title:hover,
+html[data-admin-theme="light"] .admin-context-list__title:focus-visible {
+  color: var(--admin-text);
+}
+
+html[data-admin-theme="light"] .messagelist .success { color: var(--admin-success-text); }
+html[data-admin-theme="light"] .messagelist .warning { color: var(--admin-warning-text); }
+html[data-admin-theme="light"] .messagelist .error,
+html[data-admin-theme="light"] .messagelist .danger,
+html[data-admin-theme="light"] .errornote,
+html[data-admin-theme="light"] ul.errorlist,
+html[data-admin-theme="light"] p.errornote { color: var(--admin-error-text); }
+html[data-admin-theme="light"] .admin-status-pill--new { color: var(--admin-new-text); }
+html[data-admin-theme="light"] .admin-status-pill--cancelled { color: var(--admin-danger); }

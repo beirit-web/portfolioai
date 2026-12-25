@@ -1,0 +1,172 @@
+/* Wird mit der Wörterseite geladen. Gemeinsame Tokens und Hilfsklassen bleiben in main.css. */
+@reference "../../styles/main.css";
+@layer components {
+  .word-box {
+    @apply relative min-w-0 max-w-full;
+    overflow-wrap: anywhere;
+  }
+
+  .word-box__title span {
+    min-width: 0;
+  }
+
+  .word-box__title svg {
+    flex-shrink: 0;
+  }
+
+  .word-box__summary {
+    @apply grid min-w-0 w-full max-w-md gap-2 p-5 text-sm font-bold leading-6 text-slate-200;
+  }
+
+  .word-box__summary strong {
+    @apply text-2xl text-indigo-200;
+  }
+
+  .word-box__privacy {
+    @apply font-normal text-slate-300;
+  }
+
+  .word-box__themes,
+  .word-box__modes,
+  .word-box__exercise {
+    @apply mt-5 flex flex-wrap gap-2;
+  }
+
+  .word-box__chip,
+  .word-box__mode {
+    @apply min-h-11 rounded-full border px-4 py-2 text-sm font-bold transition-colors border-slate-600 bg-slate-900 text-slate-100;
+  }
+
+  .word-box__mode {
+    @apply rounded-xl px-5;
+  }
+
+  .word-box__chip[aria-pressed="true"],
+  .word-box__mode[aria-pressed="true"] {
+    @apply border-indigo-300 bg-indigo-300 text-slate-950;
+  }
+
+  .word-box__chip:focus-visible,
+  .word-box__mode:focus-visible,
+  .word-card__action:focus-visible,
+  .word-box__option:focus-visible {
+    @apply outline-3 outline-offset-2 outline-indigo-500;
+  }
+
+  .word-box__search {
+    @apply mt-6 max-w-md;
+  }
+
+  .word-box__count {
+    @apply mt-3 text-sm font-bold text-slate-300;
+  }
+
+  .word-box__grid {
+    @apply mt-3 grid gap-3 pl-0 sm:grid-cols-2 xl:grid-cols-3;
+    list-style: none;
+  }
+
+  .word-card {
+    @apply grid min-w-0 content-start gap-2 rounded-2xl border border-l-8 p-4 border-slate-700 bg-slate-900/80;
+  }
+
+  .word-card--der { @apply border-l-sky-500; }
+  .word-card--die { @apply border-l-rose-500; }
+  .word-card--das { @apply border-l-emerald-500; }
+
+  .word-card.is-known {
+    @apply bg-emerald-950/40;
+  }
+
+  .word-card__word {
+    @apply text-xl font-black text-white;
+  }
+
+  .word-card__article {
+    @apply font-bold text-slate-300;
+  }
+
+  .word-card__meaning {
+    @apply text-base font-semibold text-slate-100;
+  }
+
+  .word-card__example {
+    @apply text-sm italic leading-6 text-slate-300;
+  }
+
+  .word-card__actions {
+    @apply mt-1 flex flex-wrap gap-2;
+  }
+
+  .word-card__action {
+    @apply inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-xl border px-3 text-sm font-bold border-slate-600 text-slate-200;
+  }
+
+  .word-card__action svg {
+    @apply h-5 w-5 shrink-0;
+  }
+
+  .word-card__action[aria-pressed="true"] {
+    @apply border-amber-300 bg-amber-950/60 text-amber-100;
+  }
+
+  .word-card__action[aria-pressed="true"]:last-child {
+    @apply border-emerald-300 bg-emerald-950/60 text-emerald-100;
+  }
+
+  .word-box__practice {
+    @apply mt-6 grid min-w-0 max-w-2xl gap-4 p-4 sm:p-6;
+  }
+
+  .word-box__practice .word-box__exercise {
+    @apply mt-0;
+  }
+
+  .word-box__question {
+    @apply text-sm font-bold uppercase tracking-wide text-slate-300;
+  }
+
+  .word-box__prompt {
+    @apply text-3xl font-black text-white;
+  }
+
+  .word-box__hint {
+    @apply text-base text-slate-200;
+  }
+
+  .word-box__options {
+    @apply grid gap-2;
+  }
+
+  .word-box__options--article {
+    @apply grid-cols-3;
+  }
+
+  .word-box__option {
+    @apply min-h-12 rounded-xl border px-4 py-2 text-left text-base font-bold border-slate-600 bg-slate-900 text-slate-100;
+  }
+
+  .word-box__options--article .word-box__option {
+    @apply text-center;
+  }
+
+  .word-box__option:disabled {
+    @apply cursor-default opacity-80;
+  }
+
+  .word-box__option.is-correct {
+    @apply border-emerald-600 opacity-100 bg-emerald-950/60 text-emerald-100;
+  }
+
+  .word-box__option.is-wrong {
+    @apply border-rose-600 opacity-100 bg-rose-950/60 text-rose-100;
+  }
+
+  .word-box__feedback {
+    @apply min-h-6 font-bold text-slate-100;
+  }
+
+  .word-box__practice-footer {
+    @apply flex flex-wrap items-center justify-between gap-3 text-sm font-bold text-slate-200;
+  }
+}

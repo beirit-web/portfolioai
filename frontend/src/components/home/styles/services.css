@@ -1,0 +1,259 @@
+/* Abschnitt Leistungen mit seinen Karten. */
+.home-services-section,
+#kompetenzen {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  width: min(100%, 82rem);
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(2.75rem, 7vw, 5rem) var(--page-x);
+}
+
+.home-services-heading {
+  display: grid;
+  gap: clamp(0.6rem, 1.4vw, 0.95rem);
+  width: min(100%, 72rem);
+  min-width: 0;
+  max-width: 72rem;
+}
+
+.home-services-heading__title {
+  width: min(100%, 30ch);
+  max-width: 30ch;
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: var(--type-2xl);
+  line-height: 1.18;
+  overflow-wrap: normal;
+  text-wrap: balance;
+  word-break: normal;
+}
+
+.home-services-heading__title-line {
+  display: block;
+}
+
+.home-services-heading__intro {
+  max-width: 58ch;
+  margin-top: 0;
+  color: #475569;
+  line-height: 1.7;
+}
+
+@media (min-width: 64rem) {
+  .site-shell--home .home-main#top #kompetenzen.home-services-section {
+    width: min(calc(100% - 2rem), 96rem);
+    max-width: 96rem;
+  }
+
+  .site-shell--home .home-main#top #kompetenzen > .home-services-heading {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .site-shell--home .home-main#top #kompetenzen .home-services-heading__title,
+  .site-shell--home .home-main#top #kompetenzen .home-services-heading__title-line {
+    white-space: normal;
+    text-wrap: balance;
+  }
+}
+
+@media (min-width: 80rem) {
+  .site-shell--home .home-main#top #kompetenzen .home-services-heading__title {
+    font-size: var(--type-2xl);
+  }
+}
+
+.service-card {
+  border: 1px solid rgba(15, 118, 110, 0.16);
+}
+
+.service-card-grid {
+  display: grid;
+  gap: clamp(0.85rem, 1.7vw, 1.15rem);
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.service-card {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  align-content: start;
+  overflow: hidden;
+  gap: clamp(1rem, 1.8vw, 1.25rem);
+  min-height: clamp(10.25rem, 18vw, 12.5rem);
+  height: auto;
+  border-color: rgba(15, 118, 110, 0.14);
+  border-radius: 0.95rem;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.9)),
+    #ffffff;
+  padding: clamp(1.1rem, 2vw, 1.45rem);
+  box-shadow:
+    0 1rem 2.4rem rgba(15, 23, 42, 0.065),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.service-card::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 0.18rem;
+  background: linear-gradient(90deg, rgba(15, 118, 110, 0.68), transparent);
+  opacity: 0;
+  transition: opacity 180ms ease;
+}
+
+.service-card:hover::after,
+.service-card:focus-visible::after {
+  opacity: 1;
+}
+
+.service-card__heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  align-items: start;
+}
+
+.service-card__icon {
+  display: inline-grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 auto;
+  place-items: center;
+}
+
+.site-shell .home-main#top .service-card-grid .service-card__icon {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell .home-main .service-card__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.service-card h3 {
+  max-width: 18ch;
+  font-size: var(--type-lg);
+  line-height: 1.18;
+}
+
+.service-card p {
+  max-width: 34ch;
+  margin-top: 0;
+  color: #526173;
+  line-height: 1.62;
+}
+
+@media (min-width: 48rem) {
+  .site-shell--home .home-main#top :where(.home-services-heading__title) {
+    font-size: var(--type-2xl);
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+
+  .home-services-heading {
+    width: min(100%, 64rem);
+    max-width: 64rem;
+  }
+
+  .home-services-heading__title {
+    max-width: min(100%, 32ch);
+  }
+
+  .service-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .home-services-heading {
+    max-width: 100%;
+  }
+
+  #kompetenzen {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0.45rem;
+  }
+
+  .home-services-heading {
+    justify-items: center;
+    padding-inline: 0.15rem;
+    text-align: center;
+  }
+
+  .home-services-heading__title {
+    width: 100%;
+    max-width: 100%;
+    font-size: var(--type-2xl);
+    line-height: 1.18;
+    text-align: center;
+  }
+
+  .service-card-grid {
+    margin-top: 1.5rem;
+  }
+
+  .service-card {
+    min-height: 0;
+    padding: 1rem;
+  }
+
+  .service-card h3,
+  .service-card p {
+    max-width: 100%;
+  }
+}
+
+@media (min-width: 64rem) {
+  .service-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .home-main#top section#kompetenzen > .service-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .home-services-heading {
+    width: min(100%, 72rem);
+    max-width: 72rem;
+    margin-inline: auto;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-main#top section#kompetenzen > .home-services-heading {
+    width: min(100%, 72rem);
+    max-width: 72rem;
+    margin-inline: auto;
+    justify-items: center;
+    text-align: center;
+  }
+
+  .home-services-heading__title {
+    width: 100%;
+    max-width: none;
+    font-size: var(--type-2xl);
+    text-align: center;
+    text-wrap: nowrap;
+  }
+
+  .home-services-heading__title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .home-services-heading__intro {
+    max-width: 58rem;
+  }
+}

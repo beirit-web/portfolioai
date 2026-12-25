@@ -1,0 +1,14 @@
+/* Stile, die nur die statischen Abschnitte nutzen. */
+@reference "../../styles/main.css";
+@layer utilities {
+  .fade-in-up {
+    animation: fade-in-up 0.75s ease both;
+  }
+}
+
+@layer components {
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-extrabold border-slate-700/60 bg-slate-900/70 text-slate-100;
+    border-color: var(--dl-color-border);
+  }
+}

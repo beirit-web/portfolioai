@@ -1,0 +1,61 @@
+/* Schaltfläche, die zurück nach oben führt. */
+.site-shell.site-shell--home .footer-link--scroll-top {
+  position: fixed;
+  right: clamp(0.9rem, 2vw, 1.25rem);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + clamp(0.9rem, 2vw, 1.25rem));
+  z-index: 80;
+  display: inline-grid;
+  width: clamp(2.7rem, 5vw, 3rem);
+  height: clamp(2.7rem, 5vw, 3rem);
+  place-items: center;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #f8fafc;
+  box-shadow: none;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(0.75rem) scale(0.94);
+  transition:
+    opacity 180ms ease,
+    visibility 180ms ease,
+    transform 180ms ease,
+    filter 180ms ease;
+}
+
+.site-shell.site-shell--home .footer-link--scroll-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.site-shell.site-shell--home .footer-link__scroll-icon {
+  display: inline-grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  place-items: center;
+  color: inherit;
+}
+
+.site-shell.site-shell--home .footer-link__scroll-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.8;
+}
+
+.site-shell.site-shell--home .footer-link--scroll-top:hover,
+.site-shell.site-shell--home .footer-link--scroll-top:focus-visible {
+  background: var(--accent-strong);
+  color: #ffffff;
+  filter: saturate(1.05) brightness(1.03);
+  transform: translateY(-0.12rem) scale(1.03);
+  box-shadow: none;
+}
+
+.site-shell.site-shell--home .footer-link--scroll-top:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}

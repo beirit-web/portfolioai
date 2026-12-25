@@ -1,0 +1,184 @@
+/* Kompetenzseite: dieselben ruhigen weißen Karten, Überschriften und Textfarben wie
+   die Projektberichte. Gemeinsam genutzt vom Desktop- und vom Handy-Stylesheet. */
+
+.site-shell .home-main#top > .service-overview-grid,
+.site-shell .home-main#top > section:has(> .site-info-panel) {
+  width: min(100%, 90rem);
+  max-width: 90rem;
+}
+
+.site-shell .home-main#top > .service-overview-grid {
+  gap: 1.25rem;
+  padding-top: clamp(1rem, 2vw, 2rem);
+}
+
+.site-shell .home-main#top > .service-overview-grid > .service-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-self: stretch;
+  min-width: 0;
+  height: auto;
+  border: 1px solid #dde5e4;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: clamp(1.15rem, 2.2vw, 2rem);
+  box-shadow: none;
+  /* Diese Karten sind keine Links; ihr Rahmen darf nicht mit den Stilen einblenden. */
+  transition: none;
+}
+
+.site-shell .home-main#top .service-overview-grid h2 {
+  color: var(--text);
+  font-size: var(--type-xl);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.site-shell .home-main#top .service-overview-grid .service-card__path {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+}
+
+.site-shell .home-main#top .service-overview-grid .service-card__path > div {
+  display: grid;
+  gap: 0.25rem;
+  border: 0;
+  padding: 0;
+}
+
+.site-shell .home-main#top .service-overview-grid :is(dt, .portfolio-card__features-title) {
+  margin: 0;
+  color: var(--accent);
+  font-size: var(--type-sm);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.site-shell .home-main#top .service-overview-grid dd {
+  max-width: 70ch;
+  margin: 0;
+  color: #475569;
+  font-size: var(--type-base);
+  line-height: 1.65;
+}
+
+/* Die Beispiele schließen die Karte ab und teilen sich eine Zeile, wo sie hineinpassen. */
+.site-shell .home-main#top .service-overview-grid .portfolio-card__features {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  margin: auto 0 0;
+  border: 0;
+  border-top: 1px solid #dde5e4;
+  border-radius: 0;
+  background: none;
+  padding: 1.1rem 0 0;
+  box-shadow: none;
+}
+
+.site-shell .home-main#top .service-overview-grid .portfolio-card__feature-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: none;
+}
+
+.site-shell .home-main#top .service-overview-grid .portfolio-card__feature-list > li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: auto;
+  min-height: 0;
+  border: 1px solid #dde5e4;
+  border-radius: 999px;
+  background: #f1f5f4;
+  padding: 0.35rem 0.85rem 0.35rem 0.6rem;
+  box-shadow: none;
+}
+
+.site-shell .home-main#top .service-overview-grid .portfolio-card__feature-list strong {
+  color: #334155;
+  font-size: var(--type-sm);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.site-shell .home-main#top .service-overview-grid .portfolio-card__feature-list :is(
+  .portfolio-card__feature-list-icon-wrap,
+  .portfolio-card__feature-list-icon
+) {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+}
+
+/* How I work */
+
+.site-shell .home-main#top .site-info-panel {
+  display: grid;
+  gap: 1.25rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  box-shadow: none;
+}
+
+.site-shell .home-main#top .site-info-panel > h2 {
+  width: auto;
+  max-width: none;
+  margin: 0;
+  color: var(--text);
+  font-size: var(--type-xl);
+  line-height: 1.25;
+  text-align: left;
+}
+
+.site-shell .home-main#top .site-info-panel > p {
+  max-width: 70ch;
+  margin: 0;
+  color: #475569;
+  font-size: var(--type-md);
+  line-height: 1.65;
+}
+
+.site-shell .home-main#top .site-info-panel > div {
+  gap: 1.25rem;
+  margin-top: 0.75rem;
+}
+
+.site-shell .home-main#top .site-info-panel__card {
+  border: 1px solid #dde5e4;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: clamp(1.15rem, 2vw, 1.5rem);
+  box-shadow: none;
+}
+
+.site-shell .home-main#top .site-info-panel__card h3 {
+  color: var(--text);
+  font-size: var(--type-md);
+  font-weight: 600;
+}
+
+.site-shell .home-main#top .site-info-panel__card p {
+  margin-top: 0.4rem;
+  color: #475569;
+  font-size: var(--type-base);
+  line-height: 1.6;
+}
+
+/* Die Überschrift nimmt eine Spalte der Karten darunter ein, der Text die anderen beiden. */
+@media (min-width: 64rem) {
+  .site-shell .home-main#top .site-info-panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  }
+
+  .site-shell .home-main#top .site-info-panel > div {
+    grid-column: 1 / -1;
+  }
+}

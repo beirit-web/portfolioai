@@ -1,0 +1,13 @@
+<script nonce="{{ request.csp_nonce }}">
+  // Christmas snow and decoration: fetched in December and January only, well after the page itself.
+  if (new Date().getMonth() % 11 === 0) addEventListener("load", () => setTimeout(() => {
+    const snow = document.createElement("script");
+    // Trusted Types: Diese Regel erzeugt nur die eine feste Adresse von snow.js, egal was sie bekommt.
+    const url = "{% asset_url 'js/snow.js' %}";
+    const policy = window.trustedTypes?.createPolicy("beirit-snow", { createScriptURL: () => url });
+    snow.src = policy ? policy.createScriptURL("") : url;
+    snow.dataset.styles = "{% asset_url 'css/snow.css' %}";
+    snow.dataset.header = "{{ header|escapejs }}";
+    document.body.append(snow);
+  }, 1500), { once: true });
+</script>

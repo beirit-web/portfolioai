@@ -1,0 +1,371 @@
+/* Kontaktseite (Desktop; Handys nutzen mobile-pages.css). */
+@layer components {
+  .contact-panel {
+    padding: clamp(1.25rem, 4.5vw, 2.35rem);
+  }
+
+  .contact-form,
+  .contact-form .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.95rem;
+  }
+
+  .contact-page-section {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: clamp(0.5rem, 2vw, 1.25rem);
+  }
+
+  .contact-page-section.contact-page-section--compact {
+    padding-top: 0;
+  }
+
+  .contact-page-section > div:first-child {
+    max-width: none;
+  }
+
+  .contact-page-section .contact-panel {
+    width: 100%;
+    min-height: 0;
+  }
+
+  @media (min-width: 64rem) {
+    .contact-page-section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-page-section .contact-form {
+      grid-template-columns: minmax(0, 0.62fr) minmax(20rem, 0.38fr);
+      gap: clamp(1rem, 2vw, 1.45rem);
+      align-items: start;
+    }
+
+    .contact-page-section .contact-form > * {
+      grid-column: 1;
+    }
+  }
+
+  .contact-form {
+    gap: clamp(0.9rem, 2vw, 1.25rem);
+  }
+
+  .contact-form > .grid:first-of-type {
+    gap: clamp(0.9rem, 2vw, 1.1rem);
+  }
+
+  .contact-form-status {
+    display: flex;
+    gap: 0.75rem;
+    border-radius: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .contact-form > .grid:first-of-type {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .contact-section {
+    display: grid;
+    width: min(100%, var(--max));
+    max-width: var(--max);
+    margin-inline: auto;
+    gap: clamp(2.5rem, 5vw, 6rem);
+    align-items: start;
+  }
+
+  .contact-section > div:first-child {
+    max-width: 42rem;
+  }
+
+  .contact-section > div:first-child p:first-child {
+    width: fit-content;
+    border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--border));
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--accent-soft) 62%, #ffffff);
+    padding: 0.5rem 0.8rem;
+    letter-spacing: 0.16em;
+  }
+
+  .contact-section .contact-panel {
+    min-height: clamp(34rem, 42vw, 46rem);
+    padding: var(--card-pad);
+  }
+
+  @media (min-width: 1024px) {
+    .contact-section {
+      grid-template-columns: minmax(22rem, 0.72fr) minmax(0, 1.28fr);
+    }
+  }
+
+  @media (min-width: 1600px) {
+    .contact-section {
+      grid-template-columns: minmax(28rem, 0.66fr) minmax(0, 1.36fr);
+      gap: clamp(4rem, 6vw, 8rem);
+    }
+  }
+
+  @media (min-width: 1920px) {
+    .contact-section {
+      grid-template-columns: minmax(32rem, 0.6fr) minmax(0, 1.5fr);
+    }
+  }
+
+  .contact-section.contact-page-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    padding-top: clamp(0.5rem, 2vw, 1.25rem);
+  }
+
+  .contact-section.contact-page-section.contact-page-section--compact {
+    padding-top: 0;
+  }
+
+  .contact-section.contact-page-section > div:first-child {
+    max-width: none;
+  }
+
+  .contact-section.contact-page-section .contact-panel {
+    width: 100%;
+    min-height: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .contact-section.contact-page-section {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-section.contact-page-section .contact-form {
+      grid-template-columns: minmax(0, 0.62fr) minmax(20rem, 0.38fr);
+      gap: clamp(1rem, 2vw, 1.45rem);
+      align-items: start;
+    }
+
+    .contact-section.contact-page-section .contact-form > * {
+      grid-column: 1;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .contact-panel {
+      width: 100%;
+      max-width: 100%;
+      padding: var(--card-pad);
+    }
+
+    .contact-section .contact-panel {
+      min-height: 0;
+    }
+
+    .contact-form,
+    .contact-form > .grid:first-of-type,
+    .contact-form .grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .contact-form-status {
+      align-items: flex-start;
+    }
+  }
+}
+
+.home-main .contact-panel form {
+  width: 100%;
+  min-width: 0;
+}
+
+.home-main.site-page-main > :where(section, .contact-section) {
+  content-visibility: visible;
+  contain-intrinsic-size: none;
+}
+
+.home-main#top > :where( .contact-section) {
+  padding-top: clamp(3.5rem, 5.4vw, 6.5rem);
+  padding-bottom: clamp(3.5rem, 5.4vw, 6.5rem);
+}
+
+/* Desktop-Layout der Kontaktseite: keine leere Seitenspalte im Formularraster. */
+.site-shell .contact-section.contact-page-section {
+  display: block;
+  margin-inline: auto;
+  padding-top: clamp(0.3rem, 0.9vw, 0.8rem);
+}
+
+.site-shell .contact-section.contact-page-section .contact-form {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+}
+
+@media (min-width: 64rem) {
+  .site-shell .contact-section.contact-page-section .contact-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1rem, 1.6vw, 1.35rem);
+  }
+
+  .site-shell .contact-section.contact-page-section .contact-form > * {
+    grid-column: 1;
+  }
+}
+
+.site-shell .contact-section.contact-page-section {
+  width: min(calc(100% - 2rem), 58rem);
+  max-width: 58rem;
+  padding-bottom: 4rem;
+}
+
+.site-shell .contact-section.contact-page-section .contact-panel {
+  width: 100%;
+  max-width: none;
+  margin-inline: auto;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 1.15rem;
+  box-shadow: none;
+}
+
+@media (min-width: 48rem) {
+  .site-shell .contact-section.contact-page-section .contact-panel {
+    padding: 1.35rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .site-shell .contact-section.contact-page-section {
+    width: min(calc(100% - 1rem), 58rem);
+    padding-bottom: 2.6rem;
+  }
+
+  .site-shell .contact-section.contact-page-section .contact-panel {
+    padding: 0.9rem;
+  }
+}
+
+.contact-form button[type="submit"] {
+  min-height: 2.85rem;
+  border-radius: var(--pro-radius-control);
+}
+
+.contact-section {
+  width: 100%;
+  max-width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 0.58fr) minmax(20rem, 0.82fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: start;
+  padding: var(--pro-section-y) max( var(--pro-section-x), calc((100vw - 87.5rem) / 2 + var(--pro-section-x)) );
+}
+
+.contact-panel {
+  padding: clamp(1rem, 1.8vw, 1.5rem);
+}
+
+.field {
+  border-radius: var(--pro-radius-control);
+}
+
+@media (min-width: 768px) and (max-width: 1179px) {
+  .contact-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+  }
+
+  .contact-panel {
+    max-width: 48rem;
+  }
+}
+
+@media (min-width: 1180px) {
+  .contact-section {
+    grid-template-columns: minmax(0, 0.48fr) minmax(0, 0.72fr);
+    gap: clamp(2rem, 3vw, 3.5rem);
+  }
+
+  .contact-panel {
+    max-width: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-section {
+    padding-right: var(--pro-section-x);
+    padding-left: var(--pro-section-x);
+  }
+}
+
+/* Lesbarkeit: kein heller Text auf dunklen Abschnittsflächen. */
+.contact-section {
+  color: var(--text);
+}
+
+.contact-section h2,
+.contact-section h3,
+.contact-section p,
+.contact-section .text-stone-700,
+.contact-section p:first-child {
+  color: var(--text);
+}
+
+.contact-section p,
+.contact-section .text-stone-700 {
+  color: var(--muted);
+}
+
+.contact-panel {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+/* Fläche des Kontaktfelds: der Kontaktblock bleibt ohne Rahmen. */
+.contact-panel,
+.site-shell .contact-panel {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.contact-panel::before,
+.contact-panel::after,
+.site-shell .contact-panel::before,
+.site-shell .contact-panel::after {
+  content: none;
+}
+
+.contact-section,
+.site-shell .contact-section,
+.home-main .contact-section,
+.site-shell .contact-section.contact-page-section {
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-shell .contact-section.contact-page-section.contact-page-section--compact {
+  padding-top: 0;
+}
+
+.contact-section::before,
+.contact-section::after,
+.site-shell .contact-section::before,
+.site-shell .contact-section::after,
+.home-main .contact-section::before,
+.home-main .contact-section::after,
+.site-shell .contact-section.contact-page-section::before,
+.site-shell .contact-section.contact-page-section::after {
+  content: none;
+}
+
+@media (max-width: 767px) {
+  .site-shell .home-main#top > :where( section, .contact-section) {
+    padding-right: var(--pro-section-x);
+    padding-left: var(--pro-section-x);
+  }
+
+  .site-shell .home-main :where( section h2, .contact-panel h2) {
+    width: 100%;
+    max-width: 100%;
+    font-size: var(--type-2xl);
+    line-height: 1.14;
+    text-align: left;
+  }
+}

@@ -1,0 +1,258 @@
+/* Abschnitt „Probleme“ mit seinen Karten. */
+.problems-section {
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+}
+
+.site-shell--home .home-main#top > .problems-section {
+  padding-bottom: 0;
+}
+
+@media (min-width: 90rem) {
+  .site-shell--home .home-main#top > .problems-section {
+    width: min(calc(100% - 1rem), 110rem);
+    max-width: 110rem;
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .site-shell--home .home-main#top .problems-panel {
+    width: 100%;
+    overflow: visible;
+  }
+
+  .site-shell--home .home-main#top :where(.problems-panel__copy) {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+.problems-panel {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  overflow: hidden;
+  gap: clamp(1.5rem, 3vw, 3rem);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding-block: clamp(1.1rem, 3vw, 2.35rem);
+  padding-inline: clamp(0.9rem, 2vw, 1.5rem);
+  box-shadow: none;
+}
+
+.problems-panel__copy {
+  min-width: 0;
+}
+
+.problems-panel__copy h2 {
+  max-width: min(100%, 28ch);
+  margin: 0 auto;
+  font-size: var(--type-2xl);
+  line-height: 1.18;
+  text-align: center;
+  text-wrap: balance;
+}
+
+.problems-panel__copy p {
+  max-width: 46ch;
+  line-height: 1.65;
+}
+
+.problems-grid {
+  display: grid;
+  gap: clamp(0.85rem, 1.7vw, 1.15rem);
+}
+
+.problems-grid > .problem-card {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  gap: 0.85rem;
+  align-items: start;
+  min-height: 0;
+  height: auto;
+  border: 1px solid #dde5e4;
+  border-radius: 12px;
+  background: #fff;
+  padding: clamp(1rem, 1.6vw, 1.35rem);
+  color: var(--text);
+  line-height: 1.18;
+  box-shadow: none;
+}
+
+.problem-card__body {
+  display: grid;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.problem-card__body strong,
+.problem-card__body span {
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+
+.problem-card__body strong {
+  color: var(--text);
+  font-size: var(--type-md);
+  font-weight: 700;
+  line-height: 1.16;
+}
+
+.problem-card__body span {
+  color: #526173;
+  font-size: var(--type-base);
+  font-weight: 450;
+  line-height: 1.42;
+}
+
+.problem-card__project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  justify-self: start;
+  min-height: 2.75rem;
+  color: var(--accent);
+  font-weight: 650;
+  line-height: 1.2;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.problem-card .problem-card__project-link > svg {
+  flex: 0 0 auto;
+  width: 1em;
+  height: 1em;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  color: currentColor;
+  box-sizing: border-box;
+}
+
+.problem-card__project-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.problem-card svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  justify-self: center;
+  margin-top: 0.1rem;
+  padding: 0.42rem;
+  box-sizing: content-box;
+  border-radius: 0.65rem;
+  background: rgba(15, 118, 110, 0.1);
+  color: var(--accent);
+}
+
+.problems-grid > .problem-card > .problem-card__svg {
+  display: block;
+  width: 100%;
+  max-width: 2.35rem;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  justify-self: center;
+}
+
+.problems-solution {
+  padding: clamp(1rem, 2vw, 1.25rem) 0 0;
+}
+
+.problems-solution p {
+  max-width: 64ch;
+  margin: 0 auto;
+  color: #475569;
+  font-weight: 500;
+  line-height: 1.65;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (min-width: 48rem) {
+  .site-shell--home .home-main#top :where(.problems-panel__copy h2) {
+    font-size: var(--type-2xl);
+    line-height: 1.18;
+    letter-spacing: 0;
+  }
+
+  .problems-panel__copy {
+    width: min(100%, 64rem);
+    max-width: 64rem;
+  }
+
+  .problems-panel__copy h2 {
+    max-width: min(100%, 32ch);
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .problems-section {
+    width: 100%;
+    max-width: 100%;
+    padding-inline: 0.45rem;
+  }
+
+  .problems-panel {
+    width: 100%;
+    padding-block: 1rem;
+    padding-inline: 0;
+  }
+
+  .problems-panel__copy h2 {
+    max-width: 100%;
+    font-size: var(--type-2xl);
+  }
+
+  .problems-grid > .problem-card {
+    min-height: 0;
+    height: auto;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    padding: 1rem;
+  }
+
+  .problem-card svg {
+    width: 1rem;
+    height: 1rem;
+    padding: 0.34rem;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .problems-panel__copy h2 {
+    max-width: 100%;
+    text-wrap: normal;
+  }
+
+  .problems-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-self: stretch;
+  }
+
+  .problem-card {
+    grid-template-columns: 2.1rem minmax(10.5rem, 1fr);
+  }
+
+  .problems-solution {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Die erste und letzte Abschnittsüberschrift der Startseite optisch zentriert halten. */
+.site-shell--home .home-main#top .problems-panel__copy h2 {
+  width: fit-content;
+  max-width: min(100%, 32ch);
+  margin-inline: auto;
+  text-align: center;
+  white-space: normal;
+  text-wrap: balance;
+}

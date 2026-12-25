@@ -1,0 +1,23 @@
+@import "tailwindcss";
+@import "../tailwind-compat.css";
+@import "../../server/assets/css/inter-font.css";
+@import "../../server/assets/css/typography.css";
+@import "../../server/assets/css/footer-links.css";
+
+/* Zuerst gemeinsame Regeln, dann eine Datei je Seite. Spätere Dateien überschreiben frühere; diese Reihenfolge beibehalten. */
+@import "./styles/site/base.css";
+@import "./styles/site/components.css";
+@import "./styles/site/page-frame.css";
+@import "./styles/site/cards.css";
+@import "./styles/site/responsive.css";
+@import "./styles/site/phones.css";
+@import "./styles/site/contact.css";
+@import "./styles/site/project-overview.css";
+@import "./styles/site/project-detail.css";
+@import "./styles/site/skills.css";
+@import "./styles/site/footer.css";
+@import "./components/shared/skillsPage.css";
+
+@config "../tailwind.config.ts";
+/* Diese Skripte gehören zu Seiten mit eigenen Stylesheets. */
+@source not "../static-scripts";

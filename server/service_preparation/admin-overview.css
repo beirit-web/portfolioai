@@ -1,0 +1,158 @@
+/* Loaded after the styles in admin/base_site.html, so equal rules win here. Overview on the start page. */
+
+/* Start page overview: what needs attention, mobile first. */
+.service-overview {
+  margin: 0 0 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--admin-border, rgba(148, 163, 184, 0.18));
+  border-radius: 1.25rem;
+  background: var(--admin-panel, rgba(23, 29, 26, 0.9));
+  color: var(--admin-text, #e5f2ec);
+}
+
+.service-overview__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.service-overview__head h2 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  font-size: 1.35rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.service-overview__head p {
+  margin: 0;
+  color: var(--admin-text-muted, #a7b8b0);
+  font-size: 0.9rem;
+}
+
+.service-overview__cards {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.service-overview__card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--admin-border, rgba(148, 163, 184, 0.18));
+  border-radius: 1rem;
+  background: var(--admin-panel-soft, rgba(255, 255, 255, 0.03));
+}
+
+.service-overview__card.is-attention {
+  border-color: var(--admin-accent, #45d6b5);
+  box-shadow: inset 4px 0 0 var(--admin-accent, #45d6b5);
+}
+
+.service-overview__card h3 {
+  margin: 0;
+  padding: 0;
+  background: none;
+  color: var(--admin-text-muted, #a7b8b0);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.service-overview__value {
+  margin: 0;
+  color: var(--admin-text, #e5f2ec);
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.service-overview__detail {
+  margin: 0;
+  color: var(--admin-text-muted, #a7b8b0);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+
+.service-overview__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+}
+
+.service-overview__actions a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--admin-border, rgba(148, 163, 184, 0.28));
+  border-radius: 0.7rem;
+  color: var(--admin-text, #e5f2ec);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.service-overview__actions a.service-overview__primary {
+  border-color: var(--admin-accent, #45d6b5);
+  background: var(--admin-accent, #45d6b5);
+  color: var(--admin-on-accent, #06231b);
+}
+
+.service-overview__actions a:hover,
+.service-overview__actions a:focus-visible {
+  border-color: var(--admin-accent, #45d6b5);
+  background: var(--admin-accent-soft, rgba(69, 214, 181, 0.14));
+  color: var(--admin-text, #e5f2ec);
+}
+
+.service-overview__actions a.service-overview__primary:hover,
+.service-overview__actions a.service-overview__primary:focus-visible {
+  background: var(--admin-accent-strong, #2fbf9e);
+  color: var(--admin-on-accent, #06231b);
+}
+
+.service-overview__archive {
+  margin-top: 1rem;
+}
+
+.service-overview__archive summary {
+  min-height: 44px;
+  padding: 0.6rem 0;
+  color: var(--admin-text-muted, #a7b8b0);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.service-quicklinks__badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.5rem;
+  height: 1.5rem;
+  margin-left: 0.35rem;
+  padding: 0 0.4rem;
+  border-radius: 999px;
+  background: var(--admin-accent, #45d6b5);
+  color: var(--admin-on-accent, #06231b);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+@media (min-width: 760px) {
+  .service-overview {
+    padding: 1.5rem;
+  }
+  .service-overview__cards {
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  }
+}

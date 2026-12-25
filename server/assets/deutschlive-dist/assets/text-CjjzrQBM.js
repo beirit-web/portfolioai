@@ -1,0 +1,1 @@
+import{W as r}from"./index-B4E25251.js";function u(e){return/[\u0400-\u04ff]/.test(e)?"ru":"de"}function a(e){const t=e?.toLowerCase();return t==="a2"?r.levels.medium:t==="b1"?r.levels.hard:r.levels.easy}export{u as c,a as f};

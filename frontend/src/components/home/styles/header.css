@@ -1,0 +1,45 @@
+/* Kopfzeile auf Handys. */
+@media (max-width: 47.99rem) {
+  .site-header.site-header--optimized .site-header-nav.site-header-nav--optimized {
+    box-sizing: border-box;
+    z-index: 51;
+    align-content: center;
+    gap: 0.75rem;
+    margin-inline: 0;
+    overscroll-behavior: none;
+    transform: none;
+  }
+
+  .site-header.site-header--optimized .site-header-nav--optimized .site-logo {
+    grid-area: brand;
+    line-height: 0;
+  }
+
+  .site-header.site-header--optimized .site-header-nav--optimized .site-logo__mark {
+    display: block;
+    object-position: left center;
+  }
+
+  .site-header.site-header--optimized .site-header-nav--optimized .site-nav-toggle {
+    grid-area: toggle;
+    place-items: center;
+    padding: 0;
+    line-height: 0;
+  }
+
+  .site-header.site-header--optimized .site-header-nav--optimized .site-nav-toggle__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .site-header.site-header--optimized .site-header-nav--optimized .site-nav-toggle__icon,
+  .site-header.site-header--optimized .site-header-nav--optimized .site-nav-toggle__icon svg {
+    display: block;
+    width: 2rem;
+    height: 2rem;
+  }
+}

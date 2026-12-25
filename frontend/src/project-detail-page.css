@@ -1,0 +1,6 @@
+/* Die gemeinsame Kaskade behalten; gefiltert auf Projektbericht und Seitenhülle. */
+@import "./site.css";
+
+[data-project-detail-rendered] [hidden] {
+  display: none !important;
+}

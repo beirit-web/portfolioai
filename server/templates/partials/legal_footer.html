@@ -1,0 +1,20 @@
+{# The same footer as on the Preact pages (PageShell.tsx); styles: css/site-footer.css. #}
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="site-footer__brand-main">© 2026 Beirit Web - Eugen</span>
+        <div class="site-footer__meta">
+          <small class="site-footer__small">{% if initial_lang|slice:':2' == 'ru' %}Портфолио: веб, программы и цифровые проекты{% elif initial_lang|slice:':2' == 'uk' %}Портфоліо: веб, програми та цифрові проєкти{% else %}Portfolio für Web, Software und digitale Projekte{% endif %}</small>
+          <span class="site-footer__meta-separator" aria-hidden="true">·</span>
+          <small class="site-footer__small">{% if initial_lang|slice:':2' == 'ru' %}Онлайн по всей Германии{% elif initial_lang|slice:':2' == 'uk' %}Онлайн по всій Німеччині{% else %}Deutschlandweit online{% endif %}</small>
+        </div>
+      </div>
+      <nav class="site-footer__links" aria-label="{% if initial_lang|slice:':2' == 'ru' %}Правовая навигация{% elif initial_lang|slice:':2' == 'uk' %}Правова навігація{% else %}Rechtliche Navigation{% endif %}">
+        <a href="{% url 'pages:skills_page_no_slash' %}" class="footer-link">{% if initial_lang|slice:':2' == 'ru' %}Компетенции{% elif initial_lang|slice:':2' == 'uk' %}Компетенції{% else %}Kompetenzen{% endif %}</a>
+        <a href="{% url 'pages:contact_no_slash' %}" class="footer-link">{% if initial_lang|slice:':2' == 'ru' %}Контакт{% elif initial_lang|slice:':2' == 'uk' %}Контакт{% else %}Kontakt{% endif %}</a>
+        <a href="{% url 'pages:imprint' %}" class="footer-link"{% if current_legal_page == "imprint" %} aria-current="page"{% endif %}>{% if initial_lang|slice:':2' == 'ru' %}Импрессум{% elif initial_lang|slice:':2' == 'uk' %}Імпресум{% else %}Impressum{% endif %}</a>
+        <a href="{% url 'pages:privacy' %}" class="footer-link"{% if current_legal_page == "privacy" %} aria-current="page"{% endif %}>{% if initial_lang|slice:':2' == 'ru' %}Защита данных{% elif initial_lang|slice:':2' == 'uk' %}Захист даних{% else %}Datenschutz{% endif %}</a>
+        <a href="{% url 'pages:legal' %}" class="footer-link"{% if current_legal_page == "terms" %} aria-current="page"{% endif %}>{% if initial_lang|slice:':2' == 'ru' %}Условия проектов{% elif initial_lang|slice:':2' == 'uk' %}Умови проєктів{% else %}Projektbedingungen{% endif %}</a>
+      </nav>
+    </div>
+  </footer>

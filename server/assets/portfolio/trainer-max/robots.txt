@@ -1,0 +1,5 @@
+# trainer-max.example — пример домена; для настоящего сайта заменить
+User-agent: *
+Allow: /
+
+Sitemap: https://trainer-max.example/sitemap.xml

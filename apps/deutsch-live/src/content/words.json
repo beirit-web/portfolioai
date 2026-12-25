@@ -1,0 +1,771 @@
+{
+ "_license": "DeutschLive-Wortlisten — Copyright (c) 2026 Eugen, MIT License.",
+ "themes": [
+  {
+   "id": "amt",
+   "names": {
+    "de": "Ämter & Behörden",
+    "ru": "Ведомства",
+    "uk": "Установи"
+   },
+   "words": [
+    {
+     "id": "amt-antrag",
+     "article": "der",
+     "word": "Antrag",
+     "meanings": {
+      "de": "Ein Schreiben, mit dem man bei einem Amt etwas beantragt.",
+      "ru": "заявление",
+      "uk": "заява"
+     },
+     "example": "Ich möchte einen Antrag auf Wohngeld stellen."
+    },
+    {
+     "id": "amt-formular",
+     "article": "das",
+     "word": "Formular",
+     "meanings": {
+      "de": "Ein Blatt mit Feldern, die man ausfüllt.",
+      "ru": "бланк, формуляр",
+      "uk": "бланк, формуляр"
+     },
+     "example": "Bitte füllen Sie dieses Formular aus."
+    },
+    {
+     "id": "amt-unterschrift",
+     "article": "die",
+     "word": "Unterschrift",
+     "meanings": {
+      "de": "Der eigene Name, mit der Hand geschrieben.",
+      "ru": "подпись",
+      "uk": "підпис"
+     },
+     "example": "Hier fehlt noch Ihre Unterschrift."
+    },
+    {
+     "id": "amt-termin",
+     "article": "der",
+     "word": "Termin",
+     "meanings": {
+      "de": "Eine feste Zeit für ein Gespräch oder einen Besuch.",
+      "ru": "запись, приём (время)",
+      "uk": "запис, прийом (час)"
+     },
+     "example": "Ich habe morgen einen Termin beim Bürgeramt."
+    },
+    {
+     "id": "amt-ausweis",
+     "article": "der",
+     "word": "Ausweis",
+     "meanings": {
+      "de": "Ein amtliches Dokument, das zeigt, wer man ist.",
+      "ru": "удостоверение личности",
+      "uk": "посвідчення особи"
+     },
+     "example": "Bringen Sie bitte Ihren Ausweis mit."
+    },
+    {
+     "id": "amt-anmeldung",
+     "article": "die",
+     "word": "Anmeldung",
+     "meanings": {
+      "de": "Die Meldung der neuen Wohnadresse beim Amt.",
+      "ru": "регистрация по месту жительства",
+      "uk": "реєстрація місця проживання"
+     },
+     "example": "Nach dem Umzug brauche ich eine Anmeldung."
+    },
+    {
+     "id": "amt-frist",
+     "article": "die",
+     "word": "Frist",
+     "meanings": {
+      "de": "Die Zeit, bis zu der etwas erledigt sein muss.",
+      "ru": "срок",
+      "uk": "строк"
+     },
+     "example": "Die Frist endet in zwei Wochen."
+    },
+    {
+     "id": "amt-bescheid",
+     "article": "der",
+     "word": "Bescheid",
+     "meanings": {
+      "de": "Eine schriftliche Entscheidung eines Amtes.",
+      "ru": "решение (ведомства)",
+      "uk": "рішення (установи)"
+     },
+     "example": "Den Bescheid bekommen Sie per Post."
+    },
+    {
+     "id": "amt-widerspruch",
+     "article": "der",
+     "word": "Widerspruch",
+     "meanings": {
+      "de": "Ein Schreiben gegen eine Entscheidung eines Amtes.",
+      "ru": "возражение, обжалование",
+      "uk": "заперечення, оскарження"
+     },
+     "example": "Gegen den Bescheid können Sie Widerspruch einlegen."
+    },
+    {
+     "id": "amt-nachweis",
+     "article": "der",
+     "word": "Nachweis",
+     "meanings": {
+      "de": "Ein Dokument, das etwas belegt.",
+      "ru": "подтверждение, справка",
+      "uk": "підтвердження, довідка"
+     },
+     "example": "Für den Antrag brauchen wir einen Nachweis."
+    },
+    {
+     "id": "amt-kopie",
+     "article": "die",
+     "word": "Kopie",
+     "meanings": {
+      "de": "Ein zweites Exemplar eines Dokuments.",
+      "ru": "копия",
+      "uk": "копія"
+     },
+     "example": "Bitte geben Sie eine Kopie ab, nicht das Original."
+    },
+    {
+     "id": "amt-behörde",
+     "article": "die",
+     "word": "Behörde",
+     "meanings": {
+      "de": "Ein Amt des Staates oder der Stadt.",
+      "ru": "ведомство, орган власти",
+      "uk": "установа, орган влади"
+     },
+     "example": "Die Behörde ist heute ab 12 Uhr geschlossen."
+    }
+   ]
+  },
+  {
+   "id": "arzt",
+   "names": {
+    "de": "Arzt & Gesundheit",
+    "ru": "Врач и здоровье",
+    "uk": "Лікар і здоров’я"
+   },
+   "words": [
+    {
+     "id": "arzt-praxis",
+     "article": "die",
+     "word": "Praxis",
+     "meanings": {
+      "de": "Die Räume, in denen ein Arzt arbeitet.",
+      "ru": "кабинет врача, практика",
+      "uk": "кабінет лікаря, практика"
+     },
+     "example": "Die Praxis ist am Mittwochnachmittag geschlossen."
+    },
+    {
+     "id": "arzt-krankenkasse",
+     "article": "die",
+     "word": "Krankenkasse",
+     "meanings": {
+      "de": "Die Versicherung, die Arztbesuche bezahlt.",
+      "ru": "больничная касса",
+      "uk": "лікарняна каса"
+     },
+     "example": "Welche Krankenkasse haben Sie?"
+    },
+    {
+     "id": "arzt-versichertenkarte",
+     "article": "die",
+     "word": "Versichertenkarte",
+     "meanings": {
+      "de": "Die Karte der Krankenkasse für den Arztbesuch.",
+      "ru": "карта медицинского страхования",
+      "uk": "картка медичного страхування"
+     },
+     "example": "Bitte zeigen Sie Ihre Versichertenkarte."
+    },
+    {
+     "id": "arzt-rezept",
+     "article": "das",
+     "word": "Rezept",
+     "meanings": {
+      "de": "Ein Schein vom Arzt für ein Medikament.",
+      "ru": "рецепт",
+      "uk": "рецепт"
+     },
+     "example": "Mit dem Rezept gehen Sie in die Apotheke."
+    },
+    {
+     "id": "arzt-überweisung",
+     "article": "die",
+     "word": "Überweisung",
+     "meanings": {
+      "de": "Ein Schein, mit dem man zu einem anderen Arzt geht.",
+      "ru": "направление",
+      "uk": "направлення"
+     },
+     "example": "Für den Facharzt brauchen Sie eine Überweisung."
+    },
+    {
+     "id": "arzt-krankschreibung",
+     "article": "die",
+     "word": "Krankschreibung",
+     "meanings": {
+      "de": "Eine Bescheinigung, dass man nicht arbeiten kann.",
+      "ru": "больничный лист",
+      "uk": "лікарняний"
+     },
+     "example": "Die Krankschreibung gilt bis Freitag."
+    },
+    {
+     "id": "arzt-schmerz",
+     "article": "der",
+     "word": "Schmerz",
+     "meanings": {
+      "de": "Das Gefühl, wenn etwas im Körper wehtut.",
+      "ru": "боль",
+      "uk": "біль"
+     },
+     "example": "Ich habe seit gestern Schmerzen im Bauch."
+    },
+    {
+     "id": "arzt-fieber",
+     "article": "das",
+     "word": "Fieber",
+     "meanings": {
+      "de": "Eine zu hohe Körpertemperatur.",
+      "ru": "температура, жар",
+      "uk": "температура, жар"
+     },
+     "example": "Das Kind hat seit gestern Fieber."
+    },
+    {
+     "id": "arzt-allergie",
+     "article": "die",
+     "word": "Allergie",
+     "meanings": {
+      "de": "Eine starke Reaktion des Körpers auf einen Stoff.",
+      "ru": "аллергия",
+      "uk": "алергія"
+     },
+     "example": "Haben Sie eine Allergie gegen Medikamente?"
+    },
+    {
+     "id": "arzt-apotheke",
+     "article": "die",
+     "word": "Apotheke",
+     "meanings": {
+      "de": "Ein Geschäft, in dem man Medikamente bekommt.",
+      "ru": "аптека",
+      "uk": "аптека"
+     },
+     "example": "Die Apotheke am Markt hat heute Notdienst."
+    },
+    {
+     "id": "arzt-notfall",
+     "article": "der",
+     "word": "Notfall",
+     "meanings": {
+      "de": "Eine Situation, in der man sofort Hilfe braucht.",
+      "ru": "экстренный случай",
+      "uk": "невідкладний випадок"
+     },
+     "example": "Im Notfall rufen Sie die 112 an."
+    },
+    {
+     "id": "arzt-sprechstunde",
+     "article": "die",
+     "word": "Sprechstunde",
+     "meanings": {
+      "de": "Die Zeit, in der man zum Arzt kommen kann.",
+      "ru": "часы приёма",
+      "uk": "години прийому"
+     },
+     "example": "Die Sprechstunde beginnt um 8 Uhr."
+    }
+   ]
+  },
+  {
+   "id": "wohnen",
+   "names": {
+    "de": "Wohnen",
+    "ru": "Жильё",
+    "uk": "Житло"
+   },
+   "words": [
+    {
+     "id": "wohnen-wohnung",
+     "article": "die",
+     "word": "Wohnung",
+     "meanings": {
+      "de": "Räume, in denen man lebt.",
+      "ru": "квартира",
+      "uk": "квартира"
+     },
+     "example": "Wir suchen eine Wohnung mit drei Zimmern."
+    },
+    {
+     "id": "wohnen-mietvertrag",
+     "article": "der",
+     "word": "Mietvertrag",
+     "meanings": {
+      "de": "Der Vertrag zwischen Mieter und Vermieter.",
+      "ru": "договор аренды",
+      "uk": "договір оренди"
+     },
+     "example": "Lesen Sie den Mietvertrag genau durch."
+    },
+    {
+     "id": "wohnen-vermieter",
+     "article": "der",
+     "word": "Vermieter",
+     "meanings": {
+      "de": "Die Person, der die Wohnung gehört und die sie vermietet.",
+      "ru": "арендодатель",
+      "uk": "орендодавець"
+     },
+     "example": "Der Vermieter kommt am Montag vorbei."
+    },
+    {
+     "id": "wohnen-kündigung",
+     "article": "die",
+     "word": "Kündigung",
+     "meanings": {
+      "de": "Das Schreiben, mit dem man einen Vertrag beendet.",
+      "ru": "расторжение договора",
+      "uk": "розірвання договору"
+     },
+     "example": "Die Kündigung muss schriftlich sein."
+    },
+    {
+     "id": "wohnen-hausmeister",
+     "article": "der",
+     "word": "Hausmeister",
+     "meanings": {
+      "de": "Die Person, die sich um das Haus kümmert.",
+      "ru": "завхоз, дворник",
+      "uk": "завгосп, двірник"
+     },
+     "example": "Der Hausmeister repariert die Tür."
+    },
+    {
+     "id": "wohnen-heizung",
+     "article": "die",
+     "word": "Heizung",
+     "meanings": {
+      "de": "Das Gerät, das die Wohnung warm macht.",
+      "ru": "отопление",
+      "uk": "опалення"
+     },
+     "example": "Die Heizung funktioniert nicht."
+    },
+    {
+     "id": "wohnen-schlüssel",
+     "article": "der",
+     "word": "Schlüssel",
+     "meanings": {
+      "de": "Damit schließt man die Tür auf und zu.",
+      "ru": "ключ",
+      "uk": "ключ"
+     },
+     "example": "Ich habe meinen Schlüssel verloren."
+    },
+    {
+     "id": "wohnen-briefkasten",
+     "article": "der",
+     "word": "Briefkasten",
+     "meanings": {
+      "de": "Der Kasten, in den die Post kommt.",
+      "ru": "почтовый ящик",
+      "uk": "поштова скринька"
+     },
+     "example": "Schreiben Sie Ihren Namen an den Briefkasten."
+    },
+    {
+     "id": "wohnen-mülltonne",
+     "article": "die",
+     "word": "Mülltonne",
+     "meanings": {
+      "de": "Der große Behälter für den Abfall.",
+      "ru": "мусорный бак",
+      "uk": "сміттєвий бак"
+     },
+     "example": "Die gelbe Mülltonne wird am Dienstag geleert."
+    },
+    {
+     "id": "wohnen-hausordnung",
+     "article": "die",
+     "word": "Hausordnung",
+     "meanings": {
+      "de": "Die Regeln für alle im Haus.",
+      "ru": "правила проживания в доме",
+      "uk": "правила проживання в будинку"
+     },
+     "example": "Laut Hausordnung ist ab 22 Uhr Ruhe."
+    },
+    {
+     "id": "wohnen-treppenhaus",
+     "article": "das",
+     "word": "Treppenhaus",
+     "meanings": {
+      "de": "Der Raum mit den Treppen im Haus.",
+      "ru": "лестничная клетка, подъезд",
+      "uk": "сходова клітка, під’їзд"
+     },
+     "example": "Im Treppenhaus dürfen keine Fahrräder stehen."
+    },
+    {
+     "id": "wohnen-wohnungsgeberbestätigung",
+     "article": "die",
+     "word": "Wohnungsgeberbestätigung",
+     "meanings": {
+      "de": "Eine Bescheinigung des Vermieters für die Anmeldung.",
+      "ru": "справка от арендодателя для регистрации",
+      "uk": "довідка від орендодавця для реєстрації"
+     },
+     "example": "Für die Anmeldung brauchen Sie die Wohnungsgeberbestätigung."
+    }
+   ]
+  },
+  {
+   "id": "alltag",
+   "names": {
+    "de": "Alltag",
+    "ru": "Повседневное",
+    "uk": "Повсякдення"
+   },
+   "words": [
+    {
+     "id": "alltag-der-apfel-0",
+     "article": "der",
+     "word": "Apfel",
+     "meanings": {
+      "de": "Eine runde Frucht mit Schale und Kernen.",
+      "ru": "яблоко",
+      "uk": "яблуко"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-bleistift-1",
+     "article": "der",
+     "word": "Bleistift",
+     "meanings": {
+      "de": "Ein Stift zum Schreiben und Zeichnen, dessen Striche man wegradieren kann.",
+      "ru": "карандаш",
+      "uk": "олівець"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-computer-2",
+     "article": "der",
+     "word": "Computer",
+     "meanings": {
+      "de": "Ein elektronisches Gerät zum Arbeiten, Lernen oder Spielen.",
+      "ru": "компьютер",
+      "uk": "комп’ютер"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-fußball-3",
+     "article": "der",
+     "word": "Fußball",
+     "meanings": {
+      "de": "Ein Mannschaftssport und der Ball, mit dem man ihn spielt.",
+      "ru": "футбол; футбольный мяч",
+      "uk": "футбол; футбольний м’яч"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-hund-4",
+     "article": "der",
+     "word": "Hund",
+     "meanings": {
+      "de": "Ein Haustier, das bellt.",
+      "ru": "собака",
+      "uk": "собака"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-junge-5",
+     "article": "der",
+     "word": "Junge",
+     "meanings": {
+      "de": "Ein männliches Kind.",
+      "ru": "мальчик",
+      "uk": "хлопчик"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-kopf-6",
+     "article": "der",
+     "word": "Kopf",
+     "meanings": {
+      "de": "Der Körperteil mit Gesicht und Gehirn.",
+      "ru": "голова",
+      "uk": "голова"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-rucksack-7",
+     "article": "der",
+     "word": "Rucksack",
+     "meanings": {
+      "de": "Eine Tasche, die man auf dem Rücken trägt.",
+      "ru": "рюкзак",
+      "uk": "рюкзак"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-stuhl-8",
+     "article": "der",
+     "word": "Stuhl",
+     "meanings": {
+      "de": "Ein Möbelstück zum Sitzen, meist mit einer Rückenlehne.",
+      "ru": "стул",
+      "uk": "стілець"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-der-tisch-9",
+     "article": "der",
+     "word": "Tisch",
+     "meanings": {
+      "de": "Ein Möbelstück mit einer Fläche zum Essen oder Arbeiten.",
+      "ru": "стол",
+      "uk": "стіл"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-blume-10",
+     "article": "die",
+     "word": "Blume",
+     "meanings": {
+      "de": "Eine Pflanze mit einer Blüte.",
+      "ru": "цветок",
+      "uk": "квітка"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-flasche-11",
+     "article": "die",
+     "word": "Flasche",
+     "meanings": {
+      "de": "Ein Gefäß mit engem Hals, zum Beispiel für Getränke.",
+      "ru": "бутылка",
+      "uk": "пляшка"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-hand-12",
+     "article": "die",
+     "word": "Hand",
+     "meanings": {
+      "de": "Der Körperteil am Ende des Arms mit fünf Fingern.",
+      "ru": "кисть руки",
+      "uk": "кисть руки"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-jacke-13",
+     "article": "die",
+     "word": "Jacke",
+     "meanings": {
+      "de": "Ein Kleidungsstück für den Oberkörper, das man vorne öffnet.",
+      "ru": "куртка",
+      "uk": "куртка"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-katze-14",
+     "article": "die",
+     "word": "Katze",
+     "meanings": {
+      "de": "Ein Haustier, das miaut.",
+      "ru": "кошка",
+      "uk": "кішка"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-küche-15",
+     "article": "die",
+     "word": "Küche",
+     "meanings": {
+      "de": "Der Raum, in dem man Essen zubereitet.",
+      "ru": "кухня",
+      "uk": "кухня"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-lehrerin-16",
+     "article": "die",
+     "word": "Lehrerin",
+     "meanings": {
+      "de": "Eine Frau, die unterrichtet.",
+      "ru": "учительница",
+      "uk": "вчителька"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-schule-17",
+     "article": "die",
+     "word": "Schule",
+     "meanings": {
+      "de": "Ein Ort, an dem Kinder und Jugendliche lernen.",
+      "ru": "школа",
+      "uk": "школа"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-straße-18",
+     "article": "die",
+     "word": "Straße",
+     "meanings": {
+      "de": "Ein befestigter Weg für den Verkehr.",
+      "ru": "улица; дорога",
+      "uk": "вулиця; дорога"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-die-tasche-19",
+     "article": "die",
+     "word": "Tasche",
+     "meanings": {
+      "de": "Darin kann man Dinge aufbewahren und mitnehmen.",
+      "ru": "сумка",
+      "uk": "сумка"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-auto-20",
+     "article": "das",
+     "word": "Auto",
+     "meanings": {
+      "de": "Ein Fahrzeug mit Motor und meist vier Rädern.",
+      "ru": "автомобиль",
+      "uk": "автомобіль"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-bett-21",
+     "article": "das",
+     "word": "Bett",
+     "meanings": {
+      "de": "Ein Möbelstück zum Schlafen.",
+      "ru": "кровать",
+      "uk": "ліжко"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-buch-22",
+     "article": "das",
+     "word": "Buch",
+     "meanings": {
+      "de": "Gebundene Seiten mit Texten oder Bildern.",
+      "ru": "книга",
+      "uk": "книга"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-fahrrad-23",
+     "article": "das",
+     "word": "Fahrrad",
+     "meanings": {
+      "de": "Ein Fahrzeug mit zwei Rädern, das man mit Pedalen bewegt.",
+      "ru": "велосипед",
+      "uk": "велосипед"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-fenster-24",
+     "article": "das",
+     "word": "Fenster",
+     "meanings": {
+      "de": "Eine Öffnung mit Glas, durch die Licht in einen Raum kommt.",
+      "ru": "окно",
+      "uk": "вікно"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-haus-25",
+     "article": "das",
+     "word": "Haus",
+     "meanings": {
+      "de": "Ein Gebäude, in dem Menschen wohnen können.",
+      "ru": "дом",
+      "uk": "будинок"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-kind-26",
+     "article": "das",
+     "word": "Kind",
+     "meanings": {
+      "de": "Ein junger Mensch, der noch nicht erwachsen ist.",
+      "ru": "ребёнок",
+      "uk": "дитина"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-mädchen-27",
+     "article": "das",
+     "word": "Mädchen",
+     "meanings": {
+      "de": "Ein weibliches Kind.",
+      "ru": "девочка",
+      "uk": "дівчинка"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-sofa-28",
+     "article": "das",
+     "word": "Sofa",
+     "meanings": {
+      "de": "Ein gepolstertes Möbelstück zum Sitzen für mehrere Personen.",
+      "ru": "диван",
+      "uk": "диван"
+     },
+     "example": ""
+    },
+    {
+     "id": "alltag-das-wasser-29",
+     "article": "das",
+     "word": "Wasser",
+     "meanings": {
+      "de": "Eine klare Flüssigkeit, die Menschen, Tiere und Pflanzen brauchen.",
+      "ru": "вода",
+      "uk": "вода"
+     },
+     "example": ""
+    }
+   ]
+  }
+ ]
+}

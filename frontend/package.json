@@ -1,0 +1,54 @@
+{
+  "name": "beirit-web",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.js",
+  "scripts": {
+    "test": "npm run typecheck && npm run test:scripts && npm run test:portfolio && npm run test:lib",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json && tsc -p scripts/tsconfig.json && tsc -p static-scripts/tsconfig.json && tsc -p static-scripts/contracts/tsconfig.json && tsc -p static-scripts/sprachdienstleistungen/tsconfig.json && tsc -p ../scripts/tsconfig.json && tsc -p ../apps/wohnungssuche/tsconfig.json",
+    "test:scripts": "node --import tsx --test scripts/*.test.ts",
+    "test:lib": "node --import tsx --test src/lib/*.test.ts",
+    "test:portfolio": "node --import tsx --test src/components/home/portfolio/portfolioPresentation.test.ts src/components/shared/technologyLogos.test.ts src/components/home/hero/heroProjects.test.ts",
+    "dev": "vite --config vite.config.ts",
+    "build": "npm run build:static && npm run build:accounts && vite build --config vite.config.ts && tsx scripts/prerender-home.ts",
+    "build:static": "tsx scripts/build-static-scripts.ts",
+    "build:accounts": "tsx scripts/build-account-assets.ts",
+    "build:housing": "npm --prefix ../apps/wohnungssuche run build",
+    "lighthouse": "tsx scripts/run-lighthouse.ts",
+    "audit:projects": "tsx scripts/audit-project-performance.ts",
+    "frontend:dev": "npm run dev",
+    "frontend:build": "npm run build",
+    "test:browser": "playwright test --config playwright.config.ts",
+    "test:housing": "playwright test --config playwright.housing.config.ts",
+    "check": "npm test && npm run build && npm run test:browser"
+  },
+  "keywords": [
+    "internal"
+  ],
+  "author": "Internal",
+  "license": "MIT",
+  "description": "Interne Tools und Assets ohne personenbezogene Daten.",
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/react": "^18.3.32",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "5.2.0",
+    "esbuild": "0.28.2",
+    "lucide-react": "^0.468.0",
+    "postcss": "8.5.30",
+    "postcss-selector-parser": "7.2.1",
+    "preact-render-to-string": "6.8.1",
+    "react": "^18.3.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "7.3.8"
+  },
+  "dependencies": {
+    "preact": "^10.29.8"
+  },
+  "engines": {
+    "node": ">=22.19.0"
+  }
+}

@@ -1,0 +1,7 @@
+/* Der Prerender-Schritt entfernt Selektoren, die auf der gerenderten Startseite fehlen. */
+@import "../../server/assets/css/inter-font.css";
+@import "../../server/assets/css/typography.css";
+@import "./components/home/hero/Hero.css";
+@import "./components/home/HomePage.css";
+@import "./homepage-layout.css";
+@import "./header-nav.css";

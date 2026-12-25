@@ -1,0 +1,35 @@
+/* Shared typeface and type scale of the portfolio pages.
+   Inter itself is declared in inter-font.css; the fallback below has the same
+   metrics, so the text does not move when the web font arrives. */
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  font-weight: 400 599;
+  ascent-override: 90.68%;
+  descent-override: 22.58%;
+  line-gap-override: 0%;
+  size-adjust: 106.83%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial Bold"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  ascent-override: 93.99%;
+  descent-override: 23.4%;
+  line-gap-override: 0%;
+  size-adjust: 103.07%;
+}
+
+:root {
+  --font-main: "Inter", "Inter Fallback", system-ui, sans-serif;
+  --font-display: var(--font-main);
+  --type-xs: 0.8125rem;
+  --type-sm: 0.875rem;
+  --type-base: 1rem;
+  --type-md: 1.125rem;
+  --type-lg: 1.25rem;
+  --type-xl: clamp(1.3rem, 2vw, 1.5rem);
+  --type-2xl: clamp(1.75rem, 3.2vw, 2.6rem);
+  --type-3xl: clamp(2.1rem, 5vw, 3.5rem);
+}

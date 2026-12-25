@@ -1,0 +1,137 @@
+{
+  "imprintPage": {
+    "sections": {
+      "details": {
+        "title": "Angaben gemäß § 5 DDG",
+        "owner": "Musterinhaber: Max Mustermann",
+        "country": "Deutschland",
+        "legal_form": {
+          "value": "Nicht zutreffend – Demonstrationsprojekt"
+        },
+        "contact": {
+          "label": "Kontakt",
+          "actions_label": "Kontaktoptionen",
+          "phone_aria": "Telefon anrufen",
+          "phone_link": "Telefon",
+          "whatsapp_aria": "WhatsApp Business öffnen",
+          "whatsapp_link": "WhatsApp Business",
+          "email_aria": "Kontaktformular öffnen",
+          "email_link": "E-Mail"
+        }
+      },
+      "purpose": {
+        "title": "Tätigkeitsbereich",
+        "items": {
+          "websites": "Webseiten, Webapps und digitale Projektumsetzungen",
+          "development": "Web- und Softwareentwicklung",
+          "localization": "Lokalisierung und Übersetzung von Web- und Softwaretexten nach Absprache"
+        }
+      },
+      "tax": {
+        "title": "Umsatzsteuer",
+        "text_primary": "Fiktive Musterangaben für die Portfolio-Demonstration.",
+        "text_secondary": "Fiktive Musterangaben für die Portfolio-Demonstration."
+      },
+      "dispute": {
+        "title": "Verbraucherstreitbeilegung",
+        "text": "Ich bin weder verpflichtet noch bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen."
+      },
+      "content_liability": {
+        "title": "Haftung für Inhalte",
+        "text": "Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann jedoch keine Gewähr übernommen werden."
+      },
+      "link_liability": {
+        "title": "Haftung für Links",
+        "text": "Diese Website kann Links zu externen Websites Dritter enthalten. Auf deren Inhalte habe ich keinen Einfluss. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich."
+      },
+      "copyright": {
+        "title": "Urheberrecht",
+        "text": "Die durch den Betreiber dieser Website erstellten Inhalte und Werke unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und sonstige Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der vorherigen Zustimmung des jeweiligen Rechteinhabers."
+      },
+      "copyright_note": {
+        "aria_label": "Copyright",
+        "text": "© 2026 Beirit Web – Max Mustermann"
+      }
+    }
+  },
+  "legal": {
+    "authoritative_note": "Die deutsche Fassung ist maßgeblich."
+  },
+  "projectTermsPage": {
+    "kicker": "Rechtliches",
+    "title": "Projektbedingungen",
+    "lead": "Rahmenbedingungen für digitale Leistungen, Webprojekte, Angebote und Zusammenarbeit mit Beirit Web.",
+    "facts_aria": "Kurzüberblick",
+    "facts": [
+      "Angebot vor Umsetzung",
+      "Projektvereinbarung möglich",
+      "PDF-Rechnung",
+      "Nutzungsrechte nach Vereinbarung"
+    ],
+    "sections": {
+      "scope": {
+        "title": "Geltungsbereich",
+        "text": "Diese Projektbedingungen gelten für digitale Leistungen von Beirit Web, insbesondere Webentwicklung, Webseiten-Anpassungen, Reparaturen, Lokalisierung und digitale Inhalte."
+      },
+      "request": {
+        "title": "Anfrage & Angebot",
+        "text": "Anfragen können über das Kontaktformular oder die angegebenen Kontaktwege erfolgen. Eine erste Einschätzung dient der Orientierung und stellt noch keine verbindliche Beauftragung dar.",
+        "items": [
+          "Kleinere Änderungen sind nach Absprache möglich.",
+          "Größere Projekte erfolgen auf Basis eines Angebots.",
+          "Umfang und Preis richten sich nach Aufwand und Vereinbarung.",
+          "Änderungen am Umfang können Zeit und Preis beeinflussen."
+        ]
+      },
+      "agreement": {
+        "title": "Projektvereinbarung",
+        "text": "Bei größeren Projekten können Umfang, Lieferung, Nutzungsrechte, Zahlungsbedingungen und Kommunikation schriftlich festgehalten werden."
+      },
+      "material": {
+        "title": "Mitwirkung und Material",
+        "items": [
+          "Für die Umsetzung benötigte Inhalte, Zugangsdaten oder Materialien sollten rechtzeitig bereitgestellt werden.",
+          "Verzögerungen können den Projektzeitraum beeinflussen."
+        ]
+      },
+      "delivery": {
+        "title": "Lieferung und Abnahme",
+        "items": [
+          "Die Lieferung erfolgt digital, beispielsweise als Datei, Deployment, Repository oder dokumentierte Änderung.",
+          "Korrekturen innerhalb des vereinbarten Umfangs werden nachvollziehbar abgestimmt."
+        ]
+      },
+      "payment": {
+        "title": "Rechnung und Zahlung",
+        "items": [
+          "Die dargestellten Rechnungen sind fiktive Beispiele.",
+          "Echte Zahlungen sind in diesem Portfolio deaktiviert.",
+          "Es werden keine Zahlungsdienste geöffnet oder Bestellungen ausgeführt.",
+          "Angezeigte Beträge und Zahlungsstatus sind ausschließlich Musterdaten.",
+          "Die Anbieter- und Steuerangaben sind fiktive Musterangaben.",
+          "Das Portfolio bietet über diese Demonstration keine Leistungen zum Verkauf an.",
+          "Spenden sind in dieser Portfolio-Demonstration deaktiviert."
+        ]
+      },
+      "rights": {
+        "title": "Nutzungsrechte",
+        "items": [
+          "Nutzungsrechte werden projektbezogen und im vereinbarten Umfang eingeräumt.",
+          "Ohne ausdrückliche Vereinbarung verbleiben Quellcode, Konzepte, Entwürfe, Texte und sonstige Arbeitsergebnisse bei den jeweiligen Rechteinhabern.",
+          "Verwendete Open-Source-Bestandteile unterliegen ihren jeweiligen Lizenzen.",
+          "Bereitgestellte Inhalte wie Texte, Bilder oder Dateien dürfen für das vereinbarte Projekt verwendet werden.",
+          "Für Rechte an bereitgestellten Materialien bleibt die bereitstellende Person verantwortlich."
+        ]
+      },
+      "liability": {
+        "title": "Haftung und externe Dienste",
+        "text": "Für externe Dienste, Hosting, APIs oder Drittanbieter gelten die Bedingungen der jeweiligen Anbieter. Allgemeine Informationen auf dieser Website ersetzen keine Rechts-, Steuer- oder Fachberatung."
+      },
+      "privacy": {
+        "title": "Datenschutz",
+        "text_before": "Informationen zur Verarbeitung personenbezogener Daten stehen in der",
+        "link": "Datenschutzerklärung"
+      }
+    }
+  }
+}

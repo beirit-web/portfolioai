@@ -1,0 +1,127 @@
+/* Gemeinsame Bausteine: Flächen, Gerüste, Knöpfe, Formularfelder und leere Zustände.
+   DeutschLive ist immer dunkel; die [data-theme="dark"]-Regeln legen Farben und Rahmen fest. */
+@reference "../../styles/main.css";
+@layer components {
+  [data-theme="dark"] .app-panel {
+    background-color: rgba(15, 23, 42, 0.88);
+    border-color: rgba(71, 85, 105, 0.72);
+    box-shadow: var(--dl-shadow-panel);
+  }
+
+  [data-theme="dark"] .surface-item {
+    background-color: rgba(2, 6, 23, 0.58);
+    border-color: rgba(51, 65, 85, 0.88);
+  }
+
+  .skeleton-block {
+    @apply motion-loading rounded-xl;
+    background-size: 200% 100%;
+  }
+
+  [data-theme="dark"] .skeleton-block {
+    background-color: rgba(30, 41, 59, 0.88);
+    background-image: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.12), transparent);
+  }
+
+  .app-button {
+    @apply inline-flex min-w-0 max-w-full items-center justify-center gap-2 rounded-xl text-center font-black transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-100 disabled:bg-slate-800 disabled:text-slate-200;
+    min-height: var(--dl-touch-target);
+  }
+
+  .app-button svg {
+    @apply h-4 w-4 shrink-0;
+  }
+
+  .app-button--md {
+    @apply px-5 py-3 text-sm sm:text-base;
+  }
+
+  .app-button--primary {
+    @apply bg-cyan-500 text-slate-950 shadow-sm shadow-cyan-500/20 hover:bg-cyan-400;
+  }
+
+  .app-button--secondary {
+    @apply border hover:border-cyan-400 border-slate-700 bg-slate-900/70 text-slate-100 hover:text-cyan-200;
+  }
+
+  .form-control {
+    @apply w-full rounded-xl border px-4 py-3 outline-none transition duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-100 border-slate-400 bg-slate-950 text-slate-100 placeholder:text-slate-400 disabled:bg-slate-800 disabled:text-slate-300;
+    min-height: var(--dl-touch-target);
+  }
+
+  .form-control--textarea {
+    @apply min-h-36 resize-y;
+  }
+
+  .app-panel {
+    @apply rounded-xl border p-3 sm:rounded-[1.25rem] sm:p-5;
+  }
+
+  .surface-item {
+    @apply rounded-xl border p-3;
+  }
+
+  .section-grid {
+    @apply grid gap-6;
+  }
+
+  .section-grid--split {
+    @apply lg:grid-cols-[minmax(0,1.05fr)_minmax(18rem,0.95fr)] lg:items-start;
+  }
+
+  .section-grid--stats {
+    @apply grid gap-4 sm:grid-cols-3;
+  }
+}
+
+@media (max-width: 767px) {
+  .section-shell {
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  .section-grid,
+  .section-grid--stats {
+    gap: 0.85rem;
+    grid-template-columns: 1fr;
+  }
+
+  .app-panel,
+  .surface-item {
+    border-radius: 0.9rem;
+  }
+}
+
+@layer components {
+  .form-field {
+    @apply block;
+  }
+
+  .form-label {
+    @apply mb-2 block text-sm font-bold text-slate-100;
+  }
+
+  .empty-state {
+    @apply rounded-xl border border-dashed p-4 border-slate-700 bg-slate-950/35 text-slate-300;
+  }
+
+  .empty-state__icon {
+    @apply mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-cyan-400/15 text-cyan-200;
+  }
+
+  .empty-state__icon svg {
+    @apply h-5 w-5;
+  }
+
+  .empty-state__title {
+    @apply font-black text-white;
+  }
+
+  .empty-state__body {
+    @apply mt-1 text-sm font-semibold leading-6;
+  }
+
+  .empty-state__action {
+    @apply mt-3;
+  }
+}

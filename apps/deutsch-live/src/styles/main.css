@@ -1,0 +1,246 @@
+/* Nur die Utilities dieser App erzeugen, auch beim Bauen aus dem Repository-Wurzelordner. */
+@import "tailwindcss" source(none);
+@import "../../../../frontend/tailwind-compat.css";
+@config "../../tailwind.config.ts";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    --dl-color-page: #020617;
+    --dl-color-surface: rgba(15, 23, 42, 0.88);
+    --dl-color-surface-muted: #1e293b;
+    --dl-color-text: #f8fafc;
+    --dl-color-text-muted: #cbd5e1;
+    --dl-color-border: rgba(51, 65, 85, 0.72);
+    --dl-color-primary: #818cf8;
+    --dl-color-primary-contrast: #0f172a;
+    --dl-color-accent: #22d3ee;
+    --dl-color-success: #34d399;
+    --dl-color-danger: #f87171;
+    --dl-radius-control: 0.75rem;
+    --dl-shadow-card: 0 10px 30px rgba(0, 0, 0, 0.22);
+    --dl-shadow-panel: 0 18px 60px rgba(0, 0, 0, 0.32);
+    --dl-glass-bg: rgba(15, 23, 42, 0.82);
+    --dl-glass-bg-strong: rgba(15, 23, 42, 0.92);
+    --dl-glass-border: rgba(71, 85, 105, 0.72);
+    --dl-glass-overlay: rgba(2, 6, 23, 0.62);
+    --dl-touch-target: 2.75rem;
+    --dl-motion-base: 200ms;
+    --dl-motion-slow: 300ms;
+    --dl-motion-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --dl-font-size-caption: 0.75rem;
+    --dl-font-size-body: 1rem;
+    --dl-font-size-title: 1.25rem;
+    --dl-line-height-body: 1.65;
+    --dl-letter-spacing-kicker: 0.16em;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* DeutschLive ist immer dunkel: index.html setzt data-theme="dark". */
+  body {
+    @apply m-0 font-sans antialiased;
+    background:
+      radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.14), transparent 30rem),
+      radial-gradient(circle at 88% 2%, rgba(14, 165, 233, 0.1), transparent 28rem),
+      linear-gradient(180deg, #020617 0%, #0f172a 52%, #020617 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+  }
+
+  [data-theme="dark"] input,
+  [data-theme="dark"] textarea,
+  [data-theme="dark"] select {
+    background-color: #020617;
+    border-color: rgba(71, 85, 105, 0.88);
+    color: #f8fafc;
+  }
+
+  [data-theme="dark"] input::placeholder,
+  [data-theme="dark"] textarea::placeholder {
+    color: #94a3b8;
+  }
+}
+
+@layer components {
+  .motion-hover:hover {
+    @apply -translate-y-0.5;
+  }
+
+  .soft-card {
+    transition-property: border-color, background, box-shadow;
+  }
+
+  .text-kicker {
+    font-size: var(--dl-font-size-caption);
+    font-weight: 900;
+    letter-spacing: var(--dl-letter-spacing-kicker);
+    line-height: 1.35;
+    text-transform: uppercase;
+  }
+
+  .view-title {
+    @apply text-3xl font-black leading-tight text-white sm:text-5xl;
+  }
+
+  .view-title--compact {
+    @apply text-3xl font-black leading-tight text-white;
+  }
+
+  .panel-title--with-icon {
+    @apply flex items-center gap-2 text-xl font-black leading-tight text-white;
+  }
+
+  .section-header {
+    @apply mb-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(18rem,0.95fr)] lg:items-end;
+  }
+
+  .section-copy {
+    @apply mt-4 max-w-2xl text-lg leading-8 text-slate-300;
+    overflow-wrap: anywhere;
+  }
+
+  @keyframes motion-pulse {
+    0%,
+    100% {
+      opacity: 0.72;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  .dialog-card {
+    @apply relative overflow-hidden;
+  }
+
+  .dialog-card::before {
+    background: radial-gradient(circle at top right, rgba(34, 211, 238, 0.18), transparent 34%);
+    content: "";
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+  }
+
+  .section-kicker {
+    @apply inline-flex items-center gap-2 border-0 bg-transparent px-0 py-0 text-xs font-black uppercase shadow-none text-indigo-100;
+    letter-spacing: var(--dl-letter-spacing-kicker);
+  }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .soft-card,
+  .dialog-card {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .view-title {
+    font-size: 1.9rem;
+    line-height: 1.12;
+  }
+
+  .view-title--compact {
+    font-size: 1.65rem;
+    line-height: 1.16;
+  }
+
+  .section-header {
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-header > div:last-child {
+    border-radius: 1rem;
+    padding: 1rem;
+  }
+
+  .section-copy {
+    font-size: 0.98rem;
+    line-height: 1.65;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+    transition-duration: 1ms;
+  }
+
+  .motion-hover:hover,
+  .soft-card:hover {
+    transform: none;
+  }
+}
+
+@utility glass-subtle {
+  @apply border backdrop-blur-md;
+  background-color: var(--dl-glass-bg);
+  border-color: var(--dl-glass-border);
+  box-shadow: var(--dl-shadow-card);
+}
+
+@utility glass-strong {
+  @apply border backdrop-blur-xl;
+  background-color: var(--dl-glass-bg-strong);
+  border-color: var(--dl-glass-border);
+  box-shadow: var(--dl-shadow-panel);
+}
+
+@utility motion-hover {
+  transition-duration: var(--dl-motion-base);
+  transition-property: transform, border-color, background-color, box-shadow, color;
+  transition-timing-function: var(--dl-motion-ease);
+}
+
+@utility motion-panel {
+  transition-duration: var(--dl-motion-slow);
+  transition-property: opacity, transform, max-height;
+  transition-timing-function: var(--dl-motion-ease);
+}
+
+@utility motion-loading {
+  animation: motion-pulse 1.2s ease-in-out infinite;
+}
+
+@utility text-body-copy {
+  font-size: var(--dl-font-size-body);
+  line-height: var(--dl-line-height-body);
+}
+
+@utility text-learning-sentence {
+  font-size: var(--dl-font-size-title);
+  font-weight: 900;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+@utility section-shell {
+  @apply mt-8 p-4 sm:mt-10 sm:p-8 lg:p-10;
+}
+
+/* Kleine Überschrift über den Seitentiteln. */
+@utility page-kicker {
+  @apply text-sm font-bold uppercase tracking-[0.24em];
+}
