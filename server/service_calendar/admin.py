@@ -1,5 +1,7 @@
+from django import forms
 from django.contrib import admin
 from django.core.exceptions import PermissionDenied
+from django.db import models
 from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404
 from django.urls import path, reverse
@@ -13,12 +15,26 @@ from .visitor_mail import calendar_reply
 from .zweifaktor_admin import ZweiFaktorAdmin
 
 
+# Datum und Uhrzeit mit der Auswahl des Geräts statt Textfeld mit kleinen Hilfslinks.
+NATIVE_DATE_TIME = {
+    models.DateField: {"widget": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d")},
+    models.TimeField: {"widget": forms.TimeInput(attrs={"type": "time", "step": 300}, format="%H:%M")},
+}
+
+
+class ListTitle:
+    """Überschrift der Liste ist ihr Name, nicht Djangos „… zur Änderung auswählen“."""
+
+    def changelist_view(self, request, extra_context=None):
+        return super().changelist_view(request, {"title": self.model._meta.verbose_name_plural, **(extra_context or {})})
+
+
 def from_desktop(obj):
     return obj is not None and obj.source == CalendarAppointment.SOURCE_DESKTOP
 
 
 @admin.register(CalendarAppointment)
-class CalendarAppointmentAdmin(admin.ModelAdmin):
+class CalendarAppointmentAdmin(ListTitle, admin.ModelAdmin):
     fields = ("date", "start_time", "end_time", "name", "topic", "address", "source")
     readonly_fields = ("source",)
     list_display = ("date", "start_time", "end_time", "name", "topic", "source")
@@ -26,7 +42,7 @@ class CalendarAppointmentAdmin(admin.ModelAdmin):
     search_fields = ("name", "topic", "address")
     date_hierarchy = "date"
     ordering = ("date", "start_time")
-    save_on_top = True
+    formfield_overrides = NATIVE_DATE_TIME
 
     def get_urls(self):
         page = path("kalender/", self.admin_site.admin_view(self.calendar),
@@ -52,10 +68,11 @@ class CalendarAppointmentAdmin(admin.ModelAdmin):
 
 
 @admin.register(CalendarClosedDay)
-class CalendarClosedDayAdmin(admin.ModelAdmin):
+class CalendarClosedDayAdmin(ListTitle, admin.ModelAdmin):
     list_display = ("date", "note")
     search_fields = ("note",)
     date_hierarchy = "date"
+    formfield_overrides = NATIVE_DATE_TIME
 
 
 class CalendarReplyInline(admin.TabularInline):
@@ -71,16 +88,21 @@ class CalendarReplyInline(admin.TabularInline):
 
 
 @admin.register(CalendarRequest)
-class CalendarRequestAdmin(admin.ModelAdmin):
-    list_display = ("date", "time", "name", "format", "email_link", "handled", "created_at", "reply_button")
+class CalendarRequestAdmin(ListTitle, admin.ModelAdmin):
+    # Das Anliegen und die Telefonnummer stehen schon in der Liste; erledigt wird eine Anfrage beim Antworten.
+    list_display = ("date", "time", "name", "message_start", "format", "email_link", "phone_link", "handled",
+                    "created_at", "reply_button")
     inlines = (CalendarReplyInline,)
-    list_filter = ("handled", "format", "date")
-    list_editable = ("handled",)
+    list_filter = ("handled",)
     search_fields = ("name", "email", "message")
     date_hierarchy = "date"
-    readonly_fields = ("reply_button", "calendar_button", "created_at", "date", "time", "name", "email_link", "phone_link",
-                       "format", "message", "language", "privacy_consent_at")
+    readonly_fields = ("reply_button", "calendar_button", "name", "message", "date", "time", "format", "email_link",
+                       "phone_link", "created_at", "language", "privacy_consent_at")
     fields = (*readonly_fields, "handled")
+
+    @admin.display(description="Anliegen")
+    def message_start(self, obj):
+        return obj.message if len(obj.message) <= 90 else obj.message[:90].rsplit(" ", 1)[0] + " …"
 
     @admin.display(description="Antworten")
     def reply_button(self, obj):

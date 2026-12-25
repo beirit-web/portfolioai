@@ -715,6 +715,28 @@ class CalendarRequestTests(TestCase):
         self.assertContains(self.client.get(reverse("admin:service_calendar_calendarrequest_changelist")), "Erika Beispiel")
         self.assertEqual(self.client.get(reverse("admin:service_calendar_calendarrequest_add")).status_code, 403)
 
+    def test_phone_list_shows_the_matter_and_needs_no_save_button(self):
+        self.send(message="Begleitung zum Bürgeramt wegen der Anmeldung der neuen Wohnung in Helmstedt, "
+                          "dazu ein kurzes Gespräch mit der Vermieterin.")
+        user = get_user_model().objects.create_superuser("demo-admin", "admin@example.test", "Fictional-test-pass-42!")
+        self.client.force_login(user)
+        page = self.client.get(reverse("admin:service_calendar_calendarrequest_changelist"))
+        self.assertContains(page, "<h1>Terminanfragen</h1>", html=True)
+        self.assertContains(page, "Begleitung zum Bürgeramt wegen der Anmeldung der neuen Wohnung in Helmstedt, dazu ein …")
+        # Erledigt wird eine Anfrage beim Antworten oder in der Anfrage selbst, nicht über die Liste.
+        self.assertNotContains(page, 'name="form-0-handled"')
+        self.assertNotContains(page, 'name="_save"')
+
+    def test_dates_and_times_use_the_device_picker(self):
+        user = get_user_model().objects.create_superuser("demo-admin", "admin@example.test", "Fictional-test-pass-42!")
+        self.client.force_login(user)
+        closed = self.client.get(reverse("admin:service_calendar_calendarclosedday_add"))
+        self.assertContains(closed, 'type="date" name="date"')
+        entry = self.client.get(reverse("admin:service_calendar_calendarappointment_add"))
+        self.assertContains(entry, 'type="time" name="start_time"')
+        self.assertContains(entry, 'type="time" name="end_time"')
+        self.assertContains(entry, 'name="_save"', count=1)
+
 
 class OverviewTests(TestCase):
     """The start page of the administration shows what needs attention."""
@@ -764,6 +786,9 @@ class OverviewTests(TestCase):
         html = Template("{% load service_overview %}{% service_overview %}{% service_quicklinks %}").render(Context())
         self.assertIn("Auf einen Blick", html)
         self.assertIn('aria-label="1 offen"', html)
+        # Am Handy stehen Passwort und Website im Schnellzugriff statt in der Kopfzeile.
+        self.assertIn(f'<a href="{reverse("admin:password_change")}">Passwort ändern</a>', html)
+        self.assertIn('<a href="/">Website</a>', html)
         self.assertIn(reverse("admin:service_calendar_calendarrequest_changelist") + "?handled__exact=0", html)
         self.assertNotIn("<b>Erika</b>", html)
 

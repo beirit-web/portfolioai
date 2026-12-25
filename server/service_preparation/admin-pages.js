@@ -35,3 +35,16 @@ document.addEventListener("DOMContentLoaded", () => {
     chosen = false;
   });
 });
+
+// Handys: Die Startseite zeigt zuerst, was ansteht, und den Schnellzugriff. Ordnerbaum und
+// alle Bereiche liegen zugeklappt darunter; admin-overview.css blendet sie bis dahin aus.
+document.addEventListener("DOMContentLoaded", () => {
+  const layout = document.querySelector(".admin-explorer-home > .admin-explorer-layout");
+  if (!layout || !matchMedia("(max-width: 820px)").matches) return;
+  const all = document.createElement("details");
+  const summary = document.createElement("summary");
+  all.className = "service-all-areas";
+  summary.textContent = "Alle Bereiche";
+  layout.before(all);
+  all.append(summary, layout);
+});

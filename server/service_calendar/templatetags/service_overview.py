@@ -93,15 +93,18 @@ def service_overview(context):
              ("service-overview__primary" if index == 0 else "service-overview__secondary", url, label)
              for index, (label, url) in enumerate(card["actions"]) if url)))
         for card in overview_cards(today)))
+    # Am Handy steht der Schnellzugriff hier; der Ordnerbaum mit allen Bereichen liegt zugeklappt darunter.
+    # Passwort und Website fehlen dort in der Kopfzeile.
+    extra = [("Passwort ändern", admin_url("password_change"), None), ("Website", context.get("site_url") or "/", None)]
     return format_html(
         '<section class="service-overview" aria-labelledby="service-overview-title">'
         '<div class="service-overview__head"><h2 id="service-overview-title">Auf einen Blick</h2>'
-        '<p>Stand: {}</p></div><div class="service-overview__cards">{}</div>{}</section>',
-        day_label(today), cards, archive(context.get("user")))
+        '<p>Stand: {}</p></div><div class="service-overview__cards">{}</div>'
+        '<nav class="service-overview__phone-links" aria-label="Schnellzugriff">{}</nav>{}</section>',
+        day_label(today), cards, quicklinks(extra), archive(context.get("user")))
 
 
-@register.simple_tag
-def service_quicklinks():
+def quicklinks(extra=()):
     """The lists used every day; the open requests carry their number."""
     count = CalendarRequest.objects.filter(handled=False).count()
     links = [
@@ -109,9 +112,15 @@ def service_quicklinks():
         ("Kalender", admin_url("service_calendar_calendarappointment_calendar"), None),
         ("Gesperrte Tage", admin_url("service_calendar_calendarclosedday_changelist"), None),
         ("Benutzerkonten", admin_url("auth_user_changelist"), None),
+        *extra,
     ]
     return format_html('<div class="admin-tree-quicklinks service-quicklinks">{}</div>', format_html_join("", "{}", (
         (format_html('<a href="{}">{}{}</a>', url, label,
                      format_html(' <span class="service-quicklinks__badge" aria-label="{} offen">{}</span>', badge, badge)
                      if badge else ""),)
         for label, url, badge in links if url)))
+
+
+@register.simple_tag
+def service_quicklinks():
+    return quicklinks()
