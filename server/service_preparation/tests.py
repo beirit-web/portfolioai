@@ -30,6 +30,7 @@ class PreparationSiteTests(unittest.TestCase):
                     self.assertEqual(body, (self.root / filename).read_bytes())
                 self.assertEqual(headers["X-Robots-Tag"], "noindex, nofollow")
                 self.assertIn("form-action 'none'", headers["Content-Security-Policy"])
+                self.assertIn("require-trusted-types-for 'script'; trusted-types 'none'", headers["Content-Security-Policy"])
                 self.assertNotIn("Set-Cookie", headers)
 
     def test_head_matches_get_headers_without_body(self):

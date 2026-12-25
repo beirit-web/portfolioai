@@ -90,11 +90,32 @@
   };
   /** Public Telegram account of the brand Beirit Web. */
   const TELEGRAM_URL = "https://t.me/Beirit_Web";
-  const TELEGRAM_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="12" fill="#229ED9"/><path fill="#fff" d="M5.4 11.7 17 7.2c.6-.2 1 .1.9.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9Z"/></svg>';
+  type Attributes = Record<string, string | number | boolean | null | undefined>;
+  type Child = Node | string | null | false | undefined;
+  /** Baut Elemente aus Text statt aus HTML-Zeichenketten: Eingaben und Übersetzungen bleiben immer Text. */
+  const h = (tag: string, attributes: Attributes = {}, ...children: Child[]) => {
+    const element = document.createElement(tag);
+    for (const [name, value] of Object.entries(attributes)) {
+      if (value !== false && value != null) element.setAttribute(name, value === true ? "" : String(value));
+    }
+    element.append(...children.filter((child): child is Node | string => child != null && child !== false));
+    return element;
+  };
+  const SVG = "http://www.w3.org/2000/svg";
+  const svg = (tag: string, attributes: Record<string, string>) => {
+    const element = document.createElementNS(SVG, tag);
+    for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+    return element;
+  };
+  const telegramIcon = () => {
+    const icon = svg("svg", { viewBox: "0 0 24 24", width: "20", height: "20", "aria-hidden": "true", focusable: "false" });
+    icon.append(svg("circle", { cx: "12", cy: "12", r: "12", fill: "#229ED9" }), svg("path", { fill: "#fff",
+      d: "M5.4 11.7 17 7.2c.6-.2 1 .1.9.9l-2 9.3c-.1.6-.5.8-1 .5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5.1c.3-.2-.1-.4-.4-.2l-6.9 4.4-3-.9c-.6-.2-.6-.6.1-.9Z" }));
+    return icon;
+  };
   const FIELDS = ["time", "format", "name", "email", "phone", "message", "privacy"];
   const dateKey = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   const atNoon = (year: number, month: number, day: number) => new Date(year, month, day, 12);
-  const escape = (value: string) => value.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
   const minutes = (time: string) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
   const clock = (total: number) => `${String(Math.floor(total / 60)).padStart(2, "0")}:${String(total % 60).padStart(2, "0")}`;
   /** Start and end of a free time; without an end the day stays free until closing. */
@@ -372,38 +393,55 @@
       const longDate = (value: Date) => new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(value);
       if (this.sent) {
         const [year, month, day] = this.sent.date.split("-").map(Number);
-        this.requestBox.innerHTML = `<section class="sent" role="status" lang="${language}"><span class="check" aria-hidden="true">✓</span><div>
-          <h3 tabindex="-1">${t.sentTitle}</h3><p>${escape(t.sentText(longDate(atNoon(year, month - 1, day)), this.sent.time))}</p>
-          <dl class="summary"><dt>${t.sentFormat}</dt><dd>${escape(t.formats[this.sent.format] || "")}</dd><dt>${t.sentEmail}</dt><dd>${escape(this.sent.email)}</dd></dl>${this.sent.confirmed ? `<p>${t.sentConfirmed}</p>` : ""}
-          <h4>${t.nextTitle}</h4><ol class="next-steps">${t.nextSteps.map((step: string) => `<li>${step}</li>`).join("")}</ol>
-          <button type="button" data-action="again">${t.again}</button></div></section>`;
+        this.requestBox.replaceChildren(h("section", { class: "sent", role: "status", lang: language },
+          h("span", { class: "check", "aria-hidden": "true" }, "✓"),
+          h("div", {},
+            h("h3", { tabindex: "-1" }, t.sentTitle),
+            h("p", {}, t.sentText(longDate(atNoon(year, month - 1, day)), this.sent.time)),
+            h("dl", { class: "summary" },
+              h("dt", {}, t.sentFormat), h("dd", {}, t.formats[this.sent.format] || ""),
+              h("dt", {}, t.sentEmail), h("dd", {}, this.sent.email)),
+            this.sent.confirmed && h("p", {}, t.sentConfirmed),
+            h("h4", {}, t.nextTitle),
+            h("ol", { class: "next-steps" }, ...t.nextSteps.map((step: string) => h("li", {}, step))),
+            h("button", { type: "button", "data-action": "again" }, t.again))));
         return;
       }
       const free = choices.length > 0;
       const d = this.draft;
-      const error = (name: string) => this.errors[name] ? `<p class="field-error" id="${name}-error">${t.errors[this.errors[name]]}</p>` : "";
-      const invalid = (name: string) => this.errors[name] ? ` aria-invalid="true" aria-describedby="${name}-error"` : "";
+      const error = (name: string) => this.errors[name] && h("p", { class: "field-error", id: `${name}-error` }, t.errors[this.errors[name]]);
+      const invalid = (name: string): Attributes => this.errors[name] ? { "aria-invalid": "true", "aria-describedby": `${name}-error` } : {};
       const time = choices.includes(d.time) ? d.time : choices[0] || "";
       const privacyHref = `datenschutz.html${language === "ru" ? "?lang=ru" : ""}`;
-      this.requestBox.innerHTML = `<form class="request-form" lang="${language}" novalidate aria-labelledby="request-title" aria-busy="${this.sending}">
-        <h3 id="request-title">${free ? t.formTitle(longDate(this.selected)) : t.chooseFreeDay}</h3>
-        <p class="binding">${t.binding}</p>
-        ${this.formError ? `<p class="form-error" role="alert" tabindex="-1">${this.formError}</p>` : ""}
-        <fieldset ${free && !this.sending ? "" : "disabled"}>
-          <div class="grid">
-            <label class="field">${t.time}<select name="time"${invalid("time")}>${choices.map((value) => `<option value="${value}"${value === time ? " selected" : ""}>${t.timeOption(value)}</option>`).join("")}</select>${error("time")}${error("date")}</label>
-            <fieldset class="field formats"${invalid("format")}><legend>${t.format}</legend><div class="choices">${Object.entries(t.formats).map(([value, label]) =>
-              `<label class="choice"><input type="radio" name="format" value="${value}"${d.format === value ? " checked" : ""}><span>${label}</span></label>`).join("")}</div>${error("format")}</fieldset>
-            <label class="field">${t.name}<input name="name" autocomplete="name" maxlength="120" required value="${escape(d.name)}"${invalid("name")}>${error("name")}</label>
-            <label class="field">${t.email}<input name="email" type="email" autocomplete="email" maxlength="254" required value="${escape(d.email)}"${invalid("email")}>${error("email")}</label>
-            <label class="field">${t.phone}<input name="phone" type="tel" autocomplete="tel" maxlength="40" value="${escape(d.phone)}"${invalid("phone")}>${error("phone")}</label>
-          </div>
-          <label class="field">${t.message}<span class="hint">${t.messageHint}</span><textarea name="message" rows="4" maxlength="2000" required${invalid("message")}>${escape(d.message)}</textarea>${error("message")}</label>
-          <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off" value="${escape(d.website)}"></label>
-          <label class="consent"><input type="checkbox" name="privacy"${d.privacy ? " checked" : ""}${invalid("privacy")}><span>${t.privacy} <a href="${privacyHref}" target="_blank" rel="noopener">${t.privacyLink}</a></span></label>${error("privacy")}
-          <div class="actions"><button type="submit" class="primary">${this.sending ? t.sending : t.submit}</button><button type="button" data-action="cancel">${t.cancel}</button></div>
-        </fieldset>
-      </form>`;
+      this.requestBox.replaceChildren(h("form", { class: "request-form", lang: language, novalidate: true, "aria-labelledby": "request-title", "aria-busy": String(this.sending) },
+        h("h3", { id: "request-title" }, free ? t.formTitle(longDate(this.selected)) : t.chooseFreeDay),
+        h("p", { class: "binding" }, t.binding),
+        this.formError && h("p", { class: "form-error", role: "alert", tabindex: "-1" }, this.formError),
+        h("fieldset", { disabled: !free || this.sending },
+          h("div", { class: "grid" },
+            h("label", { class: "field" }, t.time,
+              h("select", { name: "time", ...invalid("time") },
+                ...choices.map((value) => h("option", { value, selected: value === time }, t.timeOption(value)))),
+              error("time"), error("date")),
+            h("fieldset", { class: "field formats", ...invalid("format") }, h("legend", {}, t.format),
+              h("div", { class: "choices" }, ...Object.entries(t.formats).map(([value, label]) =>
+                h("label", { class: "choice" }, h("input", { type: "radio", name: "format", value, checked: d.format === value }), h("span", {}, label as string)))),
+              error("format")),
+            h("label", { class: "field" }, t.name,
+              h("input", { name: "name", autocomplete: "name", maxlength: 120, required: true, value: d.name, ...invalid("name") }), error("name")),
+            h("label", { class: "field" }, t.email,
+              h("input", { name: "email", type: "email", autocomplete: "email", maxlength: 254, required: true, value: d.email, ...invalid("email") }), error("email")),
+            h("label", { class: "field" }, t.phone,
+              h("input", { name: "phone", type: "tel", autocomplete: "tel", maxlength: 40, value: d.phone, ...invalid("phone") }), error("phone"))),
+          h("label", { class: "field" }, t.message, h("span", { class: "hint" }, t.messageHint),
+            h("textarea", { name: "message", rows: 4, maxlength: 2000, required: true, ...invalid("message") }, d.message), error("message")),
+          h("label", { class: "trap", "aria-hidden": "true" }, "Website", h("input", { name: "website", tabindex: "-1", autocomplete: "off", value: d.website })),
+          h("label", { class: "consent" }, h("input", { type: "checkbox", name: "privacy", checked: d.privacy, ...invalid("privacy") }),
+            h("span", {}, `${t.privacy} `, h("a", { href: privacyHref, target: "_blank", rel: "noopener" }, t.privacyLink))),
+          error("privacy"),
+          h("div", { class: "actions" },
+            h("button", { type: "submit", class: "primary" }, this.sending ? t.sending : t.submit),
+            h("button", { type: "button", "data-action": "cancel" }, t.cancel)))));
       if (time !== d.time) d.time = time;
     }
     render() {
@@ -420,32 +458,40 @@
       const count = atNoon(year, month + 1, 0).getDate();
       const days = Array.from({ length: 42 }, (_, index) => {
         const day = index - offset + 1;
-        if (day < 1 || day > count) return '<span class="blank" aria-hidden="true"></span>';
+        if (day < 1 || day > count) return h("span", { class: "blank", "aria-hidden": "true" });
         const date = atNoon(year, month, day), key = dateKey(date);
         // Days and times that are over count as closed, like weekends and blocked days.
         const state = !this.availability ? "unknown" : this.openWindows(key).length ? "free" : "closed";
-        return `<button type="button" class="day ${state}" data-date="${key}" aria-label="${longDate(date)}, ${t[state]}" aria-pressed="${key === dateKey(this.selected)}" tabindex="${key === dateKey(this.selected) ? 0 : -1}" ${key === dateKey(this.today) ? 'aria-current="date"' : ""}><span>${day}</span><span class="dot" aria-hidden="true"></span></button>`;
-      }).join("");
+        const chosen = key === dateKey(this.selected);
+        return h("button", { type: "button", class: `day ${state}`, "data-date": key, "aria-label": `${longDate(date)}, ${t[state]}`,
+          "aria-pressed": String(chosen), tabindex: chosen ? 0 : -1, "aria-current": key === dateKey(this.today) && "date" },
+          h("span", {}, String(day)), h("span", { class: "dot", "aria-hidden": "true" }));
+      });
       const times = this.openWindows(dateKey(this.selected)).map(([start, end]) => end ? `${start}–${end}` : t.openEnd(start));
       const requestable = this.choices.length > 0;
-      this.content.innerHTML = `<section class="calendar" lang="${language}" aria-label="${t.title}">
-        <p class="notice"><span class="badge">${t.badge}</span> <span>${t.note}</span></p>
-        <div class="layout"><div class="month-view">
-          <div class="toolbar"><h3 aria-live="polite" class="month-label">${monthLabel}</h3><div class="controls">
-            <button type="button" data-action="previous" aria-label="${t.previous}">${t.back}</button><button type="button" data-action="today">${t.today}</button><button type="button" data-action="next" aria-label="${t.next}">${t.forward}</button>
-          </div></div>
-          <div class="weekdays" aria-hidden="true">${t.weekdays.map((day: string) => `<span>${day}</span>`).join("")}</div>
-          <div class="days" role="group" aria-label="${monthLabel}">${days}</div>
-          <ul class="legend">${["free", "closed"].map(state => `<li class="${state}"><span class="dot" aria-hidden="true"></span>${t[state]}</li>`).join("")}</ul>
-        </div><aside class="agenda" aria-live="polite"><p class="eyebrow">${t.selected}</p><h3>${longDate(this.selected)}</h3>
-          <p class="availability" aria-busy="${!this.availability && !this.loadError}">${this.loadError ? t.error : !this.availability ? t.loading : times.length ? t.freeTimes(times) : t.closed}</p>
-          ${this.loadError ? `<button type="button" data-action="retry">${t.retry}</button>` : ""}
-          ${requestable && !(this.formOpen && !this.sent) ? `<button type="button" class="primary" data-action="request">${t.requestDay}</button>` : ""}
-          <div class="hints"><h4>${t.hintTitle}</h4><ul>${t.hints.map((hint: string) => `<li>${hint}</li>`).join("")}</ul>
-            <p class="telegram-lead">${t.telegramLead}</p>
-            <a class="telegram" href="${TELEGRAM_URL}" target="_blank" rel="noopener" aria-label="${t.telegram} (${t.newWindow})">${TELEGRAM_ICON}<span>${t.telegram}</span></a></div>
-        </aside></div>
-      </section>`;
+      this.content.replaceChildren(h("section", { class: "calendar", lang: language, "aria-label": t.title },
+        h("p", { class: "notice" }, h("span", { class: "badge" }, t.badge), " ", h("span", {}, t.note)),
+        h("div", { class: "layout" },
+          h("div", { class: "month-view" },
+            h("div", { class: "toolbar" }, h("h3", { "aria-live": "polite", class: "month-label" }, monthLabel),
+              h("div", { class: "controls" },
+                h("button", { type: "button", "data-action": "previous", "aria-label": t.previous }, t.back),
+                h("button", { type: "button", "data-action": "today" }, t.today),
+                h("button", { type: "button", "data-action": "next", "aria-label": t.next }, t.forward))),
+            h("div", { class: "weekdays", "aria-hidden": "true" }, ...t.weekdays.map((day: string) => h("span", {}, day))),
+            h("div", { class: "days", role: "group", "aria-label": monthLabel }, ...days),
+            h("ul", { class: "legend" }, ...["free", "closed"].map((state) =>
+              h("li", { class: state }, h("span", { class: "dot", "aria-hidden": "true" }), t[state])))),
+          h("aside", { class: "agenda", "aria-live": "polite" },
+            h("p", { class: "eyebrow" }, t.selected), h("h3", {}, longDate(this.selected)),
+            h("p", { class: "availability", "aria-busy": String(!this.availability && !this.loadError) },
+              this.loadError ? t.error : !this.availability ? t.loading : times.length ? t.freeTimes(times) : t.closed),
+            this.loadError && h("button", { type: "button", "data-action": "retry" }, t.retry),
+            requestable && !(this.formOpen && !this.sent) && h("button", { type: "button", class: "primary", "data-action": "request" }, t.requestDay),
+            h("div", { class: "hints" }, h("h4", {}, t.hintTitle), h("ul", {}, ...t.hints.map((hint: string) => h("li", {}, hint))),
+              h("p", { class: "telegram-lead" }, t.telegramLead),
+              h("a", { class: "telegram", href: TELEGRAM_URL, target: "_blank", rel: "noopener", "aria-label": `${t.telegram} (${t.newWindow})` },
+                telegramIcon(), h("span", {}, t.telegram)))))));
       this.dataset.ready = "true";
       // Rebuild only when the day, its times or the language changed, so typing is never interrupted.
       if (this.formOpen && !this.sending && this.formKey !== `${language}|${dateKey(this.selected)}|${this.choices.join()}`

@@ -53,6 +53,7 @@ PAGE_CACHE = "no-cache"
 CODE_CACHE = "public, max-age=300"
 IMAGE_CACHE = "public, max-age=86400"
 # The calendar reads availability from and sends requests to the same origin.
+# Trusted Types ohne eigene Regel: Kein Skript dieser Seite setzt HTML-Text oder Skriptadressen.
 SECURITY_HEADERS = {
     "Cache-Control": PAGE_CACHE,
     "Cross-Origin-Resource-Policy": "same-origin",
@@ -62,7 +63,8 @@ SECURITY_HEADERS = {
     "Referrer-Policy": "no-referrer",
     "Content-Security-Policy": (
         "default-src 'none'; img-src 'self'; media-src 'self'; script-src 'self'; style-src 'self'; "
-        "base-uri 'none'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'"
+        "base-uri 'none'; connect-src 'self'; form-action 'none'; frame-ancestors 'none'; "
+        "require-trusted-types-for 'script'; trusted-types 'none'"
     ),
 }
 
