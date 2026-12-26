@@ -78,7 +78,26 @@ class PreparationSiteTests(unittest.TestCase):
                 status, headers, _ = self.site.response(path)
                 self.assertEqual((status, headers["Location"]), (302, "/"))
                 self.assertEqual(self.site.response(path, "POST")[0], 405)
-        self.assertIsNone(self.site.response("/login/"))
+
+    def test_old_customer_login_and_profile_lead_home(self):
+        for path in ["/login", "/login/", "/profil", "/profil/", "/profil/dokumente/1/download/"]:
+            with self.subTest(path=path):
+                status, headers, _ = self.site.response(path, query="next=/profil/")
+                self.assertEqual((status, headers["Location"]), (302, "/"))
+                # Kein Passwort erreicht mehr die alte Kundenanmeldung.
+                self.assertEqual(self.site.response(path, "POST")[0], 405)
+        for path in ["/loginx/", "/profile/", "/dolmetscher/profil/"]:
+            with self.subTest(path=path):
+                self.assertIsNone(self.site.response(path))
+
+    def test_old_booking_api_is_closed(self):
+        for path in ["/api/events/", "/api/events/batch/"]:
+            for method in ["GET", "POST", "HEAD"]:
+                with self.subTest(path=path, method=method):
+                    status, headers, body = self.site.response(path, method)
+                    self.assertEqual(status, 404)
+                    self.assertNotIn(b"Belegt", body)
+                    self.assertIn("default-src 'none'", headers["Content-Security-Policy"])
 
     def test_security_txt_uses_only_the_configured_contact(self):
         path = "/.well-known/security.txt"

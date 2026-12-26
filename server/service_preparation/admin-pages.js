@@ -48,3 +48,15 @@ document.addEventListener("DOMContentLoaded", () => {
   layout.before(all);
   all.append(summary, layout);
 });
+
+// Ordnerbaum der Startseite: Ein angetippter Bereich rollt in den Blick, sanft nur, wenn
+// das Gerät nicht um weniger Bewegung bittet. Stand früher inline im Template.
+document.addEventListener("DOMContentLoaded", () => {
+  const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  for (const summary of document.querySelectorAll("[data-tree-summary]")) {
+    summary.addEventListener("click", () => {
+      const target = document.getElementById(summary.dataset.treeSummary || "");
+      if (target) requestAnimationFrame(() => target.scrollIntoView({ behavior, block: "start" }));
+    });
+  }
+});

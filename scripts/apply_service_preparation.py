@@ -46,6 +46,23 @@ for _position, _middleware in enumerate(("service_calendar.anmeldesperre.Bekannt
 '''
 
 
+CSP_MARKER = "# Managed content security policy"
+CSP_CONFIGURATION = '''
+# Managed content security policy
+# Durchgesetzt für alles, was das Basis-Image ausliefert: Admin, Fehlerseiten und API.
+# Skripte nur als Dateien von hier. Styles brauchen noch 'unsafe-inline' (großer Style-Block
+# und style-Attribute im Admin). Kein Trusted Types, denn Djangos Admin-Skripte setzen HTML-Text.
+# Die öffentlichen Seiten bringen ihre eigene, strengere Richtlinie mit (service_preparation/site.py).
+CONTENT_SECURITY_POLICY_ENFORCE = True
+CONTENT_SECURITY_POLICY = (
+    "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; "
+    "img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
+    "script-src-attr 'none'; connect-src 'self'; frame-src 'none'; media-src 'self'; worker-src 'none'; "
+    "manifest-src 'self'"
+)
+'''
+
+
 STATIC_STORAGE = re.compile(r'^STATICFILES_STORAGE = "([\w.]+)"$', re.M)
 
 
@@ -191,6 +208,23 @@ def show_service_overview(root):
     index.write_text(content)
 
 
+INLINE_SCRIPT = re.compile(r"<script>.*?</script>", re.S)
+TREE_SCRIPT = re.compile(r"\n *<script>\s*document\.addEventListener\(\"DOMContentLoaded\"[^<]*?data-tree-summary[^<]*?</script>")
+
+
+def drop_inline_scripts(root):
+    """Die CSP blockiert Inline-Skripte. Das einzige im Admin steckt jetzt in admin-pages.js;
+    ein unbekanntes bricht den Bau ab, statt im Admin still nicht zu laufen."""
+    index = root / "templates/admin/index.html"
+    content = index.read_text()
+    if not INLINE_SCRIPT.search(content):
+        return
+    content = replace_once(TREE_SCRIPT, "", content, "start page tree script")
+    if INLINE_SCRIPT.search(content):
+        raise ValueError("Unexpected inline script on the admin start page")
+    index.write_text(content)
+
+
 def apply_preparation(root):
     settings = root / "config/settings.py"
     content = settings.read_text()
@@ -201,7 +235,7 @@ def apply_preparation(root):
     # later blocks, and repeated builds leave the settings unchanged.
     for marker, configuration in ((MARKER, CONFIGURATION), (PAYMENTS_MARKER, PAYMENTS_CONFIGURATION),
                                   (LOGIN_LOCK_MARKER, LOGIN_LOCK_CONFIGURATION),
-                                  (TWO_FACTOR_MARKER, TWO_FACTOR_CONFIGURATION)):
+                                  (TWO_FACTOR_MARKER, TWO_FACTOR_CONFIGURATION), (CSP_MARKER, CSP_CONFIGURATION)):
         if marker not in content:
             content = content.rstrip() + "\n" + configuration
     settings.write_text(content)
@@ -212,3 +246,4 @@ if __name__ == "__main__":
     enable_phone_administration(Path("/code"))
     list_calendar_requests(Path("/code"))
     show_service_overview(Path("/code"))
+    drop_inline_scripts(Path("/code"))

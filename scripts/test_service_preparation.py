@@ -4,7 +4,8 @@ import unittest
 
 from apply_service_preparation import (
     ADMIN_STYLES, MARKER, PAYMENTS_MARKER, STYLE_LINKS,
-    apply_preparation, enable_phone_administration, list_calendar_requests, show_service_overview, style_link,
+    apply_preparation, drop_inline_scripts, enable_phone_administration, list_calendar_requests,
+    show_service_overview, style_link,
 )
 from prepare_service_preparation_context import prepare_context
 
@@ -35,6 +36,15 @@ class ServicePreparationDeploymentTests(unittest.TestCase):
                 'config.middleware.LoginRequiredMiddleware',
             ])
             self.assertEqual(namespace['DATABASES'], {'example': 'untouched'})
+            # Die CSP gilt durchgesetzt, Skripte nur als Dateien, ohne Zahlungsanbieter.
+            self.assertIs(namespace['CONTENT_SECURITY_POLICY_ENFORCE'], True)
+            policy = namespace['CONTENT_SECURITY_POLICY']
+            self.assertIn("script-src 'self';", policy)
+            self.assertIn("script-src-attr 'none'", policy)
+            self.assertIn("object-src 'none'", policy)
+            self.assertNotIn("paypal", policy)
+            self.assertEqual(policy.count("'unsafe-inline'"), 1)
+            self.assertIn("style-src 'self' 'unsafe-inline'", policy)
 
     def test_image_with_pages_already_installed_also_disables_payments(self):
         with TemporaryDirectory() as directory:
@@ -224,6 +234,29 @@ b { color: blue; }
             with self.assertRaises(ValueError):
                 show_service_overview(root)
             self.assertEqual(page.read_text(), "{% load i18n %}\n")
+
+    def test_start_page_tree_script_leaves_the_template(self):
+        index = (
+            '{% block extrahead %}\n  {{ block.super }}\n  <script>\n    document.addEventListener("DOMContentLoaded", () => {\n'
+            '      document.querySelectorAll("[data-tree-summary]").forEach((summary) => {});\n    });\n  </script>\n'
+            '{% endblock %}\n'
+        )
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            page = root / "templates/admin/index.html"
+            page.parent.mkdir(parents=True)
+            page.write_text(index)
+            drop_inline_scripts(root)
+            once = page.read_text()
+            drop_inline_scripts(root)
+            self.assertEqual(page.read_text(), once)
+            self.assertEqual(once, '{% block extrahead %}\n  {{ block.super }}\n{% endblock %}\n')
+            # Ein unbekanntes Inline-Skript bricht ab und lässt das Template unverändert.
+            page.write_text("<script>alert(1)</script>\n")
+            with self.assertRaises(ValueError):
+                drop_inline_scripts(root)
+            self.assertEqual(page.read_text(), "<script>alert(1)</script>\n")
+        self.assertIn("data-tree-summary", (Path(__file__).parents[1] / "server/service_preparation/admin-pages.js").read_text())
 
     def test_context_contains_only_explicit_public_and_runtime_files(self):
         with TemporaryDirectory() as directory:

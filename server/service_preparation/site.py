@@ -42,6 +42,10 @@ REDIRECTS = {
     # No customer accounts yet: the old sign-up form must not accept new ones.
     "/register": "/", "/register/": "/",
 }
+# Alte Kundenkonten: Anmeldung und Profil samt Dokumenten führen auf die Startseite.
+ACCOUNT_PATHS = ("/login", "/profil")
+# Die alte Termin-API zeigte belegte Zeiten des früheren Buchungssystems; die Seite braucht sie nicht.
+CLOSED = {"/api/events/", "/api/events/batch/"}
 SECURITY_TXT = "/.well-known/security.txt"
 # Handled by service_calendar.views.submit_request, not by this file server.
 CALENDAR_REQUEST = "/api/calendar-request/"
@@ -93,9 +97,15 @@ class PreparationSite:
 
     def response(self, path, method="GET", query="", origin="https://languages.example.com"):
         filename = "index.html" if path == "/" else path.removeprefix("/")
-        if filename not in self.files and path not in REDIRECTS and path not in {"/robots.txt", "/sitemap.xml", SECURITY_TXT}:
+        redirect = REDIRECTS.get(path) or (
+            "/" if path in ACCOUNT_PATHS or path.startswith(tuple(p + "/" for p in ACCOUNT_PATHS)) else None)
+        if (filename not in self.files and not redirect and path not in CLOSED
+                and path not in {"/robots.txt", "/sitemap.xml", SECURITY_TXT}):
             return None
         headers = dict(SECURITY_HEADERS)
+        if path in CLOSED:
+            headers["Content-Type"] = "text/plain; charset=utf-8"
+            return 404, headers, b"" if method == "HEAD" else b"Not found\n"
         if method not in {"GET", "HEAD"}:
             headers.update({"Allow": "GET, HEAD", "Content-Type": "text/plain; charset=utf-8"})
             return 405, headers, b"Method not allowed"
@@ -103,8 +113,8 @@ class PreparationSite:
             language = parse_qs(query, max_num_fields=50).get("lang", [""])[0]
         except ValueError:
             language = ""
-        if path in REDIRECTS:
-            target, separator, fragment = REDIRECTS[path].partition("#")
+        if redirect:
+            target, separator, fragment = redirect.partition("#")
             if language in {"de", "ru"}:
                 target += "?" + urlencode({"lang": language})
             headers["Location"] = target + (separator + fragment if separator else "")

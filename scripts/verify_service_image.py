@@ -80,8 +80,8 @@ def verify(expected_version):
             return client.get(path, secure=True).status_code
 
         for path, expected in {
-            "/": 200, "/?lang=ru": 200, "/impressum.html": 200, "/login/": 200, "/register/": 302,
-            "/.well-known/security.txt": 200, reverse("admin:login"): 200,
+            "/": 200, "/?lang=ru": 200, "/impressum.html": 200, "/login/": 302, "/profil/": 302,
+            "/register/": 302, "/api/events/": 404, "/.well-known/security.txt": 200, reverse("admin:login"): 200,
         }.items():
             assert status(path) == expected, (path, status(path))
         assert status(reverse("admin:index")) == 302, "the administration must require a login"
@@ -96,7 +96,18 @@ def verify(expected_version):
         assert visitor.post("/api/calendar-sync/", "{}", content_type="application/json",
                             secure=True).status_code == 404, "the calendar sync is open without a key"
 
-        login = visitor.get(reverse("admin:login"), secure=True).content.decode()
+        def check_policy(response, path, admin=True):
+            # Durchgesetzte CSP ohne lockere Zweitrichtlinie. Im Admin auch kein Inline-Skript, das sie
+            # blockieren würde; die alte Fehlerseite kommt ohne ihre beiden Inline-Skripte aus.
+            policy = response.headers.get("Content-Security-Policy", "")
+            assert "script-src 'self';" in policy, ("no enforced script policy", path)
+            assert "Content-Security-Policy-Report-Only" not in response.headers, ("loose second policy", path)
+            assert not admin or "<script>" not in response.content.decode(), ("inline script", path)
+
+        login_response = visitor.get(reverse("admin:login"), secure=True)
+        check_policy(login_response, reverse("admin:login"))
+        check_policy(visitor.get("/nicht-vorhanden/", secure=True), "/nicht-vorhanden/", admin=False)
+        login = login_response.content.decode()
         for name in ("pickers", "light", "layout", "overview"):
             assert f"css/admin-{name}" in login, f"the admin styles are missing: {name}"
         assert "css/admin-mobile" not in login, "the former admin styles are still linked"
@@ -146,7 +157,10 @@ def verify(expected_version):
         for path in pages:
             # Some models deliberately forbid adding records by hand.
             allowed = {200, 302, 403} if path.endswith("/add/") else {200}
-            code = status(path, staff)
+            response = staff.get(path, secure=True)
+            code = response.status_code
+            if code == 200:
+                check_policy(response, path)
             if code == 302 and not path.endswith("/add/"):
                 # A list may open a page of its own instead (the calendar); that page must load.
                 code = staff.get(path, secure=True, follow=True).status_code
