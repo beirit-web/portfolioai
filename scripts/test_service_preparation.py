@@ -3,8 +3,8 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from apply_service_preparation import (
-    ADMIN_STYLES, MARKER, PAYMENTS_MARKER, STYLE_LINKS,
-    apply_preparation, drop_inline_scripts, enable_phone_administration, list_calendar_requests,
+    ADMIN_STYLES, MARKER, PAGE_STYLES, PAYMENTS_MARKER, SHARED_STYLES, STYLE_LINKS,
+    apply_preparation, drop_inline_scripts, enable_phone_administration, list_calendar_requests, move_admin_styles,
     show_service_overview, style_link,
 )
 from prepare_service_preparation_context import prepare_context
@@ -43,8 +43,8 @@ class ServicePreparationDeploymentTests(unittest.TestCase):
             self.assertIn("script-src-attr 'none'", policy)
             self.assertIn("object-src 'none'", policy)
             self.assertNotIn("paypal", policy)
-            self.assertEqual(policy.count("'unsafe-inline'"), 1)
-            self.assertIn("style-src 'self' 'unsafe-inline'", policy)
+            self.assertNotIn("'unsafe-inline'", policy)
+            self.assertIn("style-src 'self';", policy)
 
     def test_image_with_pages_already_installed_also_disables_payments(self):
         with TemporaryDirectory() as directory:
@@ -122,7 +122,7 @@ class ServicePreparationDeploymentTests(unittest.TestCase):
 
 b { color: blue; }
 """,
-            **{f"service_preparation/{name}": f"/* {name} */\n" for name in ADMIN_STYLES},
+            **{f"service_preparation/{name}": f"/* {name} */\n" for name in (*ADMIN_STYLES, *SHARED_STYLES, *PAGE_STYLES)},
             "service_preparation/admin-theme.js": "// theme\n",
             "service_preparation/admin-pages.js": "// pages\n",
             "service_preparation/admin-password.js": "// password\n",
@@ -156,13 +156,41 @@ b { color: blue; }
             self.assertNotIn("user-scalable", first["templates/admin/base.html"])
             styles = first["assets/css/admin-explorer.css"]
             self.assertEqual(styles.split(), "a { color: red; } b { color: blue; }".split())
-            for name in ADMIN_STYLES:
+            for name in (*ADMIN_STYLES, *SHARED_STYLES, *PAGE_STYLES):
                 self.assertEqual((root / "assets/css" / name).read_text(), f"/* {name} */\n")
+            # Das Passwort-Auge bringt seine Gestaltung als Datei mit, vor seinem Skript.
+            self.assertEqual(page.count("css/admin-password.css"), 1)
+            self.assertLess(page.index("css/admin-password.css"), page.index("js/admin-password.js"))
+            for name in (*SHARED_STYLES[1:], *PAGE_STYLES):
+                self.assertNotIn(f"css/{name}", page)
             # A later overlay only refreshes the styles.
             (root / "service_preparation/admin-light.css").write_text("/* newer */\n")
             enable_phone_administration(root)
             self.assertEqual((root / "templates/admin/base_site.html").read_text(), page)
             self.assertEqual((root / "assets/css/admin-light.css").read_text(), "/* newer */\n")
+
+    def test_admin_style_block_becomes_a_file_in_the_same_place(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_administration(root)
+            enable_phone_administration(root)
+            before = (root / "templates/admin/base_site.html").read_text()
+            move_admin_styles(root)
+            page = (root / "templates/admin/base_site.html").read_text()
+            move_admin_styles(root)
+            self.assertEqual((root / "templates/admin/base_site.html").read_text(), page)
+            self.assertNotIn("<style", page)
+            self.assertEqual((root / "assets/css/admin-base.css").read_text(), "    body { color: green; }\n")
+            # Dieselbe Stelle in der Kaskade: vor den eigenen Admin-Styles.
+            self.assertLess(page.index("css/admin-base.css"), page.index(f"css/{ADMIN_STYLES[0]}"))
+            prefix = before[:before.index("  <style>")]
+            self.assertTrue(page.startswith(prefix + "  <link rel=\"stylesheet\" href=\"{% asset_url 'css/admin-base.css' %}\">\n"))
+            # Ein zweiter Style-Block bricht ab und lässt das Template unverändert.
+            page_file = root / "templates/admin/base_site.html"
+            page_file.write_text("  <style>\n  a{}\n  </style>\n<style>b{}</style>\n")
+            with self.assertRaises(ValueError):
+                move_admin_styles(root)
+            self.assertEqual(page_file.read_text(), "  <style>\n  a{}\n  </style>\n<style>b{}</style>\n")
 
     def test_image_with_the_former_single_stylesheet_gets_the_split_styles(self):
         with TemporaryDirectory() as directory:
@@ -276,7 +304,9 @@ b { color: blue; }
                 'service_preparation/__init__.py', 'service_preparation/site.py',
                 'service_preparation/middleware.py', 'service_preparation/seo.py', 'service_preparation/tests.py',
                 *(f'service_preparation/{name}' for name in ADMIN_STYLES), 'service_preparation/admin-theme.js', 'service_preparation/admin-pages.js',
-                'service_preparation/admin-password.js',
+                'service_preparation/admin-password.js', 'service_preparation/admin-password.css',
+                'service_preparation/admin-reply.css', 'service_preparation/admin-zweifaktor.css',
+                'service_preparation/admin-calendar.css',
                 'service_calendar/templates/emails/notice.html', 'service_calendar/templates/emails/reply.html', 'service_calendar/templates/emails/reply_card.html',
                 'service_calendar/templates/admin/reply_form.html',
                 'service_calendar/templates/admin/service_calendar/calendar.html',

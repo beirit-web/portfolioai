@@ -98,11 +98,14 @@ def verify(expected_version):
                             secure=True).status_code == 404, "the calendar sync is open without a key"
 
         def check_policy(response, path):
-            # Durchgesetzte CSP ohne lockere Zweitrichtlinie, und kein Inline-Skript, das sie blockieren würde.
+            # Durchgesetzte CSP ohne lockere Zweitrichtlinie: Skripte und Styles nur als Dateien,
+            # und nichts im HTML, das sie blockieren würde.
             policy = response.headers.get("Content-Security-Policy", "")
-            assert re.search(r"(?:^|;)\s*script-src 'self'\s*(?:;|$)", policy), ("no enforced script policy", path)
+            for directive in ("script-src", "style-src"):
+                assert re.search(rf"(?:^|;)\s*{directive} 'self'\s*(?:;|$)", policy), (f"loose {directive}", path)
             assert "Content-Security-Policy-Report-Only" not in response.headers, ("loose second policy", path)
-            assert "<script>" not in response.content.decode(), ("inline script", path)
+            page = response.content.decode()
+            assert "<script>" not in page and "<style" not in page, ("inline script or style", path)
 
         login_response = visitor.get(reverse("admin:login"), secure=True)
         check_policy(login_response, reverse("admin:login"))
@@ -158,6 +161,12 @@ def verify(expected_version):
         assert reply_page in change_page.content.decode(), "contact requests have no e-mail reply button"
         assert "Vorschau" in staff.get(reply_page, secure=True).content.decode(), "the contact reply page is missing"
         pages.append(reply_page)
+        # Die Vorschau zeigt Mail-HTML mit style-Attributen: nur sie erlaubt diese, sonst nichts Zusätzliches.
+        preview = staff.post(reply_page, {"subject": "Beispiel", "body": "Beispieltext", "action": "preview"}, secure=True)
+        assert preview.status_code == 200 and "Vorschau: so sieht" in preview.content.decode(), "the reply preview is missing"
+        assert preview.headers["Content-Security-Policy"].endswith("; style-src-attr 'unsafe-inline'"), \
+            "the reply preview blocks the e-mail styles"
+        assert "<style" not in preview.content.decode(), "inline style block on the reply preview"
         for path in pages:
             # Some models deliberately forbid adding records by hand.
             allowed = {200, 302, 403} if path.endswith("/add/") else {200}

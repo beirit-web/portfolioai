@@ -50,13 +50,14 @@ CSP_MARKER = "# Managed content security policy"
 CSP_CONFIGURATION = '''
 # Managed content security policy
 # Durchgesetzt für alles, was das Basis-Image ausliefert: Admin, Fehlerseiten und API.
-# Skripte nur als Dateien von hier. Styles brauchen noch 'unsafe-inline' (großer Style-Block
-# und style-Attribute im Admin). Kein Trusted Types, denn Djangos Admin-Skripte setzen HTML-Text.
+# Skripte und Styles nur als Dateien von hier. Nur die Vorschau einer Antwort-Mail erlaubt
+# style-Attribute (service_calendar.reply_mail). Kein Trusted Types, denn Djangos Admin-Skripte
+# setzen HTML-Text.
 # Die öffentlichen Seiten bringen ihre eigene, strengere Richtlinie mit (service_preparation/site.py).
 CONTENT_SECURITY_POLICY_ENFORCE = True
 CONTENT_SECURITY_POLICY = (
     "default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; "
-    "img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
+    "img-src 'self' data:; font-src 'self'; style-src 'self'; script-src 'self'; "
     "script-src-attr 'none'; connect-src 'self'; frame-src 'none'; media-src 'self'; worker-src 'none'; "
     "manifest-src 'self'"
 )
@@ -83,6 +84,14 @@ def style_link(name):
 
 
 STYLE_LINKS = "".join(map(style_link, ADMIN_STYLES))
+# Mit dem Portfolio geteilt (server/assets/css) oder nur von einzelnen Seiten geladen: werden
+# mit installiert, aber nicht auf jeder Seite verlinkt; admin-password.css verlinkt der Installer.
+SHARED_STYLES = ("admin-password.css", "admin-reply.css", "admin-zweifaktor.css")
+PAGE_STYLES = ("admin-calendar.css",)
+PASSWORD_STYLE = style_link("admin-password.css")
+# Der große Style-Block des Basis-Images wird zur Datei: Die CSP lässt kein <style> im HTML zu.
+BASE_STYLES = "admin-base.css"
+INLINE_STYLES = re.compile(r"^  <style>\n(.*?)^  </style>\n", re.S | re.M)
 # Images built before the styles were split still link the single file.
 FORMER_STYLES = "admin-mobile.css"
 THEME_SCRIPT = '  <script src="{% asset_url \'js/admin-theme.js\' %}"></script>\n'
@@ -126,12 +135,12 @@ def enable_phone_administration(root):
     # already have the style links, so each script is added on its own.
     content = page.read_text()
     anchor = STYLE_LINKS
-    for script in (THEME_SCRIPT, PASSWORD_SCRIPT, PAGES_SCRIPT):
+    for script in (PASSWORD_STYLE, THEME_SCRIPT, PASSWORD_SCRIPT, PAGES_SCRIPT):
         if script not in content:
             content = replace_once(re.compile(re.escape(anchor)), anchor + script, content, "admin styles link")
         anchor += script
     page.write_text(content)
-    for name in ADMIN_STYLES:
+    for name in (*ADMIN_STYLES, *SHARED_STYLES, *PAGE_STYLES):
         shutil.copyfile(root / "service_preparation" / name, root / "assets/css" / name)
     (root / "assets/js").mkdir(parents=True, exist_ok=True)
     for script in ("admin-theme.js", "admin-password.js", "admin-pages.js"):
@@ -212,6 +221,20 @@ INLINE_SCRIPT = re.compile(r"<script>.*?</script>", re.S)
 TREE_SCRIPT = re.compile(r"\n *<script>\s*document\.addEventListener\(\"DOMContentLoaded\"[^<]*?data-tree-summary[^<]*?</script>")
 
 
+def move_admin_styles(root):
+    """Den Style-Block des Admins unverändert in eine Datei an derselben Stelle der Kaskade legen."""
+    page = root / "templates/admin/base_site.html"
+    content = page.read_text()
+    match = INLINE_STYLES.search(content)
+    if not match:
+        return
+    (root / "assets/css" / BASE_STYLES).write_text(match[1])
+    content = content[:match.start()] + style_link(BASE_STYLES) + content[match.end():]
+    if "<style" in content:
+        raise ValueError("Unexpected second style block in the admin template")
+    page.write_text(content)
+
+
 def drop_inline_scripts(root):
     """Die CSP blockiert Inline-Skripte. Das einzige im Admin steckt jetzt in admin-pages.js;
     ein unbekanntes bricht den Bau ab, statt im Admin still nicht zu laufen."""
@@ -247,3 +270,4 @@ if __name__ == "__main__":
     list_calendar_requests(Path("/code"))
     show_service_overview(Path("/code"))
     drop_inline_scripts(Path("/code"))
+    move_admin_styles(Path("/code"))

@@ -842,6 +842,26 @@ class ReplyTests(TestCase):
         self.assertEqual(len(mail.outbox), 0)
         self.assertFalse(self.entry.replies.exists())
 
+    @override_settings(CONTENT_SECURITY_POLICY="default-src 'self'; style-src 'self'; style-src-attr 'none'",
+                       CONTENT_SECURITY_POLICY_ENFORCE=True)
+    def test_only_the_preview_allows_the_style_attributes_of_the_mail(self):
+        page = self.client.get(self.url)
+        self.assertNotIn("Content-Security-Policy", page.headers)  # Die Seite selbst behält die allgemeine Richtlinie.
+        self.assertNotContains(page, "<style")
+        response = self.post("preview")
+        self.assertEqual(response.headers["Content-Security-Policy"],
+                         "default-src 'self'; style-src 'self'; style-src-attr 'unsafe-inline'")
+        self.assertNotContains(response, "<style")
+        # Der Hintergrund der Vorschau kommt aus der Marke.
+        self.assertContains(response, 'class="email-preview" style="background: #f4f6f3"')
+        self.assertEqual(len(mail.outbox), 0)
+
+    def test_admin_pages_bring_their_styles_as_files(self):
+        calendar = self.client.get(reverse("admin:service_calendar_calendarappointment_calendar"))
+        self.assertContains(calendar, "css/admin-calendar.css")
+        self.assertNotContains(calendar, "<style")
+        self.assertContains(self.client.get(self.url), "css/admin-reply.css")
+
     def test_send_needs_the_preview_of_the_same_text(self):
         from .reply_mail import preview_token
         self.post("send", token=preview_token("Ваша заявка", "anderer Text"))

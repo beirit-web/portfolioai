@@ -22,24 +22,7 @@
     return svg;
   };
 
-  const style = document.createElement("style");
-  style.textContent = `
-    .admin-password { position: relative; display: inline-block; max-width: 100%; vertical-align: middle; }
-    .admin-password > input { width: 100%; padding-right: 2.9rem !important; box-sizing: border-box; }
-    /* "!important": the admin designs style every button with their own sizes. */
-    .admin-password > .admin-password__toggle { position: absolute; top: 50%; right: 0.3rem; transform: translateY(-50%);
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 2.4rem !important; min-width: 0 !important; height: 2.4rem !important; min-height: 0 !important;
-      margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0.5rem;
-      background: transparent !important; color: inherit; cursor: pointer; box-shadow: none !important; }
-    .admin-password__toggle svg { flex: none; width: 20px; height: 20px; }
-    .admin-password > .admin-password__toggle:hover { background: rgba(127, 127, 127, 0.16) !important; }
-    .admin-password__toggle:focus-visible { outline: 2px solid currentColor; outline-offset: 1px; }
-    /* Same as the portfolio login: open eye to show, crossed out while visible. */
-    .admin-password__slash { display: none; }
-    .admin-password__toggle[aria-pressed="true"] .admin-password__slash { display: block; }
-  `;
-  document.head.append(style);
+  // Die Gestaltung steht in assets/css/admin-password.css: Die CSP lässt keine eingefügten <style>-Elemente zu.
 
   function enhance(input: HTMLInputElement) {
     if (input.closest(".admin-password")) return;

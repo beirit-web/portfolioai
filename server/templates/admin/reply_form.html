@@ -1,44 +1,9 @@
 {% extends "admin/base_site.html" %}
 {% comment %}Write, preview and send a branded reply; shared by the portfolio and the service administration.{% endcomment %}
-{% load admin_urls %}
+{% load admin_urls static %}
 
 {% block extrastyle %}{{ block.super }}
-<style>
-  .reply-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; max-width: 60rem; }
-  .reply-page section { min-width: 0; padding: 1rem 1.25rem; border: 1px solid var(--hairline-color, #dbe3ec); border-radius: 12px; }
-  .reply-page h2 { overflow-wrap: anywhere; margin: 0 0 .6rem; padding: 0; background: none; color: inherit; font-size: 1.1rem; text-transform: none; letter-spacing: 0; }
-  .reply-meta { margin: 0 0 .6rem; color: var(--body-quiet-color, #64748b); }
-  .reply-original { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .reply-previous { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
-  .reply-previous li { padding-left: .8rem; border-left: 3px solid var(--hairline-color, #dbe3ec); }
-  .reply-previous p { margin: .2rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .reply-form label { display: block; margin: 0 0 .35rem; font-weight: 700; }
-  .reply-form input[type="text"], .reply-form textarea { box-sizing: border-box; width: 100%; max-width: 100%; }
-  .reply-form .reply-field { margin-bottom: 1rem; }
-  .reply-form .help { margin: .35rem 0 0; color: var(--body-quiet-color, #64748b); }
-  .reply-form .errorlist { margin: .35rem 0 0; }
-  .reply-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
-  .reply-actions button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; min-height: 44px; padding: .55rem 1.1rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; background: var(--body-bg, #fff); color: var(--body-fg, #1f2937); font-weight: 700; cursor: pointer; }
-  .reply-actions button.default { border-color: var(--default-button-bg, #205067); background: var(--default-button-bg, #205067); color: var(--button-fg, #fff); }
-  #content ul.reply-previous { list-style: none; padding-left: 0; }
-  #content ul.reply-previous > li { list-style: none; padding-left: .8rem; }
-  #content ul.reply-previous > li::before { content: none; }
-  #content .reply-actions button.default, #content .reply-actions button.default:hover { color: #fff; }
-  .reply-actions button.default:hover { background: var(--default-button-hover-bg, #2b6a87); }
-  .reply-hint { margin: .6rem 0 0; color: var(--body-quiet-color, #64748b); }
-  /* The preview shows the mail as the recipient sees it, independent of the admin theme. */
-  .email-preview { overflow: auto; padding: 24px 12px; border-radius: 12px; background: {{ reply.localized_brand.page }}; color: #1f2937; color-scheme: light; }
-  .email-preview table, .email-preview td, .email-preview tr { border: 0; padding: 0; margin: 0; background: none; font-size: inherit; vertical-align: top; box-shadow: none; }
-  .email-preview p { margin: 0 0 1em; padding: 0; color: inherit; font-size: inherit; line-height: inherit; }
-  .email-preview p:last-child { margin-bottom: 0; }
-  .email-preview a { color: inherit; }
-  @media (max-width: 640px) {
-    .reply-page section { padding: .9rem; }
-    .reply-actions button { width: 100%; }
-    .reply-actions a { display: inline-flex; align-items: center; min-height: 44px; }
-    .email-preview { padding: 8px 0; }
-  }
-</style>
+<link rel="stylesheet" href="{% static 'css/admin-reply.css' %}">
 {% endblock %}
 
 {% block breadcrumbs %}
@@ -96,7 +61,8 @@
   <section aria-labelledby="reply-preview-title">
     <h2 id="reply-preview-title">Vorschau: so sieht die E-Mail aus</h2>
     <p class="reply-meta">Betreff: {{ form.cleaned_data.subject }}</p>
-    <div class="email-preview">{{ preview }}</div>
+    {# Mail-HTML braucht style-Attribute; diese Antwort erlaubt sie (reply_mail.preview_policy). #}
+    <div class="email-preview" style="background: {{ reply.localized_brand.seite }}">{{ preview }}</div>
   </section>
   {% endif %}
 </div>

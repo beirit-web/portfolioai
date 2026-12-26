@@ -1,0 +1,17 @@
+/* Gemeinsame Gestaltung der Zwei-Faktor-Seiten, für das Handy mit großen Tastflächen. */
+.zf { display: grid; gap: 1rem; max-width: 36rem; }
+.zf section { padding: 1rem 1.25rem; border: 1px solid var(--hairline-color, #dbe3ec); border-radius: 12px; }
+.zf h2 { margin: 0 0 .6rem; padding: 0; background: none; color: inherit; font-size: 1.1rem; text-transform: none; letter-spacing: 0; }
+.zf p { margin: 0 0 .6rem; }
+.zf label { display: block; margin: 0 0 .35rem; font-weight: 700; }
+.zf input[type="text"] { box-sizing: border-box; width: 100%; max-width: 16rem; min-height: 44px; font-size: 1.25rem; letter-spacing: .15em; }
+.zf .zf-aktionen { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .8rem; }
+.zf button, .zf a.zf-knopf { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1.1rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; background: var(--body-bg, #fff); color: var(--body-fg, #1f2937); font-weight: 700; text-decoration: none; cursor: pointer; }
+.zf button.default, .zf a.zf-knopf.default, #content .zf a.zf-knopf.default { border-color: var(--default-button-bg, #205067); background: var(--default-button-bg, #205067); color: #fff; }
+.zf .zf-schluessel { font-family: ui-monospace, monospace; font-size: 1.05rem; overflow-wrap: anywhere; user-select: all; }
+.zf .zf-codes { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: .4rem 1.5rem; margin: .4rem 0 .6rem; padding: 0; list-style: none; font-family: ui-monospace, monospace; font-size: 1.1rem; }
+#content .zf ul.zf-codes > li { list-style: none; padding: 0; }
+#content .zf ul.zf-codes > li::before { content: none; }
+.zf .zf-fehler { color: var(--error-fg, #ba2121); font-weight: 700; }
+.zf .zf-hinweis { color: var(--body-quiet-color, #64748b); }
+.zf-hinweis--abstand { margin-top: .8rem; }

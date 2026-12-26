@@ -8,7 +8,7 @@ import sys
 REPOSITORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY / "server"))
 from service_preparation.site import ERROR_PAGES, FILES
-from apply_service_preparation import ADMIN_STYLES
+from apply_service_preparation import ADMIN_STYLES, PAGE_STYLES, SHARED_STYLES
 
 
 SHARED_MAIL_TEMPLATES = ("emails/notice.html", "emails/reply.html", "emails/reply_card.html", "admin/reply_form.html",
@@ -24,9 +24,12 @@ def prepare_context(destination):
     site = REPOSITORY / "apps/sprachdienstleistungen-preparation"
     for filename in (*FILES, *ERROR_PAGES.values()):
         shutil.copyfile(site / filename, public / filename)
-    for filename in ("__init__.py", "site.py", "middleware.py", "seo.py", "tests.py", *ADMIN_STYLES, "admin-theme.js",
-                     "admin-pages.js"):
+    for filename in ("__init__.py", "site.py", "middleware.py", "seo.py", "tests.py", *ADMIN_STYLES, *PAGE_STYLES,
+                     "admin-theme.js", "admin-pages.js"):
         shutil.copyfile(REPOSITORY / "server/service_preparation" / filename, package / filename)
+    # Styles, die der Admin mit dem Portfolio teilt (Passwort-Auge, Antwortseite, Zwei-Faktor-Seiten).
+    for filename in SHARED_STYLES:
+        shutil.copyfile(REPOSITORY / "server/assets/css" / filename, package / filename)
     # The password eye is shared with the portfolio admin and built from TypeScript.
     shutil.copyfile(REPOSITORY / "server/assets/js/admin-password.js", package / "admin-password.js")
     # The calendar app ships with its migrations and its own admin templates.

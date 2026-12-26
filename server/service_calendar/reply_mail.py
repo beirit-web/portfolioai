@@ -108,6 +108,19 @@ class Reply:
             return False
 
 
+def preview_policy(response):
+    """Mail-HTML gestaltet mit style-Attributen. Nur die Antwort mit Vorschau erlaubt sie;
+    <style>-Blöcke und Skripte bleiben gesperrt, die übrige Richtlinie gilt unverändert."""
+    policy = str(getattr(settings, "CONTENT_SECURITY_POLICY", "") or "")
+    if not policy:
+        return response
+    header = ("Content-Security-Policy" if getattr(settings, "CONTENT_SECURITY_POLICY_ENFORCE", False)
+              else "Content-Security-Policy-Report-Only")
+    directives = [d.strip() for d in policy.split(";") if d.strip() and d.split()[0] != "style-src-attr"]
+    response[header] = "; ".join([*directives, "style-src-attr 'unsafe-inline'"])
+    return response
+
+
 def reply_view(model_admin, request, obj, reply, *, previous, save, original):
     """Admin-Seite: schreiben, Vorschau, dann senden. "save(subject, body)" speichert eine gesendete Antwort."""
     opts = model_admin.model._meta
@@ -133,4 +146,5 @@ def reply_view(model_admin, request, obj, reply, *, previous, save, original):
         "previous": previous, "original_text": original, "change_url": change_url,
         "has_view_permission": model_admin.has_view_permission(request, obj),
     }
-    return TemplateResponse(request, "admin/reply_form.html", context)
+    response = TemplateResponse(request, "admin/reply_form.html", context)
+    return preview_policy(response) if preview else response
