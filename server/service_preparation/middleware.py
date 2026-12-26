@@ -6,7 +6,7 @@ import re
 
 from django.http import HttpResponse
 
-from .site import CALENDAR_REQUEST, CALENDAR_SYNC, PreparationSite
+from .site import CALENDAR_REQUEST, CALENDAR_SYNC, ERROR_PAGES, PreparationSite
 
 
 class PreparationMiddleware:
@@ -24,10 +24,17 @@ class PreparationMiddleware:
             # Also before the login layers: the view checks its own secret key.
             from service_calendar.sync import sync_appointments
             return sync_appointments(request)
-        result = self.site.response(request.path_info, request.method, request.META.get("QUERY_STRING", ""),
-            origin=os.environ.get("SERVICE_PREPARATION_ORIGIN") or request.build_absolute_uri("/"))
+        query = request.META.get("QUERY_STRING", "")
+        origin = os.environ.get("SERVICE_PREPARATION_ORIGIN") or request.build_absolute_uri("/")
+        result = self.site.response(request.path_info, request.method, query, origin=origin)
         if result is None:
-            return self.get_response(request)
+            response = self.get_response(request)
+            # Fehlerseiten des Basis-Images (HTML) durch die schlanken eigenen ersetzen; JSON bleibt.
+            if (response.status_code in ERROR_PAGES
+                    and response.get("Content-Type", "").startswith("text/html")):
+                result = self.site.error_page(response.status_code, request.method, query, origin=origin)
+            else:
+                return response
         status, headers, body = result
         return HttpResponse(body, status=status, headers=headers)
 

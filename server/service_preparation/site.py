@@ -31,6 +31,8 @@ FILES = {
     "christmas-hat.svg": "image/svg+xml",
     "portrait.webp": "image/webp",
 }
+# Nur als Fehlerseiten, nicht unter eigener Adresse: Sie ersetzen die alten Seiten des Basis-Images.
+ERROR_PAGES = {404: "404.html", 500: "500.html"}
 REDIRECTS = {
     "/impressum": "/impressum.html", "/impressum/": "/impressum.html",
     "/datenschutz": "/datenschutz.html", "/datenschutz/": "/datenschutz.html",
@@ -88,12 +90,25 @@ class PreparationSite:
     def __init__(self, root):
         self.root = Path(root)
         # Fail at startup if a deployment is incomplete. Only these files are public.
-        for filename in FILES:
+        for filename in (*FILES, *ERROR_PAGES.values()):
             if not (self.root / filename).is_file():
                 raise FileNotFoundError(f"Missing preparation asset: {filename}")
 
         self.files = FILES
         self.translations = load_translations(self.root)
+
+    def error_page(self, status, method="GET", query="", origin="https://languages.example.com"):
+        """Schlanke Fehlerseite in der Sprache aus ?lang, ohne Skripte und ohne canonical."""
+        filename = ERROR_PAGES[status]
+        try:
+            language = parse_qs(query, max_num_fields=50).get("lang", [""])[0]
+        except ValueError:
+            language = ""
+        language = language if language in {"de", "ru"} else "de"
+        body = render_page((self.root / filename).read_text(), filename, language, origin, self.translations).encode()
+        headers = {**SECURITY_HEADERS, "Content-Type": "text/html; charset=utf-8", "Content-Language": language,
+                   "Content-Length": str(len(body))}
+        return status, headers, b"" if method == "HEAD" else body
 
     def response(self, path, method="GET", query="", origin="https://languages.example.com"):
         filename = "index.html" if path == "/" else path.removeprefix("/")

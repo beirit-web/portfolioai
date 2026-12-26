@@ -272,6 +272,7 @@ b { color: blue; }
                 'public/index.html', 'public/impressum.html', 'public/infoblatt.html', 'public/datenschutz.html',
                 'public/styles.css', 'public/translations.js', 'public/translations-data.js',
                 'public/favicon.svg', 'public/favicon.ico', 'public/favicon-96.png', 'public/apple-touch-icon.png', 'public/release-content.js', 'public/page.js', 'public/snow.js', 'public/christmas-garland.svg', 'public/christmas-lights-1.svg', 'public/christmas-lights-2.svg', 'public/christmas-hat.svg', 'public/service-calendar.js', 'public/service-calendar.css', 'public/portrait.webp',
+                'public/404.html', 'public/500.html',
                 'service_preparation/__init__.py', 'service_preparation/site.py',
                 'service_preparation/middleware.py', 'service_preparation/seo.py', 'service_preparation/tests.py',
                 *(f'service_preparation/{name}' for name in ADMIN_STYLES), 'service_preparation/admin-theme.js', 'service_preparation/admin-pages.js',

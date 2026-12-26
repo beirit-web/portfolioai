@@ -90,6 +90,34 @@ class PreparationSiteTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIsNone(self.site.response(path))
 
+    def test_error_pages_are_slim_and_bilingual(self):
+        for status, title, russian in [(404, "Seite nicht gefunden", "Страница не найдена"),
+                                       (500, "Kurz nicht erreichbar", "Временно недоступно")]:
+            with self.subTest(status=status):
+                code, headers, body = self.site.error_page(status)
+                page = body.decode()
+                self.assertEqual((code, headers["Content-Language"]), (status, "de"))
+                self.assertIn(f"<h1 data-i18n=", page)
+                self.assertIn(title, page)
+                self.assertIn("default-src 'none'", headers["Content-Security-Policy"])
+                # Keine Skripte, kein canonical; jede Adresse ist absolut, weil die Seite unter jedem Pfad erscheint.
+                self.assertNotIn("<script", page)
+                self.assertNotIn('rel="canonical"', page)
+                self.assertNotRegex(page, r'(?:href|src)="(?![/?#])')
+                self.assertLess(len(body), 4000)
+                code, headers, body = self.site.error_page(status, query="lang=ru")
+                page = body.decode()
+                self.assertEqual(headers["Content-Language"], "ru")
+                self.assertIn(russian, page)
+                self.assertIn('<html lang="ru">', page)
+                self.assertIn('href="/index.html?lang=ru"', page)
+                self.assertIn('href="/impressum.html?lang=ru"', page)
+                self.assertEqual(self.site.error_page(status, "HEAD")[2], b"")
+        self.assertIn('href="/index.html?lang=ru#terminkalender"', self.site.error_page(404, query="lang=ru")[2].decode())
+        # Unter eigener Adresse gibt es die Fehlerseiten nicht.
+        for path in ["/404.html", "/500.html"]:
+            self.assertIsNone(self.site.response(path))
+
     def test_old_booking_api_is_closed(self):
         for path in ["/api/events/", "/api/events/batch/"]:
             for method in ["GET", "POST", "HEAD"]:
@@ -136,7 +164,7 @@ class PreparationSiteTests(unittest.TestCase):
         if not settings.configured:
             settings.configure(DEFAULT_CHARSET="utf-8")
         from .middleware import PreparationMiddleware
-        fallback = Mock(return_value=object())
+        fallback = Mock(return_value=SimpleNamespace(status_code=200))
         with patch("service_preparation.middleware.PreparationSite", return_value=self.site):
             middleware = PreparationMiddleware(fallback)
         request = SimpleNamespace(path_info="/example-admin/", method="GET", META={}, build_absolute_uri=lambda _: "https://languages.example.com/")
@@ -218,6 +246,32 @@ class PreparationSiteTests(unittest.TestCase):
                 with self.subTest(page=filename, language=language):
                     body = self.site.response("/" + filename, query="lang=" + language)[2].decode()
                     self.assertIsNone(pattern.search(body))
+
+    def test_backend_error_pages_are_replaced_but_json_stays(self):
+        from django.conf import settings
+        if not settings.configured:
+            settings.configure(DEFAULT_CHARSET="utf-8")
+        from django.http import HttpResponse, JsonResponse
+        from django.test import RequestFactory
+        from .middleware import PreparationMiddleware
+        factory = RequestFactory()
+        old_page = '<html><script>window.PREFERRED_LANG = "de";</script>Route verworfen</html>'
+        def middleware(backend):
+            with patch("service_preparation.middleware.PreparationSite", return_value=self.site):
+                return PreparationMiddleware(backend)
+        with patch.dict("os.environ", {"SERVICE_PREPARATION_ORIGIN": "https://languages.example.com"}):
+            for status in (404, 500):
+                with self.subTest(status=status):
+                    backend = lambda request, status=status: HttpResponse(old_page, status=status)
+                    response = middleware(backend)(factory.get("/nicht-da/", {"lang": "ru"}))
+                    self.assertEqual(response.status_code, status)
+                    self.assertNotIn(b"Route verworfen", response.content)
+                    self.assertNotIn(b"<script", response.content)
+                    self.assertEqual(response["Content-Language"], "ru")
+            api = middleware(lambda request: JsonResponse({"error": "missing"}, status=404))(factory.get("/api/x/"))
+            self.assertEqual(api.content, b'{"error": "missing"}')
+            found = middleware(lambda request: HttpResponse("ok"))(factory.get("/verwaltung/"))
+            self.assertEqual(found.content, b"ok")
 
     def test_payment_providers_are_removed_from_backend_headers(self):
         from django.conf import settings

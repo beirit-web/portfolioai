@@ -7,7 +7,7 @@ import sys
 
 REPOSITORY = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPOSITORY / "server"))
-from service_preparation.site import FILES
+from service_preparation.site import ERROR_PAGES, FILES
 from apply_service_preparation import ADMIN_STYLES
 
 
@@ -22,7 +22,7 @@ def prepare_context(destination):
     public.mkdir()
     package.mkdir()
     site = REPOSITORY / "apps/sprachdienstleistungen-preparation"
-    for filename in FILES:
+    for filename in (*FILES, *ERROR_PAGES.values()):
         shutil.copyfile(site / filename, public / filename)
     for filename in ("__init__.py", "site.py", "middleware.py", "seo.py", "tests.py", *ADMIN_STYLES, "admin-theme.js",
                      "admin-pages.js"):

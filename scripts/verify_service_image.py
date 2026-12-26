@@ -4,6 +4,7 @@ Runs during the image build, so an incompatible update never reaches the host.
 """
 
 import os
+import re
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -96,17 +97,20 @@ def verify(expected_version):
         assert visitor.post("/api/calendar-sync/", "{}", content_type="application/json",
                             secure=True).status_code == 404, "the calendar sync is open without a key"
 
-        def check_policy(response, path, admin=True):
-            # Durchgesetzte CSP ohne lockere Zweitrichtlinie. Im Admin auch kein Inline-Skript, das sie
-            # blockieren würde; die alte Fehlerseite kommt ohne ihre beiden Inline-Skripte aus.
+        def check_policy(response, path):
+            # Durchgesetzte CSP ohne lockere Zweitrichtlinie, und kein Inline-Skript, das sie blockieren würde.
             policy = response.headers.get("Content-Security-Policy", "")
-            assert "script-src 'self';" in policy, ("no enforced script policy", path)
+            assert re.search(r"(?:^|;)\s*script-src 'self'\s*(?:;|$)", policy), ("no enforced script policy", path)
             assert "Content-Security-Policy-Report-Only" not in response.headers, ("loose second policy", path)
-            assert not admin or "<script>" not in response.content.decode(), ("inline script", path)
+            assert "<script>" not in response.content.decode(), ("inline script", path)
 
         login_response = visitor.get(reverse("admin:login"), secure=True)
         check_policy(login_response, reverse("admin:login"))
-        check_policy(visitor.get("/nicht-vorhanden/", secure=True), "/nicht-vorhanden/", admin=False)
+        # Unbekannte Adressen bekommen die schlanke Fehlerseite statt der alten des Basis-Images.
+        missing = visitor.get("/nicht-vorhanden/", secure=True)
+        assert missing.status_code == 404 and 'data-i18n="notFoundTitle"' in missing.content.decode(), \
+            "the slim error page is missing"
+        check_policy(missing, "/nicht-vorhanden/")
         login = login_response.content.decode()
         for name in ("pickers", "light", "layout", "overview"):
             assert f"css/admin-{name}" in login, f"the admin styles are missing: {name}"

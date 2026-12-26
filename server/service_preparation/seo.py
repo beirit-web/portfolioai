@@ -46,7 +46,7 @@ def render_page(source, filename, language, origin, data):
         source = source.replace('>Eugen Beirit<', '>Евгений Байрит<').replace('>Eugen<', '>Евгений<')
         source = source.replace('alt="Eugen Beirit"', 'alt="Евгений Байрит"')
         source = source.replace('aria-label="Eugen Beirit – Startseite"', 'aria-label="Евгений Байрит — главная страница"')
-        source = re.sub(r'href="([a-z-]+\.html)"', r'href="\1?lang=ru"', source)
+        source = re.sub(r'href="(/?[a-z-]+\.html)(#[a-z-]+)?"', r'href="\1?lang=ru\2"', source)
         def active_language(match):
             tag = re.sub(r' aria-current="page"', '', match[0])
             return tag[:-1] + (' aria-current="page">' if 'data-language="ru"' in tag else '>')
