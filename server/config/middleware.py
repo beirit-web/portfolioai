@@ -246,6 +246,8 @@ class SecurityHeadersMiddleware:
     self._set_default(response, "X-Frame-Options", "DENY")
     self._set_default(response, "Referrer-Policy", "strict-origin-when-cross-origin")
     self._set_default(response, "Permissions-Policy", getattr(settings, "PERMISSIONS_POLICY", ""))
+    # Fremde Seiten dürfen Bilder, Schriften und Skripte von hier nicht einbinden.
+    self._set_default(response, "Cross-Origin-Resource-Policy", "same-origin")
 
     csp = getattr(settings, "CONTENT_SECURITY_POLICY", "")
     if csp:

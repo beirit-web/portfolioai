@@ -922,6 +922,20 @@ class AnmeldesperreTests(TestCase):
             "username": name, "password": passwort, "next": reverse("admin:index")}, **meta)
         return response.status_code == 302
 
+    def test_counter_keys_cannot_be_recomputed_without_the_secret_key(self):
+        import hashlib
+        from django.test import override_settings
+        from .begrenzung import schluessel
+        teile = ("terminanfrage", "198.51.100.7")
+        ohne_geheimnis = hashlib.sha256("|".join(teile).encode()).hexdigest()
+        with override_settings(SECRET_KEY="beispiel-geheimnis-eins-0123456789-abcdefghijklmnop"):
+            erster = schluessel(*teile)
+        with override_settings(SECRET_KEY="beispiel-geheimnis-zwei-0123456789-abcdefghijklmnop"):
+            zweiter = schluessel(*teile)
+        self.assertNotIn(ohne_geheimnis, (erster, zweiter))
+        self.assertNotEqual(erster, zweiter)
+        self.assertEqual(len(erster), 64)
+
     def test_after_five_wrong_passwords_even_the_right_one_is_refused_for_15_minutes(self):
         for _ in range(5):
             self.assertFalse(self.anmelden("falsch"))

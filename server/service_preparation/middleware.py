@@ -70,4 +70,8 @@ class PaymentsDisabledMiddleware:
         for name in CSP_HEADERS:
             if name in response.headers:
                 response.headers[name] = without_payment_providers(response.headers[name])
+        # Gilt schon unsere strenge CSP, ist die lockere Report-Only-Richtlinie des
+        # Basis-Images überflüssig: Sie blockiert nichts und verwirrt beim Prüfen.
+        if "Content-Security-Policy" in response.headers:
+            response.headers.pop("Content-Security-Policy-Report-Only", None)
         return response

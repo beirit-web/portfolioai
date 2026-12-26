@@ -2,14 +2,15 @@
 
 Die Zählung liegt in der Datenbank, nicht im Arbeitsspeicher: so gilt eine Grenze
 für alle Server-Prozesse gemeinsam und übersteht einen Neustart. Gespeichert werden
-nur Hashes, weder IP-Adressen noch Namen im Klartext.
+nur HMACs mit dem SECRET_KEY: Ohne ihn lässt sich keine IP-Adresse und kein Name
+zurückrechnen, auch nicht durch Ausprobieren aller IPv4-Adressen.
 """
 
-import hashlib
 from ipaddress import IPv6Address, ip_address, ip_network
 
 from django.db.models import F
 from django.utils import timezone
+from django.utils.crypto import salted_hmac
 
 # Über diese Netze spricht der Fly-Proxy mit der App.
 FLY_PROXY_NETZE = tuple(map(ip_network, ("10.0.0.0/8", "172.16.0.0/12", "fdaa::/16", "127.0.0.0/8", "::1/128")))
@@ -44,7 +45,7 @@ def adressgruppe(request):
 
 
 def schluessel(*teile):
-    return hashlib.sha256("|".join(teile).encode("utf-8", errors="replace")).hexdigest()
+    return salted_hmac("service_calendar.begrenzung", "|".join(teile), algorithm="sha256").hexdigest()
 
 
 def erreicht(wert, grenze):
@@ -84,7 +85,6 @@ GERAET_DAUER = 180 * 24 * 3600
 
 def _passwortmerkmal(benutzer):
     """Ändert sich mit dem Passwort; so verlieren alle bekannten Geräte nach einem Wechsel ihr Vertrauen."""
-    from django.utils.crypto import salted_hmac
     return salted_hmac(GERAET_SALZ, benutzer.password).hexdigest()[:16]
 
 

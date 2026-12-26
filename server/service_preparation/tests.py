@@ -213,14 +213,19 @@ class PreparationSiteTests(unittest.TestCase):
                 "img-src 'self' data: https://*.paypal.com https://*.paypalobjects.com; "
                 "script-src 'self' https://www.paypal.com; frame-src https://www.paypal.com https://*.paypal.com"
             ),
-            "Content-Security-Policy": "default-src 'none'; img-src 'self'",
         })
         response = PaymentsDisabledMiddleware(lambda request: backend)(object())
         self.assertEqual(response["Permissions-Policy"], "camera=(), payment=(), usb=()")
         self.assertEqual(response["Content-Security-Policy-Report-Only"],
             "default-src 'self'; form-action 'self'; img-src 'self' data:; script-src 'self'; frame-src 'none'")
-        self.assertEqual(response["Content-Security-Policy"], "default-src 'none'; img-src 'self'")
         self.assertNotIn("paypal", str(response.headers).lower())
+        # Neben unserer durchgesetzten CSP bleibt keine zweite, lockere Richtlinie stehen.
+        both = PaymentsDisabledMiddleware(lambda request: HttpResponse(b"ok", headers={
+            "Content-Security-Policy": "default-src 'none'; img-src 'self'",
+            "Content-Security-Policy-Report-Only": "default-src 'self'; script-src 'self' 'unsafe-inline'",
+        }))(object())
+        self.assertEqual(both["Content-Security-Policy"], "default-src 'none'; img-src 'self'")
+        self.assertNotIn("Content-Security-Policy-Report-Only", both)
         bare = PaymentsDisabledMiddleware(lambda request: HttpResponse(b"ok"))(object())
         self.assertEqual(bare["Permissions-Policy"], "payment=()")
         other = PaymentsDisabledMiddleware(lambda request: HttpResponse(b"ok", headers={"Permissions-Policy": "camera=()"}))(object())

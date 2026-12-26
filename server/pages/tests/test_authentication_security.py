@@ -102,6 +102,19 @@ class SharedLoginBudgetTests(TestCase):
             with self.subTest(identifier=identifier):
                 self.assertEqual(self.post_login(Client(), username=identifier).status_code, 429)
 
+    def test_stored_budget_keys_cannot_be_recomputed_without_the_secret_key(self):
+        import hashlib
+        from pages.account_security import consume_budget
+        consume_budget("signup:peer", "198.51.100.7", 50)
+        self.post_login(self.client, username="missing-example")
+        plain = {
+            hashlib.sha256(b"account:signup:peer:198.51.100.7").hexdigest(),
+            hashlib.sha256(b"peer|127.0.0.1").hexdigest(),
+        }
+        keys = set(LoginAttemptBucket.objects.values_list("key", flat=True))
+        self.assertEqual(len(keys), 6)
+        self.assertFalse(keys & plain)
+
     def test_unicode_aliases_share_the_budget_before_an_account_exists(self):
         for identifier in (
             "missing-example", "ｍｉｓｓｉｎｇ-example", "ＭＩＳＳＩＮＧ-example",

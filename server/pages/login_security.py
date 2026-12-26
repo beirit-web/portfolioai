@@ -8,11 +8,10 @@ Von unbekannten Geräten aus gelten:
 Ein bekanntes Gerät (signiertes Cookie nach einer erfolgreichen Anmeldung) hat nur
 einen eigenen Zähler mit 10 Versuchen in 15 Minuten. So kann niemand mit verteilten
 Adressen Passwörter durchprobieren, den Inhaber auf seinem Gerät aber auch nicht aussperren.
-Gespeichert werden nur Hashes.
+Gespeichert werden nur HMACs mit dem SECRET_KEY, aus denen sich keine Adresse zurückrechnen lässt.
 """
 
 from datetime import timedelta
-import hashlib
 from ipaddress import IPv6Address, ip_address, ip_network
 import secrets
 
@@ -46,7 +45,7 @@ DEVICE_MAX_AGE = 180 * 24 * 3600
 
 
 def _hash(value):
-    return hashlib.sha256(value.encode("utf-8", errors="replace")).hexdigest()
+    return salted_hmac("pages.login_security", value, algorithm="sha256").hexdigest()
 
 
 def _account(identifier):

@@ -200,6 +200,7 @@ class SafeHostAndErrorMiddlewareIntegrationTests(SimpleTestCase):
                 self.assertIn("Seite nicht gefunden", response.content.decode())
                 self.assertEqual(response["X-Content-Type-Options"], "nosniff")
                 self.assertEqual(response["X-Frame-Options"], "DENY")
+                self.assertEqual(response["Cross-Origin-Resource-Policy"], "same-origin")
 
     def test_real_django_exception_uses_neutral_html(self):
         with self.assertLogs("django.request", level="ERROR"):

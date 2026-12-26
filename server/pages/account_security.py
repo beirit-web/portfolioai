@@ -1,7 +1,6 @@
 """Shared database-backed budgets for account creation and recovery."""
 
 from datetime import timedelta
-import hashlib
 import json
 
 from config.client_ip import client_ip
@@ -9,6 +8,7 @@ from config.client_ip import client_ip
 from django.contrib.auth import get_user_model
 from django.db.models import F
 from django.http import JsonResponse
+from django.utils.crypto import salted_hmac
 from django.utils import timezone
 
 from .models import LoginAttemptBucket
@@ -17,7 +17,8 @@ WINDOW_SECONDS = 15 * 60
 
 
 def consume_budget(scope, value, limit):
-    key = hashlib.sha256(f"account:{scope}:{value}".encode()).hexdigest()
+    # HMAC mit dem SECRET_KEY: Aus dem Schlüssel lässt sich keine IP-Adresse zurückrechnen.
+    key = salted_hmac("pages.account_security", f"{scope}:{value}", algorithm="sha256").hexdigest()
     now = timezone.now()
     LoginAttemptBucket.objects.filter(expires_at__lte=now).delete()
     LoginAttemptBucket.objects.get_or_create(
