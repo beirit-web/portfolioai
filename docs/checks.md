@@ -197,7 +197,6 @@ npm --prefix frontend run test:housing -- --project=mobile
 | --- | --- |
 | `build-botanic-icons.ts`, `build-shop-icons.ts`, `build-contract-icons.ts` | SVG-Sprites aus der jeweiligen Icon-Auswahl erzeugen; gemeinsame Erzeugung im [Icon-Helfer](../frontend/scripts/lib/build-icon-sprite.ts). |
 | `check-botanic.ts`, `check-shop.ts`, `check-contract-editor.ts` | Optionale, ausführliche App-Prüfungen gegen einen bereits laufenden lokalen Server. |
-| [run-lighthouse.ts](../frontend/scripts/run-lighthouse.ts), [audit-project-performance.ts](../frontend/scripts/audit-project-performance.ts) | Einzelmessungen beziehungsweise Messreihen für Demos und Projektberichte. |
 
 Die Befehle der optionalen App-Prüfungen und Icon-Generatoren stehen bei
 [Botanic](../server/botanic/README.md), [Shop](../server/shop/README.md) und
@@ -210,48 +209,19 @@ in `npm test` enthalten und lassen sich gezielt ausführen:
 npm --prefix frontend run test:scripts
 ```
 
-## Optionale Performance-Messungen
+## Performance-Messungen
 
-Lighthouse wird bei Bedarf separat installiert. Dadurch bleiben seine
-Browser- und Analyseabhängigkeiten außerhalb der normalen Frontend-Installation:
-
-```bash
-npm --prefix tools/performance ci
-```
-
-Lighthouse-Messungen ergänzen die Funktionstests. Sie benötigen einen lokal
-installierten Chrome-kompatiblen Browser, den das Skript findet, oder einen
-entsprechenden ausführbaren Browserpfad in `CHROME_PATH`.
-
-Die verfügbaren Messziele und Optionen lassen sich vorab anzeigen:
-
-```bash
-npm --prefix frontend run audit:projects -- --list-targets
-npm --prefix frontend run audit:projects -- --help
-```
-
-Nach den Builds den Server mit temporären Daten in einem Terminal starten:
+Lighthouse-Werte misst der Lighthouse-Bereich der Chrome-Entwicklertools. Nach
+den Builds den Server mit temporären Daten starten und die Seiten unter
+`http://127.0.0.1:8765/` messen:
 
 ```bash
 server/.venv/bin/python scripts/run_browser_checks.py
 ```
 
-In einem zweiten Terminal die Startseite oder die Projektserie messen:
-
-```bash
-mkdir -p runtime/lighthouse
-npm --prefix frontend run lighthouse -- http://127.0.0.1:8765/ \
-  --output=html --output-path=../runtime/lighthouse/portfolio.html
-npm --prefix frontend run audit:projects -- \
-  --base-url=http://127.0.0.1:8765 \
-  --output=../runtime/lighthouse/projects \
-  --phase=local --runs=1 --profiles=mobile,desktop
-```
-
 Den temporären Server anschließend mit `Ctrl+C` beenden. Diese Messungen gehören
-weder zum gemeinsamen lokalen Check noch zum GitHub-Workflow.
-
-Die Ergebnisse und Änderungen der Formularprüfung stehen im
+weder zum gemeinsamen lokalen Check noch zum GitHub-Workflow. Die Ergebnisse der
+Formularprüfung stehen im
 [Bericht zu Kontrast, Übersetzungen und Lighthouse](forms-checks.md).
 
 ## Automatische Prüfungen auf GitHub

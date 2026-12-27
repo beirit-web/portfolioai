@@ -224,29 +224,15 @@ Eingabeereignisse. Dieser Eingabetest misst den Aufwand der Ereignisbehandlung,
 keinen INP-Wert und keine reale Tippgeschwindigkeit. Es werden ausschließlich
 fiktive Eingaben verwendet und keine KI-Anfragen gesendet.
 
-Für die grüne Performance-Bewertung zusätzlich Lighthouse verwenden. Ziel sind
-mindestens 90 von 100 Punkten für Übersicht und Editor, jeweils mobil und am
-Desktop. Der synthetische Eingabetest oben liefert keinen Lighthouse-Score.
-Die optionalen Messwerkzeuge liegen unter `tools/performance`; falls sie noch
-fehlen, vom Repository-Stamm mit `npm --prefix tools/performance ci` installieren.
-Mit laufendem Django-Server:
+Für die grüne Performance-Bewertung zusätzlich Lighthouse in den
+Chrome-Entwicklertools verwenden. Ziel sind mindestens 90 von 100 Punkten für
+Übersicht (`/vertragsgenerator/`) und Editor (`/vertragsgenerator/?template=rent`),
+jeweils mobil und am Desktop. Der synthetische Eingabetest oben liefert keinen
+Lighthouse-Score. CPU- und Netzwerkdrosselung der Lighthouse-Standardprofile
+unverändert lassen.
 
-```sh
-cd frontend
-npm run lighthouse -- http://localhost:8000/vertragsgenerator/ \
-  --only-categories=performance --output=json --output=html \
-  --output-path=../runtime/contracts-performance/lighthouse-overview-mobile
-```
-
-Für den Editor die URL durch
-`http://localhost:8000/vertragsgenerator/?template=rent` ersetzen. Für Desktop
-`--preset=desktop` ergänzen und einen eigenen Ausgabepfad verwenden. Ohne dieses
-Argument gilt das mobile Standardprofil. Wenn kein Browser automatisch gefunden
-wird, `CHROME_PATH` auf die lokale Chrome-/Chromium-Datei setzen. CPU- und
-Netzwerkdrosselung der Lighthouse-Standardprofile unverändert lassen.
-
-Jede Kombination dreimal nacheinander messen und separate Ausgabepfade nutzen;
-Median und Spannweite festhalten. Währenddessen keine parallelen Browsertests
+Jede Kombination dreimal nacheinander messen; Median und Spannweite
+festhalten. Währenddessen keine parallelen Browsertests
 starten. Lokale Messungen können von einer späteren Hosting-Umgebung abweichen.
 Die HTML-Berichte zeigen die tatsächliche Bewertung und bleiben wie die
 JSON-Rohwerte unter `runtime/` ignoriert.

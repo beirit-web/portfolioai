@@ -59,7 +59,12 @@ class ProjectPortfolioTests(TestCase):
         # The release build's collectstatic fails on a source map reference whose .map file is not shipped.
         for script in Path(finders.find("portfolio/trainer-max/vendor")).rglob("*.*js"):
             with self.subTest(script=script.name):
-                self.assertNotIn("sourceMappingURL", script.read_text(encoding="utf-8"))
+                source = script.read_text(encoding="utf-8")
+                self.assertNotIn("sourceMappingURL", source)
+                # Statische Importe müssen mitgeliefert sein; fehlen dürfen nur dynamisch
+                # nachgeladene Teile wie Editor, Terminal und Zip-Entpacker.
+                for imported in re.findall(r'(?:from|import)\s*"(\./[^"]+)"', source):
+                    self.assertTrue((script.parent / imported).is_file(), imported)
         listed = [item["slug"] for item in self.client.get(reverse("pages:projects_api")).json()["projects"]]
         self.assertIn("trainer-max", listed)
 

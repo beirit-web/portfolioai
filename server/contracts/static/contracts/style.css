@@ -161,7 +161,6 @@ html:not(.contracts-js) .editor-workspace { grid-template-columns: minmax(0, 1fr
 .preview-text p { white-space: pre-wrap; overflow-wrap: anywhere; }
 .preview-text { display: grid; gap: 14px; }
 .clause-heading { font-size: 1.03em; font-weight: 700; line-height: 1.5; margin: 15px 0 0; }
-.document-label { font-weight: 600; margin-bottom: -9px; }
 .signature-area { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line); break-inside: avoid; }
 .signature-area h4 { font: 12px/1.5 Inter, -apple-system, sans-serif; color: var(--muted); margin-bottom: 26px; }
 .signature-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; }
@@ -330,7 +329,7 @@ input, textarea { scroll-margin-top: 190px; }
   .contract-preview[data-font-size="large"] { font-size: 12.5pt; }
   .contract-preview h3 { font-size: 22pt; }
   .document-masthead { font-size: 8pt; margin-bottom: 20px; }
-  .clause-heading, .document-label { break-after: avoid; }
+  .clause-heading { break-after: avoid; }
   .preview-text p { orphans: 3; widows: 3; }
   .signature-area, .preview-brand { break-inside: avoid; }
 }

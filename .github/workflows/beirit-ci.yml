@@ -80,7 +80,7 @@ jobs:
 
       - name: npm-Pakete auf bekannte Lücken prüfen
         run: |
-          for folder in frontend apps/deutsch-live tools/performance; do
+          for folder in frontend apps/deutsch-live; do
             echo "== $folder"
             (cd "$folder" && npm audit --audit-level=moderate)
           done

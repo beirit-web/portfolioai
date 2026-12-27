@@ -17,7 +17,6 @@ Portfolio-Oberfläche, von DeutschLive und der Wohnungssuche.
 | [server/](../server/) | Django-Konfiguration, Datenmodelle, APIs, Templates und statische Dateien |
 | [scripts/](../scripts/) | Zentraler Prüflauf für lokale Entwicklung und CI sowie Daten- und Browserhelfer |
 | [frontend/scripts/](../frontend/scripts/) | Frontend-Prüfungen, Übersetzungskontrolle und Performance-Werkzeuge |
-| [tools/performance/](../tools/performance/) | Separat installierbare Lighthouse-Abhängigkeiten für optionale Messungen |
 | [.github/workflows/](../.github/workflows/) | Automatische Builds und Prüfungen auf GitHub |
 | `runtime/` | Ignorierte lokale Prüfergebnisse und Arbeitsdateien |
 

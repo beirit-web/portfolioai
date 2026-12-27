@@ -411,8 +411,7 @@
       outline-width: 4px;
     }
 
-    .glass,
-    .glass-strong {
+    .glass {
       border-color: var(--dl-color-text-muted);
     }
   }

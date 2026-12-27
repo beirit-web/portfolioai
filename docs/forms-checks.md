@@ -51,20 +51,6 @@ Die abschließende Durchsicht hat folgende Ergänzungen ergeben:
 
 Der erneute vollständige Backend-Lauf besteht mit 520 Tests einschließlich der acht neuen Regressionstests. Django-Systemcheck, Migrationsprüfung, Abhängigkeitsprüfung, Frontend-Tests, Übersetzungsprüfung, TypeScript und alle drei Builds sind ebenfalls erfolgreich.
 
-Der vor den Testkorrekturen gestartete vollständige Browserlauf umfasst 418 Fälle: 393 bestanden, 15 wurden abhängig von der Bildschirmansicht bewusst ausgelassen und zehn scheiterten an den veralteten Text-Erwartungen. Die anschließende gezielte Prüfung besteht mit allen 18 Fällen: den zehn korrigierten Kontakt- und DeutschLive-Fällen sowie acht erneuten Aktivierungsprüfungen. Damit liegt für jeden der 403 ausgeführten allgemeinen Browserfälle ein erfolgreiches Ergebnis vor. Der [erste Gesamtlauf](../runtime/browser-checks/full-2026-10-19/index.html) bleibt neben dem [erfolgreichen Nachprüfungslauf](../runtime/browser-checks/report/index.html) erhalten.
+Der vor den Testkorrekturen gestartete vollständige Browserlauf umfasst 418 Fälle: 393 bestanden, 15 wurden abhängig von der Bildschirmansicht bewusst ausgelassen und zehn scheiterten an den veralteten Text-Erwartungen. Die anschließende gezielte Prüfung besteht mit allen 18 Fällen: den zehn korrigierten Kontakt- und DeutschLive-Fällen sowie acht erneuten Aktivierungsprüfungen. Damit liegt für jeden der 403 ausgeführten allgemeinen Browserfälle ein erfolgreiches Ergebnis vor.
 
-Die vier zusätzlichen [Wohnungssuche-Prüfungen](../runtime/housing-checks/report/index.html) bestehen ebenfalls. Sie prüfen auf Mobil und Desktop die Speicherung nach Neuladen und Serverneustart, die Trennung zweier fiktiver Konten sowie Rückmeldungen bei ungültigen Eingaben, fehlender Verbindung und abgelaufener Anmeldung. Die abschließende Musterdatenprüfung und `git diff --check` sind erfolgreich.
-
-## Berichte lokal öffnen
-
-- [Mobile Lighthouse-Berichte](../runtime/lighthouse/forms/final-mobile/summary.json)
-- [Anmeldung mobil](../runtime/lighthouse/forms/final-mobile/login-mobile.html)
-- [Registrierung mobil](../runtime/lighthouse/forms/final-mobile/register-mobile.html)
-- [Kontakt mobil](../runtime/lighthouse/forms/final-mobile/kontakt-mobile.html)
-- [DeutschLive mobil](../runtime/lighthouse/forms/final-mobile/deutschlive-account-mobile.html)
-- [Desktop-Berichte](../runtime/lighthouse/forms/final-desktop/summary.json)
-- [Kontrastmessungen](../runtime/lighthouse/forms/final/contrast.json)
-- [Eingabe- und Platzhalterkontraste](../runtime/lighthouse/forms/final/input-contrast.json)
-- [Playwright-Bericht](../runtime/browser-checks/report/index.html)
-
-Rohberichte und Screenshots liegen unter dem ignorierten Verzeichnis `runtime/`. Die allgemeinen Befehle zum erneuten Messen stehen in [checks.md](checks.md#optionale-performance-messungen).
+Die vier zusätzlichen Wohnungssuche-Prüfungen bestehen ebenfalls. Sie prüfen auf Mobil und Desktop die Speicherung nach Neuladen und Serverneustart, die Trennung zweier fiktiver Konten sowie Rückmeldungen bei ungültigen Eingaben, fehlender Verbindung und abgelaufener Anmeldung. Die abschließende Musterdatenprüfung und `git diff --check` sind erfolgreich.

@@ -46,7 +46,7 @@ anderen Seiten behalten die strenge Richtlinie.
 
 | Bestandteil | Herkunft | Lizenz |
 | --- | --- | --- |
-| `vendor/pyscript/` | `@pyscript/core` 0.7.31, unverändert bis auf die entfernten Verweise auf nicht mitgelieferte Source-Maps, ohne den Zip-Entpacker (die Demo lädt keine Pakete) | [Apache-2.0](vendor/pyscript/LICENSE) |
+| `vendor/pyscript/` | `@pyscript/core` 0.7.31, unverändert bis auf die entfernten Verweise auf nicht mitgelieferte Source-Maps, ohne den Zip-Entpacker (die Demo lädt keine Pakete) und ohne Editor (CodeMirror) und Terminal (xterm), die PyScript nur für `py-editor` und `terminal` nachlädt | [Apache-2.0](vendor/pyscript/LICENSE) |
 | `vendor/micropython/` | `@micropython/micropython-webassembly-pyscript` 1.28.0-6 | [MIT](vendor/micropython/LICENSE) |
 | `fonts/oswald-*`, `fonts/inter-*` | Oswald und Inter | [OFL 1.1](fonts/OFL-Oswald.txt), [OFL 1.1](fonts/OFL-Inter.txt) |
 | `trainer.webp`, `og-image.jpg` | Foto von Samuel Girven, Unsplash | Unsplash-Lizenz |

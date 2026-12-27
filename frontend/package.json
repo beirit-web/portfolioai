@@ -14,8 +14,6 @@
     "build:static": "tsx scripts/build-static-scripts.ts",
     "build:accounts": "tsx scripts/build-account-assets.ts",
     "build:housing": "npm --prefix ../apps/wohnungssuche run build",
-    "lighthouse": "tsx scripts/run-lighthouse.ts",
-    "audit:projects": "tsx scripts/audit-project-performance.ts",
     "frontend:dev": "npm run dev",
     "frontend:build": "npm run build",
     "test:browser": "playwright test --config playwright.config.ts",

@@ -125,8 +125,8 @@ INSTALLED_APPS = [
 ]
 
 if DEBUG:
-    # Route static files through WhiteNoise during local development so
-    # Lighthouse on localhost sees the same cache/compression behavior.
+    # Auch lokal liefert WhiteNoise die statischen Dateien aus, damit Messungen
+    # auf localhost dasselbe Cache- und Kompressionsverhalten sehen.
     INSTALLED_APPS.insert(
         INSTALLED_APPS.index("django.contrib.staticfiles"),
         "whitenoise.runserver_nostatic",
