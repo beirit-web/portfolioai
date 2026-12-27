@@ -264,6 +264,27 @@ def apply_preparation(root):
     settings.write_text(content)
 
 
+# Reste des Basis-Images, die zur Laufzeit niemand liest: Notizen, Entwürfe, Werkzeug-Ordner
+# und Dateien für frühere Deploy-Wege. Der Start braucht nur bin/entrypoint.sh; LICENSE bleibt.
+LEFTOVERS = (
+    ".agents", ".codex", ".dockerignore", ".gitignore", "Dockerfile", "README.md",
+    "anweisung.txt", "docs", "fly.coachingservice.toml", "fly.toml", "formularbeispiel.html",
+    "handbuch.txt", "package-lock.json", "package.json", "paralax.txt", "render.yaml",
+    "bin/check_deploy_isolation.py", "bin/fly-deploy-local.sh", "bin/fly-secrets-import.sh",
+    "bin/set-mail-secrets.sh",
+)
+
+
+def remove_leftovers(root):
+    """Entfernt die Reste; fehlt einer schon, ist das kein Fehler."""
+    for name in LEFTOVERS:
+        path = root / name
+        if path.is_dir():
+            shutil.rmtree(path)
+        elif path.exists():
+            path.unlink()
+
+
 if __name__ == "__main__":
     apply_preparation(Path("/code"))
     enable_phone_administration(Path("/code"))
@@ -271,3 +292,4 @@ if __name__ == "__main__":
     show_service_overview(Path("/code"))
     drop_inline_scripts(Path("/code"))
     move_admin_styles(Path("/code"))
+    remove_leftovers(Path("/code"))

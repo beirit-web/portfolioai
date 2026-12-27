@@ -7,6 +7,8 @@ from django.urls import reverse
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET
 
+from config.error_views import error_response
+
 from .contact_views import contact_duplicate_submission, contact_rate_limited, store_contact_request
 from .forms import ContactRequestForm
 from .home_presentation import rendered_home
@@ -171,11 +173,8 @@ def home(request, project_slug=None):
     contact_form = ContactRequestForm(request.POST or None, request.FILES or None)
     if request.method == "POST":
         if contact_rate_limited(request):
-            return render(request, "429.html", {
-                "status_code": 429,
-                "error_title": "Zu viele Anfragen",
-                "error_message": "Bitte warten Sie kurz und versuchen Sie es danach erneut.",
-            }, status=429)
+            # Dieselbe Fehlerseite wie überall, mit der Nonce der CSP für ihren Style-Block.
+            return error_response(request, 429)
         if contact_form.is_valid():
             if contact_duplicate_submission(contact_form):
                 messages.error(request, "Diese Anfrage wurde gerade bereits gesendet.")

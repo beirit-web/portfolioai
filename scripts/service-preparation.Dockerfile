@@ -14,10 +14,10 @@ COPY service_preparation/ /code/service_preparation/
 COPY service_calendar/ /code/service_calendar/
 COPY public/ /code/service_preparation/public/
 COPY apply_service_preparation.py verify_service_image.py /tmp/
+# verify_service_image.py liest die Liste der entfernten Reste aus dem Installer.
 RUN python /tmp/apply_service_preparation.py \
-    && rm /tmp/apply_service_preparation.py \
     && chmod -R a+rX /code/service_preparation /code/service_calendar \
     && python -m unittest service_preparation.tests \
     && python /tmp/verify_service_image.py "${DJANGO_VERSION}" \
-    && rm /tmp/verify_service_image.py
+    && rm /tmp/apply_service_preparation.py /tmp/verify_service_image.py
 LABEL org.opencontainers.image.description="Bilingual language-services preparation pages; existing administration preserved"

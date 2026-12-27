@@ -193,3 +193,15 @@ class ContentSecurityPolicyTemplateTests(TestCase):
         parser = ScriptParser()
         parser.feed(response.content.decode())
         self.assertEqual(parser.inline_scripts, [])
+
+    @override_settings(CONTACT_RATE_LIMIT_COUNT=0)
+    def test_the_contact_rate_limit_page_authorizes_its_styles(self):
+        response = self.client.post("/kontakt/", {"name": "Beispiel"})
+        self.assertEqual(response.status_code, 429)
+        self.assertContains(response, "Zu viele Anfragen", status_code=429)
+        nonce = response.wsgi_request.csp_nonce
+        parser = ScriptParser()
+        parser.feed(response.content.decode())
+        self.assertTrue(parser.style_blocks)
+        for attrs in parser.style_blocks:
+            self.assertEqual(attrs.get("nonce"), nonce)

@@ -38,7 +38,16 @@ def isolate(directory):
     })
 
 
+def check_leftovers(root):
+    """Die Reste des Basis-Images sind weg, der Start (bin/entrypoint.sh) ist noch da."""
+    from apply_service_preparation import LEFTOVERS
+    remaining = [name for name in LEFTOVERS if (root / name).exists()]
+    assert not remaining, remaining
+    assert (root / "bin/entrypoint.sh").is_file(), "bin/entrypoint.sh is missing"
+
+
 def verify(expected_version):
+    check_leftovers(Path.cwd())
     import django
     from django.conf import settings
     from django.core.management import call_command

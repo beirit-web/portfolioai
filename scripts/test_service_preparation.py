@@ -365,3 +365,28 @@ class LoginLockConfigurationTests(unittest.TestCase):
             "service_calendar.anmeldesperre.BekanntesGeraetMiddleware",
             "service_calendar.zweifaktor.ZweiFaktorMiddleware",
             "django.contrib.messages.middleware.MessageMiddleware"])
+
+
+class LeftoverTests(unittest.TestCase):
+    def test_the_base_image_leftovers_go_and_the_start_stays(self):
+        from apply_service_preparation import LEFTOVERS, remove_leftovers
+        from verify_service_image import check_leftovers
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            for name in LEFTOVERS:
+                path = root / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                if "." in path.name and path.name not in (".agents",):
+                    path.write_text("Beispiel")
+                else:
+                    (path / "inhalt.md").parent.mkdir(parents=True, exist_ok=True)
+                    (path / "inhalt.md").write_text("Beispiel")
+            for name in ("bin/entrypoint.sh", "LICENSE", "manage.py"):
+                (root / name).write_text("Beispiel")
+            with self.assertRaises(AssertionError):
+                check_leftovers(root)
+            remove_leftovers(root)
+            remove_leftovers(root)  # Ein zweiter Lauf findet nichts mehr und scheitert nicht.
+            check_leftovers(root)
+            files = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
+            self.assertEqual(files, {"bin/entrypoint.sh", "LICENSE", "manage.py"})
