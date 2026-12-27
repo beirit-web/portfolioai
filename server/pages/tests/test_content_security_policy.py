@@ -141,7 +141,7 @@ class ContentSecurityPolicyTemplateTests(TestCase):
             "/", "/kontakt/", "/ueber-mich/", "/projekte/", "/login/", "/register/",
             "/impressum/", "/datenschutz/", "/rechtliches/", "/vertragsgenerator/",
             "/botanic/?tab=plants", "/botanic/wetter/", "/shop/",
-            "/projekte/online-shop/", "/weltfrauentag/", "/deutschlive/",
+            "/projekte/online-shop/", "/weltfrauentag/", "/handbuch/", "/deutschlive/",
         ):
             with self.subTest(target=target):
                 response = self.client.get(target, follow=True)
@@ -165,9 +165,8 @@ class ContentSecurityPolicyTemplateTests(TestCase):
                 if target.startswith("/botanic/"):
                     self.assertIn("https://static.inaturalist.org", policy)
 
-    def test_error_maintenance_and_manual_pages_authorize_their_styles(self):
-        # Das Handbuch bringt nur verlinktes CSS mit (seine eingebetteten Skripte sind ein eigenes Thema).
-        pages = [("/gibt-es-nicht/", {}, 404), ("/", {"MAINTENANCE_MODE": True}, 503), ("/handbuch/", {}, 200)]
+    def test_error_and_maintenance_pages_authorize_their_styles_with_the_nonce(self):
+        pages = [("/gibt-es-nicht/", {}, 404), ("/", {"MAINTENANCE_MODE": True}, 503)]
         for target, extra, status in pages:
             with self.subTest(target=target), self.settings(**extra):
                 response = self.client.get(target)
@@ -176,8 +175,7 @@ class ContentSecurityPolicyTemplateTests(TestCase):
                 self.assertIn(f"style-src 'self' 'nonce-{nonce}';", response["Content-Security-Policy"])
                 parser = ScriptParser()
                 parser.feed(response.content.decode())
-                if status != 200:
-                    self.assertTrue(parser.style_blocks)
+                self.assertTrue(parser.style_blocks)
                 for attrs in parser.style_blocks:
                     self.assertEqual(attrs.get("nonce"), nonce)
                 self.assertEqual(parser.style_attributes, [])
@@ -187,3 +185,11 @@ class ContentSecurityPolicyTemplateTests(TestCase):
         response = self.client.get("/projekte/online-shop/", follow=True)
         self.assertContains(response, "portfolio-project-gallery__figure--ratio-390-764")
         self.assertContains(response, "figure--ratio-390-764{--portfolio-preview-ratio:390 / 764}")
+
+    def test_the_manual_loads_its_scripts_from_a_file(self):
+        # Die statische Seite hat keine Nonce; ihre Skripte kommen deshalb aus assets/js.
+        response = self.client.get("/handbuch/")
+        self.assertContains(response, '<script src="/static/js/handbuch.js"></script>', html=False)
+        parser = ScriptParser()
+        parser.feed(response.content.decode())
+        self.assertEqual(parser.inline_scripts, [])
