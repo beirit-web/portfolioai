@@ -213,7 +213,7 @@
     ]
   },
   "src/components/projects/PortfolioProjectPage.tsx": {
-    "file": "assets/PortfolioProjectPage-BWF5P3fP.js",
+    "file": "assets/PortfolioProjectPage-C459LQxm.js",
     "name": "PortfolioProjectPage",
     "src": "src/components/projects/PortfolioProjectPage.tsx",
     "isDynamicEntry": true,
@@ -332,7 +332,7 @@
     "isDynamicEntry": true
   },
   "src/main.tsx": {
-    "file": "assets/main-D8oVerqj.js",
+    "file": "assets/main-D62-BoQP.js",
     "name": "main",
     "src": "src/main.tsx",
     "isEntry": true,
@@ -372,7 +372,7 @@
     ]
   },
   "src/project-detail-page.css": {
-    "file": "assets/project-detail-page-D7wYaJia.css",
+    "file": "assets/project-detail-page-BH_-fxfS.css",
     "src": "src/project-detail-page.css",
     "isEntry": true,
     "name": "project-detail-page",
@@ -390,7 +390,7 @@
     ]
   },
   "src/project-detail.ts": {
-    "file": "assets/project-detail-BIg_Bx4l.js",
+    "file": "assets/project-detail-D3_PPQq9.js",
     "name": "project-detail",
     "src": "src/project-detail.ts",
     "isEntry": true,
@@ -403,7 +403,7 @@
     ]
   },
   "src/project-detail.tsx": {
-    "file": "assets/project-detail-app-D6sj9MlP.js",
+    "file": "assets/project-detail-app-CgtxCJ-h.js",
     "name": "project-detail-app",
     "src": "src/project-detail.tsx",
     "isEntry": true,
@@ -467,7 +467,7 @@
     ]
   },
   "src/site.css": {
-    "file": "assets/site-vD7AD6BH.css",
+    "file": "assets/site-DV0eTFiS.css",
     "src": "src/site.css",
     "isEntry": true,
     "name": "site",

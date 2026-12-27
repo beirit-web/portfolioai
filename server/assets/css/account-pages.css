@@ -336,3 +336,9 @@ body.login-page--refined {
 @media (forced-colors: active) {
   .login-page--refined .login-form-card .form input:not([type="hidden"]), .login-form-card .btn-primary, .login-register .btn-secondary { border: 1px solid ButtonText; }
 }
+/* Fußzeile aus partials/site_footer.html und Profilbild aus pages/profile.html. Früher als
+   style-Attribute; die CSP erlaubt keine. Die doppelte Klasse hält sie über den übrigen Fußzeilen-Regeln. */
+.konto-fusszeile.konto-fusszeile { display: block; padding: 2rem 1rem; text-align: center; background: #f8fafc; color: #334155; }
+.konto-fusszeile.konto-fusszeile p { color: inherit; }
+.konto-fusszeile.konto-fusszeile .footer-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin: 0 .5rem; }
+.profil-bild { object-fit: cover; border-radius: 50%; }

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from '@playwright/test';
 import { blockExternalRequests } from './helpers/network.ts';
+import { addTestStyle } from './helpers/styles.ts';
 import { routes } from '../../../apps/deutsch-live/src/seo/routes.json';
 
 // Check both sides of each layout breakpoint, including widths between devices.
@@ -63,7 +64,7 @@ for (const language of ['de', 'ru'] as const) {
           await expectContentWithinViewport(page);
         });
       }
-      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      await addTestStyle(page, 'html { font-size: 200% !important; }');
       for (const width of [320, 768, 1280]) {
         await test.step(`${width}px with 200% text`, async () => {
           await page.setViewportSize({ width, height: 900 });
@@ -111,7 +112,7 @@ for (const language of ['de', 'ru'] as const) {
         await page.setViewportSize({ width, height: 900 });
         await expectContentWithinViewport(page);
       }
-      await page.addStyleTag({ content: 'html { font-size: 200% !important; }' });
+      await addTestStyle(page, 'html { font-size: 200% !important; }');
       for (const width of [320, 768, 1280]) {
         await page.setViewportSize({ width, height: 900 });
         await expectContentWithinViewport(page);

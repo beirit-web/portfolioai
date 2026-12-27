@@ -5,7 +5,7 @@
 {% block account_content %}
   <p>{% if request.user.email %}{{ request.user.email }}{% else %}{% account_text "Keine E-Mail hinterlegt" %}{% endif %}</p>
   {% if profile.image_url %}
-  <img src="{{ profile.image_url }}" alt="{% account_text "Aktuelles Profilbild" %}" width="80" height="80" style="object-fit: cover; border-radius: 50%;" />
+  <img src="{{ profile.image_url }}" alt="{% account_text "Aktuelles Profilbild" %}" width="80" height="80" class="profil-bild" />
   <form method="post" class="form">{% csrf_token %}<input type="hidden" name="image-remove_image" value="on" /><button type="submit" name="image_submit">{% account_text "Bild entfernen" %}</button></form>
   {% endif %}
   <form method="post" class="form">{% csrf_token %}{{ account_form.as_p }}<button class="btn" type="submit" name="account_submit">{% account_text "Speichern" %}</button></form>

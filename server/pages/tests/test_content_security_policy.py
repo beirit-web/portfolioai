@@ -10,9 +10,15 @@ class ScriptParser(HTMLParser):
     def __init__(self):
         super().__init__()
         self.inline_scripts = []
+        self.style_blocks = []
+        self.style_attributes = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if tag == "style":
+            self.style_blocks.append(attrs)
+        if "style" in attrs:
+            self.style_attributes.append(tag)
         if tag == "script" and "src" not in attrs and attrs.get("type", "") not in (
             "application/json", "application/ld+json",
         ):
@@ -43,6 +49,25 @@ class ContentSecurityPolicyMiddlewareTests(SimpleTestCase):
         other = middleware(RequestFactory().get("/static/portfolio/trainer-max/"))["Content-Security-Policy"]
         self.assertIn("default-src 'self'", other)
         self.assertIn("object-src 'none'", other)
+
+    @override_settings(
+        CONTENT_SECURITY_POLICY="style-src 'self' 'nonce-{nonce}'; script-src 'self' 'nonce-{nonce}'",
+        CONTENT_SECURITY_POLICY_ENFORCE=True,
+        CONTENT_SECURITY_POLICY_PYSCRIPT_PATHS=("/static/portfolio/trainer-max/",),
+    )
+    def test_styles_need_the_nonce_except_in_the_python_demo(self):
+        middleware = SecurityHeadersMiddleware(lambda request: HttpResponse("ok"))
+
+        def style_sources(path):
+            request = RequestFactory().get(path)
+            policy = middleware(request)["Content-Security-Policy"]
+            return request, next(part.split()[1:] for part in policy.split(";") if part.split()[0] == "style-src")
+
+        request, sources = style_sources("/")
+        self.assertEqual(sources, ["'self'", f"'nonce-{request.csp_nonce}'"])
+        # PyScript und die Trainer-Seiten setzen Styles als Attribut; neben einer Nonce gälte 'unsafe-inline' nicht.
+        _request, sources = style_sources("/static/portfolio/trainer-max/index.html")
+        self.assertEqual(sources, ["'self'", "'unsafe-inline'"])
 
     @override_settings(
         CONTENT_SECURITY_POLICY="script-src 'self' 'nonce-{nonce}'; object-src 'none'",
@@ -116,6 +141,7 @@ class ContentSecurityPolicyTemplateTests(TestCase):
             "/", "/kontakt/", "/ueber-mich/", "/projekte/", "/login/", "/register/",
             "/impressum/", "/datenschutz/", "/rechtliches/", "/vertragsgenerator/",
             "/botanic/?tab=plants", "/botanic/wetter/", "/shop/",
+            "/projekte/online-shop/", "/weltfrauentag/", "/deutschlive/",
         ):
             with self.subTest(target=target):
                 response = self.client.get(target, follow=True)
@@ -132,5 +158,32 @@ class ContentSecurityPolicyTemplateTests(TestCase):
                 parser.feed(response.content.decode())
                 for attrs in parser.inline_scripts:
                     self.assertEqual(attrs.get("nonce"), nonce)
+                self.assertIn(f"style-src 'self' 'nonce-{nonce}';", policy)
+                for attrs in parser.style_blocks:
+                    self.assertEqual(attrs.get("nonce"), nonce)
+                self.assertEqual(parser.style_attributes, [])
                 if target.startswith("/botanic/"):
                     self.assertIn("https://static.inaturalist.org", policy)
+
+    def test_error_maintenance_and_manual_pages_authorize_their_styles(self):
+        # Das Handbuch bringt nur verlinktes CSS mit (seine eingebetteten Skripte sind ein eigenes Thema).
+        pages = [("/gibt-es-nicht/", {}, 404), ("/", {"MAINTENANCE_MODE": True}, 503), ("/handbuch/", {}, 200)]
+        for target, extra, status in pages:
+            with self.subTest(target=target), self.settings(**extra):
+                response = self.client.get(target)
+                self.assertEqual(response.status_code, status)
+                nonce = response.wsgi_request.csp_nonce
+                self.assertIn(f"style-src 'self' 'nonce-{nonce}';", response["Content-Security-Policy"])
+                parser = ScriptParser()
+                parser.feed(response.content.decode())
+                if status != 200:
+                    self.assertTrue(parser.style_blocks)
+                for attrs in parser.style_blocks:
+                    self.assertEqual(attrs.get("nonce"), nonce)
+                self.assertEqual(parser.style_attributes, [])
+
+    def test_phone_screenshots_bring_their_aspect_ratio_as_a_class(self):
+        # Früher ein style-Attribut; die Klasse braucht eine Regel im eingebetteten CSS der Seite.
+        response = self.client.get("/projekte/online-shop/", follow=True)
+        self.assertContains(response, "portfolio-project-gallery__figure--ratio-390-764")
+        self.assertContains(response, "figure--ratio-390-764{--portfolio-preview-ratio:390 / 764}")

@@ -49,6 +49,10 @@ class ProjectAdmin(admin.ModelAdmin):
     search_fields = ("title", "slug", "short_description", "description", "technologies", "category")
     prepopulated_fields = {"slug": ("title",)}
     readonly_fields = ("image_preview", "created_at", "updated_at")
+
+    class Media:
+        # Gestaltung der Bildvorschau; die CSP erlaubt keine style-Attribute.
+        css = {"all": ("css/admin-projekte.css",)}
     ordering = ("sort_order", "title")
     list_per_page = 50
     fieldsets = (
@@ -83,7 +87,7 @@ class ProjectAdmin(admin.ModelAdmin):
         if not image_url:
             return "Kein Bild"
         return format_html(
-            '<img src="{}" alt="" style="max-width: 260px; max-height: 150px; object-fit: contain; border-radius: 8px;" />',
+            '<img src="{}" alt="" class="projekt-vorschau" />',
             image_url,
         )
 

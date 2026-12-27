@@ -11,13 +11,13 @@
 
 {% block page_bootstrap %}{% endblock %}
 {% block base_styles %}
-  <style>{% inline_asset 'css/typography.css' %}</style>
-  <style>{% inline_asset 'css/impressum-nav.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/typography.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/impressum-nav.css' %}</style>
   <link rel="stylesheet" href="{% asset_url 'css/womens-day.css' %}" />
 {% endblock %}
 {% block footer_link_styles %}
-  <style>{% inline_asset 'css/footer-links.css' %}</style>
-  <style>{% inline_asset 'css/site-footer.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/footer-links.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/site-footer.css' %}</style>
 {% endblock %}
 {% block extra_head %}{% include "partials/legal_navigation_bootstrap.html" %}{% endblock %}
 

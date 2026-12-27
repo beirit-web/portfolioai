@@ -29,7 +29,7 @@
           <h2 id="project-gallery-title">{{ detail.copy.previewGalleryLabel }}</h2>
           <div class="portfolio-project-gallery__grid">
             {% for image in detail.screenshots %}
-              <figure class="portfolio-project-gallery__figure{% if image.label == 'Mobile' %} portfolio-project-gallery__figure--mobile{% endif %}"{% if image.label == 'Mobile' %} style="--portfolio-preview-ratio: {{ image.width|default:390 }} / {{ image.height|default:844 }}"{% endif %}>
+              <figure class="portfolio-project-gallery__figure{% if image.label == 'Mobile' %} portfolio-project-gallery__figure--mobile portfolio-project-gallery__figure--ratio-{{ image.width|default:390 }}-{{ image.height|default:844 }}{% endif %}">
                 <a href="{{ image.src }}" target="_blank" rel="noopener noreferrer" aria-label="{{ detail.project.title }} – {{ image.label }}">
                   <img src="{{ image.src }}"{% if image.srcSet %} srcset="{{ image.srcSet }}" sizes="{{ image.sizes }}"{% endif %} alt="{{ detail.project.title }} - {{ image.label }}" decoding="async" width="{{ image.width|default:960 }}" height="{{ image.height|default:600 }}" loading="lazy" />
                 </a>

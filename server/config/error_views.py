@@ -67,6 +67,8 @@ def error_response(request, status_code: int):
                 "status_code": status_code,
                 "error_title": copy["title"],
                 "error_message": copy["message"],
+                # Der Style-Block der Seite braucht die Nonce der CSP (SecurityHeadersMiddleware).
+                "csp_nonce": getattr(request, "csp_nonce", ""),
             },
         )
         response = HttpResponse(content, status=status_code)

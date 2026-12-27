@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { addTestStyle } from "./helpers/styles.ts";
 
 const SITES = { portfolio: "/", shop: "/shop/", DeutschLive: "/deutschlive/", Botanic: "/botanic/", "Botanic weather": "/botanic/wetter/", housing: "/wohnungssuche/", contracts: "/vertragsgenerator/", login: "/login/", privacy: "/datenschutz/", "language services": "http://127.0.0.1:8768/?lang=de" };
 
@@ -50,7 +51,7 @@ for (const [path, header] of Object.entries(HEADERS)) {
     await expect(page.locator(".christmas-garland")).toBeVisible();
     await page.evaluate(() => scrollTo({ top: 160, behavior: "instant" }));
     // Normally the garland ignores the pointer; here it has to show what lies on top.
-    await page.addStyleTag({ content: ".christmas-garland { pointer-events: auto !important; }" });
+    await addTestStyle(page, ".christmas-garland { pointer-events: auto !important; }");
     expect(await page.evaluate((selector) => Boolean(document.elementFromPoint(innerWidth / 2, 30)?.closest(selector)), header)).toBe(true);
   });
 }

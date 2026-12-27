@@ -145,8 +145,10 @@ def vite_css_assets(*entries: str) -> str:
     return format_html_join("\n", "{}", ((tag,) for tag in tags))
 
 
-@register.simple_tag
-def vite_inline_css_assets(*entries: str) -> str:
+@register.simple_tag(takes_context=True)
+def vite_inline_css_assets(context, *entries: str) -> str:
+    # Eingebettetes CSS gilt nur mit der Nonce der CSP (SecurityHeadersMiddleware).
+    nonce = getattr(context.get("request"), "csp_nonce", "")
     manifest_path = (
         Path(settings.SERVER_DIR)
         / "assets"
@@ -179,7 +181,7 @@ def vite_inline_css_assets(*entries: str) -> str:
                 css = _inline_css(str(css_path), stat.st_mtime_ns, stat.st_size)
             except OSError:
                 continue
-            inline_blocks.append(f"<style data-vite-inline='{entry}'>{css}</style>")
+            inline_blocks.append(f"<style nonce=\"{nonce}\" data-vite-inline='{entry}'>{css}</style>")
 
     return mark_safe("\n".join(inline_blocks))
 

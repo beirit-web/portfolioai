@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { blockExternalRequests } from "./helpers/network.ts";
+import { addTestStyle } from "./helpers/styles.ts";
 import fs from "node:fs";
 import path from "node:path";
 
@@ -15,7 +16,7 @@ test("filtered home CSS preserves layout and appearance from the shared styles",
   await page.goto("/");
   // Compare settled styles, including the hamburger icon's short transition, and
   // render all sections so lazily rendered ones do not change height in between.
-  await page.addStyleTag({ content: "*, *::before, *::after { transition: none !important; animation: none !important; content-visibility: visible !important; }" });
+  await addTestStyle(page, "*, *::before, *::after { transition: none !important; animation: none !important; content-visibility: visible !important; }");
   const snapshot = () => page.evaluate(() => {
     const properties = ["display", "position", "color", "background-color", "font-size", "font-weight", "line-height", "text-align", "width", "height", "margin", "padding", "gap", "grid-template-columns", "border-width", "border-radius", "transform"];
     return [...document.querySelectorAll(".site-shell, .site-shell *, .site-header, .site-header *, #site-mobile-navigation, #site-mobile-navigation *")]
@@ -24,9 +25,9 @@ test("filtered home CSS preserves layout and appearance from the shared styles",
   for (const menuOpen of isMobile ? [false, true] : [false]) {
     if (menuOpen) await page.locator(".site-nav-toggle").click();
     const filtered = await snapshot();
-    const original = await page.addStyleTag({ content: css });
+    const removeOriginal = await addTestStyle(page, css);
     expect(await snapshot()).toEqual(filtered);
-    await original.evaluate((node: Element) => node.remove());
+    await removeOriginal();
   }
 });
 

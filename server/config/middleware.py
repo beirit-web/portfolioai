@@ -207,9 +207,11 @@ def runs_pyscript(path: str) -> bool:
 
 
 def with_pyscript(policy: str) -> str:
-  """PyScript compiles WebAssembly and builds small functions from text at start-up.
+  """PyScript übersetzt WebAssembly und baut beim Start kleine Funktionen aus Text.
 
-  Only script-src changes: scripts still come from this server alone.
+  Skripte kommen weiter nur von diesem Server. PyScript und die Trainer-Seiten setzen
+  Styles als Block und als Attribut; dort gilt 'unsafe-inline' statt der Nonce, denn
+  neben einer Nonce würde der Browser 'unsafe-inline' übergehen.
   """
   directives = []
   for directive in policy.split(";"):
@@ -218,6 +220,9 @@ def with_pyscript(policy: str) -> str:
     name, *sources = directive.split()
     if name == "script-src":
       sources += [source for source in PYSCRIPT_SOURCES if source not in sources]
+    elif name == "style-src":
+      sources = [source for source in sources if not source.startswith("'nonce-")]
+      sources += [] if "'unsafe-inline'" in sources else ["'unsafe-inline'"]
     directives.append(" ".join([name, *sources]))
   return "; ".join(directives)
 

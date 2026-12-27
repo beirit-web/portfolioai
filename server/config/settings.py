@@ -357,7 +357,8 @@ CONTENT_SECURITY_POLICY = env(
     "form-action 'self'; "
     "img-src 'self' data: blob:; "
     "font-src 'self' data:; "
-    "style-src 'self' 'unsafe-inline'; "
+    # Eingebettete <style>-Blöcke nur mit der Nonce der Seite; style-Attribute sind gesperrt.
+    "style-src 'self' 'nonce-{nonce}'; "
     "script-src 'self' 'nonce-{nonce}'; "
     "script-src-attr 'none'; "
     "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://air-quality-api.open-meteo.com; "

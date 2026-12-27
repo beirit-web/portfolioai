@@ -1252,8 +1252,9 @@ a {
   grid-template-columns: 1fr;
 }
 
+/* Früher style-Attribut in handbuch.html; die CSP erlaubt keine style-Attribute. */
 #inhalt {
-  padding-top: 0.75rem;
+  padding-top: 0.35rem;
 }
 
 .content {

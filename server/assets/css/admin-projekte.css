@@ -1,0 +1,2 @@
+/* Bildvorschau im Projekt-Admin (pages/admin.py, ProjectAdmin.image_preview). */
+.projekt-vorschau { max-width: 260px; max-height: 150px; object-fit: contain; border-radius: 8px; }

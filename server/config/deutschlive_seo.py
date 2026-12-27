@@ -80,8 +80,8 @@ def _no_script_content(metadata):
         for path, route in ROUTES.items() if route["index"]
     )
     return (
-        '<noscript><main style="max-width:65rem;margin:16px auto;padding:24px;'
-        'font-family:system-ui,sans-serif;background:#020617;color:#f8fafc;line-height:1.6">'
+        # Gestaltung in apps/deutsch-live/src/styles/main.css: die CSP erlaubt keine style-Attribute.
+        '<noscript><main class="noscript-seite">'
         f'<h1>{html.escape(metadata["heading"])}</h1>'
         f'<p>{html.escape(metadata["description"])}</p>'
         f'<h2>{html.escape(copy["heading"])}</h2><p>{html.escape(copy["description"])}</p>'

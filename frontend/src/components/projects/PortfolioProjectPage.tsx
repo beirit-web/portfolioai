@@ -110,7 +110,7 @@ export default function PortfolioProjectPage({ item, t, language, onNavigate }: 
             <h2 id="project-gallery-title">{t("home.portfolio.previewGalleryLabel")}</h2>
             <div className="portfolio-project-gallery__grid">
               {screenshots.map((image) => (
-                <figure key={image.src} className={`portfolio-project-gallery__figure${image.label === "Mobile" ? " portfolio-project-gallery__figure--mobile" : ""}`} style={image.label === "Mobile" ? { "--portfolio-preview-ratio": `${image.width || 390} / ${image.height || 844}` } : undefined}>
+                <figure key={image.src} className={`portfolio-project-gallery__figure${image.label === "Mobile" ? ` portfolio-project-gallery__figure--mobile portfolio-project-gallery__figure--ratio-${image.width || 390}-${image.height || 844}` : ""}`}>
                   <a href={image.src} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} – ${image.label}`}>
                     <PortfolioImage image={image} title={item.title} loading="lazy" />
                   </a>

@@ -588,6 +588,12 @@
   justify-self: center;
 }
 
+/* Abweichende Seitenverhältnisse als Klasse statt style-Attribut (die CSP erlaubt keine).
+   Die Klasse setzen project_detail.html und PortfolioProjectPage.tsx aus Breite und Höhe. */
+.portfolio-project-gallery__figure--ratio-390-764 {
+  --portfolio-preview-ratio: 390 / 764;
+}
+
 .portfolio-project-gallery__figure--mobile a {
   width: 100%;
 }

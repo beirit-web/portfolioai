@@ -18,14 +18,14 @@
 
 {% block base_styles %}
   <link rel="preload" href="{% asset_url 'fonts/inter-latin-v1.woff2' %}" as="font" type="font/woff2" crossorigin />
-  <style>{% inline_asset 'css/typography.css' %}</style>
-  <style>{% inline_asset 'css/impressum.css' %}</style>
-  <style>{% inline_asset 'css/impressum-nav.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/typography.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/impressum.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/impressum-nav.css' %}</style>
 {% endblock %}
 {% block page_bootstrap %}{% endblock %}
 {% block footer_link_styles %}
-  <style>{% inline_asset 'css/footer-links.css' %}</style>
-  <style>{% inline_asset 'css/site-footer.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/footer-links.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/site-footer.css' %}</style>
 {% endblock %}
 {% block extra_head %}
   <meta name="twitter:url" content="{{ imprint_meta.canonical }}" />

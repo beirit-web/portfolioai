@@ -7,8 +7,8 @@
 
 {# Everything inline: during an update no other page or file has to answer. #}
 {% block base_styles %}
-  <style>{% inline_asset 'css/typography.css' %}</style>
-  <style>
+  <style nonce="{{ request.csp_nonce }}">{% inline_asset 'css/typography.css' %}</style>
+  <style nonce="{{ request.csp_nonce }}">
     body { display: grid; min-height: 100vh; margin: 0; place-items: center; background: #fff; color: #1e293b; font-family: var(--font-main); }
     main { box-sizing: border-box; display: grid; justify-items: center; gap: 1rem; max-width: 36rem; padding: 2rem 1rem; text-align: center; }
     h1, p { margin: 0; }

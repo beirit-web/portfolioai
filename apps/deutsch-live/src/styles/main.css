@@ -244,3 +244,16 @@
 @utility page-kicker {
   @apply text-sm font-bold uppercase tracking-[0.24em];
 }
+
+/* Ersatzinhalt ohne JavaScript (<noscript> in index.html und config/deutschlive_seo.py).
+   Die Regeln stehen hier statt im style-Attribut, weil die CSP keine style-Attribute erlaubt.
+   Ohne Layer, damit sie wie vorher das Attribut vor allen Layer-Regeln gelten. */
+.noscript-seite {
+  max-width: 65rem;
+  margin: 16px auto;
+  padding: 24px;
+  font-family: system-ui, sans-serif;
+  background: #020617;
+  color: #f8fafc;
+  line-height: 1.6;
+}

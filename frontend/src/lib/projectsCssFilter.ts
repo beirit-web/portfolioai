@@ -59,7 +59,9 @@ const routeIds = new Set(["top", "beirit-root", "site-navigation", "site-mobile-
 const positiveSelectorPseudos = new Set([":is", ":where", ":has", ":matches", ":-webkit-any", ":-moz-any"]);
 
 function isRouteClass(value: string, detail: boolean) {
-  if (detail && (detailClasses.has(value) || value.startsWith("portfolio-project-hero--"))) return true;
+  // Seitenverhältnisse der Handy-Aufnahmen stehen als Klasse am Bild (portfolio-project-gallery__figure--ratio-390-764).
+  if (detail && (detailClasses.has(value) || value.startsWith("portfolio-project-hero--")
+    || value.startsWith("portfolio-project-gallery__figure--ratio-"))) return true;
   if (detail && /^(?:project-overview|project-grid)/.test(value)) return value === "project-overview-card__secondary-button";
   return routeClasses.has(value)
     || value.startsWith("project-overview-card--")

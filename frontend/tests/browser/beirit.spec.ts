@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { blockExternalRequests } from "./helpers/network.ts";
+import { addTestStyle } from "./helpers/styles.ts";
 import { withoutEmbeddedProjects } from "./helpers/portfolioConfig.ts";
 import { forms as contactCopy } from "../../src/i18n/locales/de.json";
 
@@ -69,7 +70,7 @@ for (const [name, path] of [["home", "/"], ["skills", "/kompetenzen/"], ["about"
     await page.locator("img").evaluateAll((images: HTMLImageElement[]) => Promise.all(images
       .filter(img => new URL(img.currentSrc || img.src, location.href).origin === location.origin)
       .map(img => img.decode())));
-    await page.addStyleTag({ content: ".home-main > section { content-visibility: visible !important; }" });
+    await addTestStyle(page, ".home-main > section { content-visibility: visible !important; }");
     await testInfo.attach(`${name}-preview`, { body: await page.screenshot({ path: testInfo.outputPath(`${testInfo.project.name}-${name}.png`), fullPage: true, animations: "disabled" }), contentType: "image/png" });
   });
 }
