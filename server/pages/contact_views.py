@@ -5,10 +5,10 @@ import logging
 
 from django.conf import settings
 from django.core.cache import cache
-from django.http import Http404, JsonResponse
+from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_protect
-from django.views.decorators.http import require_GET, require_POST
+from django.views.decorators.http import require_POST
 
 from pages.modules.mail import send_contact_notification_email
 from config.client_ip import client_ip
@@ -136,10 +136,3 @@ def contact_request_api(request):
         },
         status=400,
     )
-
-
-@require_GET
-def contact_action_redirect(request, action):
-    # Contact is offered through the form; runtime settings must not expose
-    # private recipients or telephone numbers through legacy redirect URLs.
-    raise Http404("Contact action unavailable")

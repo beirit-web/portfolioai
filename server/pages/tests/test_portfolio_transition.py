@@ -32,7 +32,7 @@ class PortfolioTransitionTests(TestCase):
                 self.assertEqual(response.context["chat_contacts"], [])
         for action in ("email", "landline", "chat-0"):
             with self.subTest(action=action):
-                response = self.client.get(reverse("pages:contact_action", kwargs={"action": action}))
+                response = self.client.get(f"/kontakt/aktion/{action}/")
                 self.assertEqual(response.status_code, 404)
                 self.assertNotIn("Location", response)
 

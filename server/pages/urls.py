@@ -69,7 +69,6 @@ urlpatterns = [
   path("api/contact/", contact_views.contact_request_api, name="contact_request_api"),
   path("api/auth/login/", lessons_views.login_view, name="legacy_lessons_login"),
   path("api/feedback/", lessons_views.submit_feedback, name="legacy_lessons_feedback"),
-  path("kontakt/aktion/<slug:action>/", contact_views.contact_action_redirect, name="contact_action"),
   path("profil/", session_views.profile_page, name="profile"),
   path("account/email-change/<int:user_id>/<str:token>/", confirm_email_change, name="confirm_email_change"),
   path("rechtliches/", legal_views.legal, name="legal"),

@@ -453,7 +453,7 @@ class ChatContactDisplayTests(TestCase):
         self.assertNotContains(response, "Viber")
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "chat-0"}),
+            "/kontakt/aktion/chat-0/",
         )
         self.assertNotContains(response, "https://viber.example/nadia")
         self.assertNotContains(response, "Schnelle Rückfragen")
@@ -476,11 +476,11 @@ class ChatContactDisplayTests(TestCase):
         self.assertNotContains(response, "Weitere Kontaktwege")
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "telegram"}),
+            "/kontakt/aktion/telegram/",
         )
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "proton"}),
+            "/kontakt/aktion/proton/",
         )
         self.assertNotContains(response, "Viber")
 
@@ -682,19 +682,19 @@ class PublicAccessTests(TestCase):
         home_response = self.client.get(reverse("pages:home"))
         self.assertNotContains(
             home_response,
-            reverse("pages:contact_action", kwargs={"action": "email"}),
+            "/kontakt/aktion/email/",
         )
         self.assertNotContains(
             home_response,
-            reverse("pages:contact_action", kwargs={"action": "landline"}),
+            "/kontakt/aktion/landline/",
         )
         self.assertNotContains(
             home_response,
-            reverse("pages:contact_action", kwargs={"action": "signal"}),
+            "/kontakt/aktion/signal/",
         )
         self.assertNotContains(
             home_response,
-            reverse("pages:contact_action", kwargs={"action": "telegram"}),
+            "/kontakt/aktion/telegram/",
         )
 
     @override_settings(
@@ -716,22 +716,22 @@ class PublicAccessTests(TestCase):
 
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(response, "Signal")
-        self.assertNotContains(response, reverse("pages:contact_action", kwargs={"action": "telegram"}))
+        self.assertNotContains(response, "/kontakt/aktion/telegram/")
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "email"}),
+            "/kontakt/aktion/email/",
         )
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "landline"}),
+            "/kontakt/aktion/landline/",
         )
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "signal"}),
+            "/kontakt/aktion/signal/",
         )
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "telegram"}),
+            "/kontakt/aktion/telegram/",
         )
         self.assertNotContains(response, "private@example.com")
         self.assertNotContains(response, "secure@example.invalid")
@@ -744,7 +744,7 @@ class PublicAccessTests(TestCase):
     @override_settings(LOGIN_REQUIRED=False)
     def test_contact_action_does_not_redirect_whatsapp(self):
         response = self.client.get(
-            reverse("pages:contact_action", kwargs={"action": "whatsapp"})
+            "/kontakt/aktion/whatsapp/"
         )
 
         self.assertEqual(response.status_code, 404)
@@ -752,7 +752,7 @@ class PublicAccessTests(TestCase):
     @override_settings(LOGIN_REQUIRED=False, CONTACT_EMAIL="private@example.com")
     def test_contact_action_never_exposes_configured_email(self):
         response = self.client.get(
-            reverse("pages:contact_action", kwargs={"action": "email"})
+            "/kontakt/aktion/email/"
         )
 
         self.assertEqual(response.status_code, 404)
@@ -762,7 +762,7 @@ class PublicAccessTests(TestCase):
     @override_settings(LOGIN_REQUIRED=False)
     def test_contact_action_does_not_redirect_proton(self):
         response = self.client.get(
-            reverse("pages:contact_action", kwargs={"action": "proton"})
+            "/kontakt/aktion/proton/"
         )
 
         self.assertEqual(response.status_code, 404)
@@ -770,7 +770,7 @@ class PublicAccessTests(TestCase):
     @override_settings(LOGIN_REQUIRED=False)
     def test_contact_action_does_not_redirect_signal(self):
         response = self.client.get(
-            reverse("pages:contact_action", kwargs={"action": "signal"})
+            "/kontakt/aktion/signal/"
         )
 
         self.assertEqual(response.status_code, 404)
@@ -778,7 +778,7 @@ class PublicAccessTests(TestCase):
     @override_settings(LOGIN_REQUIRED=False)
     def test_contact_action_does_not_redirect_telegram(self):
         response = self.client.get(
-            reverse("pages:contact_action", kwargs={"action": "telegram"})
+            "/kontakt/aktion/telegram/"
         )
 
         self.assertEqual(response.status_code, 404)
@@ -804,20 +804,20 @@ class PublicAccessTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "telegram"}),
+            "/kontakt/aktion/telegram/",
         )
         self.assertNotContains(
             response,
-            reverse("pages:contact_action", kwargs={"action": "signal"}),
+            "/kontakt/aktion/signal/",
         )
-        self.assertNotContains(response, reverse("pages:contact_action", kwargs={"action": "chat-0"}))
+        self.assertNotContains(response, "/kontakt/aktion/chat-0/")
         self.assertNotContains(response, "https://example.invalid/private_handle")
         self.assertNotContains(response, "https://example.invalid/group")
 
     @override_settings(LOGIN_REQUIRED=False, CONTACT_PHONE_LANDLINE="+49 30 987654")
     def test_contact_action_never_exposes_configured_phone(self):
         response = self.client.get(
-            reverse("pages:contact_action", kwargs={"action": "landline"})
+            "/kontakt/aktion/landline/"
         )
 
         self.assertEqual(response.status_code, 404)
