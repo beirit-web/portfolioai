@@ -5,7 +5,8 @@
 Persönliches Entwicklerportfolio von Eugen mit sechs demonstrativen
 Webprojekten auf Basis von Django und React/Preact.
 
-**Stand:** In Entwicklung; derzeit kein produktiver Betrieb.
+**Stand:** In Entwicklung. Das Portfolio ist öffentlich erreichbar; die Demos
+verwenden fiktive Beispielinhalte und nehmen keine Zahlungen an.
 
 Öffentlich bleiben nur mein Vorname, mein Foto und die Marke Beirit Web; nur die
 Sprachdienstleistungs-Website nennt meinen vollständigen Namen.
@@ -128,7 +129,7 @@ ein fiktives Testkonto anlegen und anschließend im selben Browser
 Code innerhalb einer Minute auf der Anmeldeseite eingeben. Danach sind die
 Anmeldefelder freigeschaltet. Das Konto bleibt gespeichert; spätere Anmeldungen
 benötigen nur E-Mail-Adresse und Passwort. Abgelaufene Codes können im
-Beispielpostfach ersetzt werden. Die [Account-Dokumentation](server/pages/README.md#local-browser-activation)
+Beispielpostfach ersetzt werden. Die [Konto-Dokumentation](server/pages/README.md#lokale-aktivierung-im-browser)
 beschreibt den Ablauf und die lokale Begrenzung.
 
 ## Musterdaten und Grenzen

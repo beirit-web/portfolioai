@@ -1,8 +1,7 @@
 # ENBT Botanic
 
 Django-App im bestehenden Projekt, erreichbar unter `/botanic/`.
-Die bisherige statische URL leitet zur neuen App weiter. Die alte React-Quelle
-bleibt als Archiv erhalten und wird von dieser App nicht mehr verwendet.
+Die bisherige statische URL leitet zur neuen App weiter.
 
 ## Lokal starten
 
@@ -16,66 +15,66 @@ Der lokale Mailbetrieb ist unter
 
 ## Daten und Funktionen
 
-- `Species`: gemeinsam gespeicherte, oeffentliche Pflanzenarten von iNaturalist.
-- `Plant`: private Exemplare mit Eigentuemer, Namen, Standort, Notizen,
-  frei waehlbarem Intervall (1 bis 365 Tage), naechstem Termin und Pause.
-- `Watering`: ein Giessvorgang je Pflanze und Kalendertag.
-- `ApiBudget`: installationsweites Abrufbudget, auch fuer mehrere Worker.
+- `Species`: gemeinsam gespeicherte, öffentliche Pflanzenarten von iNaturalist.
+- `Plant`: private Exemplare mit Eigentümer, Namen, Standort, Notizen,
+  frei wählbarem Intervall (1 bis 365 Tage), nächstem Termin und Pause.
+- `Watering`: ein Gießvorgang je Pflanze und Kalendertag.
+- `ApiBudget`: installationsweites Abrufbudget, auch für mehrere Worker.
 
-Die Suche ist ohne Konto moeglich. Sammlung und Giessplan sind benutzergetrennt;
-alle Aenderungen verlangen Anmeldung, POST und CSRF-Schutz. Mehrere Exemplare
-derselben Art sind erlaubt. Loeschen entfernt auch deren Giessprotokoll, nicht
+Die Suche ist ohne Konto möglich. Sammlung und Gießplan sind benutzergetrennt;
+alle Änderungen verlangen Anmeldung, POST und CSRF-Schutz. Mehrere Exemplare
+derselben Art sind erlaubt. Löschen entfernt auch deren Gießprotokoll, nicht
 aber die gemeinsame Pflanzenart. Admin-Zugriff folgt den bestehenden Rechten.
 
-Beim Markieren als gegossen wird der naechste Termin vom tatsaechlichen Giessdatum
+Beim Markieren als gegossen wird der nächste Termin vom tatsächlichen Gießdatum
 aus berechnet. Wiederholte Klicks am selben Tag erzeugen keinen weiteren Eintrag.
 Termine lassen sich um 1, 3 oder 7 Tage verschieben. Pausierte Pflanzen werden
-nicht als faellig angezeigt. Es gibt keine Hintergrundjobs, E-Mail- oder
-Push-Erinnerungen. Die wesentlichen Ablaeufe funktionieren ohne JavaScript.
+nicht als fällig angezeigt. Es gibt keine Hintergrundjobs, E-Mail- oder
+Push-Erinnerungen. Die wesentlichen Abläufe funktionieren ohne JavaScript.
 
 ## API und Bilder
 
-Verwendet wird die oeffentliche iNaturalist-v1-Taxa-API; kein API-Schluessel und
-kein zusaetzliches Abo erforderlich. Verfuegbarkeit und Nutzungsbedingungen des
-Anbieters bleiben eine externe Abhaengigkeit. Es werden nur Suchbegriffe und
-Pflanzenart-IDs uebertragen, keine Kontodaten, Notizen oder Giessplaene.
+Verwendet wird die öffentliche iNaturalist-v1-Taxa-API; kein API-Schlüssel und
+kein zusätzliches Abo erforderlich. Verfügbarkeit und Nutzungsbedingungen des
+Anbieters bleiben eine externe Abhängigkeit. Es werden nur Suchbegriffe und
+Pflanzenart-IDs übertragen, keine Kontodaten, Notizen oder Gießpläne.
 
 - Suche: 12 Ergebnisse je Seite, maximal 20 Seiten je Suchbegriff.
 - Cache: 24 Stunden, Django-Alias `botanic`, FileBasedCache im Verzeichnis
   `botanic-cache` neben der konfigurierten SQLite-Datei. Schreibrechte erforderlich.
-  Das Verzeichnis liegt ausserhalb der statischen Auslieferung und ist Git-ignoriert.
+  Das Verzeichnis liegt außerhalb der statischen Auslieferung und ist Git-ignoriert.
 - Abrufbudget: maximal ein neuer API-Aufruf pro Sekunde und 9.500 pro lokalem
   Kalendertag. Ein HTTP 429 des Anbieters setzt eine Abrufpause von 60 Sekunden.
-- Fehlende freigegebene Fotos werden mit einem zusaetzlichen gebuendelten
-  Artenabruf gesucht. Kein Einzelabruf fuer jede Karte.
-- Netzwerk-Timeout: 8 Sekunden pro Abruf; Antwortgroesse maximal 2 MiB.
-- Bei Ausfaellen bleiben gespeicherte Sammlungen und Giessplaene nutzbar.
+- Fehlende freigegebene Fotos werden mit einem zusätzlichen gebündelten
+  Artenabruf gesucht. Kein Einzelabruf für jede Karte.
+- Netzwerk-Timeout: 8 Sekunden pro Abruf; Antwortgröße maximal 2 MiB.
+- Bei Ausfällen bleiben gespeicherte Sammlungen und Gießpläne nutzbar.
 
-Fotos werden ausschliesslich mit CC0 oder CC BY uebernommen. Bildnachweis,
-Originalseite und Lizenz sind in der Oberflaeche verlinkt. Nicht freigegebene
+Fotos werden ausschließlich mit CC0 oder CC BY übernommen. Bildnachweis,
+Originalseite und Lizenz sind in der Oberfläche verlinkt. Nicht freigegebene
 oder fehlende Fotos erhalten einen Platzhalter. Die Bilder werden direkt von
 freigegebenen iNaturalist-Bildhosts geladen, ohne Referrer. Diese Hosts erhalten
-dadurch die IP-Adresse des Browsers. Die CSP-Ausnahme gilt nur fuer Botanic-Seiten.
-Diese externen Bildabrufe sind bei einer Veroeffentlichung in der
-Datenschutzinformation zu beruecksichtigen.
+dadurch die IP-Adresse des Browsers. Die CSP-Ausnahme gilt nur für Botanic-Seiten.
+Diese externen Bildabrufe sind bei einer Veröffentlichung in der
+Datenschutzinformation zu berücksichtigen.
 
 ## Pflegehinweise
 
-iNaturalist liefert Taxonomie und Fotos, nicht artspezifische Giessintervalle.
-`care.py` enthaelt separat recherchierte Pflegehinweise mit Quellen. Zuordnung
-erfolgt nach exaktem botanischem Namen, einschliesslich expliziter Synonyme.
+iNaturalist liefert Taxonomie und Fotos, nicht artspezifische Gießintervalle.
+`care.py` enthält separat recherchierte Pflegehinweise mit Quellen. Zuordnung
+erfolgt nach exaktem botanischem Namen, einschließlich expliziter Synonyme.
 
-Nur belegte Tagesbereiche liefern einen Startvorschlag fuer ein neues Exemplar.
-Bestehende Intervalle werden niemals dadurch ueberschrieben. Wo die Quelle nur
+Nur belegte Tagesbereiche liefern einen Startvorschlag für ein neues Exemplar.
+Bestehende Intervalle werden niemals dadurch überschrieben. Wo die Quelle nur
 Erdfeuchte beschreibt, wird kein artspezifischer Tagesabstand erfunden. Der
-allgemeine Formularwert von 7 Tagen ist ausdruecklich kein Pflegewert dieser Art.
-Jede Art hat einen Google-Link fuer weitere Recherche; kein Google-Scraping.
+allgemeine Formularwert von 7 Tagen ist ausdrücklich kein Pflegewert dieser Art.
+Jede Art hat einen Google-Link für weitere Recherche; kein Google-Scraping.
 
-Beim Erweitern von `CARE` Originalquelle, Namenszuordnung und Aktualitaet pruefen.
-Das Pruefdatum in Kommentar und Template gemeinsam aktualisieren. Licht, Erde,
-Topfgroesse und Jahreszeit veraendern den Wasserbedarf; Termine sind Erinnerungen.
+Beim Erweitern von `CARE` Originalquelle, Namenszuordnung und Aktualität prüfen.
+Das Prüfdatum in Kommentar und Template gemeinsam aktualisieren. Licht, Erde,
+Topfgröße und Jahreszeit verändern den Wasserbedarf; Termine sind Erinnerungen.
 
-## Pruefungen und Werkzeuge
+## Prüfungen und Werkzeuge
 
 Der [gemeinsame Prüflauf](../../docs/checks.md) beschreibt die regulären
 Prüfgruppen. Für die gezielte Backendprüfung und den optionalen Botanic-Browsercheck:
@@ -88,19 +87,19 @@ Prüfgruppen. Für die gezielte Backendprüfung und den optionalen Botanic-Brows
 npx tsx scripts/check-botanic.ts
 ```
 
-Der Browsercheck legt ein temporaeres Testkonto mit zufaelligen Zugangsdaten an
-und entfernt es samt Pflanzen am Ende, auch bei regulaeren Testfehlern. Er prueft
-echte API-Fotos, Anmeldung, alle Schreibablaeufe, Nutzung ohne JavaScript und
-acht Bildschirmgroessen (280 bis 1920 Pixel).
+Der Browsercheck legt ein temporäres Testkonto mit zufälligen Zugangsdaten an
+und entfernt es samt Pflanzen am Ende, auch bei regulären Testfehlern. Er prüft
+echte API-Fotos, Anmeldung, alle Schreibabläufe, Nutzung ohne JavaScript und
+acht Bildschirmgrößen (280 bis 1920 Pixel).
 Screenshots: `runtime/botanic-checks/screenshots/` ab Repository-Stamm.
 Optional: `BOTANIC_BASE_URL` für einen lokalen HTTP(S)-Ursprung und
 `BOTANIC_SCREENSHOT_DIR` für einen anderen Ausgabeordner setzen. Relative
 Ausgabepfade beziehen sich auf den Repository-Stamm. Nur gegen die
 lokale Entwicklungsdatenbank verwenden; ein hart beendeter Prozess kann ein
-`botanic-check-...@example.test`-Konto zuruecklassen.
+`botanic-check-...@example.test`-Konto zurücklassen.
 
 `build-botanic-icons.ts` erzeugt aus `frontend/` den Lucide-Sprite bei
-Icon-Aenderungen; der fertige Sprite ist eingecheckt. Die gemeinsamen
+Icon-Änderungen; der fertige Sprite ist eingecheckt. Die gemeinsamen
 [Frontend-Builds](../../docs/architecture.md#vom-quellcode-zur-ausgelieferten-seite)
 sind in der Architektur beschrieben.
 

@@ -34,7 +34,7 @@ Die API bietet Registrierung, Anmeldung, Abmeldung, Suchprofile, Suchorte,
 Beispielangebote und Quellen. Neue Konten bleiben bis zur Bestätigung ihrer
 E-Mail-Adresse gesperrt. Erst danach gibt die Anmeldung einen Zugangstoken aus.
 Abgelaufene Bestätigungslinks und vergessene Passwörter werden über die gemeinsamen
-[Kontoformulare](../../server/pages/README.md#account-forms) behandelt.
+[Kontoformulare](../../server/pages/README.md#kontoformulare) behandelt.
 
 ### Bestätigen und Passwort zurücksetzen ohne E-Mail
 

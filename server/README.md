@@ -22,11 +22,11 @@ Datenhaltung; die [Prüfanleitung](../docs/checks.md) erklärt die Backendtests.
 
 ## Lokale Konfiguration
 
-Die lokale Konfiguration liest zuerst die optionale, ignorierte Datei
-`server/.env.local` und danach die öffentlichen Vorgaben aus `server/.env`.
-Die [Beispielvorlage](.env.example) dokumentiert die Variablen. Bereits gesetzte
-Prozessvariablen haben bei demselben Variablennamen Vorrang vor beiden Dateien,
-auch für Datenpfade. Lokale Overrides verwenden dieselben Variablennamen wie
+Die lokale Konfiguration liest nur die optionale, ignorierte Datei
+`server/.env.local`; `DJANGO_ENV_FILE` kann stattdessen eine andere Datei nennen,
+etwa die Beispielvorlage für Tests. Die [Beispielvorlage](.env.example)
+dokumentiert die Variablen. Bereits gesetzte Prozessvariablen haben bei demselben
+Variablennamen Vorrang vor der Datei, auch für Datenpfade. Lokale Overrides verwenden dieselben Variablennamen wie
 die Beispielvorlage.
 `ALLOWED_HOSTS` gilt ebenfalls bei `DEBUG=True`; zusätzliche lokale Hostnamen
 oder LAN-Adressen werden in `server/.env.local` ausdrücklich zu `ALLOWED_HOSTS`

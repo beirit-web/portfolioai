@@ -22,10 +22,10 @@ Kontrolle und Verantwortung bleiben bei mir. Auch Umwege und vollständig
 ersetzte Lösungen gehören zu meinem Lernprozess.
 
 Im Oktober 2026 baute ich die Anwendung zu meinem persönlichen Entwicklerportfolio
-um. **Es ist noch nicht fertiggestellt und wird derzeit nicht produktiv betrieben.**
-Eine erneute öffentliche Bereitstellung ist für später geplant. Weiterarbeiten
-möchte ich an Bedienbarkeit, responsivem Design, SEO, Performance, Barrierefreiheit
-und KI-Zugänglichkeit sowie an Sicherheit, Tests, Dokumentation und weiteren Projekten.
+um. **Es ist noch nicht fertiggestellt, aber inzwischen wieder öffentlich erreichbar.**
+Weiterarbeiten möchte ich an Bedienbarkeit, responsivem Design, SEO, Performance,
+Barrierefreiheit und KI-Zugänglichkeit sowie an Sicherheit, Tests, Dokumentation
+und weiteren Projekten.
 
 Unter der [MIT-Lizenz](../LICENSE) kann mein eigener Quellcode als Vorlage
 kopiert, angepasst und weiterentwickelt werden. Dabei sind die

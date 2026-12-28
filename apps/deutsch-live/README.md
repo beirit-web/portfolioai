@@ -48,7 +48,7 @@ Die frühere Vokabelbox unter `/vokabelbox/` leitet auf die Seite „Meine Wört
 
 Neue Konten werden erst nach Bestätigung der E-Mail-Adresse freigeschaltet, auch
 im Entwicklungsmodus. Bestätigungslinks und Passwortwiederherstellung verwenden
-die gemeinsamen [Kontoformulare](../../server/pages/README.md#account-forms).
+die gemeinsamen [Kontoformulare](../../server/pages/README.md#kontoformulare).
 In der lokalen Demo stehen die E-Mails in der Serverkonsole.
 
 Die [Prüfanleitung](../../docs/checks.md) beschreibt den gemeinsamen Workspace-Check
