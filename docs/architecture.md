@@ -107,9 +107,7 @@ leiten dauerhaft dorthin weiter; eine Sprache aus dem alten Link (`?lang=ru`)
 
 Shop, Wohnungssuche und Trainer Max gehören nicht mehr zum Portfolio. Ihre alten
 Adressen leiten dauerhaft zu `/projekte` weiter
-([asset_redirects.py](../server/config/asset_redirects.py)). Die Tabellen von Shop
-([shop](../server/shop/README.md)) und Wohnungssuche (`Housing…` in `pages`) bleiben
-für bereits gespeicherte Daten erhalten.
+([asset_redirects.py](../server/config/asset_redirects.py)).
 
 Die wichtigsten API-Einstiege sind `/api/projects/` für Projektdaten,
 `/api/contact/` für Kontaktanfragen und `/deutschlive/api/` für die Lernplattform.

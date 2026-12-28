@@ -118,7 +118,6 @@ INSTALLED_APPS = [
     "django.contrib.messages",
     "django.contrib.staticfiles",
     "lessons",
-    "shop",
     "pages",
     "contracts.apps.ContractsConfig",
     "botanic.apps.BotanicConfig",

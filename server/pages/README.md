@@ -15,8 +15,7 @@ Anmeldung immer denselben Namen lesen.
 Die folgenden Modelle bleiben nur für bestehende Datenbanken und historische
 Migrationen erhalten: `AnonymousClient`, `InterpreterApplication`,
 `ServicePrice`, `ChatReply`, `AccountDocument`, `AccountNotice`,
-`CallbackRequest`, `Appointment`, `UnavailableDay` und die sieben Modelle der
-entfernten Wohnungssuche (`Housing…`). Sie haben keine aktiven
+`CallbackRequest`, `Appointment` und `UnavailableDay`. Sie haben keine aktiven
 Portfolio-Routen und keine Admin-Registrierung. Einige Regressionstests behalten
 fiktive historische Zeilen, um zu prüfen, dass stillgelegte Funktionen nicht
 zurückkehren.
