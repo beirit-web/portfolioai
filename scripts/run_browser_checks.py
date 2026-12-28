@@ -156,6 +156,14 @@ def check_environment(directory):
     }
 
 
+def browser_environment(directory):
+    """Wie im Betrieb weicht das Präfix vom Standard ab; Links müssen es vom Server holen.
+
+    Nur für die Browser-Testserver: Die Django-Tests prüfen die Standardpfade.
+    """
+    return {**check_environment(directory), "AUTH_URL_PREFIX": "konto-beispiel/"}
+
+
 def main():
     check_loopback_port(8765)
     stopping = False
@@ -167,7 +175,7 @@ def main():
     signal.signal(signal.SIGTERM, stop)
     signal.signal(signal.SIGINT, stop)
     with TemporaryDirectory(prefix="beirit-browser-") as directory:
-        env = check_environment(directory)
+        env = browser_environment(directory)
         env["LOCAL_ACCOUNT_ACTIVATION_ENABLED"] = "true"
         env["EMAIL_BACKEND"] = "django.core.mail.backends.console.EmailBackend"
         status = run_migrations(env, lambda: stopping)

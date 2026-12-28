@@ -19,7 +19,7 @@ import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 
-from run_browser_checks import check_environment, check_loopback_port, run_migrations, stop_child
+from run_browser_checks import browser_environment, check_loopback_port, run_migrations, stop_child
 
 
 SERVER_DIR = Path(__file__).resolve().parents[1] / "server"
@@ -100,7 +100,7 @@ def main():
         Thread(target=read_control, daemon=True).start()
 
     with TemporaryDirectory(prefix="beirit-housing-browser-") as directory:
-        env = check_environment(directory)
+        env = browser_environment(directory)
         origin = f"http://127.0.0.1:{args.port}"
         env.update({"SITE_URL": origin, "CSRF_TRUSTED_ORIGINS": origin})
         status = run_migrations(env, lambda: stopping)

@@ -183,9 +183,12 @@ export type DashboardData = {
 
 const CONFIGURED_API_BASE = normalizeApiBase(import.meta.env.VITE_API_BASE ?? "");
 const configuredPasswordResetUrl = String(import.meta.env.VITE_PASSWORD_RESET_URL ?? "").trim();
-export const PASSWORD_RESET_URL = configuredPasswordResetUrl.startsWith("/")
-  && !configuredPasswordResetUrl.startsWith("//") && !/[\\\s]/.test(configuredPasswordResetUrl)
-  ? configuredPasswordResetUrl : "/auth/password_reset/?next=%2Fdeutschlive%2Faccount";
+// Der Server setzt den Link je Installation ein; der Build kennt nur den Standardpfad.
+const serverPasswordResetUrl = typeof document === "undefined" ? ""
+  : document.querySelector<HTMLMetaElement>('meta[name="deutschlive-password-reset"]')?.content.trim() ?? "";
+const isLocalPath = (value: string) => value.startsWith("/") && !value.startsWith("//") && !/[\\\s]/.test(value);
+export const PASSWORD_RESET_URL = [serverPasswordResetUrl, configuredPasswordResetUrl].find(isLocalPath)
+  ?? "/auth/password_reset/?next=%2Fdeutschlive%2Faccount";
 export const EMAIL_VERIFICATION_RESEND_URL = "/email-bestaetigung/?next=%2Fdeutschlive%2Faccount";
 
 function normalizeApiBase(value: string) {

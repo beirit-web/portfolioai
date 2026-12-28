@@ -2,8 +2,10 @@ from html.parser import HTMLParser
 from itertools import product
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from urllib.parse import urlsplit
 
 from django.test import SimpleTestCase, override_settings
+from django.urls import resolve, reverse
 
 from config.deutschlive_seo import ALIASES, ROUTE_DATA, ROUTES, app_path
 
@@ -90,6 +92,14 @@ class DeutschLiveSeoTests(SimpleTestCase):
             response = self.client.get("/deutschlive/")
             self.assertEqual(AppDocument(response.content).lang, "uk")
             self.assertEqual(AppDocument(response.content).title, ROUTES["/"]["uk"]["title"])
+
+    def test_password_recovery_link_comes_from_the_server_configuration(self):
+        # Der Build kennt den konfigurierten Pfad nicht; die Seite bekommt ihn vom Server.
+        for path in ("/account", "/"):
+            with self.subTest(path=path):
+                links = AppDocument(self.client.get(app_path(path)).content).metadata["deutschlive-password-reset"]
+                self.assertEqual(links, [reverse("password_reset") + "?next=%2Fdeutschlive%2Faccount"])
+                self.assertEqual(resolve(urlsplit(links[0]).path).url_name, "password_reset")
 
     def test_aliases_redirect_once_preserving_the_original_query(self):
         query = "topic=sample&token=a%2Bb&token=x&empty="

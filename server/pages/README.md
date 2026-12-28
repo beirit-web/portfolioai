@@ -74,15 +74,19 @@ Migration nicht automatisch als wartend ein, weil sich der Grund ihrer
 Deaktivierung nicht sicher ableiten lässt.
 
 Die Anmeldeseite verlinkt das gemeinsame Formular zur Passwort-Wiederherstellung
-(standardmäßig `/password-reset/`). Die Wohnungssuche erhält diesen Link über
-`/wohnungssuche-api/auth/config/`; DeutschLive verlinkt den Alias
-`password_reset/` unter `AUTH_URL_PREFIX` (standardmäßig `/auth/password_reset/`).
-Beide Pfade nutzen dieselbe Prüfung, denselben Einmal-Token und dieselben
-Passwortregeln. Formularfehler bleiben sichtbar, und unbekannte E-Mail-Adressen
-erhalten dieselbe neutrale Antwort. Die Einstellungen `PASSWORD_RESET_*` legen
-Routen, E-Mail-Vorlagen, Link-Domain, HTTPS und Gültigkeitsdauer fest. SPA-Builds
-mit anderen Pfaden können `VITE_PASSWORD_RESET_URL` auf den passenden lokalen
-absoluten Pfad setzen.
+(standardmäßig `/password-reset/`). Weil dieser Pfad konfigurierbar ist, holen
+auch die beiden Apps den Link vom Server: die Wohnungssuche über
+`/wohnungssuche-api/auth/config/`, DeutschLive aus dem Meta-Tag
+`deutschlive-password-reset`, den Django beim Ausliefern der Seite einsetzt.
+Erst wenn dieser fehlt, etwa im Vite-Entwicklungsserver, nutzen sie
+`VITE_PASSWORD_RESET_URL` oder den Alias `password_reset/` unter
+`AUTH_URL_PREFIX` (standardmäßig `/auth/password_reset/`). Beide Pfade nutzen
+dieselbe Prüfung, denselben Einmal-Token und dieselben Passwortregeln.
+Formularfehler bleiben sichtbar, und unbekannte E-Mail-Adressen erhalten dieselbe
+neutrale Antwort. Die Einstellungen `PASSWORD_RESET_*` legen Routen,
+E-Mail-Vorlagen, Link-Domain, HTTPS und Gültigkeitsdauer fest. Die
+Browserprüfungen laufen mit einem vom Standard abweichenden `AUTH_URL_PREFIX`,
+damit fest eingebaute Pfade auffallen.
 
 ## Gestaltung und Kontrast der Kontoseiten
 

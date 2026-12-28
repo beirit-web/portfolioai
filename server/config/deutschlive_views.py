@@ -1,10 +1,12 @@
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 
 from django.conf import settings
 from django.http import HttpResponse, Http404, JsonResponse
 from django.shortcuts import redirect
 from django.template.loader import render_to_string
+from django.urls import reverse
+from django.utils.html import escape
 from django.utils.cache import patch_vary_headers
 from django.views.decorators.cache import never_cache
 
@@ -27,6 +29,11 @@ def _deutschlive_index(request, path="/", *, status=200):
         locale = ROUTE_DATA["defaultLocale"]
     metadata = page_metadata(path, locale)
     source = render_app_html(index_path.read_text(encoding="utf-8"), metadata)
+    # Der Pfad zum Zurücksetzen des Passworts hängt von der Server-Konfiguration ab;
+    # er kommt deshalb erst beim Ausliefern in die Seite statt fest in den Build.
+    reset_url = f"{reverse('password_reset')}?{urlencode({'next': '/deutschlive/account'})}"
+    source = source.replace(
+        "</head>", f'<meta name="deutschlive-password-reset" content="{escape(reset_url)}" />\n</head>', 1)
     christmas = render_to_string("partials/christmas.html", {"header": ".app-shell__header"}, request=request)
     content, body_end, rest = source.rpartition("</body>")
     source = content + christmas + body_end + rest if body_end else source
