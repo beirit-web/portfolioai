@@ -70,7 +70,6 @@ export default defineConfig(({ command }) => ({
         target: "http://127.0.0.1:8000",
         changeOrigin: true,
       },
-      "/shop": { target: "http://127.0.0.1:8000", changeOrigin: true },
       "/vertragsgenerator": {
         target: "http://127.0.0.1:8000",
         changeOrigin: true,

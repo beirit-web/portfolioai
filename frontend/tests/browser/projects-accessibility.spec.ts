@@ -33,8 +33,8 @@ async function expectReadableButton(button: Locator, state: string) {
 
 test("all project action buttons retain readable contrast in normal, hover and keyboard focus states", async ({ page, isMobile }) => {
   await page.goto("/projekte");
-  await expect(page.locator(".project-overview-card--online-shop")).toBeVisible();
-  await expect(page.locator(".project-overview-card--wohnungssuche-bodensee")).toBeAttached();
+  await expect(page.locator(".project-overview-card--vertragsgenerator")).toBeVisible();
+  await expect(page.locator(".project-overview-card--enbt-botanic")).toBeAttached();
   const primary = page.locator(".project-overview-card__button");
   const secondary = page.locator(".project-overview-card__secondary-button");
   expect(await primary.count()).toBeGreaterThan(0);

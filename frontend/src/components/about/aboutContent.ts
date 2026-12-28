@@ -28,7 +28,7 @@ export const aboutContents: Record<Language, AboutContent> = {
     background: "Meine Grundlage im IT-Bereich ist eine Weiterbildung zum Full-Stack-Webentwickler. Ich arbeite unter anderem mit React, JavaScript, Python und Django und erweitere meine Kenntnisse kontinuierlich, insbesondere in Python und Django.",
     examplesTitle: "Drei Beispiele aus meiner Arbeit",
     examples: [
-      { name: "Wohnungssuche", href: "/projekte/wohnungssuche-bodensee", text: "Vergleicht Wohnungen mit den eigenen Wünschen und zeigt die passendsten zuerst. Merkliste und Suchprofile bleiben im Konto gespeichert." },
+      { name: "Vertragsgenerator", href: "/projekte/vertragsgenerator", text: "Verträge abschnittsweise ausfüllen und das Ergebnis sofort in der Vorschau sehen. Der fertige Entwurf lässt sich drucken oder als PDF speichern." },
       { name: "Terminkalender", href: "/projekte/sprachdienstleistungen", text: "Besucher sehen freie Zeiten und fragen einen Termin an. Bestätigt wird er danach per E-Mail." },
       { name: "DeutschLive", href: "/deutschlive/", text: "Deutsch lernen mit Dialogen, Übungen und Quiz. Der Lernfortschritt bleibt im Konto gespeichert." },
     ],
@@ -51,7 +51,7 @@ export const aboutContents: Record<Language, AboutContent> = {
     background: "Моя основа в ИТ — обучение на full-stack веб-разработчика. В портфолио представлены проекты на React, JavaScript, Python и Django.",
     examplesTitle: "Три примера моей работы",
     examples: [
-      { name: "Поиск жилья", href: "/projekte/wohnungssuche-bodensee", text: "Сравнивает квартиры с личными пожеланиями и показывает самые подходящие первыми. Избранное и профили поиска сохраняются в аккаунте." },
+      { name: "Генератор договоров", href: "/projekte/vertragsgenerator", text: "Договор заполняется по разделам, результат сразу виден в предварительном просмотре. Готовый черновик можно распечатать или сохранить как PDF." },
       { name: "Календарь записи", href: "/projekte/sprachdienstleistungen", text: "Посетители видят свободное время и отправляют запрос на встречу. Подтверждение приходит по электронной почте." },
       { name: "DeutschLive", href: "/deutschlive/", text: "Изучение немецкого с диалогами, упражнениями и тестами. Прогресс сохраняется в аккаунте." },
     ],
@@ -74,7 +74,7 @@ export const aboutContents: Record<Language, AboutContent> = {
     background: "Моя основа в ІТ — навчання на Full-Stack веброзробника. Працюю з React, JavaScript, Python і Django та постійно розширюю свої знання.",
     examplesTitle: "Три приклади моєї роботи",
     examples: [
-      { name: "Пошук житла", href: "/projekte/wohnungssuche-bodensee", text: "Порівнює квартири з власними побажаннями й показує найвідповідніші першими. Обране та профілі пошуку зберігаються в обліковому записі." },
+      { name: "Генератор договорів", href: "/projekte/vertragsgenerator", text: "Договір заповнюється за розділами, результат одразу видно в попередньому перегляді. Готову чернетку можна роздрукувати або зберегти як PDF." },
       { name: "Календар запису", href: "/projekte/sprachdienstleistungen", text: "Відвідувачі бачать вільний час і надсилають запит на зустріч. Підтвердження надходить електронною поштою." },
       { name: "DeutschLive", href: "/deutschlive/", text: "Вивчення німецької з діалогами, вправами й тестами. Прогрес зберігається в обліковому записі." },
     ],

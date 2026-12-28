@@ -1,13 +1,8 @@
 from importlib import import_module
-from importlib.util import module_from_spec, spec_from_file_location
-from pathlib import Path
 import json
-import re
 from types import SimpleNamespace
 
 from django.apps import apps
-from django.conf import settings
-from django.contrib.staticfiles import finders
 from django.db import connection
 from django.test import TestCase, override_settings
 from django.urls import reverse
@@ -16,88 +11,6 @@ from pages.models import Project
 
 
 class ProjectPortfolioTests(TestCase):
-    def test_trainer_max_is_listed_with_its_python_demo_and_images(self):
-        migration = import_module("pages.migrations.0061_trainer_max_project")
-        editor = SimpleNamespace(connection=connection)
-        migration.forwards(apps, editor)
-        migration.forwards(apps, editor)
-        project = Project.objects.get(slug="trainer-max")
-        self.assertEqual((project.status, project.published, project.technology_list),
-                         ("demo", True, ["HTML", "CSS", "Python"]))
-        for path in ("portfolio/trainer-max/index.html", "portfolio/trainer-max/vendor/pyscript/core.js",
-                     "portfolio/trainer-max/vendor/micropython/micropython.wasm", "portfolio/trainer-max/trainer.webp",
-                     "images/portfolio-covers/trainer-max-cover-v1.webp",
-                     "images/portfolio-previews/trainer-max-desktop.webp"):
-            with self.subTest(path=path):
-                self.assertIsNotNone(finders.find(path))
-        page = Path(finders.find("portfolio/trainer-max/index.html")).read_text(encoding="utf-8")
-        # Everything comes from this server; inline handlers would be blocked by the policy.
-        for forbidden in ("https://cdn.", "unsplash.com/photo", " onerror=", " onsubmit=", "[ВАШ-ДОМЕН]"):
-            self.assertNotIn(forbidden, page)
-        self.assertIn('content="noindex, follow"', page)
-        # Visitors see finished fictional details, not template placeholders.
-        for placeholder in ("[ЦЕНА]", "[ТЕЛЕФОН]", "[ВАШ_НИК]", "[N]", "[VOLLSTÄNDIGER NAME]", "[OPTIONAL"):
-            self.assertNotIn(placeholder, page)
-        self.assertIn('href="tel:+493023125042"', page)
-        self.assertNotIn("€", page)
-        # Every gallery photo in every size is shipped with the demo.
-        photos = re.findall(r'(photos/[\w-]+\.webp)', page)
-        self.assertEqual(len(set(photos)), 8)
-        for photo in set(photos):
-            with self.subTest(photo=photo):
-                self.assertIsNotNone(finders.find(f"portfolio/trainer-max/{photo}"))
-        # Impressum and privacy policy are German pages of their own, shared by all languages.
-        for legal, heading in (("impressum.html", "<h1>Impressum</h1>"), ("datenschutz.html", "<h1>Datenschutzerklärung</h1>")):
-            with self.subTest(legal=legal):
-                self.assertIn(f'href="{legal}"', page)
-                text = Path(finders.find(f"portfolio/trainer-max/{legal}")).read_text(encoding="utf-8")
-                self.assertIn('<html lang="de">', text)
-                self.assertIn(heading, text)
-                self.assertIn('content="noindex, follow"', text)
-                self.assertIn("Max Mustermann", text)
-                self.assertNotRegex(text, r"\[[A-ZÄÖÜ][A-ZÄÖÜ ]+")
-        # The release build's collectstatic fails on a source map reference whose .map file is not shipped.
-        for script in Path(finders.find("portfolio/trainer-max/vendor")).rglob("*.*js"):
-            with self.subTest(script=script.name):
-                source = script.read_text(encoding="utf-8")
-                self.assertNotIn("sourceMappingURL", source)
-                # Statische Importe müssen mitgeliefert sein; fehlen dürfen nur dynamisch
-                # nachgeladene Teile wie Editor, Terminal und Zip-Entpacker.
-                for imported in re.findall(r'(?:from|import)\s*"(\./[^"]+)"', source):
-                    self.assertTrue((script.parent / imported).is_file(), imported)
-        listed = [item["slug"] for item in self.client.get(reverse("pages:projects_api")).json()["projects"]]
-        self.assertIn("trainer-max", listed)
-
-    def test_trainer_max_texts_name_the_four_languages_but_keep_admin_edits(self):
-        editor = SimpleNamespace(connection=connection)
-        import_module("pages.migrations.0061_trainer_max_project").forwards(apps, editor)
-        Project.objects.filter(slug="trainer-max").update(implementation="Eigene Beschreibung")
-        languages = import_module("pages.migrations.0062_trainer_max_languages")
-        languages.forwards(apps, editor)
-        project = Project.objects.get(slug="trainer-max")
-        self.assertIn("Russisch, Ukrainisch, Deutsch und Englisch", project.short_description)
-        self.assertEqual(project.implementation, "Eigene Beschreibung")
-        languages.backwards(apps, editor)
-        project.refresh_from_db()
-        self.assertTrue(project.short_description.startswith("Russischsprachige Landingpage"))
-
-    def test_trainer_max_language_pages_match_the_russian_page(self):
-        spec = spec_from_file_location("build_trainer_max_languages", Path(settings.BASE_DIR).parent / "scripts/build_trainer_max_languages.py")
-        builder = module_from_spec(spec)
-        spec.loader.exec_module(builder)
-        for language, (filename, _, _) in builder.LANGUAGES.items():
-            with self.subTest(language=language):
-                page = Path(finders.find(f"portfolio/trainer-max/{filename}")).read_text(encoding="utf-8")
-                self.assertEqual(page, builder.render(language), "run scripts/build_trainer_max_languages.py")
-                self.assertIn(f'<html lang="{language}">', page)
-                # A portfolio demo names no prices that could pass for a real offer.
-                for price in ("€", "priceRange", 'class="price"'):
-                    self.assertNotIn(price, page)
-        source = Path(finders.find("portfolio/trainer-max/index.html")).read_text(encoding="utf-8")
-        # A new Russian sentence without a translation stops the build instead of showing up untranslated.
-        with self.assertRaisesRegex(ValueError, "untranslated Russian text: Новая фраза"):
-            builder.render("de", source.replace("<h1>Тренируйся на родном языке</h1>", "<h1>Новая фраза</h1>"))
-
     def test_case_study_refresh_corrects_sample_content_and_preserves_custom_edits(self):
         migration = import_module("pages.migrations.0050_refresh_portfolio_case_studies")
         contract = self.create_project(
@@ -142,21 +55,21 @@ class ProjectPortfolioTests(TestCase):
         self.assertFalse(Project.objects.filter(slug="notenrechner").exists())
         self.assertTrue(Project.objects.filter(pk=other.pk).exists())
 
-    def test_housing_texts_explain_each_feature_but_keep_admin_edits(self):
-        migration = import_module("pages.migrations.0068_housing_project_texts")
+    def test_removed_projects_are_hidden_but_keep_their_saved_text(self):
+        slugs = ("online-shop", "trainer-max", "wohnungssuche-bodensee")
+        for slug in slugs:
+            self.create_project(slug=slug, featured=True, description="Eigene Beschreibung")
+        other = self.create_project(slug="enbt-botanic", featured=True)
+        migration = import_module("pages.migrations.0072_hide_removed_projects")
         editor = SimpleNamespace(connection=connection)
-        projects = Project.objects.filter(slug="wohnungssuche-bodensee")
-        Project.objects.update_or_create(slug="wohnungssuche-bodensee", defaults={
-            "title": "Wohnungssuche Bodensee", "published": True, **migration.OLD, "result": "Eigenes Ergebnis"})
         migration.forwards(apps, editor)
-        project = projects.get()
-        self.assertEqual(project.result, "Eigenes Ergebnis")
-        self.assertEqual(project.feature_list[0]["title"], "Match-Score")
-        page = self.client.get("/projekte/wohnungssuche-bodensee").content.decode()
-        self.assertIn("<strong>Merkliste</strong><small>Wohnungen merken", page)
-        migration.backwards(apps, editor)
-        self.assertEqual(projects.get().features, migration.OLD["features"])
-        # Lines without an explanation stay plain titles.
+        migration.forwards(apps, editor)
+        for project in Project.objects.filter(slug__in=slugs):
+            self.assertEqual((project.published, project.featured, project.description), (False, False, "Eigene Beschreibung"))
+        listed = self.client.get(reverse("pages:projects_api")).json()["projects"]
+        self.assertEqual([item["slug"] for item in listed], [other.slug])
+
+    def test_feature_lines_may_carry_an_explanation(self):
         self.assertEqual(Project(features="Suche\n\nFilter | Nach Ort\nOffen |").feature_list,
                          ["Suche", {"title": "Filter", "text": "Nach Ort"}, "Offen |"])
 
@@ -171,21 +84,6 @@ class ProjectPortfolioTests(TestCase):
         self.assertEqual(shop.github_url, "https://github.com/beirit-web/portfolioai/tree/main/server/shop")
         self.assertEqual(custom.github_url, "https://github.com/example/botanic")
         self.assertEqual(other.github_url, "")
-
-    @override_settings(LOGIN_REQUIRED=False)
-    def test_housing_project_links_use_django_before_and_after_migration(self):
-        housing = self.create_project(slug="wohnungssuche-bodensee", live_url="/static/portfolio/wohnungssuche/index.html")
-        custom = self.create_project(slug="custom-housing", live_url="https://demo.example.invalid/housing/")
-        projects = self.client.get(reverse("pages:projects_api")).json()["projects"]
-        self.assertEqual(next(p for p in projects if p["slug"] == housing.slug)["liveUrl"], "/wohnungssuche/")
-        migration = import_module("pages.migrations.0055_housing_django_url")
-        editor = SimpleNamespace(connection=connection)
-        migration.forwards(apps, editor)
-        migration.forwards(apps, editor)
-        housing.refresh_from_db()
-        custom.refresh_from_db()
-        self.assertEqual(housing.live_url, "/wohnungssuche/")
-        self.assertEqual(custom.live_url, "https://demo.example.invalid/housing/")
 
     def test_asset_renaming_preserves_custom_project_metadata(self):
         migration = import_module("pages.migrations.0051_rename_portfolio_assets")
@@ -212,11 +110,11 @@ class ProjectPortfolioTests(TestCase):
     @override_settings(LOGIN_REQUIRED=False)
     def test_api_uses_canonical_asset_names_before_data_migration(self):
         self.create_project(
-            live_url="/static/portfolio/wohnungssuche/index.html",
+            live_url="/vertragsgenerator/",
             image_url="/static/images/portfolio-vertragsgenerator-main-desktop.webp",
         )
         project = self.client.get(reverse("pages:projects_api")).json()["projects"][0]
-        self.assertEqual(project["liveUrl"], "/wohnungssuche/")
+        self.assertEqual(project["liveUrl"], "/vertragsgenerator/")
         self.assertEqual(project["image"], "/static/images/portfolio-vertragsgenerator-desktop.webp")
 
     @override_settings(LOGIN_REQUIRED=False)
@@ -317,46 +215,6 @@ class ProjectPortfolioTests(TestCase):
         return Project.objects.create(**data)
 
     @override_settings(LOGIN_REQUIRED=False)
-    def test_shop_preview_migration_updates_both_api_image_fields(self):
-        migration = import_module("pages.migrations.0043_shop_preview_image")
-        project = self.create_project(slug="online-shop", image_url=migration.OLD_URL,
-                                      image_alt=migration.OLD_ALT, featured=True)
-        editor = SimpleNamespace(connection=connection)
-        migration.forwards(apps, editor)
-        migration.forwards(apps, editor)
-        project.refresh_from_db()
-        self.assertEqual(project.image_url, migration.NEW_URL)
-        self.assertEqual(project.image_alt, migration.NEW_ALT)
-        self.assertIsNotNone(finders.find(migration.NEW_URL.removeprefix("/static/")))
-        payload = self.client.get(reverse("pages:projects_api")).json()
-        for key in ("projects", "featuredProjects"):
-            self.assertEqual(payload[key][0]["image"], migration.NEW_URL)
-            self.assertEqual(payload[key][0]["images"][0]["src"], migration.NEW_URL)
-        migration.backwards(apps, editor)
-        project.refresh_from_db()
-        self.assertEqual(project.image_url, migration.OLD_URL)
-        self.assertEqual(project.image_alt, migration.OLD_ALT)
-
-    def test_shop_preview_migration_preserves_custom_images_and_other_projects(self):
-        migration = import_module("pages.migrations.0043_shop_preview_image")
-        editor = SimpleNamespace(connection=connection)
-        project = self.create_project(slug="online-shop", image_url="/media/custom-shop.webp", image_alt="Custom")
-        other = self.create_project(image_url=migration.OLD_URL)
-        migration.forwards(apps, editor)
-        project.refresh_from_db()
-        other.refresh_from_db()
-        self.assertEqual(project.image_url, "/media/custom-shop.webp")
-        self.assertEqual(project.image_alt, "Custom")
-        self.assertEqual(other.image_url, migration.OLD_URL)
-        project.image_url = migration.OLD_URL
-        project.image = "projects/custom-shop.webp"
-        project.save()
-        migration.forwards(apps, editor)
-        project.refresh_from_db()
-        self.assertEqual(project.image_url, migration.OLD_URL)
-        self.assertEqual(project.image.name, "projects/custom-shop.webp")
-
-    @override_settings(LOGIN_REQUIRED=False)
     def test_projects_api_returns_only_published_projects(self):
         visible = self.create_project(title="Sichtbar", slug="sichtbar")
         self.create_project(title="Entwurf", slug="entwurf", published=False)
@@ -442,27 +300,27 @@ class ProjectPortfolioTests(TestCase):
     @override_settings(LOGIN_REQUIRED=False)
     def test_overview_preload_uses_the_first_displayed_cover_with_responsive_sources(self):
         self.create_project(title="Ohne Bild", slug="ohne-bild", sort_order=0)
-        self.create_project(slug="online-shop", sort_order=1, image_url="/static/images/shop-screenshot.webp")
+        self.create_project(slug="vertragsgenerator", sort_order=1, image_url="/static/images/contract-screenshot.webp")
 
         response = self.client.get(reverse("pages:projects_page"))
         preload = response.context["react_project_image_preload"]
 
-        self.assertEqual(preload["src"], "/static/images/portfolio-covers/online-shop-cover-v1.webp")
+        self.assertEqual(preload["src"], "/static/images/portfolio-covers/vertragsgenerator-cover-v1.webp")
         self.assertEqual(preload["srcset"], (
-            "/static/images/portfolio-covers/online-shop-cover-v1-480.webp 480w, "
-            "/static/images/portfolio-covers/online-shop-cover-v1-768.webp 768w, "
-            "/static/images/portfolio-covers/online-shop-cover-v1.webp 1254w"
+            "/static/images/portfolio-covers/vertragsgenerator-cover-v1-480.webp 480w, "
+            "/static/images/portfolio-covers/vertragsgenerator-cover-v1-768.webp 768w, "
+            "/static/images/portfolio-covers/vertragsgenerator-cover-v1.webp 1254w"
         ))
         self.assertIn("(max-width: 47.99rem)", preload["sizes"])
 
     @override_settings(LOGIN_REQUIRED=False)
     def test_project_report_preloads_responsive_cover_and_only_inlines_report_css(self):
-        self.create_project(slug="online-shop")
+        self.create_project(slug="vertragsgenerator")
         for suffix in ("", "/"):
-            response = self.client.get(f"/projekte/online-shop{suffix}")
+            response = self.client.get(f"/projekte/vertragsgenerator{suffix}")
             preload = response.context["react_project_image_preload"]
             self.assertTrue(response.context["react_is_project_detail"])
-            self.assertIn("online-shop-cover-v1-960.webp 960w", preload["srcset"])
+            self.assertIn("vertragsgenerator-cover-v1-960.webp 960w", preload["srcset"])
             self.assertContains(response, f'imagesizes="{preload["sizes"]}"')
             self.assertContains(response, "data-vite-inline='src/project-detail-page.css'")
             self.assertNotContains(response, '<link rel="stylesheet"')

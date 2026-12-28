@@ -10,7 +10,7 @@ test("every project drifting behind the hero has its screenshot", () => {
   }
 });
 
-test("each column is long enough to loop and starts with a different project", () => {
+test("each column is long enough to loop and neighbours start with different projects", () => {
   for (const column of HERO_PROJECT_COLUMNS) assert.ok(column.length >= 4);
-  assert.equal(new Set(HERO_PROJECT_COLUMNS.map(column => column[0])).size, HERO_PROJECT_COLUMNS.length);
+  HERO_PROJECT_COLUMNS.slice(1).forEach((column, index) => assert.notEqual(column[0], HERO_PROJECT_COLUMNS[index][0]));
 });

@@ -375,6 +375,8 @@ class CallbackRequest(models.Model):
     return f"{self.user.email or self.user.username}: {self.phone}"
 
 
+# Die Wohnungssuche ist entfernt. Ihre Tabellen bleiben, solange dort noch Daten von Konten liegen
+# können: Nur mit den Modellen verschwinden diese Einträge beim Löschen eines Kontos mit.
 class HousingSearchLocation(models.Model):
   """Suchorte der integrierten Wohnungssuche, getrennt nach Konto."""
 

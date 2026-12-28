@@ -28,10 +28,8 @@ from .view_context import (
     safe_static_url,
 )
 
-PROJECT_COVER_SLUGS = {
-    "sprachdienstleistungen", "online-shop", "vertragsgenerator",
-    "wohnungssuche-bodensee", "enbt-botanic", "trainer-max",
-}
+PROJECT_COVER_SLUGS = {"sprachdienstleistungen", "vertragsgenerator", "enbt-botanic"}
+REMOVED_PROJECT_SLUGS = {"notenrechner", "online-shop", "trainer-max", "wohnungssuche-bodensee"}
 PROJECT_OVERVIEW_IMAGE_SIZES = (
     "(max-width: 47.99rem) calc(100vw - 2rem), "
     "(max-width: 74rem) calc((100vw - 4rem) / 2), "
@@ -158,7 +156,7 @@ def home(request, project_slug=None):
         return redirect("/projekte/sprachdienstleistungen/#deutschlive", permanent=True)
     if project_slug == "musikplayer":
         return redirect("/projekte/sprachdienstleistungen/#musikplayer", permanent=True)
-    if project_slug == "notenrechner":
+    if project_slug in REMOVED_PROJECT_SLUGS:
         return redirect("/projekte", permanent=True)
     if project_slug == "wetter":
         return redirect("/projekte/enbt-botanic/#wetter", permanent=True)

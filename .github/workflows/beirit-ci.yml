@@ -158,9 +158,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: beirit-browser-checks
-          path: |
-            runtime/browser-checks/
-            runtime/housing-checks/
+          path: runtime/browser-checks/
           if-no-files-found: ignore
 
   container:

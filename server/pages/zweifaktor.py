@@ -3,7 +3,7 @@
 Derselbe Ablauf wie auf der Sprachdienstleistungs-Seite (service_calendar/zweifaktor_basis.py),
 hier gebunden an die eigene Tabelle und das gemeinsame Login-Budget (login_security.py).
 Solange nach dem Passwort der Code fehlt, wartet die ganze Sitzung: Seiten leiten auf
-die Prüfung im Admin um, DeutschLive und die Wohnungssuche bekommen „two_factor_required“.
+die Prüfung im Admin um, DeutschLive bekommt „two_factor_required“.
 """
 
 from django.contrib.auth.signals import user_logged_in

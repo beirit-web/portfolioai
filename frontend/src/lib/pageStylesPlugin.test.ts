@@ -4,7 +4,7 @@ import test from "node:test";
 import { pageStyles } from "./pageStylesPlugin.ts";
 
 const root = new URL("../../", import.meta.url);
-const pages = ["/", "/projekte", "/projekte/online-shop", "/ueber-mich", "/kontakt", "/kompetenzen", "/wetter"];
+const pages = ["/", "/projekte", "/projekte/vertragsgenerator", "/ueber-mich", "/kontakt", "/kompetenzen", "/wetter"];
 
 test("every page gets existing styles, including the header", () => {
   for (const page of pages) {

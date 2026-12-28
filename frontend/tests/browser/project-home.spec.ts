@@ -10,13 +10,9 @@ test.beforeEach(async ({ context, page, baseURL }) => {
 test.afterEach(async ({ page }) => expect(page.errors).toEqual([]));
 
 for (const [name, label, routes] of [
-  ["Online-Shop", "Alle Projekte", ["/shop/", "/shop/warenkorb/"]],
   ["Vertragsgenerator", "Alle Projekte", ["/vertragsgenerator/", "/vertragsgenerator/?template=vehicle"]],
   ["ENBT Botanic", "Alle Projekte", ["/botanic/", "/botanic/wetter/"]],
   ["DeutschLive", "Alle Projekte", ["/deutschlive/", "/deutschlive/recordings-archiv"]],
-  ["Wohnungssuche", "Alle Projekte", ["/wohnungssuche/", "/wohnungssuche/#login"]],
-  ["Trainer Max", "Все проекты", ["/static/portfolio/trainer-max/index.html"]],
-  ["Trainer Max (DE)", "Alle Projekte", ["/static/portfolio/trainer-max/de.html", "/static/portfolio/trainer-max/impressum.html"]],
 ] as const) {
   test(`${name} returns to all projects from the app and its subpages`, async ({ page, baseURL }) => {
     for (const route of routes) {
@@ -29,19 +25,15 @@ for (const [name, label, routes] of [
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize().width);
       await back.click();
       await expect(page).toHaveURL(new URL("/projekte", baseURL).href);
-      await expect(page.locator(".project-overview-card")).toHaveCount(6);
+      await expect(page.locator(".project-overview-card")).toHaveCount(3);
     }
   });
 }
 
-test("the shop keeps its own start link with the last search", async ({ page }) => {
-  for (const route of ["/shop/?category=torte&q=Schoko&sort=priceDesc", "/shop/warenkorb/"]) {
+test("addresses of removed projects lead to all projects", async ({ page }) => {
+  for (const route of ["/shop/warenkorb/", "/wohnungssuche/#login", "/static/portfolio/trainer-max/de.html", "/projekte/online-shop"]) {
     await page.goto(route);
-    await page.getByRole("link", { name: "Zur Startseite des Torten- und Kuchen-Shops", exact: true }).click();
-    await expect.poll(() => new URL(page.url()).searchParams.get("category")).toBe("torte");
-    await expect(page.locator("#categorySelect")).toHaveValue("torte");
-    await expect(page.locator("#productSearch")).toHaveValue("Schoko");
-    await expect(page.locator("#sortSelect")).toHaveValue("priceDesc");
-    await expect(page.locator(".product-card").first()).toBeVisible();
+    await expect(page).toHaveURL(/\/projekte(?:#login)?$/);
+    await expect(page.locator(".project-overview-card")).toHaveCount(3);
   }
 });

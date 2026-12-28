@@ -25,7 +25,7 @@ def broken_view(request):
 urlpatterns = [
     path("broken/", broken_view),
     path("deutschlive/api/broken/", broken_view),
-    path("wohnungssuche-api/broken/", broken_view),
+    path("botanic/api/broken/", broken_view),
 ]
 
 
@@ -108,7 +108,7 @@ class SafeStatusPageMiddlewareTests(SimpleTestCase):
         self.assertNotIn(b"Internal details", response.content)
 
     def test_api_text_errors_use_neutral_json_and_json_errors_are_preserved(self):
-        for target in ("/api/example/", "/deutschlive/api/example/", "/wohnungssuche-api/example/", "/botanic/api/example/"):
+        for target in ("/api/example/", "/deutschlive/api/example/", "/botanic/api/example/"):
             with self.subTest(target=target):
                 original = HttpResponse("API error", status=400)
                 response = SafeStatusPageMiddleware(lambda request: original)(self.factory.get(target))
@@ -158,7 +158,7 @@ class SafeHostAndErrorMiddlewareTests(SimpleTestCase):
 
     @override_settings(DEBUG=True, ALLOWED_HOSTS=["testserver"])
     def test_debug_plain_api_errors_become_neutral_json_with_metadata(self):
-        for status, target in ((404, "/deutschlive/api/example/"), (500, "/wohnungssuche-api/example/")):
+        for status, target in ((404, "/deutschlive/api/example/"), (500, "/botanic/api/example/")):
             with self.subTest(target=target):
                 original = HttpResponse("Internal API details", status=status)
                 original["Cache-Control"] = "private, no-store"
@@ -214,7 +214,7 @@ class SafeHostAndErrorMiddlewareIntegrationTests(SimpleTestCase):
         for target, headers in (
             ("/broken/", {"HTTP_ACCEPT": "application/json"}),
             ("/deutschlive/api/broken/", {}),
-            ("/wohnungssuche-api/broken/", {}),
+            ("/botanic/api/broken/", {}),
         ):
             with self.subTest(target=target), self.assertLogs("django.request", level="ERROR"):
                 response = Client(raise_request_exception=False).get(target, **headers)
@@ -282,7 +282,7 @@ class AdminIPRestrictionMiddlewareTests(SimpleTestCase):
 class IdleTimeoutMiddlewareTests(SimpleTestCase):
     def test_expired_sessions_on_api_routes_return_json_without_accept_header(self):
         state = SimpleNamespace(valid=False, reason="session_revoked")
-        for target in ("/deutschlive/api/example/", "/wohnungssuche-api/example/"):
+        for target in ("/deutschlive/api/example/", "/botanic/api/example/"):
             with self.subTest(target=target), patch("config.middleware.check_authenticated_session", return_value=state), patch("config.middleware.logout"):
                 request = RequestFactory().get(target)
                 response = AuthSessionIdleTimeoutMiddleware(lambda request: HttpResponse("Private"))(request)
@@ -303,7 +303,7 @@ class VersionedStaticCacheMiddlewareTests(SimpleTestCase):
             "/static/portfolio-dist/assets/home-D-doQmia.js",
             "/static/portfolio-dist/assets/home-rendering-f2fcb607d974.css",
             "/static/deutschlive-dist/assets/index-B4E25251.js",
-            "/static/portfolio/wohnungssuche/assets/index-C_x9-aB1.js",
+            "/static/deutschlive-dist/assets/index-C_x9-aB1.js",
             "/static/css/site.1a2b3c4d5e6f.css",
             "/static/js/account.js?v=7",
         ):
@@ -314,7 +314,7 @@ class VersionedStaticCacheMiddlewareTests(SimpleTestCase):
         # Gleich gebaute Namen außerhalb der Vite-Ordner sind keine Prüfsummen.
         for url in (
             "/static/css/contract-template.css",
-            "/static/images/portfolio-previews/online-shop-desktop-480.webp",
+            "/static/images/portfolio-previews/vertragsgenerator-desktop-480.webp",
             "/static/portfolio-dist/index-template.html",
             "/static/deutschlive-dist/favicon.svg",
         ):

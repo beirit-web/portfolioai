@@ -136,9 +136,6 @@ def check_environment(directory):
         "ACCOUNT_EMAIL_DELIVERY_ENABLED": "false",
         "LOCAL_ACCOUNT_ACTIVATION_ENABLED": "false",
         "USER_UPLOADS_ENABLED": "false",
-        "HOUSING_SOMANTIC_ENABLED": "false",
-        "HOUSING_SOMANTIC_API_KEY": "",
-        "HOUSING_SOMANTIC_MONTHLY_LIMIT": "45",
         "CONTRACTS_AI_ENABLED": "false",
         "CONTRACTS_GEMINI_API_KEY": "",
         # Every browser test shares one address; keep the per-client limit out of their way.

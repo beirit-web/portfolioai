@@ -10,10 +10,8 @@ const sources = path.join(workspace, "frontend/static-scripts");
 export const outputs: Record<string, string> = {
   "botanic": "server/botanic/static/botanic",
   "contracts": "server/contracts/static/contracts",
-  "shop": "server/shop/static/shop",
   "site": "server/assets/js",
   "sprachdienstleistungen": "apps/sprachdienstleistungen-preparation",
-  "wohnungssuche": "apps/wohnungssuche/public",
 };
 
 // The server reads the translations as JSON and puts the navigation inline.

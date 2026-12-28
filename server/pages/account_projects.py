@@ -23,9 +23,7 @@ class AccountProjectContext(TypedDict):
 
 
 PROJECTS = (
-    ("/shop/", "Torten- und Kuchen-Shop", "/shop/"),
     ("/botanic/", "ENBT Botanic", "/botanic/"),
-    ("/wohnungssuche/", "Wohnungssuche Bodensee", "/wohnungssuche/"),
     ("/deutschlive/", "DeutschLive", "/deutschlive/"),
 )
 
@@ -76,15 +74,13 @@ def project_account_context(request, target=None) -> AccountProjectContext:
         }
     destination = project["target"]
     login_url = shared_account_url("pages:login", destination)
-    if project["home"] == "/wohnungssuche/":
-        login_url = "/wohnungssuche/login"
-    elif project["home"] == "/deutschlive/":
+    if project["home"] == "/deutschlive/":
         login_url = "/deutschlive/account"
     return {
         "account_project": project,
         "account_home_url": project["home"],
         "account_login_url": login_url,
-        "account_register_url": "/wohnungssuche/register" if project["home"] == "/wohnungssuche/" else shared_account_url("pages:register", destination),
+        "account_register_url": shared_account_url("pages:register", destination),
         "account_profile_url": shared_account_url("pages:profile", destination),
         "account_logout_url": shared_account_url("pages:logout", project["home"]),
         "account_password_reset_url": reverse("password_reset") + "?" + urlencode({"next": login_url}),
@@ -93,8 +89,6 @@ def project_account_context(request, target=None) -> AccountProjectContext:
 
 def recovery_login_url(candidate):
     """Recovery may return to a known login, never an arbitrary URL."""
-    if candidate in {"/wohnungssuche/login", "/wohnungssuche/login/"}:
-        return "/wohnungssuche/login"
     if candidate in {"/deutschlive/account", "/deutschlive/account/"}:
         return "/deutschlive/account"
     project = project_target(candidate)

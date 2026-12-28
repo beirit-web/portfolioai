@@ -38,9 +38,8 @@ class CheckRunnerTests(unittest.TestCase):
             self.assertEqual(check_beirit.main([]), 0)
         calls = run.call_args_list
         browser_start = next(index for index, call in enumerate(calls) if "test:browser" in call.args[0])
-        build_calls = [call for call in calls[:browser_start] if "build" in call.args[0] or "build:housing" in call.args[0]]
+        build_calls = [call for call in calls[:browser_start] if "build" in call.args[0]]
         self.assertEqual({call.kwargs["cwd"].name for call in build_calls}, {"frontend", "deutsch-live"})
-        self.assertTrue(any("build:housing" in call.args[0] for call in build_calls))
         self.assertTrue(any("--noEmit" in call.args[0] for call in calls[:browser_start]))
         self.assertTrue(any(call.args[0][1:] == ["-m", "pip", "check"] for call in calls))
 

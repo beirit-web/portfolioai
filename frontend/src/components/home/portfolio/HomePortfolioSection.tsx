@@ -16,7 +16,7 @@ const PORTFOLIO_DRAG_ACTIVATION_THRESHOLD = 8;
 const PORTFOLIO_CLICK_RELEASE_DELAY = 120;
 const PORTFOLIO_TOUCH_AXIS_THRESHOLD = 6;
 const PORTFOLIO_TOUCH_SWIPE_THRESHOLD = 42;
-const PORTFOLIO_START_SLUG = "online-shop";
+const PORTFOLIO_START_SLUG = "sprachdienstleistungen";
 const PORTFOLIO_VISIBLE_RANGE = 2;
 
 function clampPortfolioIndex(index: number, itemCount: number) {

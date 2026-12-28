@@ -264,7 +264,7 @@ class NativeAuthenticationFormTests(TestCase):
 
     def test_expired_activation_can_be_replaced_without_losing_the_application_target(self):
         user = self.make_user(active=False)
-        target = "/wohnungssuche/?source=registration&mode=demo#profile"
+        target = "/botanic/?source=registration&tab=plants#profile"
         issued_at = datetime(2026, 1, 1, 12)
         with patch.object(email_verification_token_generator, "_now", return_value=issued_at):
             token = email_verification_token_generator.make_token(user)
@@ -312,7 +312,7 @@ class NativeAuthenticationFormTests(TestCase):
         user = self.make_user(active=False)
         for target in (
             "https://outside.example.test/", "//outside.example.test/",
-            "\\\\outside.example.test/", "http://portfolio.example.test/wohnungssuche/",
+            "\\\\outside.example.test/", "http://portfolio.example.test/botanic/",
         ):
             with self.subTest(target=target):
                 mail.outbox.clear()

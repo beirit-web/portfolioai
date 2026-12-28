@@ -36,7 +36,6 @@ urlpatterns = [
     path("broken/<int:status>/", broken_view),
     path("api/broken/<int:status>/", broken_view),
     path("deutschlive/api/broken/<int:status>/", broken_view),
-    path("wohnungssuche-api/broken/<int:status>/", broken_view),
     path("botanic/api/broken/<int:status>/", broken_view),
     path("metadata/", metadata_error),
     path("api/metadata/", metadata_error),
@@ -97,7 +96,7 @@ class ErrorHandlerIntegrationTests(SimpleTestCase):
         self.client.raise_request_exception = False
         for prefix, headers in (
             ("", {"HTTP_ACCEPT": "application/json"}),
-            ("/api", {}), ("/deutschlive/api", {}), ("/wohnungssuche-api", {}), ("/botanic/api", {}),
+            ("/api", {}), ("/deutschlive/api", {}), ("/botanic/api", {}),
         ):
             for status in (400, 403, 404, 500):
                 with self.subTest(prefix=prefix, status=status), self.assertLogs("django.request", level="WARNING"):

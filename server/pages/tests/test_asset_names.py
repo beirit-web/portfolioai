@@ -15,15 +15,23 @@ class PortfolioAssetNameTests(SimpleTestCase):
                 self.assertEqual(response["Location"], "/projekte")
         self.assertIsNone(finders.find("portfolio/notenrechner/index.html"))
 
-    def test_legacy_housing_entries_redirect_and_normalize_without_changing_assets(self):
-        for path in ("/static/portfolio/wohnungssuche", "/static/portfolio/wohnungssuche/", "/static/portfolio/wohnungssuche/index.html"):
+    def test_removed_projects_lead_to_the_projects(self):
+        for path in (
+            "/shop/", "/shop", "/shop/produkt/beispiel/", "/static/portfolio/online-shop/index.html",
+            "/wohnungssuche/", "/wohnungssuche", "/wohnungssuche/login", "/wohnungssuche/dashboard/",
+            "/static/portfolio/wohnungssuche/index.html", "/dashboard", "/apartments",
+            "/static/portfolio/trainer-max/", "/static/portfolio/trainer-max/index.html", "/static/portfolio/trainer-max/de.html",
+            "/projekte/online-shop", "/projekte/wohnungssuche-bodensee/", "/projekte/trainer-max", "/referenzen/trainer-max/",
+        ):
             with self.subTest(path=path):
                 response = self.client.get(path + "?source=portfolio")
                 self.assertEqual(response.status_code, 301)
-                self.assertEqual(response["Location"], "/wohnungssuche/?source=portfolio")
-                self.assertEqual(canonical_portfolio_url(path + "?source=portfolio#login"), "/wohnungssuche/?source=portfolio#login")
-        asset = "/static/portfolio/wohnungssuche/navigation.js"
-        self.assertEqual(canonical_portfolio_url(asset), asset)
+                self.assertEqual(response["Location"], "/projekte")
+        # Die früheren Schnittstellen nehmen nichts mehr an.
+        for path in ("/api/shop/", "/wohnungssuche-api/token-auth/", "/wohnungssuche-api/register/"):
+            with self.subTest(path=path):
+                self.assertEqual(self.client.post(path).status_code, 404)
+        self.assertEqual(self.client.post("/shop/checkout/").status_code, 405)
 
     def test_renamed_images_keep_legacy_links(self):
         for old, new in ASSET_RENAMES.items():

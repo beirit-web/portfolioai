@@ -31,7 +31,7 @@ test("the hero shows real project screenshots without loading an animation scrip
   await expect(drift).toHaveAttribute("aria-hidden", "true");
   expect(await drift.evaluate(element => getComputedStyle(element).pointerEvents)).toBe("none");
   const sources = await drift.locator("img").evaluateAll(images => [...new Set(images.map(image => image.getAttribute("src")))]);
-  expect(sources.length).toBeGreaterThanOrEqual(5);
+  expect(sources).toHaveLength(3);
   // Die Prüfsumme im Adressende erlaubt dem Browser, das Bild ein Jahr lang zu behalten.
   for (const source of sources) expect(source).toMatch(/^\/static\/images\/portfolio-previews\/[a-z0-9-]+-desktop-400\.webp\?v=[0-9a-f]{12}$/);
   // The screenshots in view load from this server.

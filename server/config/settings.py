@@ -200,11 +200,6 @@ DATABASES = {
     }
 }
 
-# Opt-in only. The hard ceiling stays within the provider's documented free tier.
-HOUSING_SOMANTIC_ENABLED = env_bool("HOUSING_SOMANTIC_ENABLED", False)
-HOUSING_SOMANTIC_API_KEY = env("HOUSING_SOMANTIC_API_KEY", "").strip()
-HOUSING_SOMANTIC_MONTHLY_LIMIT = max(0, min(50, env_int("HOUSING_SOMANTIC_MONTHLY_LIMIT", 45)))
-
 CACHES = {
     "default": {"BACKEND": "django.core.cache.backends.locmem.LocMemCache"},
     "botanic": {
@@ -364,17 +359,13 @@ CONTENT_SECURITY_POLICY = env(
     "frame-src 'none'; "
     "media-src 'self' blob:; "
     "worker-src 'self' blob:; "
-    # Trusted Types: HTML-, Skript- und Skriptadressen-Stellen nehmen nur Werte dieser beiden Regeln an.
-    # beirit-snow erlaubt allein die Adresse von snow.js, beirit-shop allein die Katalogantwort des Shops.
+    # Trusted Types: HTML-, Skript- und Skriptadressen-Stellen nehmen nur Werte dieser Regel an.
+    # beirit-snow erlaubt allein die Adresse von snow.js.
     "require-trusted-types-for 'script'; "
-    "trusted-types beirit-snow beirit-shop",
+    "trusted-types beirit-snow",
 )
 CONTENT_SECURITY_POLICY_ENFORCE = env_bool(
     "CONTENT_SECURITY_POLICY_ENFORCE", False)
-# Only this portfolio demo runs Python in the browser (PyScript and MicroPython,
-# served locally). PyScript needs WebAssembly and functions built from text;
-# every other page keeps the strict script policy.
-CONTENT_SECURITY_POLICY_PYSCRIPT_PATHS = ("/static/portfolio/trainer-max/",)
 
 # Wartungsmodus
 MAINTENANCE_MODE = env_bool("MAINTENANCE_MODE", False)

@@ -15,7 +15,7 @@ class EmailOrUsernameBackendTests(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.user = get_user_model().objects.create_user(
-            username="existing-housing-name", email="shared-account@example.test", password=PASSWORD,
+            username="existing-account-name", email="shared-account@example.test", password=PASSWORD,
         )
 
     def test_shared_account_accepts_username_or_email_with_case_and_whitespace(self):
@@ -44,12 +44,10 @@ class EmailOrUsernameBackendTests(TestCase):
         self.client.get(urlsplit(build_email_verification_url(user)).path)
         user.refresh_from_db()
         self.assertTrue(user.is_active)
-        for path in ("/deutschlive/api/auth/login/", "/wohnungssuche-api/token-auth/"):
-            with self.subTest(path=path):
-                response = self.client.post(path, {
-                    "username": username, "password": PASSWORD,
-                }, content_type="application/json")
-                self.assertEqual(response.status_code, 200)
+        response = self.client.post("/deutschlive/api/auth/login/", {
+            "username": username, "password": PASSWORD,
+        }, content_type="application/json")
+        self.assertEqual(response.status_code, 200)
 
     def test_missing_or_inactive_account_and_wrong_password_are_rejected(self):
         self.assertIsNone(authenticate(username="missing@example.test", password=PASSWORD))
@@ -60,7 +58,7 @@ class EmailOrUsernameBackendTests(TestCase):
 
     def test_duplicate_email_does_not_choose_an_arbitrary_account(self):
         other = get_user_model().objects.create_user(
-            username="another-housing-name", email=self.user.email.upper(), password="other-example-password",
+            username="another-account-name", email=self.user.email.upper(), password="other-example-password",
         )
         for password in (PASSWORD, "other-example-password"):
             self.assertIsNone(authenticate(username=self.user.email, password=password))

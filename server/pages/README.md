@@ -1,11 +1,11 @@
 # Datengrenzen des Portfolios
 
 Aktive Modelle in `pages` sind `Project`, `Profile`, `EmailChangeRequest`,
-`ChatMessage` mit den Admin-Antworten `ContactReply`, die sieben Modelle der
-Wohnungssuche (`Housing…`), `ZweiFaktor` für die Zwei-Faktor-Anmeldung im Admin
-und das kurzlebige Anmeldebudget `LoginAttemptBucket`. Anmeldeversuche teilen
-sich einen atomaren Datenbankzähler über Portfolio, DeutschLive, Wohnungssuche,
-Djangos eingebaute Anmeldung und die lokale Admin-Anmeldung. Die Schlüssel
+`ChatMessage` mit den Admin-Antworten `ContactReply`, `ZweiFaktor` für die
+Zwei-Faktor-Anmeldung im Admin und das kurzlebige Anmeldebudget
+`LoginAttemptBucket`. Anmeldeversuche teilen sich einen atomaren Datenbankzähler
+über Portfolio, DeutschLive, Djangos eingebaute Anmeldung und die lokale
+Admin-Anmeldung. Die Schlüssel
 entstehen als Hash aus der direkten Gegenstellen-Adresse und der Kontoidentität;
 weitergeleitete Header ändern das Budget nicht. Eine erfolgreiche Anmeldung setzt
 das Budget zurück. Abgelaufene Zähler werden bei späteren Anmeldeversuchen entfernt.
@@ -13,7 +13,8 @@ das Budget zurück. Abgelaufene Zähler werden bei späteren Anmeldeversuchen en
 Die folgenden Modelle bleiben nur für bestehende Datenbanken und historische
 Migrationen erhalten: `AnonymousClient`, `InterpreterApplication`,
 `ServicePrice`, `ChatReply`, `AccountDocument`, `AccountNotice`,
-`CallbackRequest`, `Appointment` und `UnavailableDay`. Sie haben keine aktiven
+`CallbackRequest`, `Appointment`, `UnavailableDay` und die sieben Modelle der
+entfernten Wohnungssuche (`Housing…`). Sie haben keine aktiven
 Portfolio-Routen und keine Admin-Registrierung. Einige Regressionstests behalten
 fiktive historische Zeilen, um zu prüfen, dass stillgelegte Funktionen nicht
 zurückkehren.
@@ -27,17 +28,14 @@ Stripe-Einstellungen wurden auf ausdrückliche Entscheidung gelöscht (Migration
 `pages.0058` und `lessons.0016`). Regressionstests prüfen weiterhin, dass keine
 Zahlungsroute, keine Einstellung und kein Anbieterlink zurückkehrt.
 
-Tokens der Wohnungssuche und das zusätzliche Anmelde-Cookie von DeutschLive
-enthalten einen an das Passwort gebundenen Hash. Eine Passwortänderung macht
-frühere Tokens ungültig. Tokens aus der Zeit vor dieser Regel erfordern eine
-neue Anmeldung. Das zusätzliche DeutschLive-Cookie verlangt immer auch eine
-angemeldete Django-Session.
+Das zusätzliche Anmelde-Cookie von DeutschLive enthält einen an das Passwort
+gebundenen Hash. Eine Passwortänderung macht frühere Cookies ungültig. Es
+verlangt immer auch eine angemeldete Django-Session.
 
 ## Kontoformulare
 
 Die Portfolio-Navigation hat keinen Eintrag für Anmeldung, Registrierung oder
-Profil. Kontozugänge gehören zum Kuchen-Shop, zu ENBT Botanic, zur Wohnungssuche
-und zu DeutschLive. Sie nutzen dieselbe Benutzerdatenbank; bestehende
+Profil. Kontozugänge gehören zu ENBT Botanic und zu DeutschLive. Sie nutzen dieselbe Benutzerdatenbank; bestehende
 Zugangsdaten gelten projektübergreifend.
 
 `account_projects.py` leitet Projektname und Rücklinks aus geprüften lokalen
@@ -50,14 +48,13 @@ abgelehnt.
 
 `/login/` und `/register/` stellen die gemeinsamen Kontoformulare bereit. Die
 Anmeldung akzeptiert die E-Mail-Adresse des Kontos, auch für Konten aus
-DeutschLive oder der Wohnungssuche; deren API-Anmeldungen akzeptieren auch
-Benutzernamen. E-Mail-Adresse und Benutzername werden ohne Rücksicht auf Groß-
+DeutschLive; dessen API-Anmeldung akzeptiert auch Benutzernamen. E-Mail-Adresse und Benutzername werden ohne Rücksicht auf Groß-
 und Kleinschreibung verglichen; mehrdeutige historische Identitäten werden
 abgelehnt statt willkürlich zugeordnet. Jede Registrierung muss aktiviert
-werden, bevor das Konto aktiv ist, auch bei DeutschLive und der Wohnungssuche.
-Beide API-Registrierungen liefern `emailVerificationRequired: true` und
+werden, bevor das Konto aktiv ist, auch bei DeutschLive.
+Die API-Registrierung liefert `emailVerificationRequired: true` und
 `emailDelivery` (`local`, `console` oder `email`). Außerhalb des lokalen
-Aktivierungsmodus senden sie denselben Bestätigungslink. Bis zur Bestätigung
+Aktivierungsmodus sendet sie denselben Bestätigungslink. Bis zur Bestätigung
 erhalten korrekte Zugangsdaten `email_verification_required`, ohne Token und
 ohne angemeldete Session. Scheitert der Mailversand, werden Konto und Profil
 zurückgerollt. Eine abgelaufene Bestätigung lässt sich unter
@@ -75,10 +72,9 @@ Deaktivierung nicht sicher ableiten lässt.
 
 Die Anmeldeseite verlinkt das gemeinsame Formular zur Passwort-Wiederherstellung
 (standardmäßig `/password-reset/`). Weil dieser Pfad konfigurierbar ist, holen
-auch die beiden Apps den Link vom Server: die Wohnungssuche über
-`/wohnungssuche-api/auth/config/`, DeutschLive aus dem Meta-Tag
+auch DeutschLive den Link vom Server, und zwar aus dem Meta-Tag
 `deutschlive-password-reset`, den Django beim Ausliefern der Seite einsetzt.
-Erst wenn dieser fehlt, etwa im Vite-Entwicklungsserver, nutzen sie
+Erst wenn dieser fehlt, etwa im Vite-Entwicklungsserver, nutzt die App
 `VITE_PASSWORD_RESET_URL` oder den Alias `password_reset/` unter
 `AUTH_URL_PREFIX` (standardmäßig `/auth/password_reset/`). Beide Pfade nutzen
 dieselbe Prüfung, denselben Einmal-Token und dieselben Passwortregeln.
@@ -141,11 +137,8 @@ ein eigener Maildienst nötig.
 
 Die Eingabe des Codes aktiviert das Konto und gibt die Felder für E-Mail und
 Passwort frei; sie meldet nicht an. Spätere Anmeldungen brauchen nur E-Mail und
-Passwort. Eine Registrierung über die Wohnungssuche oder DeutschLive führt zum
-selben Aktivierungsformular und danach zurück zu Dashboard beziehungsweise Konto
-dieser Anwendung. Die Wohnungssuche erhält ihren passwortgebundenen Token aus der
-angemeldeten Session unter `/wohnungssuche-api/account-session/`; eine Abmeldung
-dort beendet auch diese gemeinsame Session. Eine lokale Anmeldung ohne
+Passwort. Eine Registrierung über DeutschLive führt zum selben
+Aktivierungsformular und danach zurück zum Konto dieser Anwendung. Eine lokale Anmeldung ohne
 `next`-Ziel öffnet `/profil/`. `/login` leitet auf `/login/` weiter.
 
 Bestehende unbestätigte Konten gelangen in diesen Ablauf, indem sie auf
@@ -164,16 +157,8 @@ eigenen lokalen Namensraum und ist deshalb im normalen Ablauf per E-Mail nicht
 verwendbar. Eine Passwortänderung verbraucht ihn. Ablauf, Deaktivierung des
 Kontos oder Verlassen des lokalen Modus verhindern die Nutzung, auch wenn das
 Passwortformular schon geöffnet war. Unbekannte, inaktive und unbrauchbare Konten
-erhalten eine neutrale Meldung. Eine Wiederherstellung aus der Wohnungssuche führt
-zurück zu `/wohnungssuche/login`, aus DeutschLive zu `/deutschlive/account` und
-aus den übrigen Projekten zu `/login/` mit ihrem erhaltenen Projekt-Rückweg.
-
-Anmeldung und Registrierung der Wohnungssuche erhalten diese modusabhängigen
-Hinweise und die konfigurierten Konto-URLs von `/wohnungssuche-api/auth/config/`.
-Diese Antwort ist privat, wird nicht zwischengespeichert und enthält keinen
-Aktivierungs- oder Wiederherstellungscode. Korrekte Zugangsdaten eines wartenden
-Wohnungssuche-Kontos können denselben lokalen Aktivierungsablauf öffnen wie
-`/login/`.
+erhalten eine neutrale Meldung. Eine Wiederherstellung aus DeutschLive führt
+zurück zu `/deutschlive/account` und aus den übrigen Projekten zu `/login/` mit ihrem erhaltenen Projekt-Rückweg.
 
 Außerhalb des lokalen Aktivierungsmodus gehen Konto-Mails standardmäßig an die
 Konsole; Tokens stehen weder in diesen Seitenantworten noch in den API-Antworten

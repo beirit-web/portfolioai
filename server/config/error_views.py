@@ -3,7 +3,7 @@ from django.template.loader import render_to_string
 from django.utils.cache import patch_vary_headers
 
 
-API_PREFIXES = ("/api/", "/deutschlive/api/", "/wohnungssuche-api/", "/botanic/api/")
+API_PREFIXES = ("/api/", "/deutschlive/api/", "/botanic/api/")
 ERROR_COPY = {
     400: {
         "title": "Anfrage konnte nicht verarbeitet werden",

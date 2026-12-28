@@ -4,8 +4,8 @@
 
 Das Portfolio verwendet einen gemeinsamen Django-Server mit Django 5.2.
 Er stellt die Portfolio-Seiten, Projektberichte, Demo-Oberflächen und APIs
-bereit. Drei Vite-Builds erzeugen die JavaScript- und CSS-Dateien der
-Portfolio-Oberfläche, von DeutschLive und der Wohnungssuche.
+bereit. Zwei Vite-Builds erzeugen die JavaScript- und CSS-Dateien der
+Portfolio-Oberfläche und von DeutschLive.
 
 ## Ordner und Zuständigkeiten
 
@@ -13,16 +13,13 @@ Portfolio-Oberfläche, von DeutschLive und der Wohnungssuche.
 | --- | --- |
 | [frontend/](../frontend/) | TypeScript-Quellen der Portfolio-Oberfläche, gemeinsame Build-Werkzeuge, Node- und Browsertests |
 | [apps/deutsch-live/](../apps/deutsch-live/) | TypeScript-Oberfläche mit React für Sprachlernen, Quiz und Audioplayer |
-| [apps/wohnungssuche/](../apps/wohnungssuche/) | TypeScript-Oberfläche mit React-API und Preact-Laufzeit für Angebote, Suchprofile und Suchorte |
 | [server/](../server/) | Django-Konfiguration, Datenmodelle, APIs, Templates und statische Dateien |
 | [scripts/](../scripts/) | Zentraler Prüflauf für lokale Entwicklung und CI sowie Daten- und Browserhelfer |
 | [frontend/scripts/](../frontend/scripts/) | Frontend-Prüfungen, Übersetzungskontrolle und Performance-Werkzeuge |
 | [.github/workflows/](../.github/workflows/) | Automatische Builds und Prüfungen auf GitHub |
 | `runtime/` | Ignorierte lokale Prüfergebnisse und Arbeitsdateien |
 
-`apps/` ist der gemeinsame Oberordner der beiden App-Oberflächen. Die
-Wohnungssuche verwendet Vite, Preact und die Icons aus `frontend/node_modules/`.
-DeutschLive läuft mit React selbst statt mit Preact und besitzt deshalb
+`apps/` enthält DeutschLive und die Sprachdienstleistungs-Website. DeutschLive läuft mit React selbst statt mit Preact und besitzt deshalb
 eigene Node-Abhängigkeiten. Deshalb werden die Pakete in `frontend/` und
 `apps/deutsch-live/` installiert.
 
@@ -44,7 +41,6 @@ flowchart LR
 | Oberfläche | Build-Ausgabe |
 | --- | --- |
 | Portfolio | `server/assets/portfolio-dist/` |
-| Wohnungssuche | `server/assets/portfolio/wohnungssuche/` |
 | DeutschLive | `server/assets/deutschlive-dist/` |
 
 Das Portfolio nutzt die React-API mit `preact/compat`. Django liest das
@@ -58,10 +54,9 @@ Die Startseite lädt die Komponenten für separate Projekt- und Über-mich-Seite
 erst, wenn diese benötigt werden. Für direkte Aufrufe besitzen diese Seiten
 eigene Vite-Einstiege. Gemeinsame Komponenten bleiben in geteilten Modulen.
 
-Änderungen an diesen Oberflächen erfolgen in den Quellordnern. Die drei
+Änderungen an diesen Oberflächen erfolgen in den Quellordnern. Die beiden
 Ausgabeordner werden beim jeweiligen Build neu erzeugt. Maßgeblich sind die
-Vite-Konfigurationen für [Portfolio](../frontend/vite.config.ts),
-[Wohnungssuche](../apps/wohnungssuche/vite.config.ts) und
+Vite-Konfigurationen für [Portfolio](../frontend/vite.config.ts) und
 [DeutschLive](../apps/deutsch-live/vite.config.ts).
 
 Die Build- und Startbefehle stehen in der
@@ -78,7 +73,7 @@ Berichtspfade stehen in der [Prüfanleitung](checks.md).
 
 ### Skripte der Django-Seiten
 
-Shop, Botanic, Vertragseditor, Wetter und die
+Botanic, Vertragseditor, Wetter und die
 gemeinsamen Seitenskripte laden klassische Skripte ohne Modulsystem. Ihre
 TypeScript-Quellen liegen in `frontend/static-scripts/`, ein Ordner je Anwendung.
 Nach einer Änderung die ausgelieferten `.js`-Dateien neu erzeugen:
@@ -102,21 +97,23 @@ nicht zu ihrer Quelle passt.
 | Projekt | Aktive Quellen | Einstieg im gemeinsamen Server |
 | --- | --- | --- |
 | Sprachlernplattform | [DeutschLive](../apps/deutsch-live/), [lessons](../server/lessons/) | `/deutschlive/`, `/deutschlive/words` |
-| Wohnungssuche | [App-Oberfläche](../apps/wohnungssuche/), [Housing-API](../server/pages/housing_api.py) | `/wohnungssuche/` |
 | Botanic mit Wetter | [botanic](../server/botanic/) | `/botanic/`, `/botanic/wetter/` |
-| Shop | [shop](../server/shop/) | `/shop/` |
 | Vertragsgenerator | [contracts](../server/contracts/) | `/vertragsgenerator/` |
-| Trainer Max | [Landingpage mit Python im Browser](../server/assets/portfolio/trainer-max/) | `/static/portfolio/trainer-max/index.html` (RU), `uk.html`, `de.html`, `en.html` |
 
 Die frühere Vokabelbox ist in der Seite „Meine Wörter“ von DeutschLive
 (`/deutschlive/words`) aufgegangen. `/vokabelbox/` und die alte statische Seite
 leiten dauerhaft dorthin weiter; eine Sprache aus dem alten Link (`?lang=ru`)
 übergibt die Weiterleitung als DeutschLive-Sprach-Cookie.
 
+Shop, Wohnungssuche und Trainer Max gehören nicht mehr zum Portfolio. Ihre alten
+Adressen leiten dauerhaft zu `/projekte` weiter
+([asset_redirects.py](../server/config/asset_redirects.py)). Die Tabellen von Shop
+([shop](../server/shop/README.md)) und Wohnungssuche (`Housing…` in `pages`) bleiben
+für bereits gespeicherte Daten erhalten.
+
 Die wichtigsten API-Einstiege sind `/api/projects/` für Projektdaten,
-`/api/contact/` für Kontaktanfragen, `/deutschlive/api/` für die Lernplattform,
-`/wohnungssuche-api/` für Suchprofile und Konten sowie `/api/shop/` für die
-Shop-Demo. Die Routen sind in [server/config/urls.py](../server/config/urls.py)
+`/api/contact/` für Kontaktanfragen und `/deutschlive/api/` für die Lernplattform.
+Die Routen sind in [server/config/urls.py](../server/config/urls.py)
 und [server/pages/urls.py](../server/pages/urls.py) eingebunden.
 
 ## Daten und Demo-Betrieb
@@ -135,8 +132,7 @@ Umgang mit Beispieldaten, Zahlungen und lokalen E-Mails. Separate Backends und
 Historische Datenmodelle und Migrationen sichern die Kompatibilität vorhandener
 lokaler Datenbanken. Frühere geschäftliche Dienstleistungsfunktionen wie Terminbuchungen,
 Kundenpostfach und Datenbankexport besitzen keine aktiven Routen oder
-Admin-Oberflächen mehr. Vorhandene Weiterleitungen und referenzierte
-Produktbilder bleiben Teil der Anwendung.
+Admin-Oberflächen mehr. Vorhandene Weiterleitungen bleiben Teil der Anwendung.
 
 Der Terminkalender steht auf der Sprachdienstleistungs-Website im Abschnitt
 `#terminkalender`. An freien Tagen öffnet „Diesen Tag anfragen“ ein Formular für eine

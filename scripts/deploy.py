@@ -25,7 +25,7 @@ SERVICE_SITE = "apps/sprachdienstleistungen-preparation"
 APPS = {
     "beirit-digital": {
         "pages": ["/", "/ueber-mich", "/kontakt", "/projekte", "/kompetenzen", "/impressum", "/datenschutz/",
-                  "/shop/", "/botanic/", "/vertragsgenerator/", "/wohnungssuche/", "/deutschlive/"],
+                  "/botanic/", "/vertragsgenerator/", "/deutschlive/"],
         "files": {"/static/css/impressum.css": "server/assets/css/impressum.css"},
     },
     "coachingservice": {

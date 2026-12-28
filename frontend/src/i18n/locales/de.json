@@ -37,32 +37,11 @@
       "intro": "Konkrete Beispiele zeigen, wie Darstellung, Datenverarbeitung und Bedienung in den Projekten zusammenkommen.",
       "items": [
         {
-          "icon": "Cpu",
-          "title": "Python erst bei Bedarf laden",
-          "text": "Trainer Max nutzt Python im Browser für das Anmeldeformular. Die großen Dateien dafür werden erst geladen, wenn Besucher in die Nähe des Formulars scrollen.",
-          "projectLabel": "Trainer Max ansehen",
-          "projectHref": "/projekte/trainer-max"
-        },
-        {
           "icon": "LayoutTemplate",
           "title": "Dokumente auf kleinen Bildschirmen",
           "text": "Im Vertragsgenerator wechseln Formular und Vorschau auf kleinen Bildschirmen zwischen zwei Ansichten. Fehlerlinks führen zum passenden Eingabefeld.",
           "projectLabel": "Vertragsgenerator ansehen",
           "projectHref": "/projekte/vertragsgenerator"
-        },
-        {
-          "icon": "PencilLine",
-          "title": "Warenkorb und Anfragen prüfen",
-          "text": "Der Shop speichert den Warenkorb in der Session und prüft Preise, Mengen und Vorlaufzeiten auf dem Server. Wiederholtes Absenden erzeugt keine zweite Anfrage.",
-          "projectLabel": "Shop ansehen",
-          "projectHref": "/projekte/online-shop"
-        },
-        {
-          "icon": "Image",
-          "title": "Suchdaten nach Nutzer trennen",
-          "text": "Im Django-Quellprojekt der Wohnungssuche werden Suchprofile und Angebotsstatus nach dem angemeldeten Nutzer gefiltert. Die Portfolio-Oberfläche zeigt fiktive Demo-Angebote.",
-          "projectLabel": "Wohnungssuche ansehen",
-          "projectHref": "/projekte/wohnungssuche-bodensee"
         },
         {
           "icon": "Workflow",
@@ -196,7 +175,7 @@
     },
     "tech": {
       "title": "Wie ich meine Projekte umsetze",
-      "intro": "Die Portfolio-Oberfläche nutzt React und Vite. Django übernimmt Datenmodelle, Formulare, Benutzerkonten und die Verwaltung. Shop, Vertragsgenerator und Botanic verwenden Django-Templates mit ergänzendem JavaScript; kleinere Demos laufen direkt im Browser.",
+      "intro": "Die Portfolio-Oberfläche nutzt React und Vite. Django übernimmt Datenmodelle, Formulare, Benutzerkonten und die Verwaltung. Vertragsgenerator und Botanic verwenden Django-Templates mit ergänzendem JavaScript, DeutschLive nutzt React.",
       "points": [
         "Ladezeiten",
         "Daten",
@@ -330,133 +309,6 @@
         },
         {
           "category": "demo",
-          "published": true,
-          "featured": true,
-          "sortOrder": 30,
-          "slug": "online-shop",
-          "title": "Torten- und Kuchen-Shop",
-          "type": "Online-Shop",
-          "status": "Django-Demo",
-          "text": "Django-Shop für Torten und Kuchen mit gespeichertem Warenkorb, Wunschdatum und Bestellanfragen.",
-          "overviewText": "Torten und Kuchen entdecken, im Warenkorb sammeln und mit Wunschdatum anfragen.",
-          "images": [
-            {
-              "src": "/static/images/portfolio-online-shop-desktop-v2.webp",
-              "label": "Desktop"
-            }
-          ],
-          "situation": "Ein Beispielshop sollte Produktverwaltung, gespeicherten Warenkorb und nachvollziehbare Bestellanfragen in einer gemeinsamen Anwendung zeigen.",
-          "implementation": "Django-Storefront mit Produkt- und Bestellmodellen, Session-Warenkorb, gemeinsamer HTML-/API-Validierung und Admin-Verwaltung.",
-          "result": "Produkte suchen, dauerhaft im Session-Warenkorb sammeln und serverseitig geprüfte Bestellanfragen mit Wunschdatum und Übergabe senden.",
-          "features": [
-            "Django-Templates",
-            "Produkt- und Bestellmodelle",
-            "Session-Warenkorb",
-            "Admin-Verwaltung",
-            "CSRF-geschützte API",
-            "Private Anfragehistorie"
-          ],
-          "tags": [
-            "Python",
-            "JavaScript",
-            "Django",
-            "HTML",
-            "CSS",
-            "SQLite"
-          ],
-          "trustSignals": [
-            "Portfolio-Projekt",
-            "Django-Backend"
-          ],
-          "note": "Portfolio-Demo mit Beispielprodukten und Bestellanfragen. Zahlungsabbuchungen und automatische Lieferzusagen sind deaktiviert.",
-          "cta": "Shop öffnen",
-          "href": "/shop/",
-          "technologies": [
-            "Python",
-            "JavaScript",
-            "Django",
-            "HTML",
-            "CSS",
-            "SQLite"
-          ],
-          "technicalDecision": "Preise, Mengen und Vorlaufzeiten werden serverseitig geprüft. HTML-Oberfläche und API verwenden dieselbe Validierung; ein Schlüssel in der Session verhindert doppelte Anfragen beim wiederholten Absenden."
-        },
-        {
-          "category": "demo",
-          "published": true,
-          "featured": false,
-          "sortOrder": 40,
-          "title": "Wohnungssuche Bodensee",
-          "type": "Wohnungssuche",
-          "status": "Dashboard-Demo",
-          "text": "Dashboard für die Wohnungssuche am Bodensee: Filter, Suchprofile, Match-Score und Merkliste, gezeigt mit erfundenen Angeboten.",
-          "overviewText": "Wohnungssuche mit Filtern, Suchprofilen, Match-Score und Merkliste anhand erfundener Angebote.",
-          "images": [
-            {
-              "src": "/static/images/portfolio-wohnungssuche-desktop.webp",
-              "label": "Desktop"
-            }
-          ],
-          "situation": "Wer eine Wohnung sucht, verliert schnell den Überblick: Welche passt zum Budget, welche ist schon gemerkt und wen habe ich bereits angeschrieben?",
-          "implementation": "Eine React-Oberfläche mit Vite zeigt Angebote, Filter und Merkliste. Django speichert Suchprofile und gemerkte Wohnungen getrennt für jedes Konto.",
-          "result": "Passende Wohnungen stehen oben, gemerkte behalten Status und Notiz, und die Nachricht an den Vermieter ist schnell vorbereitet.",
-          "features": [
-            {
-              "title": "Match-Score",
-              "text": "Vergleicht jedes Angebot mit den eigenen Wünschen und nennt die Gründe."
-            },
-            {
-              "title": "Filter und Sortierung",
-              "text": "Nach Ort, Miete und Text suchen, die passendsten Wohnungen zuerst."
-            },
-            {
-              "title": "Merkliste",
-              "text": "Wohnungen merken und mit Status und Notiz versehen."
-            },
-            {
-              "title": "Nachricht an Vermieter",
-              "text": "Der Text wird aus den eigenen Angaben vorbereitet."
-            },
-            {
-              "title": "Suchprofile im Konto",
-              "text": "Wünsche und Suchorte bleiben nach der Anmeldung gespeichert."
-            },
-            {
-              "title": "Mobile Ansicht",
-              "text": "Alle Funktionen sind auch auf dem Handy bedienbar."
-            }
-          ],
-          "tags": [
-            "Python",
-            "JavaScript",
-            "React",
-            "Django",
-            "HTML",
-            "CSS",
-            "SQLite",
-            "Vite"
-          ],
-          "trustSignals": [
-            "Live erreichbar"
-          ],
-          "note": "Alle gezeigten Wohnungen sind erfunden. Ohne Konto bleibt die Merkliste nur in diesem Browser; mit Konto werden Merkliste und Suchprofile auf dem Server gespeichert.",
-          "cta": "Demo öffnen",
-          "href": "/wohnungssuche/",
-          "technologies": [
-            "Python",
-            "JavaScript",
-            "React",
-            "Django",
-            "HTML",
-            "CSS",
-            "SQLite",
-            "Vite"
-          ],
-          "technicalDecision": "Ein Demo-Modus hält die Oberfläche auch ohne erreichbare API bedienbar und trennt die Beispieldaten vom Backend. So lassen sich Filter und Angebotsdarstellung ohne echte Wohnungsangebote nachvollziehen.",
-          "slug": "wohnungssuche-bodensee"
-        },
-        {
-          "category": "demo",
           "title": "ENBT Botanic",
           "type": "Pflanzenverwaltung",
           "status": "Django-Demo",
@@ -560,50 +412,6 @@
           ],
           "technicalDecision": "Vorschau und Download verwenden dieselben Django-Formulare und Dokumentvorlagen. Dadurch bleibt die Prüfung konsistent, und fehlerhafte Eingaben werden auch beim direkten Aufruf des Download-Endpunkts zurückgewiesen.",
           "slug": "vertragsgenerator"
-        },
-        {
-          "category": "demo",
-          "title": "Trainer Max",
-          "type": "Landingpage",
-          "status": "Browser-Demo",
-          "text": "Landingpage für einen Fitness- und Boxtrainer auf Russisch, Ukrainisch, Deutsch und Englisch: Angebote, häufige Fragen und eine Anmeldung, deren Telegram-Nachricht Python direkt im Browser zusammenstellt.",
-          "overviewText": "Landingpage für einen Fitnesstrainer – Python im Browser bereitet die Anmeldung als Telegram-Nachricht vor.",
-          "images": [
-            {
-              "src": "/static/images/portfolio-previews/trainer-max-desktop.webp",
-              "label": "Desktop"
-            }
-          ],
-          "situation": "Ein russisch- und ukrainischsprachiger Trainer in Helmstedt, Braunschweig und Wolfsburg braucht eine schnelle Seite fürs Handy, über die Interessierte ohne Konto und ohne Formular-Backend Kontakt aufnehmen.",
-          "implementation": "Eine russische HTML-Seite mit eigenem CSS für Handy, Tablet und Desktop; ein Skript erzeugt daraus die ukrainische, deutsche und englische Fassung und bricht ab, wenn eine Übersetzung fehlt. Die Logik der Anmeldung ist in Python geschrieben und läuft mit PyScript und MicroPython im Browser. Bibliotheken, Schriften und Bilder liegen auf dem eigenen Server; strukturierte Daten und Open-Graph-Angaben bereiten Suche und Link-Vorschauen vor.",
-          "result": "Besucher wählen Angebot, Stadt und Niveau, und die Seite formuliert daraus eine fertige Telegram-Nachricht. Formulardaten verlassen den Browser nicht; Impressum und Datenschutzerklärung sind als Vorlage enthalten.",
-          "features": [
-            "Python im Browser",
-            "Telegram-Nachricht per Klick",
-            "Strukturierte Daten",
-            "Mobile-first-Layout"
-          ],
-          "tags": [
-            "HTML",
-            "CSS",
-            "Python"
-          ],
-          "trustSignals": [
-            "Eigenständige Browser-Demo"
-          ],
-          "note": "Eigenständige Browser-Demo mit einem erfundenen Trainer. Name, Erfolge und Kontaktdaten sind erfunden; Preise nennt die Demo bewusst nicht.",
-          "cta": "Projekt starten",
-          "href": "/static/portfolio/trainer-max/index.html",
-          "technologies": [
-            "HTML",
-            "CSS",
-            "Python"
-          ],
-          "slug": "trainer-max",
-          "published": true,
-          "sortOrder": 70,
-          "localHref": "/static/portfolio/trainer-max/index.html",
-          "technicalDecision": "Die Logik ist bewusst in Python geschrieben. PyScript und MicroPython liegen auf dem eigenen Server; nur für diese Seite erlaubt die Sicherheitsrichtlinie WebAssembly und die Laufzeit-Funktionen, die PyScript beim Start braucht."
         },
         {
           "category": "case",

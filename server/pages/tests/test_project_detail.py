@@ -13,46 +13,44 @@ class ProjectDetailDocumentTests(TestCase):
     def setUp(self):
         Project.objects.all().delete()
         self.project = Project.objects.create(
-            title="Fictional shop report", slug="online-shop", published=True,
+            title="Fictional contract report", slug="vertragsgenerator", published=True,
             short_description="Current introduction", situation="Current situation",
             implementation="Current implementation", result="Current result",
-            features="Session-Warenkorb\nDjango-Storefront", technologies="Django, Python",
-            live_url="/shop/",
+            features="Live-Vorschau\nPDF-Ausgabe", technologies="Django, Python",
+            live_url="/vertragsgenerator/",
         )
 
     def test_report_is_complete_before_javascript_and_excludes_client_runtime(self):
         for suffix in ("", "/"):
-            response = self.client.get(f"/projekte/online-shop{suffix}")
+            response = self.client.get(f"/projekte/vertragsgenerator{suffix}")
             self.assertContains(response, "data-project-detail-rendered")
-            self.assertContains(response, '<h1>Fictional shop report</h1>')
-            for text in ("Current introduction", "Current situation", "Current implementation", "Current result", "Session-Warenkorb"):
+            self.assertContains(response, '<h1>Fictional contract report</h1>')
+            for text in ("Current introduction", "Current situation", "Current implementation", "Current result", "Live-Vorschau"):
                 self.assertContains(response, text)
             self.assertContains(response, 'class="page-is-loaded"')
-            self.assertContains(response, 'href="/shop/"')
+            self.assertContains(response, 'href="/vertragsgenerator/"')
             self.assertContains(response, 'id="technical-decision-title"')
             for script in ("preact-vendor-", "useI18n-", "mountSiteApp-", "project-detail-app-"):
                 self.assertNotContains(response, script)
             self.assertNotContains(response, "Bitte aktivieren Sie JavaScript")
 
     def test_source_code_button_appears_only_with_a_saved_address(self):
-        self.assertNotContains(self.client.get("/projekte/online-shop"), "Quellcode ansehen")
-        self.project.github_url = "https://github.com/example/shop"
+        self.assertNotContains(self.client.get("/projekte/vertragsgenerator"), "Quellcode ansehen")
+        self.project.github_url = "https://github.com/example/contracts"
         self.project.save(update_fields=["github_url"])
-        self.assertContains(self.client.get("/projekte/online-shop"), (
-            '<a href="https://github.com/example/shop" class="project-overview-card__secondary-button" '
+        self.assertContains(self.client.get("/projekte/vertragsgenerator"), (
+            '<a href="https://github.com/example/contracts" class="project-overview-card__secondary-button" '
             'target="_blank" rel="noopener noreferrer">Quellcode ansehen</a>'), html=True)
 
     def test_current_data_changes_do_not_require_a_new_build(self):
-        self.client.get("/projekte/online-shop")
+        self.client.get("/projekte/vertragsgenerator")
         self.project.situation = "Updated fictional situation"
         self.project.save(update_fields=["situation"])
-        response = self.client.get("/projekte/online-shop")
+        response = self.client.get("/projekte/vertragsgenerator")
         self.assertContains(response, "Updated fictional situation")
         self.assertNotContains(response, "Current situation")
 
     def test_contract_report_skips_home_directory_and_does_not_create_profiles(self):
-        self.project.slug = "vertragsgenerator"
-        self.project.save(update_fields=["slug"])
         user = User.objects.create_user(
             username="fictional-report-helper", email="helper@example.invalid",
         )
@@ -65,7 +63,7 @@ class ProjectDetailDocumentTests(TestCase):
 
         response = self.client.get("/projekte/vertragsgenerator")
         self.assertContains(response, "data-project-detail-rendered")
-        self.assertContains(response, '<h1>Fictional shop report</h1>')
+        self.assertContains(response, '<h1>Fictional contract report</h1>')
         self.assertFalse(Profile.objects.filter(user=user).exists())
 
     def test_home_does_not_load_the_retired_directory(self):
@@ -77,8 +75,8 @@ class ProjectDetailDocumentTests(TestCase):
     def test_localized_reports_keep_the_frontend_language_behavior(self):
         catalog = projects_presentation_catalog()
         for language in ("ru", "uk"):
-            localized = next(item for item in catalog["locales"][language]["detail"]["items"] if item["slug"] == "online-shop")
-            response = self.client.get("/projekte/online-shop", HTTP_ACCEPT_LANGUAGE=language)
+            localized = next(item for item in catalog["locales"][language]["detail"]["items"] if item["slug"] == "vertragsgenerator")
+            response = self.client.get("/projekte/vertragsgenerator", HTTP_ACCEPT_LANGUAGE=language)
             self.assertContains(response, f'<h1>{localized["title"]}</h1>')
             self.assertContains(response, localized["situation"])
             self.assertNotContains(response, "Current situation")
@@ -86,7 +84,7 @@ class ProjectDetailDocumentTests(TestCase):
     def test_authored_content_is_escaped_in_the_report(self):
         self.project.situation = '<script>alert("fictional sample")</script>'
         self.project.save(update_fields=["situation"])
-        response = self.client.get("/projekte/online-shop")
+        response = self.client.get("/projekte/vertragsgenerator")
         self.assertContains(response, "&lt;script&gt;alert")
         self.assertNotContains(response, '<script>alert("fictional sample")</script>')
 
@@ -104,14 +102,14 @@ class ProjectDetailDocumentTests(TestCase):
 
     def test_missing_presentation_build_keeps_the_client_fallback(self):
         with patch("pages.project_detail.projects_presentation_catalog", return_value=None):
-            response = self.client.get("/projekte/online-shop")
+            response = self.client.get("/projekte/vertragsgenerator")
         self.assertNotContains(response, "data-project-detail-rendered>")
         self.assertContains(response, "/project-detail-")
 
     def test_unpublished_reports_do_not_expose_their_content(self):
         self.project.published = False
         self.project.save(update_fields=["published"])
-        response = self.client.get("/projekte/online-shop")
+        response = self.client.get("/projekte/vertragsgenerator")
         self.assertNotContains(response, "Current situation")
         self.assertNotContains(response, "data-project-detail-rendered>")
 

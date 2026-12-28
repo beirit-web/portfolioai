@@ -209,12 +209,12 @@ class LocalActivationTests(TestCase):
             username="local-api-active", email="local-api-active@example.test", password=PASSWORD,
         )
         for index in range(5):
-            response = self.client.post(reverse("pages:housing_token_auth_api"), {
+            response = self.client.post("/deutschlive/api/auth/login/", {
                 "action": "activate_local" if index % 2 else "cancel_local_activation",
                 "username": user.email, "password": "fictional-wrong-password",
             }, content_type="application/json")
             self.assertEqual(response.status_code, 400)
-        blocked = self.client.post(reverse("pages:housing_token_auth_api"), {
+        blocked = self.client.post("/deutschlive/api/auth/login/", {
             "action": "activate_local", "username": user.email, "password": PASSWORD,
         }, content_type="application/json")
         self.assertEqual(blocked.status_code, 429)
@@ -253,29 +253,6 @@ class LocalActivationTests(TestCase):
         strict.cookies = self.client.cookies
         self.assertEqual(strict.post(reverse("pages:login"), {"action": "activate_local", "activation_code": "123456"}).status_code, 403)
         self.assertEqual(strict.post(reverse("pages:example_mail")).status_code, 403)
-
-    def test_api_registration_enters_same_flow_and_native_login_opens_housing_dashboard(self):
-        response = self.client.post(reverse("pages:housing_register_api"), {
-            "username": "local-housing", "email": "local-housing@example.test",
-            "password": PASSWORD, "password_confirm": PASSWORD,
-        }, content_type="application/json")
-        self.assertEqual(response.status_code, 201)
-        self.assertEqual(response.json()["emailDelivery"], "local")
-        self.assertEqual(urlsplit(response.json()["activationUrl"]).path, "/login/")
-        user = get_user_model().objects.get(username="local-housing")
-        code = self.client.session[SESSION_KEY]["code"]
-        self.activate(code, next="/wohnungssuche/dashboard")
-        login = self.client.post(reverse("pages:login"), {
-            "username": user.email, "password": PASSWORD, "next": "/wohnungssuche/dashboard",
-        })
-        self.assertEqual(parse_qs(urlsplit(login["Location"]).query)["accountLogin"], ["1"])
-        account_session = self.client.get(reverse("pages:housing_account_session_api"))
-        token = account_session.json()["token"]
-        saved = self.client.post(reverse("pages:housing_search_profiles_api"), {"name": "Fiktives Suchprofil"}, content_type="application/json", HTTP_AUTHORIZATION=f"Token {token}")
-        self.assertEqual(saved.status_code, 201)
-        self.assertEqual(Client().get(reverse("pages:housing_account_session_api")).status_code, 401)
-        self.assertEqual(self.client.post(reverse("pages:housing_logout_api"), HTTP_AUTHORIZATION=f"Token {token}").status_code, 204)
-        self.assertNotIn("_auth_user_id", self.client.session)
 
     def test_learning_registration_and_native_login_open_the_existing_account(self):
         registered = self.client.post("/deutschlive/api/auth/register/", {

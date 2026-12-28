@@ -33,7 +33,7 @@ IMMUTABLE_STATIC_RE = re.compile(r"\.[0-9a-f]{8,}\.")
 # wie "contract-template.css"; deshalb gilt es nur in den Vite-Ausgabeordnern, in denen
 # jede Datei unter assets/ eine Prüfsumme im Namen trägt.
 VITE_HASHED_STATIC_RE = re.compile(
-  r"^(?:portfolio-dist|deutschlive-dist|portfolio/wohnungssuche)/assets/[^/]+-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$")
+  r"^(?:portfolio-dist|deutschlive-dist)/assets/[^/]+-[A-Za-z0-9_-]{8,}\.[a-z0-9]+$")
 SUSPICIOUS_PATH_RE = re.compile(
   r"(?ix)"
   r"("
@@ -128,7 +128,6 @@ class LoginAttemptLimitMiddleware:
     }
     self.login_paths = self.native_login_paths | {
       "/api/auth/login/", "/deutschlive/api/auth/login/",
-      "/wohnungssuche-api/token-auth/",
       _normalize_prefix(settings.ADMIN_URL) + "login/",
     }
 
@@ -197,38 +196,11 @@ class SuspiciousRequestBlockMiddleware:
     return self.get_response(request)
 
 
-PYSCRIPT_SOURCES = ("'wasm-unsafe-eval'", "'unsafe-eval'")
 TRUSTED_TYPES_DIRECTIVES = ("require-trusted-types-for", "trusted-types")
 
 
-def runs_pyscript(path: str) -> bool:
-  """Pages that run Python in the browser with PyScript and MicroPython, both served locally."""
-  return any(path.startswith(prefix) for prefix in getattr(settings, "CONTENT_SECURITY_POLICY_PYSCRIPT_PATHS", ()))
-
-
-def with_pyscript(policy: str) -> str:
-  """PyScript übersetzt WebAssembly und baut beim Start kleine Funktionen aus Text.
-
-  Skripte kommen weiter nur von diesem Server. PyScript und die Trainer-Seiten setzen
-  Styles als Block und als Attribut; dort gilt 'unsafe-inline' statt der Nonce, denn
-  neben einer Nonce würde der Browser 'unsafe-inline' übergehen.
-  """
-  directives = []
-  for directive in policy.split(";"):
-    if not directive.split():
-      continue
-    name, *sources = directive.split()
-    if name == "script-src":
-      sources += [source for source in PYSCRIPT_SOURCES if source not in sources]
-    elif name == "style-src":
-      sources = [source for source in sources if not source.startswith("'nonce-")]
-      sources += [] if "'unsafe-inline'" in sources else ["'unsafe-inline'"]
-    directives.append(" ".join([name, *sources]))
-  return "; ".join(directives)
-
-
 def without_trusted_types(policy: str) -> str:
-  """Der Django-Admin und PyScript setzen fremden HTML-Text ein; dort gilt Trusted Types nicht."""
+  """Der Django-Admin setzt fremden HTML-Text ein; dort gilt Trusted Types nicht."""
   return "; ".join(
     directive.strip() for directive in policy.split(";")
     if directive.split() and directive.split()[0] not in TRUSTED_TYPES_DIRECTIVES
@@ -264,9 +236,7 @@ class SecurityHeadersMiddleware:
       # Views may extend the policy (e.g. allowlisted plant photographs).
       # Substitute only the nonce; never authorize scripts from response HTML.
       policy = response.get(header, csp).replace("{nonce}", request.csp_nonce)
-      if runs_pyscript(request.path):
-        policy = without_trusted_types(with_pyscript(policy))
-      elif self.admin_prefix and request.path.startswith(self.admin_prefix):
+      if self.admin_prefix and request.path.startswith(self.admin_prefix):
         policy = without_trusted_types(policy)
       response[header] = policy
 
@@ -401,8 +371,6 @@ class LoginRequiredMiddleware:
         "/verify-email/",
         "/api/session/",
         "/botanic/",
-        "/shop/",
-        "/api/shop/",
         static_prefix,
         media_prefix,
       )

@@ -143,7 +143,7 @@ test("login associates invalid email and missing password errors with their fiel
 });
 
 test("an invalid confirmation link can be renewed while preserving the intended destination", async ({ page }, testInfo) => {
-  const next = "/wohnungssuche/?tab=merkliste&source=confirmation";
+  const next = "/botanic/?tab=plants&source=confirmation";
   const expectDestination = (path: string) => expect(page).toHaveURL(url =>
     url.pathname === path && url.searchParams.get("next") === next
   );

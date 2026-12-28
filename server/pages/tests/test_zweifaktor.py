@@ -15,7 +15,6 @@ from service_calendar import totp
 
 PASSWORD = "fictional-security-password"
 LEARNING_LOGIN = "/deutschlive/api/auth/login/"
-HOUSING_LOGIN = "/wohnungssuche-api/token-auth/"
 
 
 @override_settings(
@@ -78,16 +77,6 @@ class PortfolioZweiFaktorTests(TestCase):
         response = app.get("/deutschlive/api/dashboard/")
         self.assertEqual(response.status_code, 403)
         self.assertEqual(response.json()["code"], "two_factor_required")
-        self.assertEqual(app.get("/wohnungssuche-api/account-session/", HTTP_ACCEPT="application/json").status_code, 403)
-
-    def test_the_housing_password_login_gives_no_token_with_two_factor(self):
-        self.einschalten()
-        response = self.client.post(HOUSING_LOGIN, {"username": self.user.username, "password": PASSWORD},
-                                    content_type="application/json")
-        self.assertEqual(response.status_code, 403)
-        self.assertEqual(response.json()["code"], "two_factor_required")
-        self.assertNotIn("token", response.json())
-        self.assertNotIn(DEVICE_COOKIE, self.client.cookies)
 
     def test_wrong_codes_count_towards_the_login_budget_and_log_out(self):
         self.einschalten()

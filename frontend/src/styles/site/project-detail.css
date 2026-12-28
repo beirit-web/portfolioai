@@ -176,52 +176,6 @@
   object-position: center;
 }
 
-.portfolio-project-hero--online-shop {
-  position: relative;
-}
-
-.portfolio-project-hero--online-shop::before {
-  content: "";
-  position: absolute;
-  inset: 4.8rem 0 0;
-  z-index: -1;
-  border-radius: 8px;
-  background: linear-gradient(135deg, rgba(165, 48, 66, 0.12), transparent 28rem), linear-gradient( 180deg, rgba(255, 250, 241, 0.92), rgba(245, 236, 224, 0.72) );
-}
-
-.portfolio-project-hero--online-shop .portfolio-project-back {
-  border-color: rgba(165, 48, 66, 0.2);
-  background: linear-gradient( 180deg, rgba(255, 253, 250, 0.96), rgba(255, 247, 237, 0.9) );
-  color: #5f2b28;
-}
-
-.portfolio-project-hero--online-shop .portfolio-project-hero__copy h1 {
-  color: #241814;
-}
-
-.portfolio-project-hero--online-shop .portfolio-project-hero__grid .portfolio-project-hero__copy > p {
-  color: #756963;
-}
-
-.portfolio-project-hero--online-shop .portfolio-card__meta :where( .portfolio-card__type, .portfolio-card__status, .portfolio-card__trust ) {
-  color: #7a2634;
-}
-
-.portfolio-project-hero--online-shop .portfolio-contact-button {
-  background: #a53042;
-  color: #fff;
-}
-
-.portfolio-project-hero--online-shop .portfolio-contact-button:hover,
-.portfolio-project-hero--online-shop .portfolio-contact-button:focus-visible {
-  background: #792130;
-}
-
-.portfolio-project-hero--online-shop .portfolio-project-hero__preview.portfolio-card__desktop-preview {
-  border-color: rgba(165, 48, 66, 0.2);
-  background: #fff7ed;
-}
-
 .portfolio-project-page {
   display: grid;
   gap: clamp(1rem, 2vw, 1.4rem);

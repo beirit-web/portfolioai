@@ -28,14 +28,13 @@ Font Awesome und Inter. Vorhandene Urheberhinweise und Quellkommentare der
 
 | Bestandteil                                  | Nachweis im Repository             |
 | -------------------------------------------- | ---------------------------------- |
-| Wohnungssuche: Preact, Lucide und React      | [Drittlizenzen][wohnung]           |
 | DeutschLive: React                           | [Original-MIT][deutschlive-react]  |
+| Portfolio: Preact                            | [Original-MIT][preact]             |
 | Devicon-Technologielogos                     | [Lizenz][devicon]                  |
 | Lucide-Symbole                               | [Lizenz][lucide]                   |
 | iNaturalist                                  | [Lizenz][inaturalist]              |
 | Unsplash: Fotos der Weltfrauentag-Seite      | [Herkunft][unsplash]               |
 | Inter: Latin-/Cyrillic-Webfonts              | [Original-OFL 1.1][inter]          |
-| Trainer Max: PyScript, MicroPython, Schriften, Fotos | [Herkunft][trainer]        |
 | Portfolio-Screenshots und ihre Entstehung    | [Bildnachweis][bilder]             |
 
 Die Paketlizenzen der eingesetzten Bibliotheken gelten zusätzlich. Die eigene
@@ -53,8 +52,8 @@ benötigten OpenType-Funktionen. Gestaltung und Copyright-Angaben sind unveränd
 [botanic]: botanic-LICENSE
 [musikplayer]: musikplayer-LICENSE
 [vertrag]: vertragsgenerator-LICENSE
-[wohnung]: ../../apps/wohnungssuche/public/THIRD_PARTY_LICENSES.md
 [deutschlive-react]: ../../apps/deutsch-live/public/react-LICENSE.txt
+[preact]: preact-LICENSE
 [devicon]: ../../server/assets/images/devicon-LICENSE.txt
 [lucide]: ../../server/assets/images/lucide-LICENSE.txt
 [unsplash]: ../../server/assets/images/unsplash-LICENSE.txt
@@ -62,4 +61,3 @@ benötigten OpenType-Funktionen. Gestaltung und Copyright-Angaben sind unveränd
 [inter]: inter-OFL.txt
 [inter-quelle]: https://www.npmjs.com/package/@fontsource-variable/inter
 [bilder]: ../../server/assets/images/portfolio-previews/README.md
-[trainer]: ../../server/assets/portfolio/trainer-max/README.md

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { addTestStyle } from "./helpers/styles.ts";
 
-const SITES = { portfolio: "/", shop: "/shop/", DeutschLive: "/deutschlive/", Botanic: "/botanic/", "Botanic weather": "/botanic/wetter/", housing: "/wohnungssuche/", contracts: "/vertragsgenerator/", login: "/login/", privacy: "/datenschutz/", "language services": "http://127.0.0.1:8768/?lang=de" };
+const SITES = { portfolio: "/", DeutschLive: "/deutschlive/", Botanic: "/botanic/", "Botanic weather": "/botanic/wetter/", contracts: "/vertragsgenerator/", login: "/login/", privacy: "/datenschutz/", "language services": "http://127.0.0.1:8768/?lang=de" };
 
 for (const [site, url] of Object.entries(SITES)) {
   test.describe(`snow on the ${site} site`, () => {
@@ -42,8 +42,8 @@ for (const [site, url] of Object.entries(SITES)) {
   });
 }
 
-const HEADERS = { "/": ".site-header", "/projekte": ".site-header", "/projekte/online-shop": ".site-header", "/kontakt": ".site-header",
-  "/shop/": ".project-home-nav--shop", "/deutschlive/": ".app-shell__header" };
+const HEADERS = { "/": ".site-header", "/projekte": ".site-header", "/projekte/vertragsgenerator": ".site-header", "/kontakt": ".site-header",
+  "/deutschlive/": ".app-shell__header" };
 for (const [path, header] of Object.entries(HEADERS)) {
   test(`the header stays in front of the decoration on ${path}`, async ({ page }) => {
     await page.clock.setFixedTime(new Date("2028-12-24T12:00:00"));

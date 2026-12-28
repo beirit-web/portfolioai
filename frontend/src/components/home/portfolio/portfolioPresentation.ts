@@ -9,11 +9,8 @@ function responsiveImageSources(src: string, widths: number[], originalWidth: nu
 // Cover-Dateien folgen einem Namensschema und haben dieselben quadratischen Maße.
 export const PROJECT_COVERS: Record<string, ProjectImage> = Object.fromEntries([
   "sprachdienstleistungen",
-  "online-shop",
   "vertragsgenerator",
-  "wohnungssuche-bodensee",
   "enbt-botanic",
-  "trainer-max",
 ].map((slug) => [slug, {
   src: `/static/images/portfolio-covers/${slug}-cover-v1.webp`,
   srcSet: responsiveImageSources(`/static/images/portfolio-covers/${slug}-cover-v1.webp`, [480, 768], 1254),
@@ -56,7 +53,7 @@ export function projectScreenshotImages(item: ProjectItem): ProjectImage[] {
       src: `/static/images/portfolio-previews/${slug}-mobile.webp`,
       srcSet: responsiveImageSources(`/static/images/portfolio-previews/${slug}-mobile.webp`, [256, 320], 390),
       sizes: "auto, (max-width: 600px) 16rem, (max-width: 89.99rem) calc((min(100vw, 80rem) - 9.5rem) / 4), 24rem",
-      label: "Mobile", width: 390, height: slug === "online-shop" ? 764 : 844,
+      label: "Mobile", width: 390, height: 844,
     },
   ];
 }
@@ -68,8 +65,6 @@ export function portfolioSlugFor(item: ProjectItem | null | undefined): string {
   const imageSources = (item?.images || []).map((image) => String(image?.src || "").toLowerCase()).join(" ");
   if (title.includes("deutschlive")) return "deutschlive";
   if (title.includes("sprachdienstleistungen") || title.includes("языковых услуг") || href.includes("sprachdienstleistungen") || imageSources.includes("sprachdienstleistungen")) return "sprachdienstleistungen";
-  if (title.includes("online-shop") || href.includes("online-shop") || imageSources.includes("online-shop")) return "online-shop";
-  if (title.includes("wohnungssuche")) return "wohnungssuche-bodensee";
   if (title.includes("wetter") || title.includes("погода")) return "wetter";
   if (title.includes("vertragsgenerator") || title.includes("генератор")) return "vertragsgenerator";
   if (title.includes("optimierung") || title.includes("оптимизация")) return "webseiten-optimierung";

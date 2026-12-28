@@ -11,7 +11,7 @@ test("project reports preload responsive covers and use smaller gallery sources"
     if (new URL(request.url()).pathname === "/api/projects/") projectRequests.push(request.url());
   });
   test.setTimeout(90000);
-  for (const slug of ["online-shop", "vertragsgenerator", "enbt-botanic", "sprachdienstleistungen", "wohnungssuche-bodensee"]) {
+  for (const slug of ["vertragsgenerator", "enbt-botanic", "sprachdienstleistungen"]) {
     await page.goto(`/projekte/${slug}`);
     const cover = page.locator(".portfolio-project-hero__cover img");
     const preload = page.locator('head link[rel="preload"][as="image"]');
@@ -54,14 +54,14 @@ test("reports are complete without JavaScript and native actions remain availabl
   try {
     await blockExternalRequests(context, baseURL);
     const page = await context.newPage();
-    await page.goto("/projekte/online-shop");
+    await page.goto("/projekte/vertragsgenerator");
     await expect(page.locator("[data-project-detail-rendered]")).toHaveCount(1);
-    await expect(page.locator(".portfolio-project-hero h1")).toHaveText("Torten- und Kuchen-Shop");
+    await expect(page.locator(".portfolio-project-hero h1")).toHaveText("Vertragsgenerator");
     await expect(page.locator(".portfolio-card__features li")).not.toHaveCount(0);
     await expect(page.locator(".portfolio-project-decision")).toBeVisible();
     await expect(page.locator(".react-noscript-message")).toHaveCount(0);
     await expect(page.locator(".portfolio-project-gallery img")).toHaveCount(2);
-    await expect(page.locator(".portfolio-project-hero .portfolio-contact-button")).toHaveAttribute("href", "/shop/");
+    await expect(page.locator(".portfolio-project-hero .portfolio-contact-button")).toHaveAttribute("href", "/vertragsgenerator/");
     await page.locator(".portfolio-project-back").click();
     await expect(page).toHaveURL(/\/projekte\/?$/);
   } finally {
@@ -70,7 +70,7 @@ test("reports are complete without JavaScript and native actions remain availabl
 });
 
 test("report links remain reachable by keyboard without deferred layout", async ({ page }) => {
-  await page.goto("/projekte/online-shop");
+  await page.goto("/projekte/vertragsgenerator");
   const gallery = page.locator(".portfolio-project-gallery__figure--mobile a");
   for (let step = 0; step < 30; step++) {
     await page.keyboard.press("Tab");
@@ -90,7 +90,7 @@ test("report links remain reachable by keyboard without deferred layout", async 
   expect(await report.evaluate(element => ["::before", "::after"].map(pseudo => getComputedStyle(element, pseudo).content))).toEqual(["none", "none"]);
 });
 
-for (const slug of ["online-shop", "vertragsgenerator", "enbt-botanic", "sprachdienstleistungen", "wohnungssuche-bodensee"]) {
+for (const slug of ["vertragsgenerator", "enbt-botanic", "sprachdienstleistungen"]) {
   test(`${slug}: server report matches the API-backed client fallback`, async ({ page, isMobile }) => {
     test.setTimeout(90000);
     const snapshot = () => page.evaluate(() => {
@@ -130,7 +130,7 @@ test("filtered report CSS preserves the full cascade at phone, tablet and deskto
   const manifest = JSON.parse(fs.readFileSync(path.join(root, ".vite/manifest.json"), "utf8"));
   const fullCss = ["src/site.css"]
     .map(entry => fs.readFileSync(path.join(root, manifest[entry].file), "utf8")).join("\n");
-  await page.goto("/projekte/online-shop");
+  await page.goto("/projekte/vertragsgenerator");
   const style = page.locator('style[data-vite-inline="src/project-detail-page.css"]');
   const filteredCss = await style.textContent();
   await page.evaluate(() => document.fonts.ready);

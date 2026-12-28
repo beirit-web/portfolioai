@@ -11,7 +11,7 @@ test("home includes its sections and footer as soon as the headline renders", as
     projects: document.querySelectorAll("#referenzen .portfolio-card").length,
     footer: Boolean(document.querySelector(".site-footer")),
   }));
-  expect(content).toEqual({ problems: 6, services: 3, projects: 6, footer: true });
+  expect(content).toEqual({ problems: 3, services: 3, projects: 3, footer: true });
 });
 
 test("home does not download components for separate about and project pages", async ({ page }) => {

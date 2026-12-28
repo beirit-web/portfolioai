@@ -1,4 +1,4 @@
-/* Snow and decoration on the portfolio pages, in the shop and in DeutschLive in the Christmas season; loaded by js/snow.js.
+/* Snow and decoration on the portfolio pages and in DeutschLive in the Christmas season; loaded by js/snow.js.
    It falls in front of the page, but behind the header and the open menu. */
 .snow {
   position: fixed;
@@ -133,28 +133,6 @@
   }
 }
 
-/* The housing search starts right at the top; on phones below its menu bar. */
-body:has(> .christmas-garland:not([hidden])) .app-shell > .workspace {
-  padding-top: 62px;
-}
-
-@media (min-width: 700px) {
-  body:has(> .christmas-garland:not([hidden])) .app-shell > .workspace {
-    padding-top: 92px;
-  }
-}
-
-/* The shop has less room between its navigation and the first line. */
-#shopTop .christmas-garland {
-  height: 38px;
-}
-
-@media (min-width: 700px) {
-  #shopTop .christmas-garland {
-    height: 54px;
-  }
-}
-
 /* A hat on the logo and a small garland on the large title "Beirit Web". */
 .is-christmas .site-logo {
   position: relative;
@@ -172,30 +150,19 @@ body:has(> .christmas-garland:not([hidden])) .app-shell > .workspace {
   transform: rotate(-4deg);
 }
 
-/* The same hat on the round shop logo and on the DeutschLive logo. */
-.is-christmas .shop-header .backstube-brand,
+/* The same hat on the DeutschLive logo; on the square mark it sits almost straight. */
 .is-christmas .app-nav__brand-mark {
   position: relative;
 }
 
-.is-christmas .shop-header .backstube-brand::after,
 .is-christmas .app-nav__brand-mark::before {
   position: absolute;
-  top: -9px;
-  left: -5px;
-  width: 34px;
-  height: 28px;
-  background: url("../images/christmas/christmas-hat.svg") center / contain no-repeat;
-  content: "";
-  transform: rotate(-16deg);
-}
-
-/* Auf dem eckigen DeutschLive-Zeichen sitzt der Hut gerader als auf dem runden Shop-Logo. */
-.is-christmas .app-nav__brand-mark::before {
   top: -10px;
   left: 3px;
   width: 24px;
   height: 20px;
+  background: url("../images/christmas/christmas-hat.svg") center / contain no-repeat;
+  content: "";
   transform: rotate(-5deg);
 }
 
@@ -252,13 +219,6 @@ body:has(> .christmas-garland:not([hidden])) .app-shell > .workspace {
 /* Die erste Kugel ist grün, die zweite blau wie die Marke Beirit Web. */
 .is-christmas .hero-stage__headline-i ~ .hero-stage__headline-i::before {
   background: radial-gradient(circle at 34% 30%, #fff 0 7%, #8fd3ff 16%, #0b7fd8 52%, #06306b 100%);
-}
-
-/* On phones the shop shows a cart bar at the bottom; the button stays above it. */
-@media (max-width: 899px) {
-  .has-cart-bar .snow-toggle {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + max(5.25rem, 1.25rem + var(--snow-toggle-lift, 0px)));
-  }
 }
 
 @media print {

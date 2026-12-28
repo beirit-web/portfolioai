@@ -1,4 +1,4 @@
-/* Snow and Christmas decoration on the portfolio pages, in the shop and in DeutschLive.
+/* Snow and Christmas decoration on the portfolio pages and in DeutschLive.
    templates/partials/christmas.html adds this script some time after the page has loaded and
    names the stylesheet in data-styles and the header above the garland in data-header. */
 import { SVG, decorate, isSnowSeason, startSnow } from "./snow/flakes";
@@ -33,7 +33,7 @@ function addSnow() {
   let frame = 0;
   const place = () => {
     frame = 0;
-    // Nur eine sichtbare Fußzeile zählt: Die Wohnungssuche hat eine in ihrer zugeklappten Seitenleiste.
+    // Nur eine sichtbare Fußzeile zählt.
     const box = [...document.querySelectorAll(".site-footer")].map((footer) => footer.getBoundingClientRect())
       .find((rect) => rect.width > 0 && rect.height > 0 && rect.right > 0 && rect.left < innerWidth && rect.bottom > 0);
     // Der Knopf bleibt immer im Bild, auch über einer hohen Fußzeile.

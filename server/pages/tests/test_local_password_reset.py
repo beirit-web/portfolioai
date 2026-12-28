@@ -66,7 +66,7 @@ class LocalPasswordResetTests(TestCase):
     def test_local_token_changes_password_once_without_mail_token_urls_or_login(self):
         page = self.client.get(reverse("password_reset"))
         self.assertContains(page, "Es wird keine E-Mail verschickt")
-        challenge = self.request_reset(next_url="/wohnungssuche/login")
+        challenge = self.request_reset(next_url="/deutschlive/account")
         self.assertTrue(local_token_generator.check_token(self.user, challenge["token"]))
         self.assertFalse(default_token_generator.check_token(self.user, challenge["token"]))
         message = self.client.get(reverse("password_reset_done"))
@@ -77,13 +77,13 @@ class LocalPasswordResetTests(TestCase):
         self.assertNotIn(challenge["token"], path)
         self.assertTrue(path.endswith("/set-password/"))
         changed = self.client.post(path, {"new_password1": NEW_PASSWORD, "new_password2": NEW_PASSWORD})
-        self.assertRedirects(changed, reverse("password_reset_complete") + "?" + urlencode({"next": "/wohnungssuche/login"}))
+        self.assertRedirects(changed, reverse("password_reset_complete") + "?" + urlencode({"next": "/deutschlive/account"}))
         self.user.refresh_from_db()
         self.assertTrue(self.user.check_password(NEW_PASSWORD))
         self.assertNotIn(SESSION_KEY, self.client.session)
         self.assertNotIn(INTERNAL_RESET_SESSION_TOKEN, self.client.session)
         self.assertNotIn("_auth_user_id", self.client.session)
-        self.assertContains(self.client.get(reverse("password_reset_complete")), 'href="/wohnungssuche/login"')
+        self.assertContains(self.client.get(reverse("password_reset_complete")), 'href="/deutschlive/account"')
         self.assertNotContains(self.client.get(reverse("password_reset_done")), challenge["token"])
         self.assertFalse(self.client.get(path).context["validlink"])
         self.assertFalse(self.client.get(self.confirm_url(challenge, raw_token=True)).context["validlink"])
@@ -105,15 +105,15 @@ class LocalPasswordResetTests(TestCase):
         })
         self.assertEqual(logged_in.status_code, 302)
         self.assertEqual(str(self.client.session["_auth_user_id"]), str(self.user.pk))
-        self.request_reset(next_url="/wohnungssuche/login")
+        self.request_reset(next_url="/deutschlive/account")
         path = self.open_form()
         changed = self.client.post(path, {"new_password1": NEW_PASSWORD, "new_password2": NEW_PASSWORD})
-        complete_url = reverse("password_reset_complete") + "?" + urlencode({"next": "/wohnungssuche/login"})
+        complete_url = reverse("password_reset_complete") + "?" + urlencode({"next": "/deutschlive/account"})
         self.assertEqual(changed.status_code, 302)
         self.assertEqual(changed["Location"], complete_url)
         complete = self.client.get(complete_url)
-        self.assertContains(complete, 'href="/wohnungssuche/login"')
-        self.assertEqual(complete.context["account_login_url"], "/wohnungssuche/login")
+        self.assertContains(complete, 'href="/deutschlive/account"')
+        self.assertEqual(complete.context["account_login_url"], "/deutschlive/account")
         self.assertNotIn("_auth_user_id", self.client.session)
         self.user.refresh_from_db()
         self.assertTrue(self.user.check_password(NEW_PASSWORD))
@@ -173,12 +173,12 @@ class LocalPasswordResetTests(TestCase):
 
     def test_login_destination_is_preserved_and_only_allows_known_relative_logins(self):
         for candidate, expected in (
-            ("/wohnungssuche/login", "/wohnungssuche/login"),
-            ("/wohnungssuche/login/", "/wohnungssuche/login"),
+            ("/deutschlive/account", "/deutschlive/account"),
+            ("/deutschlive/account/", "/deutschlive/account"),
             ("https://external.example.test/login", reverse("pages:login")),
             ("//external.example.test/login", reverse("pages:login")),
             ("/admin/", reverse("pages:login")),
-            ('/wohnungssuche/login\" autofocus onfocus=\"alert(1)', reverse("pages:login")),
+            ('/deutschlive/account\" autofocus onfocus=\"alert(1)', reverse("pages:login")),
             (None, reverse("pages:login")),
         ):
             with self.subTest(candidate=candidate):

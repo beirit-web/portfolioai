@@ -48,7 +48,7 @@ test("about leads on to projects and contact", async ({ page }) => {
 test("about shows three real examples whose links work", async ({ page }) => {
   await page.goto("/ueber-mich");
   const examples = page.locator(".about-examples a");
-  await expect(examples).toHaveText(["Wohnungssuche", "Terminkalender", "DeutschLive"]);
+  await expect(examples).toHaveText(["Vertragsgenerator", "Terminkalender", "DeutschLive"]);
   for (const link of await examples.all()) {
     expect((await page.request.get((await link.getAttribute("href"))!)).status()).toBe(200);
   }

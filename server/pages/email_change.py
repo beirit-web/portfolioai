@@ -100,7 +100,7 @@ def confirm_email_change(request, user_id, token):
                         user = change.user
                         user.email = user.username = change.new_email
                         # Same password, new salt: invalidate all Django sessions,
-                        # housing bearer tokens and learning authentication cookies.
+                        # including learning authentication cookies.
                         user.set_password(form.cleaned_data["password"])
                         user.save(update_fields=["email", "username", "password"])
                         logout(request)

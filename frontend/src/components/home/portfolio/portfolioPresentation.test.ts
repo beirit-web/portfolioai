@@ -35,11 +35,11 @@ test("published API records keep the server's order when sort orders tie and tit
 });
 
 test("overview covers offer smaller source candidates and retain custom screenshot data", () => {
-  const cover = projectPreviewImage({ slug: "online-shop", images: [desktop] })!;
+  const cover = projectPreviewImage({ slug: "vertragsgenerator", images: [desktop] })!;
   assert.equal(cover.srcSet, [
-    "/static/images/portfolio-covers/online-shop-cover-v1-480.webp 480w",
-    "/static/images/portfolio-covers/online-shop-cover-v1-768.webp 768w",
-    "/static/images/portfolio-covers/online-shop-cover-v1.webp 1254w",
+    "/static/images/portfolio-covers/vertragsgenerator-cover-v1-480.webp 480w",
+    "/static/images/portfolio-covers/vertragsgenerator-cover-v1-768.webp 768w",
+    "/static/images/portfolio-covers/vertragsgenerator-cover-v1.webp 1254w",
   ].join(", "));
   assert.match(PROJECT_OVERVIEW_IMAGE_SIZES, /max-width: 47\.99rem/);
   assert.equal(projectPreviewImage({ slug: "custom", images: [desktop] })!.srcSet, undefined);
@@ -47,11 +47,11 @@ test("overview covers offer smaller source candidates and retain custom screensh
   assert.equal(projectDetailImage({ slug: "custom", images: [customCover] }), customCover);
   const customResponsiveCover = { ...customCover, srcSet: "/custom-small.webp 400w, /custom-large.webp 800w", sizes: "50vw" };
   assert.equal(projectDetailImage({ slug: "custom", images: [customResponsiveCover] }), customResponsiveCover);
-  assert.match(projectDetailImage({ slug: "online-shop" })!.srcSet!, /-960\.webp 960w/);
+  assert.match(projectDetailImage({ slug: "vertragsgenerator" })!.srcSet!, /-960\.webp 960w/);
 });
 
 test("report image candidates exist and all report sizes follow the shared split", () => {
-  for (const slug of ["online-shop", "sprachdienstleistungen", "vertragsgenerator", "wohnungssuche-bodensee", "enbt-botanic", "trainer-max"]) {
+  for (const slug of ["sprachdienstleistungen", "vertragsgenerator", "enbt-botanic"]) {
     const images = [projectDetailImage({ slug }), ...projectScreenshotImages({ slug })];
     for (const image of images) {
       for (const candidate of image!.srcSet!.split(", ")) {
@@ -60,7 +60,6 @@ test("report image candidates exist and all report sizes follow the shared split
       }
     }
   }
-  assert.match(projectDetailImage({ slug: "online-shop" })!.sizes!, /max-width: 1099px/);
   assert.match(projectDetailImage({ slug: "vertragsgenerator" })!.sizes!, /max-width: 1099px/);
 });
 
@@ -70,13 +69,13 @@ test("technology-only metadata is not shown as a project capability", () => {
 
 test("carousel fills available slots with projects that add different technologies", () => {
   const items = [
-    { slug: "shop", featured: true, images: [desktop], technologies: ["Python", "Django"] },
+    { slug: "contracts", featured: true, images: [desktop], technologies: ["Python", "Django"] },
     { slug: "similar", images: [desktop], technologies: ["Python", "Django"] },
     { slug: "react", images: [desktop], technologies: ["TypeScript", "React", "Vite"] },
     { slug: "draft", published: false, images: [desktop], technologies: ["MongoDB"] },
   ];
-  assert.deepEqual(selectCarouselProjects(items, 2).map(item => item.slug), ["shop", "react"]);
-  assert.deepEqual(selectCarouselProjects(items, 6).map(item => item.slug), ["shop", "react", "similar"]);
+  assert.deepEqual(selectCarouselProjects(items, 2).map(item => item.slug), ["contracts", "react"]);
+  assert.deepEqual(selectCarouselProjects(items, 6).map(item => item.slug), ["contracts", "react", "similar"]);
 });
 
 test("carousel technologies separate HTML and CSS and do not mislabel Vite as React", () => {
@@ -86,20 +85,20 @@ test("carousel technologies separate HTML and CSS and do not mislabel Vite as Re
 
 test("API projects use localized purpose and mobile preview while preserving saved project content", () => {
   const project = normalizeApiProject({
-    title: " Shop ",
-    slug: "online-shop",
+    title: " Verträge ",
+    slug: "vertragsgenerator",
     type: "Django-Webanwendung",
-    shortDescription: "Gespeicherte Bestellanfragen",
-    liveUrl: "/shop/",
+    shortDescription: "Gespeicherte Beschreibung",
+    liveUrl: "/vertragsgenerator/",
     images: [desktop],
     technologies: ["Django", "Python"],
-  }, { type: "Online-Shop", carouselImage: mobile })!;
+  }, { type: "Dokumentenwerkzeug", carouselImage: mobile })!;
 
-  assert.equal(project.type, "Online-Shop");
-  assert.equal(project.title, "Shop");
-  assert.equal(project.text, "Gespeicherte Bestellanfragen");
-  assert.equal(project.liveUrl, "/shop/");
-  assert.equal(portfolioProjectPath(project), "/projekte/online-shop");
+  assert.equal(project.type, "Dokumentenwerkzeug");
+  assert.equal(project.title, "Verträge");
+  assert.equal(project.text, "Gespeicherte Beschreibung");
+  assert.equal(project.liveUrl, "/vertragsgenerator/");
+  assert.equal(portfolioProjectPath(project), "/projekte/vertragsgenerator");
   assert.equal(projectCarouselImage(project), mobile);
   assert.deepEqual(project.images, [desktop]);
   assert.deepEqual(projectTechnologyTags(project), ["Python", "Django"]);
@@ -107,7 +106,7 @@ test("API projects use localized purpose and mobile preview while preserving sav
 
 test("an explicitly configured API carousel image takes priority over the localized preview", () => {
   const custom = { src: "/custom.png", label: "Mobile" };
-  const project = normalizeApiProject({ title: "Shop", carouselImage: custom }, { carouselImage: mobile })!;
+  const project = normalizeApiProject({ title: "Verträge", carouselImage: custom }, { carouselImage: mobile })!;
   assert.equal(projectCarouselImage(project), custom);
 });
 
@@ -122,10 +121,10 @@ test("localized project details survive API loading while new projects retain th
 });
 
 test("known projects share cover artwork across previews and carousel while preserving source screenshots", () => {
-  const project = normalizeApiProject({ title: "Shop", slug: "online-shop", images: [desktop] })!;
+  const project = normalizeApiProject({ title: "Verträge", slug: "vertragsgenerator", images: [desktop] })!;
   const cover = projectCarouselImage(project)!;
   assert.equal(cover.variant, "cover");
-  assert.ok(cover.src.endsWith("/online-shop-cover-v1.webp"));
+  assert.ok(cover.src.endsWith("/vertragsgenerator-cover-v1.webp"));
   assert.equal(projectPreviewImage(project), cover);
   assert.deepEqual(project.images, [desktop]);
 });

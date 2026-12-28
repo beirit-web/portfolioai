@@ -5,12 +5,11 @@ from django.views.generic import RedirectView
 from lessons import views as lessons_views
 
 from . import (
-    contact_views, housing_api, housing_views, legal_views, portfolio_views, seo_views, session_views,
+    contact_views, legal_views, portfolio_views, seo_views, session_views,
 )
 from .verification import AccountVerificationResendView
 from .local_activation import example_mail
 from .email_change import confirm_email_change
-from .housing_live import housing_lake_offers, housing_lake_refresh
 from .demo_views import language_services_demo
 
 app_name = "pages"
@@ -50,17 +49,8 @@ urlpatterns = [
   path("kontakt/", portfolio_views.home, name="contact"),
   path("faq", RedirectView.as_view(url="/kontakt", permanent=True), name="faq_page_no_slash"),
   path("faq/", RedirectView.as_view(url="/kontakt", permanent=True), name="faq_page"),
-  path("wohnungssuche", RedirectView.as_view(url="/wohnungssuche/", permanent=True, query_string=True), name="housing_spa_no_slash"),
-  path("wohnungssuche/", housing_views.housing_spa, name="housing_spa"),
-  path("wohnungssuche/<str:section>", housing_views.housing_spa, name="housing_section_spa"),
-  path("wohnungssuche/<str:section>/", housing_views.housing_spa, name="housing_section_spa_slash"),
-  path("dashboard", RedirectView.as_view(url="/wohnungssuche/dashboard", permanent=True, query_string=True), name="housing_dashboard_spa"),
-  path("apartments", RedirectView.as_view(url="/wohnungssuche/apartments", permanent=True, query_string=True), name="housing_apartments_spa"),
-  path("search-profiles", RedirectView.as_view(url="/wohnungssuche/search-profiles", permanent=True, query_string=True), name="housing_search_profiles_spa"),
-  path("sources", RedirectView.as_view(url="/wohnungssuche/sources", permanent=True, query_string=True), name="housing_sources_spa"),
-  path("information", RedirectView.as_view(url="/wohnungssuche/information", permanent=True, query_string=True), name="housing_information_spa"),
-  path("login", RedirectView.as_view(pattern_name="pages:login", permanent=False, query_string=True), name="housing_login_spa"),
-  path("register", RedirectView.as_view(url="/wohnungssuche/register", permanent=True, query_string=True), name="housing_register_spa"),
+  path("login", RedirectView.as_view(pattern_name="pages:login", permanent=False, query_string=True), name="login_no_slash"),
+  path("register", RedirectView.as_view(pattern_name="pages:register", permanent=False, query_string=True), name="register_no_slash"),
   path("weltfrauentag/", legal_views.womens_day, name="womens_day"),
   path("handbuch/", legal_views.manual, name="manual"),
   path("wetter", never_cache(portfolio_views.home), name="weather_no_slash"),
@@ -91,19 +81,4 @@ urlpatterns = [
   path("account/delete/", session_views.delete_account, name="delete_account"),
   path("spenden", legal_views.donate, name="donate_no_slash"),
   path("spenden/", legal_views.donate, name="donate"),
-  path("wohnungssuche-api/register/", housing_views.housing_register_api, name="housing_register_api"),
-  path("wohnungssuche-api/auth/config/", housing_views.housing_auth_config, name="housing_auth_config"),
-  path("wohnungssuche-api/token-auth/", housing_views.housing_token_auth_api, name="housing_token_auth_api"),
-  path("wohnungssuche-api/account-session/", housing_api.housing_account_session_api, name="housing_account_session_api"),
-  path("wohnungssuche-api/logout/", housing_api.housing_logout_api, name="housing_logout_api"),
-  path("wohnungssuche-api/listings/", housing_views.housing_listings_api, name="housing_listings_api"),
-  path("wohnungssuche-api/lake-offers/", housing_lake_offers, name="housing_lake_offers"),
-  path("wohnungssuche-api/lake-offers/refresh/", housing_lake_refresh, name="housing_lake_refresh"),
-  path("wohnungssuche-api/search-profiles/", housing_api.housing_search_profiles_api, name="housing_search_profiles_api"),
-  path("wohnungssuche-api/search-profiles/<int:profile_id>/", housing_api.housing_search_profile_detail_api, name="housing_search_profile_detail_api"),
-  path("wohnungssuche-api/search-locations/", housing_api.housing_search_locations_api, name="housing_search_locations_api"),
-  path("wohnungssuche-api/search-locations/<int:location_id>/", housing_api.housing_search_location_detail_api, name="housing_search_location_detail_api"),
-  path("wohnungssuche-api/saved-listings/", housing_api.housing_saved_listings_api, name="housing_saved_listings_api"),
-  path("wohnungssuche-api/saved-listings/<int:entry_id>/", housing_api.housing_saved_listing_detail_api, name="housing_saved_listing_detail_api"),
-  path("wohnungssuche-api/sources/", housing_views.housing_sources_api, name="housing_sources_api"),
 ]

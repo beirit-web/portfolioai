@@ -52,8 +52,6 @@ urlpatterns = [
     path("deutschlive/recordings-archiv", deutschlive_recordings_archive, name="deutschlive_recordings_archive"),
     path("deutschlive/", deutschlive_spa, name="deutschlive"),
     path("deutschlive/<path:_path>", deutschlive_spa, name="deutschlive_spa"),
-    path("api/shop/", include("shop.urls")),
-    path("shop/", include("shop.storefront_urls")),
     path("vertragsgenerator/", include("contracts.urls")),
     path("botanic/", include("botanic.urls")),
     path("", include("pages.urls")),

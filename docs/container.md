@@ -44,7 +44,7 @@ und unter der Kopfzeile hängt eine Girlande mit Kugeln, Keksen und Lichtern. Di
 `christmas-*.svg` liegen gleich auch im Portfolio unter `server/assets/images/christmas/`.
 Sie blockieren keine Klicks, starten nicht bei der Geräteeinstellung „Bewegung reduzieren“
 und lassen sich mit der Schaltfläche unten links aus- und einschalten. Die Auswahl wird
-nicht gespeichert. Portfolio, Shop und DeutschLive nutzen denselben Schnee (`static-scripts/site/snow/flakes.ts`).
+nicht gespeichert. Portfolio und DeutschLive nutzen denselben Schnee (`static-scripts/site/snow/flakes.ts`).
 
 Favicon (SVG, ICO und PNG) und Apple-Touch-Icon verwenden das vorhandene
 Initialenzeichen. Titel, Beschreibungen, Canonical- und Sprachalternativen sowie
@@ -131,7 +131,7 @@ Container und CI installieren diese Versionen. `requirements.txt` beschreibt
 die zulässigen Versionsbereiche. Bei Updates Lockdatei, Sicherheitsabgleich
 und Tests gemeinsam aktualisieren.
 
-Das Dockerfile baut Portfolio, DeutschLive und Wohnungssuche mit Node 22 und
+Das Dockerfile baut Portfolio und DeutschLive mit Node 22 und
 liefert sie über Django, WhiteNoise und Gunicorn aus. Für `collectstatic` wird
 ausschließlich `server/.env.example` verwendet. Umgebungsdateien, lokale
 Datenbanken, Uploads, virtuelle Umgebungen und Git-Verlauf sind vom Build-Kontext

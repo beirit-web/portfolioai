@@ -2,7 +2,7 @@
 
 [Dokumentationsübersicht](README.md) · [Architektur](architecture.md)
 
-Diese Anleitung gilt für das Portfolio, DeutschLive, Wohnungssuche und die
+Diese Anleitung gilt für das Portfolio, DeutschLive und die
 weiteren Django-Demos. Alle Befehle werden vom Repository-Stamm aus ausgeführt.
 
 ## Gemeinsamer lokaler Check
@@ -54,9 +54,9 @@ kombinieren; jede Gruppe läuft dabei einmal in der angegebenen Reihenfolge.
 | Gruppe | Umfang |
 | --- | --- |
 | `data` | Tests des Prüflaufs, der Testserverhelfer, des Datenprüfers und des Deploy-Skripts sowie Prüfung der Portfolio-Quelldaten |
-| `frontend` | TypeScript-Prüfung der drei Oberflächen, Übersetzungs-, Skript- und UI-Modultests sowie alle drei Builds |
+| `frontend` | TypeScript-Prüfung beider Oberflächen, Übersetzungs-, Skript- und UI-Modultests sowie beide Builds |
 | `backend` | `pip check`, Django-Systemcheck, Migrationsprüfung, Backendtests und Einbau der Sprachdienstleistungs-Website |
-| `browser` | Allgemeine Browserprüfungen und Wohnungssuche mit Mobil- und Desktopansicht |
+| `browser` | Browserprüfungen mit Mobil- und Desktopansicht |
 
 Die Befehle eines geplanten Laufs lassen sich ohne Ausführung anzeigen:
 
@@ -72,7 +72,7 @@ er sofort als Fehler.
 
 ## Builds und Testdaten
 
-Die Gruppe `frontend` erzeugt die drei Oberflächen neu und ersetzt dabei die
+Die Gruppe `frontend` erzeugt beide Oberflächen neu und ersetzt dabei die
 zugehörigen Build-Dateien unter `server/assets/`. Die Ausgabeordner stehen in
 der [Architektur](architecture.md#vom-quellcode-zur-ausgelieferten-seite).
 Anschließend zeigt `git diff --stat` die Änderungen an bereits versionierten
@@ -87,14 +87,10 @@ Datenbanken und getrennte Verzeichnisse für Medien, statische Dateien und
 Backups. Sie wählen über `DJANGO_ENV_FILE` ausschließlich die fiktive
 `server/.env.example` und laden keine private `.env.local`. Die Browserhelfer
 starten ihre Django-Prozesse selbst. Die
-allgemeinen Browserprüfungen erhalten zwei bereits bestätigte fiktive Quizkonten
+Browserprüfungen erhalten zwei bereits bestätigte fiktive Quizkonten
 aus ihrem temporären Testaufbau. Neue Kontoabläufe prüfen außerdem Registrierung,
 das lokale Beispielpostfach `/examplemail`, Code-Eingabe und anschließende Anmeldung
-einschließlich der Rückkehr zu Wohnungssuche und DeutschLive. Die
-Wohnungssuche behält ihre Testdatenbank über Serverneustarts hinweg und prüft
-mit getrennten fiktiven Konten einschließlich Registrierung und E-Mail-Bestätigung.
-Der lokale Testprozess stellt die Bestätigungslinks bereit; der Browser öffnet
-den regulären Bestätigungsendpunkt. Dafür gibt es keinen zusätzlichen HTTP-Endpunkt.
+einschließlich der Rückkehr zu DeutschLive.
 Die Migrationsprüfung verwendet
 `--check --dry-run` und schreibt selbst keine Migration.
 
@@ -122,12 +118,9 @@ Diagnosen nennen nur Dateipfad und Regel, niemals gefundene Geheimniswerte.
 Die Musterprüfung ersetzt keine vollständige Prüfung von Git-Historie,
 personenbezogenen Freitexten oder Bild- und Dokumentinhalten.
 
-Die [allgemeine Playwright-Konfiguration](../frontend/playwright.config.ts)
+Die [Playwright-Konfiguration](../frontend/playwright.config.ts)
 prüft Desktop- und Mobilansichten unter `http://127.0.0.1:8765/` mit insgesamt
-zwei Workern. Die
-[Wohnungssuche-Konfiguration](../frontend/playwright.housing.config.ts)
-verwendet eigene lokale Server pro Worker ab Port 8870. Diese Ports müssen für
-den Prüflauf verfügbar sein.
+zwei Workern. Dieser Port muss für den Prüflauf verfügbar sein.
 
 ## Lokale Testserver und Sandbox
 
@@ -142,15 +135,12 @@ ausführen. Für Codex sind die Möglichkeiten unter
 
 Beim Beenden räumen die Helfer laufende Django- und Migrationsprozesse sowie
 ihre temporären Testdaten auf. Die Wartezeit ist begrenzt; bei Bedarf wird der
-Kindprozess erzwungen beendet. Die Wohnungssuche erkennt auch fehlgeschlagene
-Prozessstarts und durch Signale beendete Server sofort.
+Kindprozess erzwungen beendet.
 
 ## Berichte und Fehler untersuchen
 
-| Prüflauf | HTML-Bericht | Weitere Ergebnisse |
-| --- | --- | --- |
-| Allgemeine Browserprüfungen | `runtime/browser-checks/report/` | `runtime/browser-checks/results/` |
-| Wohnungssuche | `runtime/housing-checks/report/` | `runtime/housing-checks/results/` |
+Der HTML-Bericht der Browserprüfungen liegt unter `runtime/browser-checks/report/`,
+weitere Ergebnisse unter `runtime/browser-checks/results/`.
 
 Bei Fehlern bleiben Playwright-Traces und Screenshots erhalten.
 Screenshots einzelner Abläufe liegen ebenfalls im jeweiligen Testausgabeordner;
@@ -158,10 +148,10 @@ parallele Worker und wiederholte Läufe überschreiben dadurch keine gemeinsamen
 Vorschaubilder. Der gemeinsame Netzwerkhelfer leitet den lokalen Ursprung aus
 `baseURL` ab und blockiert externe Browseranfragen; Wetterantworten werden
 gezielt simuliert.
-Beide Konfigurationen verhindern mit `forbidOnly` eingeschränkte CI-Läufe durch
+Die Konfiguration verhindert mit `forbidOnly` eingeschränkte CI-Läufe durch
 versehentlich stehen gelassene `test.only`-Aufrufe.
 
-Den allgemeinen HTML-Bericht nach einem Lauf öffnen:
+Den HTML-Bericht nach einem Lauf öffnen:
 
 ```bash
 (
@@ -170,16 +160,13 @@ Den allgemeinen HTML-Bericht nach einem Lauf öffnen:
 )
 ```
 
-Für die Wohnungssuche lautet der Berichtspfad entsprechend
-`../runtime/housing-checks/report`. Alle Ausgaben unter `runtime/` bleiben
-ignoriert.
+Alle Ausgaben unter `runtime/` bleiben ignoriert.
 
 Zur Fehlersuche lässt sich der betroffene Bereich gezielt wiederholen,
-beispielsweise die Projektseiten auf dem Desktop oder die Wohnungssuche mobil:
+beispielsweise die Projektseiten auf dem Desktop:
 
 ```bash
 npm --prefix frontend run test:browser -- projects-performance.spec.ts --project=desktop
-npm --prefix frontend run test:housing -- --project=mobile
 ```
 
 | Meldung oder Symptom | Nächster Schritt |
@@ -195,11 +182,11 @@ npm --prefix frontend run test:housing -- --project=mobile
 
 | Skript | Aufgabe |
 | --- | --- |
-| `build-botanic-icons.ts`, `build-shop-icons.ts`, `build-contract-icons.ts` | SVG-Sprites aus der jeweiligen Icon-Auswahl erzeugen; gemeinsame Erzeugung im [Icon-Helfer](../frontend/scripts/lib/build-icon-sprite.ts). |
-| `check-botanic.ts`, `check-shop.ts`, `check-contract-editor.ts` | Optionale, ausführliche App-Prüfungen gegen einen bereits laufenden lokalen Server. |
+| `build-botanic-icons.ts`, `build-contract-icons.ts` | SVG-Sprites aus der jeweiligen Icon-Auswahl erzeugen; gemeinsame Erzeugung im [Icon-Helfer](../frontend/scripts/lib/build-icon-sprite.ts). |
+| `check-botanic.ts`, `check-contract-editor.ts` | Optionale, ausführliche App-Prüfungen gegen einen bereits laufenden lokalen Server. |
 
 Die Befehle der optionalen App-Prüfungen und Icon-Generatoren stehen bei
-[Botanic](../server/botanic/README.md), [Shop](../server/shop/README.md) und
+[Botanic](../server/botanic/README.md) und
 [Vertragsgenerator](../server/contracts/README.md). Die Browserhelfer akzeptieren
 lokale HTTP(S)-Ursprünge und schreiben Screenshots unter `runtime/`. Relative
 Ausgabe-Overrides beziehen sich auf den Repository-Stamm. Die Skripttests sind

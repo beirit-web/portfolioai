@@ -27,47 +27,16 @@ class ScriptParser(HTMLParser):
 
 class ContentSecurityPolicyMiddlewareTests(SimpleTestCase):
     @override_settings(
-        CONTENT_SECURITY_POLICY="default-src 'self'; script-src 'self' 'nonce-{nonce}'; object-src 'none'",
-        CONTENT_SECURITY_POLICY_ENFORCE=True,
-        CONTENT_SECURITY_POLICY_PYSCRIPT_PATHS=("/static/portfolio/trainer-max/",),
-    )
-    def test_only_the_python_demo_may_run_pyscript(self):
-        middleware = SecurityHeadersMiddleware(lambda request: HttpResponse("ok"))
-
-        def script_sources(path):
-            policy = middleware(RequestFactory().get(path))["Content-Security-Policy"]
-            return next(part.split()[1:] for part in policy.split(";") if part.split()[0] == "script-src")
-
-        demo = script_sources("/static/portfolio/trainer-max/index.html")
-        self.assertEqual(demo[0], "'self'")
-        self.assertIn("'wasm-unsafe-eval'", demo)
-        self.assertIn("'unsafe-eval'", demo)
-        for path in ("/", "/vertragsgenerator/", "/static/portfolio/trainer-maximal/",
-                     "/admin/", "/static/portfolio/trainer-max"):
-            with self.subTest(path=path):
-                self.assertNotIn("unsafe-eval", " ".join(script_sources(path)))
-        other = middleware(RequestFactory().get("/static/portfolio/trainer-max/"))["Content-Security-Policy"]
-        self.assertIn("default-src 'self'", other)
-        self.assertIn("object-src 'none'", other)
-
-    @override_settings(
         CONTENT_SECURITY_POLICY="style-src 'self' 'nonce-{nonce}'; script-src 'self' 'nonce-{nonce}'",
         CONTENT_SECURITY_POLICY_ENFORCE=True,
-        CONTENT_SECURITY_POLICY_PYSCRIPT_PATHS=("/static/portfolio/trainer-max/",),
     )
-    def test_styles_need_the_nonce_except_in_the_python_demo(self):
+    def test_styles_need_the_nonce(self):
         middleware = SecurityHeadersMiddleware(lambda request: HttpResponse("ok"))
 
-        def style_sources(path):
-            request = RequestFactory().get(path)
-            policy = middleware(request)["Content-Security-Policy"]
-            return request, next(part.split()[1:] for part in policy.split(";") if part.split()[0] == "style-src")
-
-        request, sources = style_sources("/")
+        request = RequestFactory().get("/")
+        policy = middleware(request)["Content-Security-Policy"]
+        sources = next(part.split()[1:] for part in policy.split(";") if part.split()[0] == "style-src")
         self.assertEqual(sources, ["'self'", f"'nonce-{request.csp_nonce}'"])
-        # PyScript und die Trainer-Seiten setzen Styles als Attribut; neben einer Nonce gälte 'unsafe-inline' nicht.
-        _request, sources = style_sources("/static/portfolio/trainer-max/index.html")
-        self.assertEqual(sources, ["'self'", "'unsafe-inline'"])
 
     @override_settings(
         CONTENT_SECURITY_POLICY="script-src 'self' 'nonce-{nonce}'; object-src 'none'",
@@ -112,21 +81,20 @@ class ContentSecurityPolicyMiddlewareTests(SimpleTestCase):
     @override_settings(
         CONTENT_SECURITY_POLICY=(
             "script-src 'self' 'nonce-{nonce}'; object-src 'none'; "
-            "require-trusted-types-for 'script'; trusted-types beirit-snow beirit-shop"
+            "require-trusted-types-for 'script'; trusted-types beirit-snow"
         ),
         CONTENT_SECURITY_POLICY_ENFORCE=True,
-        CONTENT_SECURITY_POLICY_PYSCRIPT_PATHS=("/static/portfolio/trainer-max/",),
         ADMIN_URL="verwaltung-beispiel/",
     )
-    def test_trusted_types_apply_everywhere_except_admin_and_pyscript(self):
+    def test_trusted_types_apply_everywhere_except_admin(self):
         middleware = SecurityHeadersMiddleware(lambda request: HttpResponse("ok"))
-        for path in ("/", "/botanic/wetter/", "/shop/", "/admin/"):
+        for path in ("/", "/botanic/wetter/", "/admin/"):
             with self.subTest(path=path):
                 policy = middleware(RequestFactory().get(path))["Content-Security-Policy"]
                 self.assertIn("require-trusted-types-for 'script'", policy)
-                self.assertIn("trusted-types beirit-snow beirit-shop", policy)
-        # Der Django-Admin und PyScript setzen fremden HTML-Text ein; dort fehlen nur die Trusted-Types-Regeln.
-        for path in ("/verwaltung-beispiel/", "/verwaltung-beispiel/login/", "/static/portfolio/trainer-max/index.html"):
+                self.assertIn("trusted-types beirit-snow", policy)
+        # Der Django-Admin setzt fremden HTML-Text ein; dort fehlen nur die Trusted-Types-Regeln.
+        for path in ("/verwaltung-beispiel/", "/verwaltung-beispiel/login/"):
             with self.subTest(path=path):
                 policy = middleware(RequestFactory().get(path))["Content-Security-Policy"]
                 self.assertNotIn("trusted-types", policy)
@@ -140,8 +108,8 @@ class ContentSecurityPolicyTemplateTests(TestCase):
         for target in (
             "/", "/kontakt/", "/ueber-mich/", "/projekte/", "/login/", "/register/",
             "/impressum/", "/datenschutz/", "/rechtliches/", "/vertragsgenerator/",
-            "/botanic/?tab=plants", "/botanic/wetter/", "/shop/",
-            "/projekte/online-shop/", "/weltfrauentag/", "/handbuch/", "/deutschlive/",
+            "/botanic/?tab=plants", "/botanic/wetter/", "/projekte/vertragsgenerator/",
+            "/weltfrauentag/", "/handbuch/", "/deutschlive/",
         ):
             with self.subTest(target=target):
                 response = self.client.get(target, follow=True)
@@ -182,7 +150,7 @@ class ContentSecurityPolicyTemplateTests(TestCase):
 
     def test_phone_screenshots_bring_their_aspect_ratio_as_a_class(self):
         # Früher ein style-Attribut; die Klasse braucht eine Regel im eingebetteten CSS der Seite.
-        response = self.client.get("/projekte/online-shop/", follow=True)
+        response = self.client.get("/projekte/vertragsgenerator/", follow=True)
         self.assertContains(response, "portfolio-project-gallery__figure--ratio-390-764")
         self.assertContains(response, "figure--ratio-390-764{--portfolio-preview-ratio:390 / 764}")
 

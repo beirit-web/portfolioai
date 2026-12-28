@@ -1,8 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { blockExternalRequests } from './helpers/network.ts';
 
-// HTML-, Skript- und Skriptadressen-Stellen nehmen nur Werte dieser beiden Regeln an.
-const TRUSTED_TYPES = "require-trusted-types-for 'script'; trusted-types beirit-snow beirit-shop";
+// HTML-, Skript- und Skriptadressen-Stellen nehmen nur Werte dieser Regel an.
+const TRUSTED_TYPES = "require-trusted-types-for 'script'; trusted-types beirit-snow";
 
 test.beforeEach(async ({ page, context, baseURL }) => {
   await blockExternalRequests(context, baseURL);
@@ -19,9 +19,7 @@ test.beforeEach(async ({ page, context, baseURL }) => {
 for (const target of [
   '/', '/kontakt/', '/ueber-mich/', '/projekte/', '/login/', '/register/',
   '/impressum/', '/datenschutz/', '/rechtliches/', '/vertragsgenerator/',
-  '/botanic/?tab=plants', '/botanic/wetter/', '/shop/',
-  '/deutschlive/', '/wohnungssuche/',
-  '/static/portfolio/trainer-max/impressum.html', '/static/portfolio/trainer-max/datenschutz.html',
+  '/botanic/?tab=plants', '/botanic/wetter/', '/deutschlive/',
 ]) {
   test(`enforced CSP allows the page scripts: ${target}`, async ({ page }) => {
     const errors: string[] = [];
@@ -30,53 +28,14 @@ for (const target of [
     expect(response.status()).toBe(200);
     expect(response.headers()['content-security-policy']).toContain("script-src-attr 'none'");
     expect(response.headers()['content-security-policy-report-only']).toBeUndefined();
-    // Unter dem PyScript-Pfad gilt Trusted Types nicht, auch nicht für Impressum und Datenschutz.
-    if (target.startsWith('/static/portfolio/trainer-max/')) {
-      expect(response.headers()['content-security-policy']).not.toContain('trusted-types');
-    } else {
-      expect(response.headers()['content-security-policy']).toContain(TRUSTED_TYPES);
-    }
+    expect(response.headers()['content-security-policy']).toContain(TRUSTED_TYPES);
+    expect(response.headers()['content-security-policy']).not.toContain('unsafe-eval');
     await expect(page.locator('main').first()).toBeVisible();
     // The calculator's service worker may keep fetching offline resources;
     // the load event already waits for the page's scripts and module graph.
     await page.waitForLoadState('load');
     expect(await page.evaluate(() => window.cspViolations)).toEqual([]);
     expect(errors).toEqual([]);
-  });
-}
-
-// Each language page runs the same Python with its own texts.
-for (const [file, ready, message] of [
-  ['index.html', 'Всё готово. Заполни форму.', 'Меня зовут Андрей.'],
-  ['uk.html', 'Усе готово. Заповни форму.', 'Мене звати Андрей.'],
-  ['de.html', 'Alles bereit. Füll das Formular aus.', 'Ich heiße Андрей.'],
-  ['en.html', 'All set. Fill in the form.', 'My name is Андрей.'],
-]) {
-  test(`the Python demo ${file} runs under its own relaxed policy without reaching other servers`, async ({ page }) => {
-    const errors: string[] = [];
-    page.on('pageerror', error => errors.push(error.message));
-    const response = await page.goto(`/static/portfolio/trainer-max/${file}`);
-    const policy = response.headers()['content-security-policy'];
-    // PyScript compiles WebAssembly and builds functions from text; scripts still come only from this server.
-    expect(policy).toMatch(/script-src 'self' [^;]*'wasm-unsafe-eval' 'unsafe-eval'/);
-    expect(policy).toContain("script-src-attr 'none'");
-    // PyScript setzt fremden HTML-Text ein und bleibt deshalb ohne Trusted Types.
-    expect(policy).not.toContain('trusted-types');
-    expect(response.headers()['content-security-policy-report-only']).toBeUndefined();
-    // Python stays unloaded until the visitor comes near the form.
-    await page.waitForLoadState('load');
-    await expect(page.locator('script[src="vendor/pyscript/core.js"]')).toHaveCount(0);
-    await page.locator('#form').scrollIntoViewIfNeeded();
-    await expect(page.locator('#status')).toHaveText(ready, { timeout: 30000 });
-    await page.locator('#f-name').fill('Андрей');
-    await page.locator('#btn-make').click();
-    await expect(page.locator('#out')).toContainText(message);
-    await expect(page.locator('.lang a[aria-current="page"]')).toHaveAttribute('href', file);
-    expect(await page.evaluate(() => window.cspViolations)).toEqual([]);
-    expect(errors).toEqual([]);
-    // Every other page keeps the strict policy.
-    const strict = await page.request.get('/vertragsgenerator/');
-    expect(strict.headers()['content-security-policy']).not.toContain('unsafe-eval');
   });
 }
 

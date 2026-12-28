@@ -31,7 +31,6 @@ def consume_budget(scope, value, limit):
 # here too; test_account_safety checks that every entry still exists.
 REGISTER_VIEWS = {
     ("pages.session_views", "register"),
-    ("pages.housing_views", "housing_register_api"),
     ("lessons.views.account", "register"),
 }
 RECOVERY_VIEWS = {

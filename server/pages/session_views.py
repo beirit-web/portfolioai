@@ -1,7 +1,7 @@
 """Registration, sign-in, session status, profile and account deletion."""
 
 import logging
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import urlencode, urlsplit
 
 from django.contrib import messages
 from django.contrib.auth import login, logout
@@ -189,11 +189,6 @@ def account_login_redirect(request, user):
     target = get_safe_login_redirect(request)
     if local_activation_enabled(request) and not (request.POST.get("next") or request.GET.get("next")):
         target = reverse("pages:profile")
-    if local_activation_enabled(request) and urlsplit(target).path.startswith("/wohnungssuche/"):
-        parsed = urlsplit(target)
-        query = dict(parse_qsl(parsed.query))
-        query["accountLogin"] = "1"
-        target = urlunsplit(parsed._replace(query=urlencode(query)))
     response = redirect(target)
     if urlsplit(target).path.startswith("/deutschlive/"):
         from lessons.access import _set_auth_token

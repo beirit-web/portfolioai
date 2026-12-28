@@ -7,12 +7,10 @@ RUN npm --prefix frontend ci --no-audit --no-fund \
     && npm --prefix apps/deutsch-live ci --no-audit --no-fund
 COPY frontend/ ./frontend/
 COPY apps/deutsch-live/ ./apps/deutsch-live/
-COPY apps/wohnungssuche/ ./apps/wohnungssuche/
 COPY server/assets/ ./server/assets/
 COPY server/templates/ ./server/templates/
 RUN npm --prefix frontend run build \
-    && npm --prefix apps/deutsch-live run build \
-    && npm --prefix apps/wohnungssuche run build
+    && npm --prefix apps/deutsch-live run build
 
 FROM python:3.14-slim-bookworm AS python-dependencies
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1

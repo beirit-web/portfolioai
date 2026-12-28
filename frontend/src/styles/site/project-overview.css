@@ -44,24 +44,12 @@
   --project-accent: #1f6a70;
 }
 
-.project-overview-card--online-shop {
-  --project-accent: #a3475e;
-}
-
-.project-overview-card--wohnungssuche-bodensee {
-  --project-accent: #8f5734;
-}
-
 .project-overview-card--vertragsgenerator {
   --project-accent: #46568a;
 }
 
 .project-overview-card--enbt-botanic {
   --project-accent: #2f6a4d;
-}
-
-.project-overview-card--trainer-max {
-  --project-accent: #365478;
 }
 
 .project-overview-card__media {

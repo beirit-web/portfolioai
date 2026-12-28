@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "test": "npm run typecheck && npm run test:scripts && npm run test:portfolio && npm run test:lib",
-    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json && tsc -p scripts/tsconfig.json && tsc -p static-scripts/tsconfig.json && tsc -p static-scripts/contracts/tsconfig.json && tsc -p static-scripts/sprachdienstleistungen/tsconfig.json && tsc -p ../scripts/tsconfig.json && tsc -p ../apps/wohnungssuche/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tests/tsconfig.json && tsc -p scripts/tsconfig.json && tsc -p static-scripts/tsconfig.json && tsc -p static-scripts/contracts/tsconfig.json && tsc -p static-scripts/sprachdienstleistungen/tsconfig.json && tsc -p ../scripts/tsconfig.json",
     "test:scripts": "node --import tsx --test scripts/*.test.ts",
     "test:lib": "node --import tsx --test src/lib/*.test.ts",
     "test:portfolio": "node --import tsx --test src/components/home/portfolio/portfolioPresentation.test.ts src/components/shared/technologyLogos.test.ts src/components/home/hero/heroProjects.test.ts",
@@ -13,11 +13,9 @@
     "build": "npm run build:static && npm run build:accounts && vite build --config vite.config.ts && tsx scripts/prerender-home.ts",
     "build:static": "tsx scripts/build-static-scripts.ts",
     "build:accounts": "tsx scripts/build-account-assets.ts",
-    "build:housing": "npm --prefix ../apps/wohnungssuche run build",
     "frontend:dev": "npm run dev",
     "frontend:build": "npm run build",
     "test:browser": "playwright test --config playwright.config.ts",
-    "test:housing": "playwright test --config playwright.housing.config.ts",
     "check": "npm test && npm run build && npm run test:browser"
   },
   "keywords": [

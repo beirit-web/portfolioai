@@ -1,6 +1,8 @@
 """Canonical portfolio asset names and compatibility for existing local links."""
 
+from django.shortcuts import redirect
 from django.urls import path
+from django.views.decorators.http import require_safe
 from django.views.generic import RedirectView
 
 
@@ -21,11 +23,26 @@ REMOVED_VOCABULARY_PAGES = (
     "static/portfolio/vokabelbox-main/",
     "static/portfolio/vokabelbox-main/index.html",
 )
-HOUSING_ENTRY_PATHS = (
-    "/static/portfolio/wohnungssuche",
-    "/static/portfolio/wohnungssuche/",
-    "/static/portfolio/wohnungssuche/index.html",
+# Shop, Wohnungssuche und Trainer Max gehören nicht mehr zum Portfolio; alte Adressen führen zu den Projekten.
+REMOVED_PROJECT_PAGES = (
+    "shop", "shop/", "shop/<path:_path>",
+    "wohnungssuche", "wohnungssuche/", "wohnungssuche/<path:_path>",
+    "dashboard", "apartments", "search-profiles", "sources", "information",
+    "static/portfolio/online-shop/index.html",
+    "static/portfolio/wohnungssuche",
+    "static/portfolio/wohnungssuche/",
+    "static/portfolio/wohnungssuche/index.html",
+    "static/portfolio/trainer-max/",
+    *(
+        f"static/portfolio/trainer-max/{page}.html"
+        for page in ("index", "uk", "de", "en", "impressum", "datenschutz")
+    ),
 )
+
+
+@require_safe
+def removed_project_page(_request, _path=""):
+    return redirect("/projekte", permanent=True)
 
 
 def canonical_portfolio_url(value):
@@ -33,24 +50,14 @@ def canonical_portfolio_url(value):
     if not value or not value.startswith("/static/"):
         return value
     pathname = value.split("?", 1)[0].split("#", 1)[0]
-    if pathname in HOUSING_ENTRY_PATHS:
-        canonical_path = "/wohnungssuche/"
-    else:
-        renamed = ASSET_RENAMES.get(pathname[len("/static/"):])
-        if renamed is None:
-            return value
-        canonical_path = "/static/" + renamed
-    return canonical_path + value[len(pathname):]
+    renamed = ASSET_RENAMES.get(pathname[len("/static/"):])
+    if renamed is None:
+        return value
+    return "/static/" + renamed + value[len(pathname):]
 
 
 urlpatterns = [
-    *[
-        path(
-            entry.lstrip("/"),
-            RedirectView.as_view(url="/wohnungssuche/", permanent=True, query_string=True),
-        )
-        for entry in HOUSING_ENTRY_PATHS
-    ],
+    *[path(entry, removed_project_page) for entry in REMOVED_PROJECT_PAGES],
     # The standalone grade calculator left the portfolio; its pages lead to the projects.
     *[
         path(entry, RedirectView.as_view(url="/projekte", permanent=True))

@@ -31,37 +31,28 @@ test("portfolio navigation also stays public for a signed-in project account", a
   await expect(page.locator(accountLinks)).toHaveCount(0);
 });
 
-for (const [name, path] of [
-  ["Torten- und Kuchen-Shop", "/shop/"],
-  ["ENBT Botanic", "/botanic/?tab=plants"],
-]) {
-  test(`${name} exposes registration and recovery and keeps the project return path`, async ({ page }) => {
-    await page.goto(path);
-    if (name === "ENBT Botanic") await page.getByText("Kontooptionen", { exact: true }).click();
-    if (name === "Torten- und Kuchen-Shop") {
-      const menu = page.getByText("Menü", { exact: true });
-      if (await menu.isVisible()) await menu.click();
-      await page.getByText("Konto & Bestellung", { exact: true }).click();
-    }
-    await expect(page.getByRole("link", { name: "Registrieren", exact: true }).first()).toBeVisible();
-    await expect(page.getByRole("link", { name: "Passwort vergessen?", exact: true }).first()).toBeVisible();
-    await page.getByRole("link", { name: "Anmelden", exact: true }).first().click();
-    await expect(page.locator(".login-eyebrow")).toHaveText(name);
-    const target = new URL(page.url()).searchParams.get("next");
-    await expect(page.locator('input[name="next"]')).toHaveValue(target);
-    await page.getByRole("link", { name: "Registrieren", exact: true }).click();
-    await expect(page.locator(".login-eyebrow")).toHaveText(name);
-    await expect(page.locator('input[name="next"]')).toHaveValue(target);
-    await page.getByRole("link", { name: "Zum Login", exact: true }).click();
-    await page.getByRole("link", { name: "Passwort zurücksetzen", exact: true }).click();
-    await expect(page.locator(".login-eyebrow")).toHaveText(name);
-    const returnLink = page.getByRole("link", { name: "Zurück zum Login", exact: true });
-    expect(new URL(await returnLink.getAttribute("href"), page.url()).searchParams.get("next")).toBe(target);
-    await returnLink.click();
-    await expect(page.locator('input[name="next"]')).toHaveValue(target);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
-  });
-}
+test("ENBT Botanic exposes registration and recovery and keeps the project return path", async ({ page }) => {
+  const name = "ENBT Botanic";
+  await page.goto("/botanic/?tab=plants");
+  await page.getByText("Kontooptionen", { exact: true }).click();
+  await expect(page.getByRole("link", { name: "Registrieren", exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Passwort vergessen?", exact: true }).first()).toBeVisible();
+  await page.getByRole("link", { name: "Anmelden", exact: true }).first().click();
+  await expect(page.locator(".login-eyebrow")).toHaveText(name);
+  const target = new URL(page.url()).searchParams.get("next");
+  await expect(page.locator('input[name="next"]')).toHaveValue(target);
+  await page.getByRole("link", { name: "Registrieren", exact: true }).click();
+  await expect(page.locator(".login-eyebrow")).toHaveText(name);
+  await expect(page.locator('input[name="next"]')).toHaveValue(target);
+  await page.getByRole("link", { name: "Zum Login", exact: true }).click();
+  await page.getByRole("link", { name: "Passwort zurücksetzen", exact: true }).click();
+  await expect(page.locator(".login-eyebrow")).toHaveText(name);
+  const returnLink = page.getByRole("link", { name: "Zurück zum Login", exact: true });
+  expect(new URL(await returnLink.getAttribute("href"), page.url()).searchParams.get("next")).toBe(target);
+  await returnLink.click();
+  await expect(page.locator('input[name="next"]')).toHaveValue(target);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
 
 test("DeutschLive offers registration and returns from password recovery to its account", async ({ page }) => {
   await page.goto("/deutschlive/account");
@@ -72,15 +63,4 @@ test("DeutschLive offers registration and returns from password recovery to its 
   await page.getByRole("link", { name: "Zurück zum Login", exact: true }).click();
   await expect(page).toHaveURL(/\/deutschlive\/account$/);
   await expect(page.locator("#username")).toBeVisible();
-});
-
-test("housing offers registration and returns from password recovery to its login", async ({ page }) => {
-  await page.goto("/wohnungssuche/login");
-  await page.getByRole("button", { name: /Jetzt registrieren/ }).click();
-  await expect(page.locator('input[name="email"]')).toBeVisible();
-  await page.getByRole("link", { name: "Passwort vergessen?", exact: true }).click();
-  await expect(page.locator(".login-eyebrow")).toHaveText("Wohnungssuche Bodensee");
-  await page.getByRole("link", { name: "Zurück zum Login", exact: true }).click();
-  await expect(page).toHaveURL(/\/wohnungssuche\/login$/);
-  await expect(page.locator("#housing-password")).toBeVisible();
 });

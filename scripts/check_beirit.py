@@ -26,7 +26,6 @@ def check_steps(workspace, groups):
         "frontend": [
             (workspace / "frontend", ["npm", "test"]),
             (workspace / "frontend", ["npm", "run", "build"]),
-            (workspace / "frontend", ["npm", "run", "build:housing"]),
             (workspace / "apps/deutsch-live", ["npx", "--no-install", "tsc", "--noEmit"]),
             (workspace / "apps/deutsch-live", ["npm", "run", "build"]),
         ],
@@ -41,7 +40,6 @@ def check_steps(workspace, groups):
         ],
         "browser": [
             (workspace / "frontend", ["npm", "run", "test:browser"]),
-            (workspace / "frontend", ["npm", "run", "test:housing"]),
         ],
     }
     return [step for group in dict.fromkeys(groups) for step in plans[group]]

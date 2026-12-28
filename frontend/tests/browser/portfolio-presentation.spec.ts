@@ -7,20 +7,20 @@ test.beforeEach(async ({ context, baseURL }) => {
 
 test("project overview shows technology logos and opens a project demo", async ({ page }) => {
   await page.goto("/projekte/");
-  await expect(page.locator(".project-overview-card")).toHaveCount(6);
+  await expect(page.locator(".project-overview-card")).toHaveCount(3);
   await expect(page.locator(".project-filter-bar, .project-filter-button, .page-hero .eyebrow")).toHaveCount(0);
   await expect(page.getByText("Notenrechner", { exact: true })).toHaveCount(0);
-  const card = page.locator(".project-overview-card--trainer-max");
-  await expect(card.locator(".technology-tag")).toHaveText(["Python", "HTML", "CSS"]);
-  await expect(card.locator(".technology-tag img")).toHaveCount(3);
+  const card = page.locator(".project-overview-card--vertragsgenerator");
+  await expect(card.locator(".technology-tag")).toHaveText(["Python", "JavaScript", "Django", "HTML", "CSS"]);
+  await expect(card.locator(".technology-tag img")).toHaveCount(5);
   await card.scrollIntoViewIfNeeded();
   await expect.poll(() => card.locator(".technology-tag img").evaluateAll((images: HTMLImageElement[]) => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   await card.locator(".project-overview-card__button").click();
   const start = page.locator(".portfolio-project-hero .portfolio-contact-button");
   await expect(start).toHaveText("Projekt starten");
-  await expect(start).toHaveAttribute("href", "/static/portfolio/trainer-max/index.html");
+  await expect(start).toHaveAttribute("href", "/vertragsgenerator/");
   await start.click();
-  await expect(page).toHaveURL(/\/static\/portfolio\/trainer-max\/index\.html$/);
+  await expect(page).toHaveURL(/\/vertragsgenerator\/$/);
 });
 
 test("phone carousel buttons follow closely below every card", async ({ page, isMobile }) => {
@@ -41,7 +41,7 @@ test("carousel footer keeps the action beside the index and loads the card illus
   await page.goto("/");
   await page.locator("#kompetenzen").scrollIntoViewIfNeeded();
   await expect(page.locator(".service-card-grid .service-card__svg")).toHaveCount(3);
-  await expect(page.locator(".problems-grid .problem-card__svg")).toHaveCount(6);
+  await expect(page.locator(".problems-grid .problem-card__svg")).toHaveCount(3);
   await expect.poll(() => page.locator(".service-card__svg, .problem-card__svg").evaluateAll((images: HTMLImageElement[]) => images.every(image => image.complete && image.naturalWidth > 0))).toBe(true);
   const card = page.locator(".portfolio-carousel .portfolio-card.is-active");
   await card.scrollIntoViewIfNeeded();
@@ -66,7 +66,7 @@ test("carousel footer keeps the action beside the index and loads the card illus
 test("technology backgrounds appear only on hover", async ({ page, isMobile }) => {
   test.skip(isMobile, "Hover applies to pointer devices.");
   await page.goto("/projekte/");
-  const tag = page.locator(".project-overview-card--online-shop .technology-tag").first();
+  const tag = page.locator(".project-overview-card--enbt-botanic .technology-tag").first();
   await tag.scrollIntoViewIfNeeded();
   await page.mouse.move(0, 0);
   await expect(tag).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
@@ -86,7 +86,7 @@ test("the hero gives direct access to projects and contact even on a small scree
   await expect(page.locator(".hero-stage__tagline")).toContainText("Ich bin Eugen.");
   await projects.click();
   await expect(page).toHaveURL(/\/projekte$/);
-  await expect(page.locator(".project-overview-card")).toHaveCount(6);
+  await expect(page.locator(".project-overview-card")).toHaveCount(3);
   if (isMobile) await page.locator(".site-nav-toggle").click();
   const navigation = page.locator(isMobile ? "#site-mobile-navigation" : "#site-navigation");
   await expect(navigation.getByRole("link", { name: "Projekte", exact: true })).toHaveAttribute("href", "/projekte");
@@ -94,7 +94,7 @@ test("the hero gives direct access to projects and contact even on a small scree
 });
 
 test("project reports show current implementation, a decision and real loaded screenshots", async ({ page }) => {
-  for (const slug of ["sprachdienstleistungen", "online-shop", "vertragsgenerator", "wohnungssuche-bodensee", "enbt-botanic", "trainer-max"]) {
+  for (const slug of ["sprachdienstleistungen", "vertragsgenerator", "enbt-botanic"]) {
     await page.goto(`/projekte/${slug}`);
     await expect(page.locator(".portfolio-project-decision")).toContainText("Technische Entscheidung");
     await expect(page.locator(".portfolio-project-decision p")).not.toBeEmpty();

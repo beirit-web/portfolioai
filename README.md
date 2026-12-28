@@ -2,7 +2,7 @@
 
 ![Python, Django, React/Preact, TypeScript, SQLite und Vite][technologien]
 
-Persönliches Entwicklerportfolio von Eugen mit sechs demonstrativen
+Persönliches Entwicklerportfolio von Eugen mit drei demonstrativen
 Webprojekten auf Basis von Django und React/Preact.
 
 **Stand:** In Entwicklung. Das Portfolio ist öffentlich erreichbar; die Demos
@@ -24,19 +24,12 @@ Meinen persönlichen Entwicklungsweg beschreibt die
 Die Cover stammen aus dem Portfolio-Karussell. Ein Klick auf ein Bild öffnet
 den zugehörigen Demo-Screenshot.
 
-|    Sprachlernplattform    |      Online-Shop      |       Wohnungssuche        |
-| :-----------------------: | :-------------------: | :------------------------: |
-|   [![Sprachen][c1]][s1]   |   [![Shop][c2]][s2]   |    [![Wohnen][c3]][s3]     |
-|      Lernen und Quiz      | Katalog und Warenkorb |    Angebote und Filter     |
-| React, TypeScript, Django |   Django, JavaScript  | TypeScript, Preact, Django |
-|      [Quellcode][q1]      |    [Quellcode][q2]    |      [Quellcode][q3]       |
-
-|   Botanic mit Wetter  |        Vertragsgenerator         |        Trainer Max        |
-| :-------------------: | :------------------------------: | :-----------------------: |
-|  [![Botanic][c4]][s4] |       [![Vertrag][c5]][s5]       |   [![Trainer][c6]][s6]    |
-| Pflanzen und Gießplan | Vertragsstudio mit optionaler KI | Landingpage mit Anmeldung |
-|     Python, Django    |        Django, JavaScript        |     HTML, CSS, Python     |
-|    [Quellcode][q4]    |         [Quellcode][q5]          |      [Quellcode][q6]      |
+|    Sprachlernplattform    |  Botanic mit Wetter   |        Vertragsgenerator         |
+| :-----------------------: | :-------------------: | :------------------------------: |
+|   [![Sprachen][c1]][s1]   | [![Botanic][c2]][s2]  |       [![Vertrag][c3]][s3]       |
+|      Lernen und Quiz      | Pflanzen und Gießplan | Vertragsstudio mit optionaler KI |
+| React, TypeScript, Django |     Python, Django    |        Django, JavaScript        |
+|      [Quellcode][q1]      |    [Quellcode][q2]    |         [Quellcode][q3]          |
 
 Weitere Ansichten und die Herkunft der Screenshots stehen im
 [Bildnachweis](server/assets/images/portfolio-previews/README.md).
@@ -78,7 +71,6 @@ chmod 600 server/.env.local
 npm --prefix frontend ci
 npm --prefix apps/deutsch-live ci
 npm --prefix frontend run build
-npm --prefix frontend run build:housing
 npm --prefix apps/deutsch-live run build
 server/.venv/bin/python server/manage.py migrate
 server/.venv/bin/python server/manage.py runserver
@@ -162,20 +154,11 @@ Bestandteile gelten die [jeweiligen Drittlizenzen](docs/licenses/README.md).
 
 [technologien]: docs/images/portfolio-technologies.svg
 [c1]: server/assets/images/portfolio-covers/sprachdienstleistungen-cover-v1-240.webp
-[c2]: server/assets/images/portfolio-covers/online-shop-cover-v1-240.webp
-[c3]: server/assets/images/portfolio-covers/wohnungssuche-bodensee-cover-v1-240.webp
-[c4]: server/assets/images/portfolio-covers/enbt-botanic-cover-v1-240.webp
-[c5]: server/assets/images/portfolio-covers/vertragsgenerator-cover-v1-240.webp
-[c6]: server/assets/images/portfolio-covers/trainer-max-cover-v1-240.webp
+[c2]: server/assets/images/portfolio-covers/enbt-botanic-cover-v1-240.webp
+[c3]: server/assets/images/portfolio-covers/vertragsgenerator-cover-v1-240.webp
 [s1]: server/assets/images/portfolio-previews/sprachdienstleistungen-desktop.webp
-[s2]: server/assets/images/portfolio-previews/online-shop-desktop.webp
-[s3]: server/assets/images/portfolio-previews/wohnungssuche-bodensee-desktop.webp
-[s4]: server/assets/images/portfolio-previews/enbt-botanic-desktop.webp
-[s5]: server/assets/images/portfolio-previews/vertragsgenerator-desktop.webp
-[s6]: server/assets/images/portfolio-previews/trainer-max-desktop.webp
+[s2]: server/assets/images/portfolio-previews/enbt-botanic-desktop.webp
+[s3]: server/assets/images/portfolio-previews/vertragsgenerator-desktop.webp
 [q1]: apps/deutsch-live/
-[q2]: server/shop/
-[q3]: apps/wohnungssuche/
-[q4]: server/botanic/
-[q5]: server/contracts/
-[q6]: server/assets/portfolio/trainer-max/
+[q2]: server/botanic/
+[q3]: server/contracts/

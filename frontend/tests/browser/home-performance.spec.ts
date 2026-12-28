@@ -52,15 +52,18 @@ test("refreshes carousel data when visitors approach the projects", async ({ pag
   expect(requests).toHaveLength(1);
   await expect(cards.locator(".portfolio-card__text")).toHaveText(originalDescriptions);
   expect(await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute("href")))).toEqual(originalLinks);
-  await expect(cards.locator(".portfolio-card__index")).toHaveText(["01", "02", "03", "04", "05", "06"]);
+  await expect(cards.locator(".portfolio-card__index")).toHaveText(["01", "02", "03"]);
+  // Von der ersten Karte führt „Zurück“ zur letzten, danach geht es vorwärts durch alle drei.
+  const activeCard = page.locator(".portfolio-carousel__slide.is-active");
+  await expect(activeCard).toHaveAttribute("href", originalLinks[0]);
   await page.locator(".portfolio-carousel__button").first().click();
-  for (let index = 0; index < 6; index += 1) {
-    if (index > 0) await page.locator(".portfolio-carousel__button").last().click();
-    const activeCard = page.locator(".portfolio-carousel__slide.is-active");
+  await expect(activeCard).toHaveAttribute("href", originalLinks[2]);
+  for (let index = 0; index < 3; index += 1) {
+    await page.locator(".portfolio-carousel__button").last().click();
     await expect(activeCard).toBeVisible();
     await expect(activeCard).not.toHaveAttribute("aria-hidden", "true");
     await expect(activeCard).toHaveAttribute("href", originalLinks[index]);
-    await expect(page.locator(".portfolio-carousel__counter")).toHaveText(`${index + 1} / 6`);
+    await expect(page.locator(".portfolio-carousel__counter")).toHaveText(`${index + 1} / 3`);
   }
   await expect(cards.locator(".portfolio-card__text")).toHaveText(originalDescriptions);
 });
@@ -95,9 +98,9 @@ for (const language of ["de", "ru", "uk"]) {
       await expect(page.locator("#beirit-root")).toHaveAttribute("data-prerendered-language", language);
       await expect(page.locator('head link[rel="preload"][as="font"]')).toHaveCount(language === "de" ? 1 : 2);
       await expect(page.locator(".hero-stage__actions a[href='/projekte']")).toBeVisible();
-      await expect(page.locator(".problems-grid .problem-card")).toHaveCount(6);
+      await expect(page.locator(".problems-grid .problem-card")).toHaveCount(3);
       await expect(page.locator("#kompetenzen .service-card")).toHaveCount(3);
-      await expect(page.locator("#referenzen .portfolio-card")).toHaveCount(6);
+      await expect(page.locator("#referenzen .portfolio-card")).toHaveCount(3);
       await expect(page.locator(".site-footer")).toHaveCount(1);
       release();
       await expect(page.locator(".portfolio-section")).toHaveCount(1);

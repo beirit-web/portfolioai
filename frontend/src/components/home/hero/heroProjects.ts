@@ -1,11 +1,11 @@
-// Echte Projekt-Screenshots ziehen hinter der Überschrift vorbei. Jede Spalte durchläuft
-// ihre eigene Liste, damit Nachbarn selten dasselbe Projekt nebeneinander zeigen.
+// Echte Projekt-Screenshots ziehen hinter der Überschrift vorbei. Jede Spalte zeigt alle Projekte
+// zweimal, damit sie höher als die Bühne ist; Nachbarspalten beginnen mit verschiedenen Projekten.
 export const HERO_PROJECT_COLUMNS = [
-  ["sprachdienstleistungen", "enbt-botanic", "online-shop", "trainer-max", "wohnungssuche-bodensee"],
-  ["vertragsgenerator", "trainer-max", "wohnungssuche-bodensee", "sprachdienstleistungen", "enbt-botanic"],
-  ["online-shop", "enbt-botanic", "vertragsgenerator", "wohnungssuche-bodensee", "trainer-max"],
-  ["wohnungssuche-bodensee", "sprachdienstleistungen", "trainer-max", "vertragsgenerator", "online-shop"],
-] as const;
+  ["sprachdienstleistungen", "enbt-botanic", "vertragsgenerator"],
+  ["vertragsgenerator", "sprachdienstleistungen", "enbt-botanic"],
+  ["enbt-botanic", "vertragsgenerator", "sprachdienstleistungen"],
+  ["sprachdienstleistungen", "enbt-botanic", "vertragsgenerator"],
+].map(projects => [...projects, ...projects]);
 
 // Eigene 400-px-Fassung mit Qualität 70: Die Bilder stehen nur abgedunkelt im Hintergrund.
 export function heroProjectPreview(slug: string) {

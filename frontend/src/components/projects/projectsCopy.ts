@@ -3,7 +3,7 @@ import type { Language } from "../../types.ts";
 export const PROJECTS_OVERVIEW_COPY: Record<Language, Record<"title" | "intro" | "details" | "live" | "technologies" | "empty", string>> = {
   de: {
     title: "Projekte",
-    intro: "Entdecken Sie weitere Webprojekte, Anwendungen, Tools und Softwarelösungen. Viele Projekte können direkt angesehen oder ausprobiert werden.",
+    intro: "Webanwendungen, Werkzeuge und Lernprojekte. Sehen Sie sich die Umsetzung an oder öffnen Sie die Demo.",
     details: "Projektbericht",
     live: "Demo öffnen",
     technologies: "Technologien",
@@ -11,7 +11,7 @@ export const PROJECTS_OVERVIEW_COPY: Record<Language, Record<"title" | "intro" |
   },
   ru: {
     title: "Проекты",
-    intro: "Посмотрите другие web-проекты, приложения, инструменты и программные решения. Многие проекты можно открыть или сразу попробовать.",
+    intro: "Веб-приложения, инструменты и учебные проекты. Посмотрите реализацию или откройте демо.",
     details: "Отчёт о проекте",
     live: "Открыть демо",
     technologies: "Технологии",

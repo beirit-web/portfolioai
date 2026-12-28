@@ -133,48 +133,13 @@ class AccountSafetyTests(TestCase):
         self.assertEqual(self.client.post("/password-reset/", {"email": self.user.email}).status_code, 302)
 
     def test_registration_aliases_cannot_bypass_budget(self):
-        for path in ("/register/", "/deutschlive/api/auth/register/", "/wohnungssuche-api/register/", "/register/", "/deutschlive/api/auth/register/"):
+        for path in ("/register/", "/deutschlive/api/auth/register/", "/register/", "/deutschlive/api/auth/register/", "/register/"):
             data = {"email": "missing@example.test"}
             response = self.client.post(path, data, content_type="application/json") if "api" in path else self.client.post(path, data)
             self.assertIn(response.status_code, (200, 400))
-        response = self.client.post("/wohnungssuche-api/register/", {"email": "missing@example.test"}, content_type="application/json")
+        response = self.client.post("/deutschlive/api/auth/register/", {"email": "missing@example.test"}, content_type="application/json")
         self.assertEqual(response.status_code, 429)
         self.assertEqual(response.json()["code"], "account_rate_limited")
-
-    def test_housing_rejects_form_encoded_json_before_authentication(self):
-        # Otherwise Django's form parser sees a rotating username inside the
-        # ignored field, while the housing JSON parser guesses the real account.
-        for content_type in ("application/x-www-form-urlencoded", "text/plain"):
-            with self.subTest(content_type=content_type):
-                body = json.dumps({
-                    "username": self.user.email, "password": "wrong",
-                    "ignored": "&username=another-budget&",
-                })
-                with patch("pages.housing_views.authenticate", return_value=None) as authenticate:
-                    response = self.client.post("/wohnungssuche-api/token-auth/", body, content_type=content_type)
-                self.assertEqual(response.status_code, 415)
-                authenticate.assert_not_called()
-
-    def test_housing_registration_rejects_simple_cross_origin_form_content(self):
-        body = json.dumps({
-            "username": "cross-origin@example.test", "email": "cross-origin@example.test",
-            "password": "Fictional-account-42!", "password_confirm": "Fictional-account-42!",
-        })
-        strict = Client(enforce_csrf_checks=True)
-        response = strict.post("/wohnungssuche-api/register/", body, content_type="text/plain", HTTP_ORIGIN="https://other.example.test")
-        self.assertEqual(response.status_code, 415)
-        self.assertFalse(get_user_model().objects.filter(email="cross-origin@example.test").exists())
-
-    def test_form_parser_cannot_bypass_an_exhausted_housing_login_budget(self):
-        path = "/wohnungssuche-api/token-auth/"
-        for _ in range(5):
-            response = self.client.post(path, {"username": self.user.email, "password": "wrong"}, content_type="application/json")
-            self.assertEqual(response.status_code, 400)
-        body = json.dumps({
-            "username": self.user.email, "password": "Fictional-password-42!",
-            "ignored": "&username=unused-budget&",
-        })
-        self.assertEqual(self.client.post(path, body, content_type="application/x-www-form-urlencoded").status_code, 415)
 
     def test_csrf_rejection_does_not_exhaust_account_budget(self):
         strict = Client(enforce_csrf_checks=True)

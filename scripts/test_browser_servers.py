@@ -11,10 +11,6 @@ import unittest
 from unittest.mock import Mock, call, patch
 
 import run_browser_checks
-import run_housing_browser_checks
-
-
-RUNNERS = (run_browser_checks, run_housing_browser_checks)
 
 
 class LoopbackPortTests(unittest.TestCase):
@@ -153,82 +149,75 @@ class BrowserRunnerTests(unittest.TestCase):
         self.seed_accounts = patcher.start()
         self.addCleanup(patcher.stop)
 
-    def test_port_blockade_stops_both_runners_before_any_data_or_process(self):
-        for runner, port in ((run_browser_checks, 8765), (run_housing_browser_checks, 8873)):
-            with self.subTest(runner=runner.__name__), \
-                    patch.object(runner, "check_loopback_port", side_effect=SystemExit("permission denied")) as probe, \
-                    patch.object(runner, "TemporaryDirectory") as temporary_directory, \
-                    patch.object(runner, "run_migrations", return_value=0) as migrate, \
-                    patch.object(runner.subprocess, "Popen") as start, \
-                    patch.object(runner.signal, "signal"), \
-                    patch("sys.argv", [runner.__file__, "--port", str(port)]):
-                with self.assertRaises(SystemExit):
-                    runner.main()
-                probe.assert_called_once_with(port)
-                temporary_directory.assert_not_called()
-                migrate.assert_not_called()
-                start.assert_not_called()
+    def test_port_blockade_stops_the_runner_before_any_data_or_process(self):
+        with patch.object(run_browser_checks, "check_loopback_port", side_effect=SystemExit("permission denied")) as probe, \
+                patch.object(run_browser_checks, "TemporaryDirectory") as temporary_directory, \
+                patch.object(run_browser_checks, "run_migrations", return_value=0) as migrate, \
+                patch.object(run_browser_checks.subprocess, "Popen") as start, \
+                patch.object(run_browser_checks.signal, "signal"), \
+                patch("sys.argv", [run_browser_checks.__file__]):
+            with self.assertRaises(SystemExit):
+                run_browser_checks.main()
+            probe.assert_called_once_with(8765)
+            temporary_directory.assert_not_called()
+            migrate.assert_not_called()
+            start.assert_not_called()
 
     def test_normal_child_exit_preserves_status_and_removes_temporary_data(self):
-        for runner in RUNNERS:
-            with self.subTest(runner=runner.__name__), \
-                    patch.object(runner, "check_loopback_port"), \
-                    patch.object(runner, "run_migrations", return_value=0), \
-                    patch.object(runner.subprocess, "Popen") as start, \
-                    patch.object(runner.signal, "signal"), \
-                    patch("sys.argv", [runner.__file__]), redirect_stdout(StringIO()):
+        with patch.object(run_browser_checks, "check_loopback_port"), \
+                patch.object(run_browser_checks, "run_migrations", return_value=0), \
+                patch.object(run_browser_checks.subprocess, "Popen") as start, \
+                patch.object(run_browser_checks.signal, "signal"), \
+                patch("sys.argv", [run_browser_checks.__file__]), redirect_stdout(StringIO()):
+            process = start.return_value
+            process.wait.return_value = 7
+            process.poll.return_value = 7
+            self.assertEqual(run_browser_checks.main(), 7)
+            temporary_database = Path(start.call_args.kwargs["env"]["DB_PATH"])
+            self.assertFalse(temporary_database.parent.exists())
+            process.terminate.assert_not_called()
+            process.kill.assert_not_called()
+
+    def test_sigterm_and_sigint_stop_the_runner_and_remove_temporary_data(self):
+        for stop_signal in (signal.SIGTERM, signal.SIGINT):
+            handlers = {}
+
+            def register_signal(signum, handler):
+                handlers[signum] = handler
+
+            def wait_for_child(timeout):
+                if timeout == 0.2:
+                    handlers[stop_signal](stop_signal, None)
+                    raise subprocess.TimeoutExpired("server", timeout)
+                return 0
+
+            with self.subTest(stop_signal=stop_signal), \
+                    patch.object(run_browser_checks, "check_loopback_port"), \
+                    patch.object(run_browser_checks, "run_migrations", return_value=0), \
+                    patch.object(run_browser_checks.subprocess, "Popen") as start, \
+                    patch.object(run_browser_checks.signal, "signal", side_effect=register_signal), \
+                    patch("sys.argv", [run_browser_checks.__file__]), redirect_stdout(StringIO()):
                 process = start.return_value
-                process.wait.return_value = 7
-                process.poll.return_value = 7
-                self.assertEqual(runner.main(), 7)
+                process.poll.return_value = None
+                process.wait.side_effect = wait_for_child
+                self.assertEqual(run_browser_checks.main(), 0)
                 temporary_database = Path(start.call_args.kwargs["env"]["DB_PATH"])
                 self.assertFalse(temporary_database.parent.exists())
-                process.terminate.assert_not_called()
+                process.terminate.assert_called_once_with()
                 process.kill.assert_not_called()
-
-    def test_sigterm_and_sigint_stop_both_runners_and_remove_temporary_data(self):
-        for runner in RUNNERS:
-            for stop_signal in (signal.SIGTERM, signal.SIGINT):
-                handlers = {}
-
-                def register_signal(signum, handler):
-                    handlers[signum] = handler
-
-                def wait_for_child(timeout):
-                    if timeout == 0.2:
-                        handlers[stop_signal](stop_signal, None)
-                        raise subprocess.TimeoutExpired("server", timeout)
-                    return 0
-
-                with self.subTest(runner=runner.__name__, stop_signal=stop_signal), \
-                        patch.object(runner, "check_loopback_port"), \
-                        patch.object(runner, "run_migrations", return_value=0), \
-                        patch.object(runner.subprocess, "Popen") as start, \
-                        patch.object(runner.signal, "signal", side_effect=register_signal), \
-                        patch("sys.argv", [runner.__file__]), redirect_stdout(StringIO()):
-                    process = start.return_value
-                    process.poll.return_value = None
-                    process.wait.side_effect = wait_for_child
-                    self.assertEqual(runner.main(), 0)
-                    temporary_database = Path(start.call_args.kwargs["env"]["DB_PATH"])
-                    self.assertFalse(temporary_database.parent.exists())
-                    process.terminate.assert_called_once_with()
-                    process.kill.assert_not_called()
-                    self.assertIn(call(timeout=0.2), process.wait.call_args_list)
-                    self.assertIn(call(timeout=5), process.wait.call_args_list)
+                self.assertIn(call(timeout=0.2), process.wait.call_args_list)
+                self.assertIn(call(timeout=5), process.wait.call_args_list)
 
     def test_migration_failure_cleans_temporary_data_without_starting_server(self):
-        for runner in RUNNERS:
-            with self.subTest(runner=runner.__name__), \
-                    patch.object(runner, "check_loopback_port"), \
-                    patch.object(runner, "run_migrations", return_value=19) as migrate, \
-                    patch.object(runner.subprocess, "Popen") as start, \
-                    patch.object(runner.signal, "signal"), \
-                    patch("sys.argv", [runner.__file__]):
-                self.assertEqual(runner.main(), 19)
-                temporary_database = Path(migrate.call_args.args[0]["DB_PATH"])
-                self.assertFalse(temporary_database.parent.exists())
-                start.assert_not_called()
+        with patch.object(run_browser_checks, "check_loopback_port"), \
+                patch.object(run_browser_checks, "run_migrations", return_value=19) as migrate, \
+                patch.object(run_browser_checks.subprocess, "Popen") as start, \
+                patch.object(run_browser_checks.signal, "signal"), \
+                patch("sys.argv", [run_browser_checks.__file__]):
+            self.assertEqual(run_browser_checks.main(), 19)
+            temporary_database = Path(migrate.call_args.args[0]["DB_PATH"])
+            self.assertFalse(temporary_database.parent.exists())
+            start.assert_not_called()
 
     def test_quiz_fixture_failure_removes_temporary_data_without_starting_server(self):
         self.seed_accounts.return_value = 23
@@ -242,84 +231,28 @@ class BrowserRunnerTests(unittest.TestCase):
         start.assert_not_called()
 
     def test_signal_during_migration_cleans_temporary_data_without_starting_server(self):
-        for runner in RUNNERS:
-            for stop_signal in (signal.SIGTERM, signal.SIGINT):
-                handlers = {}
+        for stop_signal in (signal.SIGTERM, signal.SIGINT):
+            handlers = {}
 
-                def register_signal(signum, handler):
-                    handlers[signum] = handler
+            def register_signal(signum, handler):
+                handlers[signum] = handler
 
-                def migrate_and_stop(env, stopping):
-                    self.assertFalse(stopping())
-                    handlers[stop_signal](stop_signal, None)
-                    self.assertTrue(stopping())
-                    return 0
+            def migrate_and_stop(env, stopping):
+                self.assertFalse(stopping())
+                handlers[stop_signal](stop_signal, None)
+                self.assertTrue(stopping())
+                return 0
 
-                with self.subTest(runner=runner.__name__, stop_signal=stop_signal), \
-                        patch.object(runner, "check_loopback_port"), \
-                        patch.object(runner, "run_migrations", side_effect=migrate_and_stop) as migrate, \
-                        patch.object(runner.subprocess, "Popen") as start, \
-                        patch.object(runner.signal, "signal", side_effect=register_signal), \
-                        patch("sys.argv", [runner.__file__]):
-                    self.assertEqual(runner.main(), 0)
-                    temporary_database = Path(migrate.call_args.args[0]["DB_PATH"])
-                    self.assertFalse(temporary_database.parent.exists())
-                    start.assert_not_called()
-
-    def test_housing_restart_stops_old_child_and_preserves_disposable_database(self):
-        runner = run_housing_browser_checks
-        handlers = {}
-        events = []
-        databases = []
-        children = [Mock(pid=101), Mock(pid=102)]
-        for index, process in enumerate(children, start=1):
-            process.poll.return_value = None
-            process.terminate.side_effect = lambda index=index: events.append(f"stop-{index}")
-
-        def register_signal(signum, handler):
-            handlers[signum] = handler
-
-        def wait_for_restart(timeout):
-            if timeout == 0.2:
-                handlers[signal.SIGUSR1](signal.SIGUSR1, None)
-                raise subprocess.TimeoutExpired("server", timeout)
-            return 0
-
-        def wait_for_stop(timeout):
-            if timeout == 0.2:
-                handlers[signal.SIGTERM](signal.SIGTERM, None)
-                raise subprocess.TimeoutExpired("server", timeout)
-            return 0
-
-        def start_child(command, *, cwd, env):
-            database = Path(env["DB_PATH"])
-            index = len(databases)
-            if index == 0:
-                database.write_text("fictional restart sentinel")
-            else:
-                self.assertEqual(database, databases[0])
-                self.assertEqual(database.read_text(), "fictional restart sentinel")
-            databases.append(database)
-            events.append(f"start-{index + 1}")
-            return children[index]
-
-        children[0].wait.side_effect = wait_for_restart
-        children[1].wait.side_effect = wait_for_stop
-        output = StringIO()
-        with patch.object(runner, "check_loopback_port"), \
-                patch.object(runner, "run_migrations", return_value=0), \
-                patch.object(runner.subprocess, "Popen", side_effect=start_child), \
-                patch.object(runner.signal, "signal", side_effect=register_signal), \
-                patch("sys.argv", [runner.__file__]), redirect_stdout(output):
-            self.assertEqual(runner.main(), 0)
-        self.assertEqual(events, ["start-1", "stop-1", "start-2", "stop-2"])
-        self.assertEqual(len(databases), 2)
-        self.assertFalse(databases[0].parent.exists())
-        self.assertIn("HOUSING_BROWSER_STARTED generation=1 pid=101", output.getvalue())
-        self.assertIn("HOUSING_BROWSER_STARTED generation=2 pid=102", output.getvalue())
-        for process in children:
-            process.terminate.assert_called_once_with()
-            process.kill.assert_not_called()
+            with self.subTest(stop_signal=stop_signal), \
+                    patch.object(run_browser_checks, "check_loopback_port"), \
+                    patch.object(run_browser_checks, "run_migrations", side_effect=migrate_and_stop) as migrate, \
+                    patch.object(run_browser_checks.subprocess, "Popen") as start, \
+                    patch.object(run_browser_checks.signal, "signal", side_effect=register_signal), \
+                    patch("sys.argv", [run_browser_checks.__file__]):
+                self.assertEqual(run_browser_checks.main(), 0)
+                temporary_database = Path(migrate.call_args.args[0]["DB_PATH"])
+                self.assertFalse(temporary_database.parent.exists())
+                start.assert_not_called()
 
 
 if __name__ == "__main__":

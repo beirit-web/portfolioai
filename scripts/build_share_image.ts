@@ -15,8 +15,8 @@ function embedded(file: string, type: string) {
   return `data:image/${type};base64,${fs.readFileSync(path.join(images, file)).toString("base64")}`;
 }
 
-const screenshots = ["online-shop", "vertragsgenerator", "sprachdienstleistungen", "trainer-max"]
-  .map(slug => `<img class="shot" alt="" src="${embedded(`portfolio-previews/${slug}-desktop-768.webp`, "webp")}">`).join("");
+const screenshots = ["sprachdienstleistungen-desktop", "vertragsgenerator-desktop", "enbt-botanic-desktop"]
+  .map(name => `<img class="shot" alt="" src="${embedded(`portfolio-previews/${name}-768.webp`, "webp")}">`).join("");
 
 const html = `<!doctype html><html lang="de"><style>
   * { box-sizing: border-box; margin: 0; }
@@ -26,13 +26,13 @@ const html = `<!doctype html><html lang="de"><style>
   .brand { font-size: 68px; line-height: 1.05; font-weight: 800; letter-spacing: -.02em; }
   .name { margin-top: 18px; font-size: 34px; font-weight: 600; color: #99f6e4; }
   .text { margin-top: 26px; font-size: 27px; line-height: 1.4; color: #e2e8f0; }
-  .shots { position: absolute; left: 540px; top: -46px; width: 860px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; transform: rotate(-5deg); }
+  .shots { position: absolute; left: 540px; top: -18px; width: 960px; display: grid; grid-template-columns: 1fr 1fr; gap: 22px; transform: rotate(-5deg); }
   .shot { display: block; width: 100%; border-radius: 14px; border: 3px solid #ffffff; box-shadow: 0 18px 40px #0008; }
-  .shot:nth-child(even) { transform: translateY(44px); }
+  .shot:nth-child(2) { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
 </style><body>
   <div class="shots">${screenshots}</div>
   <div class="copy"><p class="brand">Beirit Web</p><p class="name">Eugen · Webentwicklung</p>
-  <p class="text">Projekte zum Ausprobieren: Shop, Vertragsgenerator, Lernplattform und mehr.</p></div>
+  <p class="text">Projekte zum Ausprobieren: Lernplattform, Vertragsgenerator und Pflanzenhelfer.</p></div>
 </body></html>`;
 
 async function main() {

@@ -6,12 +6,11 @@ from django.contrib.auth import get_user_model
 from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 
-from pages.housing_api import make_housing_auth_token
 from pages.models import LoginAttemptBucket
 
 
-HOUSING_LOGIN = "/wohnungssuche-api/token-auth/"
 LEARNING_LOGIN = "/deutschlive/api/auth/login/"
+LEGACY_LOGIN = "/api/auth/login/"
 PASSWORD = "fictional-security-password"
 
 
@@ -40,13 +39,12 @@ class SharedLoginBudgetTests(TestCase):
         return (
             ("/login/", False, 200),
             (LEARNING_LOGIN, True, 400),
-            ("/api/auth/login/", True, 400),
-            (HOUSING_LOGIN, True, 400),
+            (LEGACY_LOGIN, True, 400),
             (f"/{settings.AUTH_URL_PREFIX.strip('/')}/login/", False, 200),
             (f"/{settings.ADMIN_URL.strip('/')}/login/", False, 200),
         )
 
-    def post_login(self, client, path=HOUSING_LOGIN, *, json=True,
+    def post_login(self, client, path=LEARNING_LOGIN, *, json=True,
                    username=None, password="fictional-wrong-password", **headers):
         data = {"username": username or self.user.username, "password": password}
         if json:
@@ -60,7 +58,7 @@ class SharedLoginBudgetTests(TestCase):
 
     def test_rotating_login_routes_uses_one_shared_budget(self):
         routes = self.login_routes()
-        for path, uses_json, failure_status in routes[:5]:
+        for path, uses_json, failure_status in routes:
             with self.subTest(allowed_path=path):
                 response = self.post_login(self.client, path, json=uses_json)
                 self.assertEqual(response.status_code, failure_status)
@@ -94,7 +92,7 @@ class SharedLoginBudgetTests(TestCase):
             " ＳＥＣＵＲＩＴＹ@example.test ",
         )
         for index, identifier in enumerate(identifiers):
-            path = HOUSING_LOGIN if index % 2 else LEARNING_LOGIN
+            path = LEGACY_LOGIN if index % 2 else LEARNING_LOGIN
             self.assertEqual(self.post_login(self.client, path, username=identifier).status_code, 400)
         # Alle Schreibweisen landen in derselben Gruppe aus fünf Zählern (Adresse+Konto, Adresse, Konto).
         self.assertEqual(LoginAttemptBucket.objects.count(), 5)
@@ -309,20 +307,6 @@ class PasswordBoundTokenTests(TestCase):
             email="token-security@example.test",
             password=PASSWORD,
         )
-
-    def test_housing_password_change_rejects_old_token_and_accepts_new_login(self):
-        old_token = make_housing_auth_token(self.user)
-        endpoint = "/wohnungssuche-api/search-profiles/"
-        self.assertEqual(self.client.get(endpoint, HTTP_AUTHORIZATION=f"Token {old_token}").status_code, 200)
-        self.user.set_password("fictional-new-password")
-        self.user.save(update_fields=["password"])
-
-        self.assertEqual(self.client.get(endpoint, HTTP_AUTHORIZATION=f"Token {old_token}").status_code, 401)
-        login = self.client.post(HOUSING_LOGIN, {
-            "username": self.user.username, "password": "fictional-new-password",
-        }, content_type="application/json")
-        self.assertEqual(login.status_code, 200)
-        self.assertEqual(self.client.get(endpoint, HTTP_AUTHORIZATION=f"Token {login.json()['token']}").status_code, 200)
 
     def test_learning_password_change_rejects_old_cookie_even_with_a_current_session(self):
         login = self.client.post(LEARNING_LOGIN, {

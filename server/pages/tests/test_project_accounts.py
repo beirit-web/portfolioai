@@ -76,9 +76,7 @@ class ProjectAccountTests(TestCase):
                 self.user.set_password(self.password)
                 self.user.save()
                 login_url = shared_account_url("pages:login", home)
-                if home == "/wohnungssuche/":
-                    login_url = "/wohnungssuche/login"
-                elif home == "/deutschlive/":
+                if home == "/deutschlive/":
                     login_url = "/deutschlive/account"
                 response = self.client.post(reverse("password_reset"), {"email": self.user.email, "next": login_url})
                 self.assertEqual(response.status_code, 302)
@@ -100,9 +98,10 @@ class ProjectAccountTests(TestCase):
     def test_recovery_rejects_external_or_non_project_return_targets(self):
         for candidate in (
             "https://external.example.test/login/", "//external.example.test/login/",
-            "/login/?next=//external.example.test/shop/", "/login/?next=/admin/",
-            "/login/?next=/shop/&next=//external.example.test/", "/shop/",
-            "/login/?next=%2F%5Cexternal.example.test%2Fshop%2F",
+            "/login/?next=//external.example.test/botanic/", "/login/?next=/admin/",
+            "/login/?next=/botanic/&next=//external.example.test/", "/botanic/", "/login/?next=/shop/",
+            "/wohnungssuche/login",
+            "/login/?next=%2F%5Cexternal.example.test%2Fbotanic%2F",
         ):
             with self.subTest(candidate=candidate):
                 self.assertEqual(recovery_login_url(candidate), reverse("pages:login"))

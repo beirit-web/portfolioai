@@ -116,28 +116,6 @@ test("registration, activation, login, password recovery and password-confirmed 
   await expect(page).toHaveURL(/\/login\//);
 });
 
-test("housing registration uses the local code and opens a dashboard with persistent search profiles", async ({ page, context, isMobile }, testInfo) => {
-  const email = `local-housing-${testInfo.project.name}@example.test`;
-  await page.goto("/wohnungssuche/register");
-  await page.getByLabel("Nutzername", { exact: true }).fill(`local-housing-${testInfo.project.name}`);
-  await page.getByLabel("E-Mail-Adresse", { exact: true }).fill(email);
-  await page.getByLabel("Passwort", { exact: true }).fill(password);
-  await page.getByLabel("Passwort wiederholen", { exact: true }).fill(password);
-  await page.getByRole("button", { name: "Konto erstellen", exact: true }).click();
-  await activate(page, context, email);
-  await login(page);
-  await expect(page).toHaveURL(/\/wohnungssuche\/dashboard$/);
-  await expect(page.getByText("Deine Suchprofile und deine Merkliste sind in deinem Konto gespeichert.")).toBeVisible();
-  if (isMobile) await page.getByRole("button", { name: "Navigation-Menü öffnen", exact: true }).click();
-  await page.locator(".sidebar").getByRole("button", { name: "Suchprofile", exact: true }).click();
-  await page.getByRole("button", { name: "Neues Profil", exact: true }).click();
-  await page.getByLabel("Name", { exact: true }).fill("Fiktives lokales Suchprofil");
-  await page.getByRole("button", { name: "Speichern", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Fiktives lokales Suchprofil", exact: true })).toBeVisible();
-  await page.reload();
-  await expect(page.getByRole("heading", { name: "Fiktives lokales Suchprofil", exact: true })).toBeVisible();
-});
-
 test("DeutschLive registration returns to its signed-in account after local activation", async ({ page, context }, testInfo) => {
   const email = `local-learning-${testInfo.project.name}@example.test`;
   const username = `local-learning-${testInfo.project.name}`;

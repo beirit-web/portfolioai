@@ -10,7 +10,6 @@ from django.test import Client, TestCase, override_settings
 from django.utils import timezone
 
 from pages.models import EmailChangeRequest
-from pages.housing_api import make_housing_auth_token
 from pages.email_change import request_email_change
 from pages.forms import UserAccountForm
 
@@ -42,9 +41,6 @@ class EmailChangeTests(TestCase):
         other = Client()
         other.force_login(self.user)
         original_hash = self.user.get_session_auth_hash()
-        housing_token = make_housing_auth_token(self.user)
-        housing = Client(HTTP_AUTHORIZATION="Token " + housing_token)
-        self.assertEqual(housing.get("/wohnungssuche-api/search-profiles/").status_code, 200)
         learning = Client()
         self.assertEqual(learning.post("/deutschlive/api/auth/login/", {
             "username": self.user.email, "password": self.password,
@@ -74,7 +70,6 @@ class EmailChangeTests(TestCase):
         self.assertTrue(self.user.check_password(self.password))
         self.assertFalse(EmailChangeRequest.objects.exists())
         self.assertEqual(other.get("/profil/").status_code, 302)
-        self.assertEqual(housing.get("/wohnungssuche-api/search-profiles/").status_code, 401)
         self.assertIsNone(learning.get("/deutschlive/api/auth/me/").json()["user"])
         # Even paired with a fresh valid Django session, the old learning cookie
         # cannot authenticate after the recovery address has changed.
