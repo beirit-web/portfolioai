@@ -1,5 +1,4 @@
 import logging
-import json
 import re
 import secrets
 from urllib.parse import urlencode, urlsplit
@@ -18,6 +17,7 @@ from django.urls import reverse
 from django.shortcuts import redirect, render
 from django.utils.cache import patch_response_headers, patch_vary_headers
 
+from lessons.input import json_object
 from pages.auth_session import (
   SESSION_IDLE_TIMEOUT_REASON,
   check_authenticated_session,
@@ -157,15 +157,11 @@ class LoginAttemptLimitMiddleware:
       if local_activation_enabled(request):
         return None
     if request.content_type == "application/json":
-      try:
-        data = json.loads(request.body.decode("utf-8"))
-      except (UnicodeDecodeError, ValueError, RecursionError):
-        return None  # The API's schema validation provides the input error.
-      identifier = data.get("username") if isinstance(data, dict) else None
+      identifier = (json_object(request) or {}).get("username")
     else:
       identifier = request.POST.get("username", "")
     if not isinstance(identifier, str):
-      return None
+      return None  # The API's schema validation provides the input error.
     if consume_login_attempt(request, identifier):
       return None
     response = JsonResponse({

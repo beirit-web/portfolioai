@@ -9,6 +9,8 @@ Admin-Anmeldung. Die Schlüssel
 entstehen als Hash aus der direkten Gegenstellen-Adresse und der Kontoidentität;
 weitergeleitete Header ändern das Budget nicht. Eine erfolgreiche Anmeldung setzt
 das Budget zurück. Abgelaufene Zähler werden bei späteren Anmeldeversuchen entfernt.
+Die JSON-Endpunkte von DeutschLive nehmen nur `application/json` an, damit Sperre und
+Anmeldung immer denselben Namen lesen.
 
 Die folgenden Modelle bleiben nur für bestehende Datenbanken und historische
 Migrationen erhalten: `AnonymousClient`, `InterpreterApplication`,

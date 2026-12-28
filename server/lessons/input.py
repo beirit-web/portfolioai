@@ -38,17 +38,31 @@ def _invalid_constant(value):
     raise ValueError(value)
 
 
+def json_object(request):
+    """Das JSON-Objekt der Anfrage oder None, je Anfrage nur einmal gelesen.
+
+    Anmeldesperre, Kontobudget und Endpunkt müssen denselben Namen sehen. Läse der Endpunkt
+    JSON auch aus Formulardaten, könnte ein Angreifer der Sperre einen anderen Namen zeigen.
+    """
+    if not hasattr(request, "_json_object"):
+        data = None
+        if request.content_type == "application/json":
+            try:
+                data = json.loads(request.body.decode("utf-8") or "{}", parse_constant=_invalid_constant)
+            except (ValueError, RecursionError):
+                pass
+        request._json_object = data if isinstance(data, dict) else None
+    return request._json_object
+
+
 def json_input(**schema):
     def decorate(view):
         @wraps(view)
         def wrapper(request, *args, **kwargs):
             if request.method in {"GET", "HEAD"}:
                 return view(request, *args, **kwargs)
-            try:
-                data = json.loads(request.body.decode("utf-8") or "{}", parse_constant=_invalid_constant)
-            except (ValueError, UnicodeDecodeError, RecursionError):
-                data = None
-            if not isinstance(data, dict):
+            data = json_object(request)
+            if data is None:
                 return invalid_input("Bitte senden Sie ein gültiges JSON-Objekt.")
             errors = {
                 name: "Ungültiger Wert oder Datentyp."

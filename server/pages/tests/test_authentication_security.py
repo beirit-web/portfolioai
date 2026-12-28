@@ -71,6 +71,27 @@ class SharedLoginBudgetTests(TestCase):
                 if uses_json:
                     self.assertEqual(response.json()["code"], "login_rate_limited")
 
+    def test_the_login_reads_the_same_username_as_the_lock(self):
+        # Als Formular gelesen steht hier ein anderer Name als im JSON-Objekt.
+        body = '{"username": "&username=missing-example&", "username": "%s", "password": "%s"}' % (
+            self.user.username, PASSWORD)
+        for path in (LEARNING_LOGIN, LEGACY_LOGIN):
+            for content_type in ("application/x-www-form-urlencoded", "multipart/form-data; boundary=x", "text/plain", ""):
+                with self.subTest(path=path, content_type=content_type):
+                    LoginAttemptBucket.objects.all().delete()
+                    client = Client()
+                    response = client.post(path, body, content_type=content_type)
+                    self.assertEqual(response.status_code, 400)
+                    self.assertEqual(response.json()["code"], "invalid_input")
+                    self.assertNotIn("_auth_user_id", client.session)
+
+    def test_a_repeated_json_username_counts_for_the_account_that_signs_in(self):
+        for attempt in range(6):
+            body = '{"username": "missing-%d", "username": "%s", "password": "fictional-wrong-password"}' % (
+                attempt, self.user.username)
+            response = Client().post(LEARNING_LOGIN, body, content_type="application/json")
+            self.assertEqual(response.status_code, 400 if attempt < 5 else 429)
+
     def test_username_email_case_and_whitespace_share_the_budget(self):
         identifiers = (
             self.user.username,

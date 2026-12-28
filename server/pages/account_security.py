@@ -1,9 +1,9 @@
 """Shared database-backed budgets for account creation and recovery."""
 
 from datetime import timedelta
-import json
 
 from config.client_ip import client_ip
+from lessons.input import json_object
 
 from django.contrib.auth import get_user_model
 from django.db.models import F
@@ -76,15 +76,7 @@ class AccountSubmissionLimitMiddleware:
             scope = "sensitive"
         else:
             return None
-        if request.content_type == "application/json":
-            try:
-                data = json.loads(request.body)
-            except (ValueError, UnicodeDecodeError, RecursionError):
-                data = {}
-            if not isinstance(data, dict):
-                data = {}
-        else:
-            data = request.POST
+        data = (json_object(request) or {}) if request.content_type == "application/json" else request.POST
         identifier = data.get("email", "")
         identifier = get_user_model().normalize_username(identifier.strip()).casefold() if isinstance(identifier, str) else ""
         if scope == "sensitive":

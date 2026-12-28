@@ -74,6 +74,15 @@ class StrictInputValidationTests(TestCase):
                     self.assert_invalid(response)
         self.assertEqual(self.state(), before)
 
+    def test_only_the_json_content_type_is_accepted(self):
+        # Sonst zählen Anmeldesperre und Kontobudget einen anderen Namen, als der Endpunkt liest.
+        before = self.state()
+        for method, path, _payload in self.endpoint_cases():
+            for content_type in ("application/x-www-form-urlencoded", "text/plain"):
+                with self.subTest(path=path, content_type=content_type):
+                    self.assert_invalid(getattr(self.client, method)(API + path, "{}", content_type=content_type))
+        self.assertEqual(self.state(), before)
+
     def test_incorrect_field_types_are_rejected_without_mutation(self):
         before = self.state()
         for method, path, payload in self.endpoint_cases():
