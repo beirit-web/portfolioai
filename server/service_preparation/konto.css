@@ -1,0 +1,45 @@
+/* Formulare zum Zurücksetzen des Passworts, ergänzt die styles.css der Website. */
+.konto form {
+  display:grid;
+  gap:10px;
+  max-width:420px;
+}
+
+.konto label {
+  margin-top:10px;
+  font-weight:bold;
+}
+
+.konto input {
+  width:100%;
+  min-height:52px;
+  padding:12px 14px;
+  border:1px solid #7d8f88;
+  border-radius:5px;
+  background:white;
+  color:var(--ink);
+  font:inherit;
+  font-size:16px;
+}
+
+.konto form .button {
+  justify-content:center;
+  margin-top:16px;
+  border:0;
+  font-family:inherit;
+  cursor:pointer;
+}
+
+.konto .errorlist {
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+
+.konto .errorlist li {
+  color:#9b2c1f;
+}
+
+.konto a.button {
+  color:white;
+}

@@ -87,7 +87,8 @@ STYLE_LINKS = "".join(map(style_link, ADMIN_STYLES))
 # Mit dem Portfolio geteilt (server/assets/css) oder nur von einzelnen Seiten geladen: werden
 # mit installiert, aber nicht auf jeder Seite verlinkt; admin-password.css verlinkt der Installer.
 SHARED_STYLES = ("admin-password.css", "admin-reply.css", "admin-zweifaktor.css")
-PAGE_STYLES = ("admin-calendar.css",)
+PAGE_STYLES = ("admin-calendar.css", "konto.css")
+ADMIN_SCRIPTS = ("admin-theme.js", "admin-password.js", "admin-pages.js")
 PASSWORD_STYLE = style_link("admin-password.css")
 # Der große Style-Block des Basis-Images wird zur Datei: Die CSP lässt kein <style> im HTML zu.
 BASE_STYLES = "admin-base.css"
@@ -143,7 +144,7 @@ def enable_phone_administration(root):
     for name in (*ADMIN_STYLES, *SHARED_STYLES, *PAGE_STYLES):
         shutil.copyfile(root / "service_preparation" / name, root / "assets/css" / name)
     (root / "assets/js").mkdir(parents=True, exist_ok=True)
-    for script in ("admin-theme.js", "admin-password.js", "admin-pages.js"):
+    for script in ADMIN_SCRIPTS:
         shutil.copyfile(root / "service_preparation" / script, root / "assets/js" / script)
 
 
@@ -285,6 +286,45 @@ def remove_leftovers(root):
             path.unlink()
 
 
+# Nur diese Dateien aus assets/ liefert das Image unter /static/ aus, dazu die von Djangos Admin.
+# Alles andere gehörte zum alten Kundenbereich und wird entfernt.
+KEPT_ASSETS = frozenset((
+    "css/root.css", "css/main.css", "css/admin-root.css", "css/admin-explorer.css",
+    "js/chat-autorefresh.js",
+    "images/eugen-beirit-sprachdienstleistungen.svg", "images/language-bg.webp",
+    f"css/{BASE_STYLES}",
+    *(f"css/{name}" for name in (*ADMIN_STYLES, *SHARED_STYLES, *PAGE_STYLES)),
+    *(f"js/{name}" for name in ADMIN_SCRIPTS),
+))
+HINT_SETTING = re.compile(r'^[ \t]*BASE_DIR / "hint\.css-[\d.]+",[ \t]*\n', re.M)
+
+
+def install_account_pages(root):
+    """Ersetzt die Seiten zum Zurücksetzen des Passworts: Die alten laden entfernte Dateien."""
+    shutil.copytree(root / "service_preparation/templates", root / "templates", dirs_exist_ok=True)
+
+
+def remove_old_assets(root):
+    """Entfernt die Dateien des alten Kundenbereichs; collectstatic baut staticfiles/ danach neu auf."""
+    assets = root / "assets"
+    missing = sorted(name for name in KEPT_ASSETS if not (assets / name).is_file())
+    if missing:
+        raise ValueError(f"Expected admin assets are missing: {missing}")
+    # Rückwärts sortiert kommen Dateien vor ihren Ordnern an die Reihe.
+    for path in sorted(assets.rglob("*"), reverse=True):
+        if path.is_dir() and not path.is_symlink():
+            if not any(path.iterdir()):
+                path.rmdir()
+        elif path.relative_to(assets).as_posix() not in KEPT_ASSETS:
+            path.unlink()
+    # Hier liegen noch alle früher eingesammelten Kopien, auch die mit Prüfsumme im Namen.
+    shutil.rmtree(root / "staticfiles", ignore_errors=True)
+    for package in root.glob("hint.css-*"):
+        shutil.rmtree(package)
+    settings = root / "config/settings.py"
+    settings.write_text(HINT_SETTING.sub("", settings.read_text()))
+
+
 if __name__ == "__main__":
     apply_preparation(Path("/code"))
     enable_phone_administration(Path("/code"))
@@ -292,4 +332,6 @@ if __name__ == "__main__":
     show_service_overview(Path("/code"))
     drop_inline_scripts(Path("/code"))
     move_admin_styles(Path("/code"))
+    install_account_pages(Path("/code"))
+    remove_old_assets(Path("/code"))
     remove_leftovers(Path("/code"))

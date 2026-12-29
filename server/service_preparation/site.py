@@ -44,8 +44,10 @@ REDIRECTS = {
     # No customer accounts yet: the old sign-up form must not accept new ones.
     "/register": "/", "/register/": "/",
 }
-# Alte Kundenkonten: Anmeldung und Profil samt Dokumenten führen auf die Startseite.
-ACCOUNT_PATHS = ("/login", "/profil")
+# Alte Seiten des Basis-Images samt Unterseiten: Kundenkonten, Handbuch, Wetter, Dolmetscherbereich.
+# Sie führen auf die Startseite; ihre Dateien entfernt der Installer (KEPT_ASSETS).
+OLD_PATHS = ("/login", "/profil", "/account", "/handbuch", "/weltfrauentag", "/wetter", "/dolmetscher",
+             "/kontakt/aktion")
 # Die alte Termin-API zeigte belegte Zeiten des früheren Buchungssystems; die Seite braucht sie nicht.
 CLOSED = {"/api/events/", "/api/events/batch/"}
 SECURITY_TXT = "/.well-known/security.txt"
@@ -113,7 +115,7 @@ class PreparationSite:
     def response(self, path, method="GET", query="", origin="https://languages.example.com"):
         filename = "index.html" if path == "/" else path.removeprefix("/")
         redirect = REDIRECTS.get(path) or (
-            "/" if path in ACCOUNT_PATHS or path.startswith(tuple(p + "/" for p in ACCOUNT_PATHS)) else None)
+            "/" if path in OLD_PATHS or path.startswith(tuple(p + "/" for p in OLD_PATHS)) else None)
         if (filename not in self.files and not redirect and path not in CLOSED
                 and path not in {"/robots.txt", "/sitemap.xml", SECURITY_TXT}):
             return None

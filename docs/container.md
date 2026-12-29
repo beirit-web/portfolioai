@@ -88,6 +88,11 @@ Nur nach ausdrücklichem Auftrag für die jeweilige zulässige App:
    ersetzt die ab Django 5.1 ignorierte Einstellung `STATICFILES_STORAGE`.
    `verify_service_image.py` prüft danach mit einer leeren Wegwerfdatenbank
    Migrationen, öffentliche Seiten, Anmeldung und alle Verwaltungsseiten.
+   Der Installer entfernt die Dateien des alten Kundenbereichs. Unter `/static/` bleiben nur
+   die in `KEPT_ASSETS` (`scripts/apply_service_preparation.py`) genannten und die von Djangos Admin;
+   nennt der Admin eine fehlende Datei, bricht der Build ab. Die alten Seiten
+   (`OLD_PATHS` in `service_preparation/site.py`) leiten auf die Startseite um. Die Seiten zum Zurücksetzen
+   des Passworts bringt das Overlay selbst mit (`service_preparation/templates/`).
    Das Overlay ersetzt außerdem Djangos Passwort-Backend durch dasselbe mit Anmeldesperre
    (`service_calendar/anmeldesperre.py`). Von unbekannten Geräten aus sperrt sie nach 5 Fehlversuchen
    je IP-Adresse und Benutzername, 20 je IP-Adresse (100 am Tag) oder 10 je Konto über alle Adressen

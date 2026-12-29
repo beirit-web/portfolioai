@@ -27,6 +27,8 @@ def prepare_context(destination):
     for filename in ("__init__.py", "site.py", "middleware.py", "seo.py", "tests.py", *ADMIN_STYLES, *PAGE_STYLES,
                      "admin-theme.js", "admin-pages.js"):
         shutil.copyfile(REPOSITORY / "server/service_preparation" / filename, package / filename)
+    # Eigene Seiten zum Zurücksetzen des Passworts.
+    shutil.copytree(REPOSITORY / "server/service_preparation/templates", package / "templates")
     # Styles, die der Admin mit dem Portfolio teilt (Passwort-Auge, Antwortseite, Zwei-Faktor-Seiten).
     for filename in SHARED_STYLES:
         shutil.copyfile(REPOSITORY / "server/assets/css" / filename, package / filename)

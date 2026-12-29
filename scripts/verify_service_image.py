@@ -3,6 +3,7 @@
 Runs during the image build, so an incompatible update never reaches the host.
 """
 
+import json
 import os
 import re
 from pathlib import Path
@@ -46,6 +47,26 @@ def check_leftovers(root):
     assert (root / "bin/entrypoint.sh").is_file(), "bin/entrypoint.sh is missing"
 
 
+ASSET_REFERENCE = re.compile(r"""['"]((?:css|js|images|admin)/[\w./-]+\.(?:css|js|svg|png|webp))['"]""")
+
+
+def check_assets(static_root):
+    """Ausgeliefert wird nur, was der Installer behält, dazu die Dateien von Djangos Admin."""
+    from apply_service_preparation import KEPT_ASSETS
+    served = {name for name in json.loads((static_root / "staticfiles.json").read_text())["paths"]
+              if not name.startswith("admin/")}
+    assert served == KEPT_ASSETS, sorted(served ^ KEPT_ASSETS)
+
+
+def check_admin_references(root, find):
+    """Jede Datei, die der Admin nennt, ist noch da, auch auf Seiten, die der Bau nicht aufruft."""
+    sources = [*(root / "templates/admin").rglob("*.html"), *(root / "service_calendar/templates").rglob("*.html"),
+               root / "pages/admin.py"]
+    missing = {(str(source.relative_to(root)), name) for source in sources
+               for name in ASSET_REFERENCE.findall(source.read_text()) if not find(name)}
+    assert not missing, sorted(missing)
+
+
 def verify(expected_version):
     check_leftovers(Path.cwd())
     import django
@@ -57,6 +78,9 @@ def verify(expected_version):
     call_command("check")
     # Update the served files, including those of the new administration.
     call_command("collectstatic", interactive=False, verbosity=1)
+    from django.contrib.staticfiles import finders
+    check_assets(Path(settings.STATIC_ROOT))
+    check_admin_references(Path.cwd(), finders.find)
     call_command("migrate", verbosity=0)
 
     # Closed days of the image's older list must arrive in the calendar, with the
@@ -91,6 +115,7 @@ def verify(expected_version):
 
         for path, expected in {
             "/": 200, "/?lang=ru": 200, "/impressum.html": 200, "/login/": 302, "/profil/": 302,
+            "/handbuch/": 302, "/weltfrauentag/": 302, "/wetter/": 302, "/dolmetscher/bewerbung/": 302,
             "/register/": 302, "/api/events/": 404, "/.well-known/security.txt": 200, reverse("admin:login"): 200,
         }.items():
             assert status(path) == expected, (path, status(path))
@@ -143,6 +168,20 @@ def verify(expected_version):
             "the first admin login after a break was logged out again"
         staff = Client()
         staff.force_login(user)
+        # Die Seiten zum Zurücksetzen des Passworts laden keine der entfernten Dateien mehr.
+        from django.contrib.auth.tokens import default_token_generator
+        from django.utils.http import urlsafe_base64_encode
+        reset_link = reverse("password_reset_confirm", args=[
+            urlsafe_base64_encode(str(user.pk).encode()), default_token_generator.make_token(user)])
+        for path, expected in {
+            reverse("password_reset"): 'name="email"', reverse("password_reset_done"): "E-Mail gesendet",
+            reset_link: 'name="new_password1"', reverse("password_reset_confirm", args=["MQ", "falsch-1"]): "Link ungültig",
+            reverse("password_reset_complete"): "Passwort geändert", reverse("password_reset_invalid"): "Link ungültig",
+        }.items():
+            response = staff.get(path, secure=True, follow=True)
+            page = response.content.decode()
+            assert response.status_code == 200 and expected in page and "css/konto" in page, ("password reset", expected)
+            check_policy(response, path)
         pages = [reverse("admin:index")]
         for model in admin.site._registry:
             name = f"{model._meta.app_label}_{model._meta.model_name}"

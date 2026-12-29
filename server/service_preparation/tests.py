@@ -86,9 +86,20 @@ class PreparationSiteTests(unittest.TestCase):
                 self.assertEqual((status, headers["Location"]), (302, "/"))
                 # Kein Passwort erreicht mehr die alte Kundenanmeldung.
                 self.assertEqual(self.site.response(path, "POST")[0], 405)
-        for path in ["/loginx/", "/profile/", "/dolmetscher/profil/"]:
+        for path in ["/loginx/", "/profile/"]:
             with self.subTest(path=path):
                 self.assertIsNone(self.site.response(path))
+
+    def test_old_pages_lead_home(self):
+        for path in ["/handbuch", "/handbuch/", "/weltfrauentag/", "/wetter/", "/dolmetscher/", "/dolmetscher/profil/",
+                     "/dolmetscher/bewerbung/", "/kontakt/aktion/beispiel/", "/account/delete/"]:
+            with self.subTest(path=path):
+                status, headers, _ = self.site.response(path, query="lang=ru")
+                self.assertEqual((status, headers["Location"]), (302, "/?lang=ru"))
+                self.assertEqual(self.site.response(path, "POST")[0], 405)
+        # Kontakt führt weiter zum Kalender, ähnliche Namen bleiben unberührt.
+        self.assertEqual(self.site.response("/kontakt/")[1]["Location"], "/#terminkalender")
+        self.assertIsNone(self.site.response("/handbuch2/"))
 
     def test_error_pages_are_slim_and_bilingual(self):
         for status, title, russian in [(404, "Seite nicht gefunden", "Страница не найдена"),

@@ -306,7 +306,10 @@ b { color: blue; }
                 *(f'service_preparation/{name}' for name in ADMIN_STYLES), 'service_preparation/admin-theme.js', 'service_preparation/admin-pages.js',
                 'service_preparation/admin-password.js', 'service_preparation/admin-password.css',
                 'service_preparation/admin-reply.css', 'service_preparation/admin-zweifaktor.css',
-                'service_preparation/admin-calendar.css',
+                'service_preparation/admin-calendar.css', 'service_preparation/konto.css',
+                'service_preparation/templates/base_public.html',
+                *(f'service_preparation/templates/registration/password_reset_{name}.html'
+                  for name in ('form', 'done', 'confirm', 'complete', 'invalid')),
                 'service_calendar/templates/emails/notice.html', 'service_calendar/templates/emails/reply.html', 'service_calendar/templates/emails/reply_card.html',
                 'service_calendar/templates/admin/reply_form.html',
                 'service_calendar/templates/admin/service_calendar/calendar.html',
@@ -390,3 +393,51 @@ class LeftoverTests(unittest.TestCase):
             check_leftovers(root)
             files = {str(path.relative_to(root)) for path in root.rglob("*") if path.is_file()}
             self.assertEqual(files, {"bin/entrypoint.sh", "LICENSE", "manage.py"})
+
+
+class OldAssetsTests(unittest.TestCase):
+    def write_image(self, root):
+        from apply_service_preparation import KEPT_ASSETS
+        old = ("assets/css/home-platform.css", "assets/images/alt.png", "assets/portfolio/online-shop/index.html",
+               "staticfiles/js/main.0123456789ab.js", "hint.css-2.7.0/hint.min.css")
+        for name in (*(f"assets/{name}" for name in KEPT_ASSETS), *old, "media/dokument.txt"):
+            path = root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("Beispiel")
+        (root / "config").mkdir()
+        (root / "config/settings.py").write_text(
+            'STATICFILES_DIRS = [\n    BASE_DIR / "assets",\n    BASE_DIR / "hint.css-2.7.0",\n]\n')
+
+    def test_only_the_admin_assets_stay(self):
+        from apply_service_preparation import KEPT_ASSETS, remove_old_assets
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_image(root)
+            remove_old_assets(root)
+            remove_old_assets(root)  # Ein zweiter Lauf ändert nichts mehr.
+            files = {path.relative_to(root).as_posix() for path in root.rglob("*") if path.is_file()}
+            self.assertEqual(files, {*(f"assets/{name}" for name in KEPT_ASSETS), "config/settings.py", "media/dokument.txt"})
+            self.assertFalse((root / "assets/portfolio").exists())
+            self.assertEqual((root / "config/settings.py").read_text(), 'STATICFILES_DIRS = [\n    BASE_DIR / "assets",\n]\n')
+
+    def test_nothing_is_removed_when_an_admin_file_is_missing(self):
+        from apply_service_preparation import remove_old_assets
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            self.write_image(root)
+            (root / "assets/css/main.css").unlink()
+            with self.assertRaises(ValueError):
+                remove_old_assets(root)
+            self.assertTrue((root / "assets/images/alt.png").is_file())
+
+    def test_a_missing_admin_reference_stops_the_build(self):
+        from verify_service_image import check_admin_references
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "templates/admin").mkdir(parents=True)
+            (root / "pages").mkdir()
+            (root / "pages/admin.py").write_text("")
+            (root / "templates/admin/index.html").write_text("{% static 'js/fehlt.js' %}")
+            check_admin_references(root, lambda name: "/code/" + name)
+            with self.assertRaises(AssertionError):
+                check_admin_references(root, lambda name: None)
