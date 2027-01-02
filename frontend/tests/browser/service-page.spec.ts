@@ -130,5 +130,5 @@ test.describe("without JavaScript", () => {
 
 test("visitors can ask by Telegram after the questions", async ({ page }) => {
   await page.goto("/?lang=de");
-  await expect(page.locator("#kontakt").getByRole("link", { name: /Telegram/ })).toHaveAttribute("href", "https://t.me/Beirit_Web");
+  await expect(page.locator("#kontakt").getByRole("link", { name: /Telegram/ })).toHaveAttribute("href", "https://t.me/WebundPython");
 });

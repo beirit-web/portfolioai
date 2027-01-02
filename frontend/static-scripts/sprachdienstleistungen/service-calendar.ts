@@ -88,8 +88,8 @@
       },
     },
   };
-  /** Public Telegram account of the brand Beirit Web. */
-  const TELEGRAM_URL = "https://t.me/Beirit_Web";
+  /** Öffentliches Telegram-Konto der Marke Beirit Web. */
+  const TELEGRAM_URL = "https://t.me/WebundPython";
   type Attributes = Record<string, string | number | boolean | null | undefined>;
   type Child = Node | string | null | false | undefined;
   /** Baut Elemente aus Text statt aus HTML-Zeichenketten: Eingaben und Übersetzungen bleiben immer Text. */

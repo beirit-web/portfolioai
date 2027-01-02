@@ -195,7 +195,7 @@ test("a closed today moves the selection to the first free day, also into the ne
   await expect(calendar.locator('[data-date="2028-01-31"]')).toHaveAttribute("aria-pressed", "true");
   await expect(calendar.locator(".availability")).toHaveText("Frei ab 09:00 Uhr");
   await expect(calendar.locator(".hints li")).toHaveText(["Telefonisch und online: deutschlandweit", "Persönlich: Helmstedt und Umgebung", "Unverbindlich: Bestätigung per E-Mail"]);
-  await expect(calendar.getByRole("link", { name: /^Auf Telegram schreiben/ })).toHaveAttribute("href", "https://t.me/Beirit_Web");
+  await expect(calendar.getByRole("link", { name: /^Auf Telegram schreiben/ })).toHaveAttribute("href", "https://t.me/WebundPython");
   // Sunday 30 April: the next free day is Monday 1 May.
   await page.clock.setFixedTime(new Date("2028-04-30T10:00:00+02:00"));
   await page.reload();
